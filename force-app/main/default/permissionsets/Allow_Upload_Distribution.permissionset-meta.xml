@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>vpcDynActionController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Upload_Distribution</name>
+    </customPermissions>
+    <description>Contains Custom Permission to Upload Distribution from a File. DO NOT MIRROR WITHOUT APPROVAL</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Upload Distribution</label>
+</PermissionSet>

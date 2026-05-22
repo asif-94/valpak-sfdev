@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>UserStaff</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>UserStaffs</value>
+    </caseValues>
+    <layouts>
+        <layout>UserStaff Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Staff Details --></label>
+            <section>Staff Details</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- If Commission Plan Assignment or Effective Date fields are changed, they must both be set and effective date must be after prior value. --></errorMessage>
+        <name>Commission_Plan_Valid_Values</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Non User Contact is not belong to the User Staff Franchise. Choose Contact of this Staff Franchise. --></errorMessage>
+        <name>Non_User_Contact_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Both User and Non-User Contact is Not Allowed in Staff Master --></errorMessage>
+        <name>User_Or_NonUser_Contact_should_exists</name>
+    </validationRules>
+</CustomObjectTranslation>

@@ -1,0 +1,169 @@
+<!--
+ - Created by akantipu on 1/21/2020.
+ -->
+
+<aura:component  controller="vpDynProFormController"
+                 implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:appHostable"
+                 access="global" >
+
+    <!-- Standard Values
+    <aura:attribute name="recordId" type="Id" access="global"/>
+    <aura:attribute name="sObjectName" type="String" access="global" default="Account"/>
+    -->
+    <aura:attribute name="isLicenseValid" type="Boolean" default="true"/>
+
+    <aura:attribute name="errors" type="Object" default="[]"/>
+    <aura:attribute name="error" access="global" type="String" default=""/>
+    <aura:attribute name="licenceerror" access="global" type="String" default=""/>
+
+    <aura:attribute name="title" access="global" type="String" Default="Time Left" />
+    <aura:attribute name="DisplayFormat" access="global" type="String" Default="Second" />
+    <aura:attribute name="hidewhenFinish" access="global" type="Boolean" Default="false" />
+    <aura:attribute name="showCounterUp" access="global" type="Boolean" Default="true" />
+    <aura:attribute name="FinishMessage" access="global" type="String" Default="Timer Finish" />
+    <aura:attribute name="field_apiname" type="String"  />
+
+    <aura:attribute name="lookupField" access="global" type="String" default="Id"/>
+    <aura:attribute name="ChildRelationshipName" access="global" type="String" />
+    <aura:attribute name="fieldsToDisplay" access="global" type="String" default="LastModifiedDate"/>
+    <aura:attribute name="ChildRecordTitleField" access="global" type="String" default="Name"/>
+    <aura:attribute name="ChildRecordFilter" access="global" type="String" />
+    <aura:attribute name="ChildRecordsOrderBy" access="global" type="String" />
+    <aura:attribute name="compDescription" access="global" type="String" />
+
+    <aura:attribute name="pageNo" type="Integer" default="1"/>
+    <aura:attribute name="dispSize" type="Integer" default="0"/>
+    <aura:attribute name="listSize" type="Integer" />
+    <aura:attribute name="tableName" type="String" default="Timer-Table"/>
+
+    <aura:attribute name="timerData" type="vpDynProTimerData[]"/>
+    <aura:attribute name="dispList" type="vpDynProTimerData[]"/>
+
+    <!--
+    <aura:attribute name="myDateTime" type="Long"/>
+    <aura:attribute name="showCounter" type="String"/>
+    <aura:attribute name="Days" type="Integer"/>
+    <aura:attribute name="Hours" type="Integer"/>
+    <aura:attribute name="Minutes" type="Integer"/>
+    <aura:attribute name="Seconds" type="Integer"/>
+    <aura:attribute name="distance" type="Integer"/>
+    <aura:attribute name="upwardMode" type="Boolean"/>
+    -->
+    <aura:attribute name="outputcounter" type="Integer" />
+    <!-- Handle -->
+
+    <aura:handler name="vpDynProPaginationEvent" event="c:vpDynProPaginationEvent" action="{!c.changePage}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+
+    <!-- Show Error Messages , If any -->
+    <aura:if isTrue="{!not(empty(v.licenceerror))}">
+        <p><lightning:formattedText value="{!v.licenceerror}" /></p>
+    </aura:if>
+
+    <!-- Show Error Messages , If any -->
+    <aura:if isTrue="{!not(empty(v.error))}">
+        <p><lightning:formattedText value="{!v.error}" /></p>
+    </aura:if>
+
+    <!-- If No Errors Display Data in Style Requested -->
+
+    <!--  Show Data only When There is List of Timer Data  -->
+    <aura:if isTrue="{!not(empty(v.dispList))}">
+
+        <lightning:card title="{!v.title}" >
+
+            <!-- Loop Thru Each Timer Record  -->
+            <aura:iteration items="{!v.dispList}" var="d">
+                <!--  Show the Line when Hide when Finish False or Timer Still Counting  -->
+                <aura:renderIf isTrue="{!( and((d.Days >= 0 || d.Hours >= 0 ||
+                                       d.Minutes >= 0 || d.Seconds >= 0 ) , v.hidewhenFinish == true)
+                                       || (v.hidewhenFinish == false) )}">
+                    <div class="slds-box slds-box_xx-small  ">
+                        <p>{!d.Title}</p>
+
+                        <div class="slds-grid slds-grid_vertical-align-start" >
+
+
+                            <div class="slds-col  slds-box slds-box_xx-small  slds-align-top slds-size_1-of-4">
+
+                                <h1 class="slds-page-header__title slds-truncate slds-text-align_center " >
+                                    <aura:renderIf isTrue="{!d.upwardMode}">
+                                        <div class="slds-text-color_error">{!d.Days}</div>
+                                    </aura:renderIf>
+                                    <aura:renderIf isTrue="{! !d.upwardMode}">
+                                        <div class="slds-text-color_success">{!d.Days}</div>
+                                    </aura:renderIf>
+
+                                </h1>
+                                <p class="slds-text-body_small slds-line-height_reset slds-text-align_center" >Days</p>
+
+                            </div>
+
+                            <aura:renderIf isTrue="{!(v.DisplayFormat == 'Hour' || v.DisplayFormat == 'Minute' || v.DisplayFormat == 'Second')}">
+                                <div class="slds-col  slds-box slds-box_xx-small  slds-align-top slds-size_1-of-4 ">
+                                    <h1 class="slds-page-header__title slds-truncate slds-text-align_center" >
+
+                                        <aura:renderIf isTrue="{!d.upwardMode}">
+                                            <div class="slds-text-color_error">{!d.Hours}</div>
+                                        </aura:renderIf>
+                                        <aura:renderIf isTrue="{! !d.upwardMode}">
+                                            <div class="slds-text-color_success">{!d.Hours}</div>
+                                        </aura:renderIf>
+
+                                    </h1>
+                                    <p class="slds-text-body_small slds-line-height_reset slds-text-align_center" >Hours</p>
+
+                                </div>
+                            </aura:renderIf>
+                            <aura:renderIf isTrue="{!(v.DisplayFormat == 'Minute' || v.DisplayFormat == 'Second')}">
+                                <div class="slds-col  slds-box slds-box_xx-small  slds-align-top slds-size_1-of-4 ">
+                                    <h1 class="slds-page-header__title slds-truncate slds-text-align_center" >
+
+                                        <aura:renderIf isTrue="{!d.upwardMode}">
+                                            <div class="slds-text-color_error">{!d.Minutes}</div>
+                                        </aura:renderIf>
+                                        <aura:renderIf isTrue="{! !d.upwardMode}">
+                                            <div class="slds-text-color_success">{!d.Minutes}</div>
+                                        </aura:renderIf>
+                                    </h1>
+                                    <p class="slds-text-body_small slds-line-height_reset slds-text-align_center" >Min</p>
+                                </div>
+
+                            </aura:renderIf>
+                            <aura:renderIf isTrue="{!(v.DisplayFormat == 'Second')}">
+                                <div class="slds-col  slds-box slds-box_xx-small  slds-align-top slds-size_1-of-4 ">
+                                    <h1 class="slds-page-header__title slds-truncate slds-text-align_center" >
+
+                                        <aura:renderIf isTrue="{!d.upwardMode}">
+                                            <div class="slds-text-color_error">{!d.Seconds}</div>
+                                        </aura:renderIf>
+                                        <aura:renderIf isTrue="{! !d.upwardMode}">
+                                            <div class="slds-text-color_success">{!d.Seconds}</div>
+                                        </aura:renderIf>
+                                    </h1>
+                                    <p class="slds-text-body_small slds-line-height_reset slds-text-align_center" >Sec</p>
+                                </div>
+
+                            </aura:renderIf>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                </aura:renderIf>
+
+            </aura:iteration>
+
+            <aura:if isTrue="{! and (v.listSize > v.dispSize, v.dispSize > 0)}">
+                <c:vpDynProPagination currentPageNumber="{!v.pageNo}"
+                                      listSize="{!v.listSize}"
+                                      dispSize="{!v.dispSize}"
+                                      tableName="Timer-Table"/>
+            </aura:if>
+        </lightning:card>
+    </aura:if>
+</aura:component>

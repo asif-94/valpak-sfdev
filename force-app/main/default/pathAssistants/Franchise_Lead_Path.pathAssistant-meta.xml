@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Franchise Lead Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_Due_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Use Log a Call to document the attempt, and update the status to:&lt;ul&gt;&lt;li&gt;Attempt 2 if no contact made&lt;/li&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;Try to get email address &lt;span style=&quot;font-size: 13px;&quot;&gt;if not populated&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Attempt 1</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_Due_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Use Log a Call to document the attempt, and update the status to:&lt;ul&gt;&lt;li&gt;Attempt 3 if no contact made&lt;/li&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Attempt 2</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_Due_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Use Log a Call to document the attempt, and update the status to:&lt;ul&gt;&lt;li&gt;Attempt 4 if no contact made&lt;/li&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Attempt 3</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_Due_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Call and use LinkedIn for Facebook to attempt contact&lt;/li&gt;&lt;li&gt;Use Log a Call to document the attempts, and update the status to:&lt;ul&gt;&lt;li&gt;Attempt 5 if no contact made&lt;/li&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Attempt 4</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_Due_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Call and also attempt to stop in if possible&lt;/li&gt;&lt;li&gt;Use Log a Call to document the attempt, and update the status to:&lt;ul&gt;&lt;li&gt;Attempt 6 if no contact made&lt;/li&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Attempt 5</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_Due_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Call and use LinkedIn for Facebook to attempt contact&lt;/li&gt;&lt;li&gt;Use Log a Call to document the attempts, and update the status to:&lt;ul&gt;&lt;li&gt;Attempt 7 if no contact made&lt;/li&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Attempt 6</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_Due_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Use Log a Call to document the attempts, and update the status to:&lt;ul&gt;&lt;li&gt;Attempt 8 if no contact was made&lt;/li&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Attempt 7</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Status</fieldNames>
+        <fieldNames>ZVP_Reason__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Call and also attempt to stop in if possible&lt;/li&gt;&lt;li&gt;Use Log a Call to document the attempt, and update the status to:&lt;ul&gt;&lt;li&gt;Contacted if contact was made, but no appointment is set - create New Task to follow up&lt;/li&gt;&lt;li&gt;Convert the lead if appointment set - use New Event to create an appointment before converting&lt;/li&gt;&lt;li&gt;Parking Lot if there is an email address with Brush Off as the Reason&lt;/li&gt;&lt;li&gt;Not Qualified if there is no email address with Not Interested Now as the Reason&lt;/li&gt;&lt;li&gt;Attempt 1 if you want to keep working the lead&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Attempt 8</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Name</fieldNames>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Use New Task to create a follow up&lt;/span&gt;&lt;ul&gt;&lt;li&gt;Verify and update the lead&amp;#39;s key information (name, phone, email, address)&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Contacted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>LeadSource</fieldNames>
+        <fieldNames>ZVP_Reason__c</fieldNames>
+        <picklistValueName>Invalid</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Status</fieldNames>
+        <fieldNames>ZVP_Reason__c</fieldNames>
+        <picklistValueName>Not Qualified</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Phone</fieldNames>
+        <fieldNames>ZVP_APPT1_Notes__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Research their website or see if they are on Facebook or Linkedin&lt;/li&gt;&lt;li&gt;Document your contact attempt as a Log a Call and update the status&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Open</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Status</fieldNames>
+        <fieldNames>ZVP_Reason__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Use New Task to task to follow up in 6 months&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Parking Lot</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Name</fieldNames>
+        <fieldNames>Address</fieldNames>
+        <fieldNames>ZVP_VIC_Category1__c</fieldNames>
+        <fieldNames>ZVP_VIC_Category2__c</fieldNames>
+        <fieldNames>ZVP_NAIC__c</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Convert the lead&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Qualified</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>ZVP_Franchise_Lead</recordTypeName>
+</PathAssistant>

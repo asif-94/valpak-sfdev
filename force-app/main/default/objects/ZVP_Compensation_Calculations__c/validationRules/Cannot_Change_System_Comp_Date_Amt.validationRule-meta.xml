@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Change_System_Comp_Date_Amt</fullName>
+    <active>true</active>
+    <description>Prevents a user from changing the Compensation Date or Calc Comp Amount on a Compensation Calculation record if the Record Type is System</description>
+    <errorConditionFormula>AND(
+  OR(
+  ISCHANGED(ZVP_Compensation_Date__c),
+  ISCHANGED(ZVP_Calculated_Compensation_Amount__c)
+  ),
+  RecordType.DeveloperName = &quot;ZVP_System_Comp_Calculation&quot;
+  )</errorConditionFormula>
+    <errorMessage>The Compensation Date and Calc Comp Amount cannot be modified</errorMessage>
+</ValidationRule>

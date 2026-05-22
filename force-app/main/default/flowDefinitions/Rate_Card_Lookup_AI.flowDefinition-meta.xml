@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>10</activeVersionNumber>
+    <description>Look Up for Rate Card for Product, Promotion, Frequency, Quantity</description>
+    <masterLabel>AI Rate Card Lookup</masterLabel>
+</FlowDefinition>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Last Quote Line Added By --></label>
+    <name>ZVP_Last_Quote_Line_Added_By__c</name>
+    <relationshipLabel><!-- Quotes (Last Quote Line Added By) --></relationshipLabel>
+</CustomFieldTranslation>

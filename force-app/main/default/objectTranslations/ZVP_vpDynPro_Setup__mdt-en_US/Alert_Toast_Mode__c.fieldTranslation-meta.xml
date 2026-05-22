@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Show Alert Message in this mode --></help>
+    <label><!-- S27: Alert Toast Mode --></label>
+    <name>Alert_Toast_Mode__c</name>
+    <picklistValues>
+        <masterLabel>dismissible</masterLabel>
+        <translation><!-- dismissible --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>pester</masterLabel>
+        <translation><!-- pester --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>sticky</masterLabel>
+        <translation><!-- sticky --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

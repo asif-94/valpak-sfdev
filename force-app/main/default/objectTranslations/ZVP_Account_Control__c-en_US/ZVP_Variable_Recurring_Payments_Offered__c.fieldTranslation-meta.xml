@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Invoice Auto Pay Option --></help>
+    <label><!-- Variable Recurring Payments Offered --></label>
+    <name>ZVP_Variable_Recurring_Payments_Offered__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Either the Lead or Contact Id --></help>
+    <label><!-- Participant Id --></label>
+    <name>RDNACadence__Participant_Id__c</name>
+</CustomFieldTranslation>

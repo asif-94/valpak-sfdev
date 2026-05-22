@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- List Unit Price with Discounts Per Month Rate --></help>
+    <label><!-- Net Monthly Unit Price --></label>
+    <name>ZVP_Net_Monthly_Unit_Price__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>SalesViewController_Test</members>
+        <members>SalesViewController</members>
+        <members>QuoteExtController</members>
+        <members>QuoteExtControllerTests</members>
+        <members>SovosTaxEngineClass</members>
+        <members>SovosTaxEngineTest</members>
+        <members>ZVP_External_Interfaces_VPO_CPQOrders</members>
+        <members>ZVP_External_Interfaces_VPO_Test</members>
+        <name>ApexClass</name>
+    </types>
+    <version>66.0</version>
+</Package>

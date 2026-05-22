@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select a Queue to transfer this record to upon pressing Save. --></help>
+    <label><!-- Assign To --></label>
+    <name>ZVP_Assign_To__c</name>
+    <picklistValues>
+        <masterLabel>Content &amp; Design</masterLabel>
+        <translation><!-- Content &amp; Design --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VMC QC</masterLabel>
+        <translation><!-- VMC QC --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

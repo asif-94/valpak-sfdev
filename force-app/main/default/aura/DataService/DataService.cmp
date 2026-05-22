@@ -1,0 +1,11 @@
+<!--
+ - Created by austinturner on 10/4/18.
+ -->
+
+<aura:component description="DataService" extensible="true" abstract="true" controller="ZVP_LightningDataServiceController">
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    {!v.body}
+
+</aura:component>

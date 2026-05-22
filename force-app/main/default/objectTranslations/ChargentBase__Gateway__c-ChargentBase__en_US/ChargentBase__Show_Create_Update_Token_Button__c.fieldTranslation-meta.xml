@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- In Payment Console setting this field to TRUE shows the Create Token or Update Token (whichever is relevant in the situation) button to your users. --></help>
+    <label><!-- Show Create/Update Token Button --></label>
+    <name>ChargentBase__Show_Create_Update_Token_Button__c</name>
+</CustomFieldTranslation>

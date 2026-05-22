@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Upload Distribution from a File</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68);&quot;&gt;When creating a Quote in Salesforce, you can now upload all of your distribution at one time. Check out this quick &lt;/span&gt;&lt;a href=&quot;https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcdn.jwplayer.com%2Fpreviews%2FhlVw2UCA-5xHismyu&amp;amp;data=05%7C02%7CKatie_Melech%40valpak.com%7Cd891b14c90db44aa220b08dd4d0ecf1d%7C621f25d3fb9a4a08a1cf47eef37a3a1f%7C0%7C0%7C638751448198563055%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;amp;sdata=bP2mr8FxemkUzDEFspPXjOtsbktAp3vf3SRtFIdnrEc%3D&amp;amp;reserved=0&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(73, 167, 255);&quot;&gt;Video&lt;/a&gt;&lt;span style=&quot;color: rgb(68, 68, 68);&quot;&gt; to see how to Upload Distribution from a File.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;The Cloning feature has also been re-designed.&amp;nbsp;It now takes a fraction of the time to add multiple issues to your Quote.&amp;nbsp;Take a &lt;a href=&quot;https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcdn.jwplayer.com%2Fpreviews%2FEpLPdeZv-5xHismyu&amp;amp;data=05%7C02%7Ckatie_melech%40valpak.com%7C5301ecbe7f604d9323cc08dd4d30340b%7C621f25d3fb9a4a08a1cf47eef37a3a1f%7C0%7C0%7C638751591622900183%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;amp;sdata=4INhViZJOqOsKct%2FultV3JU%2BGfP2J%2B4kO4Tkhph8Z8g%3D&amp;amp;reserved=0&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Tour&lt;/a&gt; to see it in action.&lt;/p&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2025-02-21</endDate>
+        <header>SALESFORCE ENHANCEMENT</header>
+        <imageAltText>Upload Distribution</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>true</isPublished>
+        <masterLabel>Upload Distribution from a File</masterLabel>
+        <publishedDate>2025-02-14</publishedDate>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>true</shouldIgnoreGlobalDelay>
+        <startDate>2025-02-14</startDate>
+        <targetPageKey1>SBQQ__Quote__c</targetPageKey1>
+        <targetPageKey2>view</targetPageKey2>
+        <targetPageType>standard__recordPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>Quote Enhancement</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

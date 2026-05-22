@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Sales View Enhancements 2.12.25</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;We are pleased to introduce a number of enhancements to the Sales View. These enhancements will help to give you insights into your ad copy, sales, and building your magazine.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A few key enhancements to highlight:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;New data view for Magazine Summary&lt;/li&gt;&lt;li&gt;New data view for Magazine Allocation&lt;/li&gt;&lt;li&gt;Enhanced filter options&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;This guide will assist you in getting the most out of Sales View features:  &lt;a href=&quot;https://valpak.my.salesforce.com/sfc/p/d0000000cLcA/a/Pm000001vcXp/4hd92gc0hOzj7XmgqpoV04sAduMsY1zDckiEt5zpyl0&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Navigating the Enhanced Sales View&lt;/a&gt;&lt;/p&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2025-02-19</endDate>
+        <experience>Lightning</experience>
+        <header>Enhancement</header>
+        <isPublished>true</isPublished>
+        <masterLabel>Sales View Enhancements 2.12.25</masterLabel>
+        <publishedDate>2025-02-14</publishedDate>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>true</shouldIgnoreGlobalDelay>
+        <startDate>2025-02-12</startDate>
+        <targetPageKey1>Sales_View</targetPageKey1>
+        <targetPageType>standard__navItemPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>A New &amp; Improved Sales View!</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

@@ -1,0 +1,69 @@
+<!-- This is Component Code Shared by Other Deverlopers and Coded by Adi K in Valapk--> 
+
+<aura:component controller="tasksController" access="global" implements="flexipage:availableForAllPageTypes,force:appHostable">
+    
+    <aura:attribute name="heading" type="String" access="global" default="My Tasks"/> 
+    <aura:attribute name="tasks" type="Task[]" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <div class="c" >
+        <div class="Taskpage" >
+            <h1>{!v.heading} 
+                <lightning:button variant="refresh" label="Refresh" class="right" onclick="{! c.changeFilter }" />
+                <lightning:button variant="newtask" label="New Task" class="right" onclick="{! c.newTask }" />
+                
+            </h1>
+            <div class="select-area">
+                <ui:inputSelect aura:id="selection" class="sf1select" change="{!c.changeFilter}">
+                    <ui:inputSelectOption text="AllOpen" label="All Open" value="true" />
+                    <ui:inputSelectOption text="Overdue" label="Overdue"/>
+                    <ui:inputSelectOption text="Today" label="Today"/>
+                    <ui:inputSelectOption text="TodayOverdue" label="Today + Overdue" />
+                    <ui:inputSelectOption text="Tomorrow" label="Tomorrow"/>
+                    <ui:inputSelectOption text="NextSevenDays" label="Next 7 Days"/>
+                    <ui:inputSelectOption text="NextSevenDaysOverdue" label="Next 7 Days + Overdue"/>
+                    <ui:inputSelectOption text="ThisMonth" label="This Month"/>
+                </ui:inputSelect>            
+            </div>
+            <aura:iteration items="{!v.tasks}" var="task">
+                <a href="{! '#/sObject/' + task.Id + '/view'}"  class="ui-replce-style">
+                    <div class="itemTitle truncate" ><span   class="uiOutputText subTitle ">{!task.Subject}</span></div>
+                    </a>
+                    <ul class="itemRows truncate" >
+                        
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >Due Date:</div>
+                                <div class="value recordCell truncate col" ><ui:outputDate value="{!task.ActivityDate}"/></div>
+                            </div>
+                        </li>
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >Priority:</div>
+                                <div class="value recordCell truncate col" ><ui:outputText value="{!task.Priority}"/></div>
+                            </div>
+                        </li>
+                        
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >Status:</div>
+                                <a href="{! '#/sObject/' + task.Id + '/edit'}"  class="ui-replce-style">
+                                <div class="value recordCell truncate col" ><ui:outputText value="{!task.Status}"/></div>
+                                </a> 
+                            </div>
+                        </li>
+                        
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >Type:</div>
+                                <div class="value recordCell truncate col" ><ui:outputText value="{!task.Type}"/></div>
+                            </div>
+                        </li>
+                        
+            </ul>
+ 
+            </aura:iteration>
+ 
+        </div>
+    </div>    
+    
+</aura:component>

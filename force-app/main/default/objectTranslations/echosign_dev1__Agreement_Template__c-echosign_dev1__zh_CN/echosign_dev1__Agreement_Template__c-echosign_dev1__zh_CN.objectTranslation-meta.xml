@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>协议模板</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>协议模板名称</nameFieldLabel>
+    <validationRules>
+        <errorMessage>确认密码与让收件人输入的密码不匹配。</errorMessage>
+        <name>echosign_dev1__Confirm_Password</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>输入让收件人输入的密码。</errorMessage>
+        <name>echosign_dev1__Enabled_Password_Set</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>文档最多还有 180 天到期。</errorMessage>
+        <name>echosign_dev1__Maximum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>文档到期前的天数至少应为 1 天。</errorMessage>
+        <name>echosign_dev1__Minimum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>在启用了自动发送的情况下，不允许启用本人签名、预览和定位字段。</errorMessage>
+        <name>echosign_dev1__Preview_Hosted_With_Auto_Send</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>不能对书面签名实施建议的修订。</errorMessage>
+        <name>echosign_dev1__Written_Without_Revisions</name>
+    </validationRules>
+</CustomObjectTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This Flag is Used to Exclude Contracts from Sale Increase Lookup . This is Provided to Set Flag for COVID time Sales. --></help>
+    <label><!-- Excluded from Sales Increase --></label>
+    <name>ZVP_Exclude_from_Sale_Increase__c</name>
+</CustomFieldTranslation>

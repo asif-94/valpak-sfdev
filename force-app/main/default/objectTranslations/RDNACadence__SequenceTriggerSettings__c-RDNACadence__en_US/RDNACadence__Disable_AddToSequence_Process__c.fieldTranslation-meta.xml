@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Disable Add to Sequence process. --></help>
+    <label><!-- Disable AddToSequence Process --></label>
+    <name>RDNACadence__Disable_AddToSequence_Process__c</name>
+</CustomFieldTranslation>

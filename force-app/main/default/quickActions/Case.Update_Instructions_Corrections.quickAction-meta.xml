@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Update Ad Request Instructions</description>
+    <flowDefinition>Ad_Request_Instructions_Corrections</flowDefinition>
+    <icon>echosign_dev1__ViewAgreementButton</icon>
+    <label>Instructions/Corrections</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

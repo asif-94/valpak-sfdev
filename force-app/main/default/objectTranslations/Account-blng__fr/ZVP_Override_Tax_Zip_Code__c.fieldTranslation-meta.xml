@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enter zip code (5 characters only) to override entry in Billing Zip/Postal Code field --></help>
+    <label><!-- Override Tax Zip Code --></label>
+    <name>ZVP_Override_Tax_Zip_Code__c</name>
+</CustomFieldTranslation>

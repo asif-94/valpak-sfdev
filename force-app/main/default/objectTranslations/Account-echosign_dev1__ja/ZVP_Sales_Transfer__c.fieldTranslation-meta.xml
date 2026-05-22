@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sales Transfer --></label>
+    <name>ZVP_Sales_Transfer__c</name>
+    <picklistValues>
+        <masterLabel>Inside Sale to Outside Sale</masterLabel>
+        <translation><!-- Inside Sale to Outside Sale --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Outside Sale to Inside Sale</masterLabel>
+        <translation><!-- Outside Sale to Inside Sale --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

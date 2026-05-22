@@ -1,0 +1,12 @@
+<!--
+ - Created by austin.turner on 2019-01-29.
+ -->
+
+<aura:component description="CPQ_NTAWrapperSave" controller="CPQ_NTALightningController">
+
+    <aura:method name="onSave" description="Method to handle all the save logic, callback is called when done => (err?, data?)">
+        <aura:attribute name="data" type="Object" />
+    </aura:method>
+
+
+</aura:component>

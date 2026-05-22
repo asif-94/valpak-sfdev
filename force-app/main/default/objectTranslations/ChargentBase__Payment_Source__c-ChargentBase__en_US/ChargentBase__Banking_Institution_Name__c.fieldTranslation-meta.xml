@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The name on the bank account, typically a first and last name, or company name for business accounts. --></help>
+    <label><!-- Banking Institution Name --></label>
+    <name>ChargentBase__Banking_Institution_Name__c</name>
+</CustomFieldTranslation>

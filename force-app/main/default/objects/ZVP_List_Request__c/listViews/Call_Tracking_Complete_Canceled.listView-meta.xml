@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Tracking_Complete_Canceled</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_List_Request__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Requestor_User__c</columns>
+    <columns>ZVP_Forwarding_Number__c</columns>
+    <columns>ZVP_Preferred_Area_Code__c</columns>
+    <columns>ZVP_Report_Cadence__c</columns>
+    <columns>ZVP_Comments__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ZVP_List_Request__c.ZVP_Call_Tracking_Request</value>
+    </filters>
+    <filters>
+        <field>ZVP_List_Request_Status__c</field>
+        <operation>equals</operation>
+        <value>Completed,Canceled</value>
+    </filters>
+    <filters>
+        <field>ZVP_Smartsheet_Job_Id__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Call Tracking - Done (no auto)</label>
+</ListView>

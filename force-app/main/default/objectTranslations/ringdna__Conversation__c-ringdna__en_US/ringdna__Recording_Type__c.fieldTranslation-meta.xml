@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Recording Type --></label>
+    <name>ringdna__Recording_Type__c</name>
+    <picklistValues>
+        <masterLabel>Agent Only</masterLabel>
+        <translation><!-- Agent Only --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dual Party</masterLabel>
+        <translation><!-- Dual Party --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Video Meeting</masterLabel>
+        <translation><!-- Video Meeting --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

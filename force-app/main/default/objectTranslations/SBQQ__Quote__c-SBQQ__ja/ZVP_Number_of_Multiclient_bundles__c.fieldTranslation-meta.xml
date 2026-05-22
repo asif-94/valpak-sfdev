@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of Multiclient Bundles is Counted by Price Rules. This will be Used in Approval Process. --></help>
+    <label><!-- Number of Multiclient bundles --></label>
+    <name>ZVP_Number_of_Multiclient_bundles__c</name>
+</CustomFieldTranslation>

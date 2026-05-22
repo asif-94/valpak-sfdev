@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If Payment Stop equals Count, specify how many payments should be scheduled whether Daily, Weekly, Biweekly, Monthly... --></help>
+    <label><!-- Payment Count --></label>
+    <name>ChargentOrders__Payment_Count__c</name>
+</CustomFieldTranslation>

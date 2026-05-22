@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Is rate Card Minimum Rate is Less than List Price --></help>
+    <label><!-- is Minimum Rate met --></label>
+    <name>ZVP_is_Minimum_Rate_met__c</name>
+</CustomFieldTranslation>

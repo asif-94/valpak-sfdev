@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- May see pennies due to rounding --></help>
+    <label><!-- Opportunity Amount Difference --></label>
+    <name>ZVP_Opportunity_Amount_Difference__c</name>
+</CustomFieldTranslation>

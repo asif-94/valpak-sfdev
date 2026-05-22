@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Payment Request</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Payment Requests</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Payment Request Form --></label>
+        <name>ChargentOrders__Payment_Request_Form</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001c - Payment Request - CPQ Users</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Contract/ Invoice Details --></label>
+            <section>Contract/ Invoice Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Notification Details --></label>
+            <section>Notification Details</section>
+        </sections>
+        <sections>
+            <label><!-- Record Details --></label>
+            <section>Record Details</section>
+        </sections>
+        <sections>
+            <label><!-- Requested Consent Details --></label>
+            <section>Requested Consent Details</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Cancel Request --></label>
+        <name>ZVP_Cancel_Request</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Resend Email --></label>
+        <name>ZVP_Resend_Email</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Update for Wizard --></label>
+        <name>ZVP_Review</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- Franchise Payment Request --></label>
+        <name>ZVP_Franchise_Payment_Request</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- You are not authorized to Charge Client. Please change Payment Request Type to &quot;Authorize Minimum Amount&quot;. --></errorMessage>
+        <name>CPQ_Rep_Charge_Payment_Request_Type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Completed or expired requests cannot be canceled. --></errorMessage>
+        <name>Cannot_Update_Status_From_Paid</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Transaction Type is not allowed. --></errorMessage>
+        <name>ChargentOrders__Block_inactive_PR_transaction_types</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Chargent_Help --></label>
+        <name>ChargentOrders__Chargent_Help</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Chargent_Help_LV --></label>
+        <name>ChargentOrders__Chargent_Help_LV</name>
+    </webLinks>
+</CustomObjectTranslation>

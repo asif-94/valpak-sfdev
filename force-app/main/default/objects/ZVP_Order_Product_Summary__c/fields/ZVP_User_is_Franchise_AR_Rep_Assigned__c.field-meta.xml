@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_User_is_Franchise_AR_Rep_Assigned__c</fullName>
+    <formula>$User.Id = ZVP_Account__r.ZVP_Franchise__r.ZVP_AR_Rep_Assigned__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>User is Franchise AR Rep Assigned</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

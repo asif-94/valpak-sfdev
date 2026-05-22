@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Schedule_End_Time__c</fullName>
+    <description>Schedule End Time allows to Restriction of the Job Schedule to Run within the Time Frame. Ex. 4:00 A.M - 5:00 A.M</description>
+    <inlineHelpText>Schedule End Time allows to Restriction of the Job Schedule to Run within the Time Frame. Ex. 4:00 A.M - 5:00 A.M</inlineHelpText>
+    <label>Schedule End Time</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Time</type>
+</CustomField>

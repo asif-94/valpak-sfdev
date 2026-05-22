@@ -1,0 +1,35 @@
+{
+  "required" : [ "Input:RecordId", "Input:Date", "Input:Time", "Input:Time_Zone" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:RecordId" : {
+      "title" : "RecordId",
+      "description" : "The ID of the lead or contact.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:Date" : {
+      "title" : "Date",
+      "description" : "The date given by the user.  Needs to be in format of YYYY-MM-DD",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:Time" : {
+      "title" : "Time",
+      "description" : "The Time given by the user.  Needs to be in format of HH:MM:SS.000 in military time.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:Time_Zone" : {
+      "title" : "Time Zone",
+      "description" : "The time zone given by the user. ",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

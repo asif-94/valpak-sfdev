@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>3034501</fullName>
+        <default>false</default>
+        <label>3034501</label>
+    </customValue>
+    <customValue>
+        <fullName>3504501</fullName>
+        <default>false</default>
+        <label>3504501</label>
+    </customValue>
+    <customValue>
+        <fullName>4307001</fullName>
+        <default>false</default>
+        <label>4307001</label>
+    </customValue>
+    <customValue>
+        <fullName>ZAA Addressing (List Data) Adjustment</fullName>
+        <default>false</default>
+        <label>ZAA Addressing (List Data) Adjustment</label>
+    </customValue>
+    <customValue>
+        <fullName>ZAD Addendum NS Credit Adj.</fullName>
+        <default>false</default>
+        <label>ZAD Addendum NS Credit Adj.</label>
+    </customValue>
+    <customValue>
+        <fullName>ZAE CSR Error</fullName>
+        <default>false</default>
+        <label>ZAE CSR Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZBC Bindery Cutting</fullName>
+        <default>false</default>
+        <label>ZBC Bindery Cutting</label>
+    </customValue>
+    <customValue>
+        <fullName>ZBF Bindery Folded Incorrectly</fullName>
+        <default>false</default>
+        <label>ZBF Bindery Folded Incorrectly</label>
+    </customValue>
+    <customValue>
+        <fullName>ZBH Bindery Hole Error</fullName>
+        <default>false</default>
+        <label>ZBH Bindery Hole Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZBI Bindery Inkjetting</fullName>
+        <default>false</default>
+        <label>ZBI Bindery Inkjetting</label>
+    </customValue>
+    <customValue>
+        <fullName>ZBZ Bindery Miscellaneous</fullName>
+        <default>false</default>
+        <label>ZBZ Bindery Miscellaneous</label>
+    </customValue>
+    <customValue>
+        <fullName>ZCC Courtesy Credit</fullName>
+        <default>false</default>
+        <label>ZCC Courtesy Credit</label>
+    </customValue>
+    <customValue>
+        <fullName>ZCG Chgs Not Completed</fullName>
+        <default>false</default>
+        <label>ZCG Chgs Not Completed</label>
+    </customValue>
+    <customValue>
+        <fullName>ZCM Valpak.Com</fullName>
+        <default>false</default>
+        <label>ZCM Valpak.Com</label>
+    </customValue>
+    <customValue>
+        <fullName>ZCZ Customer Service Miscellaneous</fullName>
+        <default>false</default>
+        <label>ZCZ Customer Service Miscellaneous</label>
+    </customValue>
+    <customValue>
+        <fullName>ZDL Delivery Late</fullName>
+        <default>false</default>
+        <label>ZDL Delivery Late</label>
+    </customValue>
+    <customValue>
+        <fullName>ZDN Delivery None</fullName>
+        <default>false</default>
+        <label>ZDN Delivery None</label>
+    </customValue>
+    <customValue>
+        <fullName>ZEP Engineering Production Planning</fullName>
+        <default>false</default>
+        <label>ZEP Engineering Production Planning</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGA PPA</fullName>
+        <default>false</default>
+        <label>ZGA PPA</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGC Graphics Composing</fullName>
+        <default>false</default>
+        <label>ZGC Graphics Composing</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGD Design PPA/OQC</fullName>
+        <default>false</default>
+        <label>ZGD Design PPA/OQC</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGF Franchise</fullName>
+        <default>false</default>
+        <label>ZGF Franchise</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGO Output</fullName>
+        <default>false</default>
+        <label>ZGO Output</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGP Platemaking</fullName>
+        <default>false</default>
+        <label>ZGP Platemaking</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGR Proofing Error OQC</fullName>
+        <default>false</default>
+        <label>ZGR Proofing Error OQC</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGT Technical/System</fullName>
+        <default>false</default>
+        <label>ZGT Technical/System</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGW Preflight</fullName>
+        <default>false</default>
+        <label>ZGW Preflight</label>
+    </customValue>
+    <customValue>
+        <fullName>ZGZ Graphics Miscellaneous</fullName>
+        <default>false</default>
+        <label>ZGZ Graphics Miscellaneous</label>
+    </customValue>
+    <customValue>
+        <fullName>ZIA Insertion Wrong Area Mailed</fullName>
+        <default>false</default>
+        <label>ZIA Insertion Wrong Area Mailed</label>
+    </customValue>
+    <customValue>
+        <fullName>ZID Insertion Sequencing</fullName>
+        <default>false</default>
+        <label>ZID Insertion Sequencing</label>
+    </customValue>
+    <customValue>
+        <fullName>ZIE Inserting Extra/Doubles</fullName>
+        <default>false</default>
+        <label>ZIE Inserting Extra/Doubles</label>
+    </customValue>
+    <customValue>
+        <fullName>ZIF Insertion Franchise Error</fullName>
+        <default>false</default>
+        <label>ZIF Insertion Franchise Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZIM Insertion Missing Coupon</fullName>
+        <default>false</default>
+        <label>ZIM Insertion Missing Coupon</label>
+    </customValue>
+    <customValue>
+        <fullName>ZIU Insertion Upside Down/Backwards</fullName>
+        <default>false</default>
+        <label>ZIU Insertion Upside Down/Backwards</label>
+    </customValue>
+    <customValue>
+        <fullName>ZIW Insertion Wrong Piece Inserted</fullName>
+        <default>false</default>
+        <label>ZIW Insertion Wrong Piece Inserted</label>
+    </customValue>
+    <customValue>
+        <fullName>ZIZ Insertion Miscellaneous</fullName>
+        <default>false</default>
+        <label>ZIZ Insertion Miscellaneous</label>
+    </customValue>
+    <customValue>
+        <fullName>ZLD List Data Error</fullName>
+        <default>false</default>
+        <label>ZLD List Data Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZM4 Misc. 4-color Error</fullName>
+        <default>false</default>
+        <label>ZM4 Misc. 4-color Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZMC Misc. Credit</fullName>
+        <default>false</default>
+        <label>ZMC Misc. Credit</label>
+    </customValue>
+    <customValue>
+        <fullName>ZME Media Co-op</fullName>
+        <default>false</default>
+        <label>ZME Media Co-op</label>
+    </customValue>
+    <customValue>
+        <fullName>ZMG Miscellaneous</fullName>
+        <default>false</default>
+        <label>ZMG Miscellaneous</label>
+    </customValue>
+    <customValue>
+        <fullName>ZMP Misc. Production Error</fullName>
+        <default>false</default>
+        <label>ZMP Misc. Production Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZNS National Solo</fullName>
+        <default>false</default>
+        <label>ZNS National Solo</label>
+    </customValue>
+    <customValue>
+        <fullName>ZOC Overcharged</fullName>
+        <default>false</default>
+        <label>ZOC Overcharged</label>
+    </customValue>
+    <customValue>
+        <fullName>ZOE Entry/Quality Error OQC</fullName>
+        <default>false</default>
+        <label>ZOE Entry/Quality Error OQC</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPC Printing Color Wrong/Off</fullName>
+        <default>false</default>
+        <label>ZPC Printing Color Wrong/Off</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPE Printing Error</fullName>
+        <default>false</default>
+        <label>ZPE Printing Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPI Printing Ink Reversed</fullName>
+        <default>false</default>
+        <label>ZPI Printing Ink Reversed</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPM Platemaking Error</fullName>
+        <default>false</default>
+        <label>ZPM Platemaking Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPP Printing Paper Error</fullName>
+        <default>false</default>
+        <label>ZPP Printing Paper Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPQ Printing Quality Issue</fullName>
+        <default>false</default>
+        <label>ZPQ Printing Quality Issue</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPR Printing Registration Off</fullName>
+        <default>false</default>
+        <label>ZPR Printing Registration Off</label>
+    </customValue>
+    <customValue>
+        <fullName>ZPZ Printing Miscellaneous</fullName>
+        <default>false</default>
+        <label>ZPZ Printing Miscellaneous</label>
+    </customValue>
+    <customValue>
+        <fullName>ZQE Envelope Quality</fullName>
+        <default>false</default>
+        <label>ZQE Envelope Quality</label>
+    </customValue>
+    <customValue>
+        <fullName>ZQF Folder Quality</fullName>
+        <default>false</default>
+        <label>ZQF Folder Quality</label>
+    </customValue>
+    <customValue>
+        <fullName>ZQG Glue Quality</fullName>
+        <default>false</default>
+        <label>ZQG Glue Quality</label>
+    </customValue>
+    <customValue>
+        <fullName>ZQS Slit Quality</fullName>
+        <default>false</default>
+        <label>ZQS Slit Quality</label>
+    </customValue>
+    <customValue>
+        <fullName>ZQT Trim Quality</fullName>
+        <default>false</default>
+        <label>ZQT Trim Quality</label>
+    </customValue>
+    <customValue>
+        <fullName>ZSI Supplied Insert Error</fullName>
+        <default>false</default>
+        <label>ZSI Supplied Insert Error</label>
+    </customValue>
+    <customValue>
+        <fullName>ZSV Solo Values</fullName>
+        <default>false</default>
+        <label>ZSV Solo Values</label>
+    </customValue>
+    <customValue>
+        <fullName>ZSY System Error Not Caught</fullName>
+        <default>false</default>
+        <label>ZSY System Error Not Caught</label>
+    </customValue>
+    <customValue>
+        <fullName>ZWE Warehouse Error</fullName>
+        <default>false</default>
+        <label>ZWE Warehouse Error</label>
+    </customValue>
+    <description>Code used in conjunction with Department for Billing Purposes. Currently used with Cases &amp; Quality Issues.</description>
+    <masterLabel>Payable Code</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

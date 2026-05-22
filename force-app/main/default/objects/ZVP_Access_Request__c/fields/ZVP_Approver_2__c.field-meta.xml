@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Approver_2__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>If the User is at management level and does not require an approver, put their name or NA.</inlineHelpText>
+    <label>Approver 2</label>
+    <length>60</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Check this if you want to enable Refunds for Ezidebit gateway. The feature should be enabled on Merchant side first. --></help>
+    <label><!-- Enable Refund --></label>
+    <name>ChargentBase__Enable_Refund__c</name>
+</CustomFieldTranslation>

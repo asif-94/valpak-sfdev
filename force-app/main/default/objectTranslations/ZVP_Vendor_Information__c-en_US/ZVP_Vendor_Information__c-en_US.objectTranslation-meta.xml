@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Vendor Information</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Vendor Information</value>
+    </caseValues>
+    <layouts>
+        <layout>Vendor Information Layout</layout>
+        <sections>
+            <label><!-- Affiliates --></label>
+            <section>Affiliates</section>
+        </sections>
+        <sections>
+            <label><!-- Authorization --></label>
+            <section>Authorization</section>
+        </sections>
+        <sections>
+            <label><!-- Bank Information for ACH Payments --></label>
+            <section>Bank Information for ACH Payments</section>
+        </sections>
+        <sections>
+            <label><!-- Business Status --></label>
+            <section>Business Status</section>
+        </sections>
+        <sections>
+            <label><!-- Comments --></label>
+            <section>Comments</section>
+        </sections>
+        <sections>
+            <label><!-- Credit References --></label>
+            <section>Credit References</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- General Information --></label>
+            <section>General Information</section>
+        </sections>
+        <sections>
+            <label><!-- Location --></label>
+            <section>Location</section>
+        </sections>
+        <sections>
+            <label><!-- PO and Payment Information --></label>
+            <section>PO and Payment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Request --></label>
+            <section>Request</section>
+        </sections>
+        <sections>
+            <label><!-- SAP Related --></label>
+            <section>SAP Related</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

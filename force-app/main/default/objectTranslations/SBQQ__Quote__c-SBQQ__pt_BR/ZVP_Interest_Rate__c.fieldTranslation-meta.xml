@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Interest Rate pulled from the Franchise Account Extension --></help>
+    <label><!-- Interest Rate --></label>
+    <name>ZVP_Interest_Rate__c</name>
+</CustomFieldTranslation>

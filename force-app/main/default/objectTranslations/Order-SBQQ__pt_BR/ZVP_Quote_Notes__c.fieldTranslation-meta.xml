@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Notes that are populated on quote in SBQQ__Notes__c field. --></help>
+    <label><!-- Quote Notes --></label>
+    <name>ZVP_Quote_Notes__c</name>
+</CustomFieldTranslation>

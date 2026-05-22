@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field indicates what the value of the &apos;Payment Status&apos; field will be on the related Chargent Order record after this Automated Collections process has collected a payment. --></help>
+    <label><!-- Post-Collection Payment Status --></label>
+    <name>ChargentOrders__Post_Collection_Payment_Status__c</name>
+</CustomFieldTranslation>

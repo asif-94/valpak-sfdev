@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The duration is represented in minutes. --></help>
+    <label><!-- Duration --></label>
+    <name>ZVP_Duration__c</name>
+</CustomFieldTranslation>

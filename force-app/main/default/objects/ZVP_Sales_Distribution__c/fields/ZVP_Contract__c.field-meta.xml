@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Contract__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Contract</description>
+    <inlineHelpText>Contract</inlineHelpText>
+    <label>Contract</label>
+    <referenceTo>Contract</referenceTo>
+    <relationshipLabel>Sales Distribution</relationshipLabel>
+    <relationshipName>Sales_Distribution</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

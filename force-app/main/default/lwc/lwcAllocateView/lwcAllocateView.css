@@ -1,0 +1,342 @@
+.container{
+
+    margin-bottom: 40 px;
+}
+/* Styling for the Allocate View heading (Bold) */
+.allocate-view-heading {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4A4A4A;
+    text-align: left; /* Center the heading */
+    padding-left: 5px;
+}
+
+/* Styling for the Open AR text (Normal) */
+.open-ar-heading {
+   
+   /* color: blue;*/ /* Optional: Set a color for better visibility */
+   color: #032D60;
+    font-weight: bold;
+    font-size:15px;
+    padding-left: 5px;
+}
+.open-invoice-heading{
+   
+color: #032D60;
+font-weight: bold;
+font-size:15px;
+padding-left: 5px;
+}
+.unallocate-view-heading{
+    font-size: 24px;
+    font-weight: bold;
+    color: #4A4A4A;
+    text-align: left; /* Center the heading */
+    padding-left: 5px;
+}
+
+/* Styling for the Invoice text (Normal) */
+.Invoices-heading {
+    color: #032D60;
+font-weight: bold;
+font-size:15px;
+padding-left: 5px;
+}
+
+.action-container {
+    display: flex;
+    align-items: center; /* Ensures all elements (buttons & search) are vertically aligned */
+    justify-content: flex-end; /* Aligns everything to the right */
+    gap: 10px; /* Adds consistent spacing between buttons and search */
+    margin-bottom: 10px;
+    width: 100%;
+    padding-right: 10px;
+}
+
+.search-box {
+    width: 200px; /* Adjust width as needed to avoid cutting */
+}
+.top-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Ensures all elements align at the bottom */
+    width: 100%;
+    margin-bottom: 10px;
+
+}
+.square-boxes {
+    display: flex;
+    gap: 15px; /* Space between boxes */
+}
+
+.square-box {
+    width: 140px;
+    height: 80px;
+    background-color: #f3f3f3;
+    border-radius: 5px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+
+}
+
+.label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.value {
+    font-size: 14px;
+    font-weight: bold;
+    color: #0070d2; /* Salesforce blue */
+}
+
+/* Aligns square boxes with the left of the datatable */
+.left-section {
+    display: flex;
+    width: fit-content;
+}
+
+
+/* Layout for each label-value pair */
+.label-value {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+
+
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .input-container {
+        flex-direction: column; /* Stack inputs vertically on small screens */
+        align-items: flex-start; /* Align items to the left */
+    }
+
+    .input-small {
+        width: 100%; /* Make inputs take full width on small screens */
+    }
+
+    .view-button {
+        width: 100%; /* View button also takes full width on small screens */
+        margin-left: 0; /* Remove margin */
+    }
+}
+.action-container2 {
+    display: flex;
+    align-items: center; /* Ensures all elements (buttons & search) are vertically aligned */
+    justify-content: flex-start; /* Aligns everything to the right */
+    gap: 10px; /* Adds consistent spacing between buttons and search */
+    margin-bottom: 10px;
+    width: 100%;
+    padding-right: 10px;
+}
+.action-container-save {
+    display: flex;
+    justify-content:flex-start; /* Aligns the button to the right */
+    margin-top: 20px;         /* Adds space between the datatable and the button */
+    padding-right: 20px;      /* Adds padding so the button doesn't touch the right edge */
+}
+
+.form-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Reduce spacing between radio button groups */
+.shrink-item {
+    flex: 0 0 auto; /* Prevents items from stretching */
+    max-width: 150px; /* Adjust as needed to make items fit */
+}
+
+/* Ensures labels and radio buttons stay aligned */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+/* Reduce radio button width */
+.compact-radio {
+    width: auto !important; /* Ensures radio buttons do not take up extra space */
+}
+
+/* Label styling */
+.radio-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.fix-button {
+    min-width: 140px; /* Ensures button is wide enough */
+    height: 36px; /* Matches input field height */
+    white-space: nowrap; /* Prevents text wrapping */
+    text-align: center;
+    padding: 0 10px; /* Keeps proper padding */
+    display: flex;
+    align-items: center; /* Centers text vertically */
+    justify-content: center; /* Centers text horizontally */
+}
+/* Ensure dropdown does not shrink too much */
+.franchise-dropdown {
+    min-width: 180px;  /* Adjust as needed */
+    max-width: 250px;
+}
+.custom-combobox-label .slds-form-element__label {
+    font-weight: bold;
+}
+
+.table-container {
+    height: 180px; /* Ensures scrolling */
+    overflow-y: auto;
+}
+.action-container-unallocatesave {
+
+    display: flex;
+    justify-content: flex-end; /* Aligns the button to the right */
+    margin-top: 5px;         /* Adds space between the datatable and the button */
+    padding-right: 20px;      /* Adds padding so the button doesn't touch the right edge */
+
+}
+/* Custom styles to highlight errors in the datatable */
+.slds-text-color_error {
+    color: red; /* Change text color to red for error */
+    font-weight: bold;
+}
+
+
+.summary-text{
+    color: #0070d2; /* Keep it visible in blue */
+    min-height: 20px; /* Ensures space is always there */
+    font-weight: 600;
+    background-color: #f1f1f1; /* Light gray background to highlight the text */
+    padding: 5px;
+    border-radius: 5px; /* Optional: rounded corners */
+}
+
+.invoice-summary-text {
+    color: #0070d2; /* Keep it visible in blue */
+    min-height: 20px; /* Ensures space is always there */
+    font-weight: 600;
+    background-color: #f1f1f1; /* Light gray background to highlight the text */
+    padding: 5px;
+    border-radius: 5px; /* Optional: rounded corners */
+}
+.table-containerinv {
+    height: 180px; /* Ensures scrolling */
+    overflow-y: auto;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.header-icon {
+    margin-right: 8px;
+    --sds-c-icon-color-foreground-default: #0176D3; /* Salesforce Blue */
+}
+
+.header-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0176D3; /* Salesforce Blue */
+}
+.custom-spinner-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7); /* Transparent background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Adds space between spinner and text */
+    z-index: 9999;
+}
+
+.custom-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(0, 0, 255, 0.3); /* Light blue background */
+    border-top: 4px solid #0176D3; /* Solid blue spinner */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0176D3;
+    text-align: center;
+}
+
+.loading {
+    padding-left: 5px;
+    min-height: 20px; /* Ensures space is always there */
+    color: #0070d2; /* Soft blue color for the text */
+    font-weight: 600;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease-in-out;
+}
+
+.loading.visible {
+    color: #0070d2; /* Keep it visible in blue */
+    opacity: 1; /* Becomes visible when loading */
+}
+
+.loading-background {
+    background-color: #f1f1f1; /* Light gray background to highlight the text */
+    padding: 5px;
+    border-radius: 5px; /* Optional: rounded corners */
+    display: inline-block; /* Ensures the background only applies to the text, not the entire row */
+}
+
+/* Custom styling for the checkbox wrapper */
+.custom-checkbox-wrapper {
+    background-color: #0070d2; /* Light background for the wrapper */
+    border-radius: 4px; /* Rounded corners */
+    padding: 5px;
+}
+
+/* Hover effect for the checkbox */
+.custom-checkbox-wrapper .slds-checkbox_faux:hover {
+    background-color: #0070d2; /* Slightly darker on hover */
+}
+
+
+
+/* Aligning the entire grid (left for summary and right for checkbox) */
+.slds-grid_vertical-align-center {
+    display: flex;
+    align-items: center;
+}
+
+.slds-m-left_auto {
+    margin-left: auto;
+}
+
+/* Optional: if you want more space between the summary and checkbox */
+.slds-m-right_medium {
+    margin-right: 20px; /* Add space to the right of the checkbox */
+}

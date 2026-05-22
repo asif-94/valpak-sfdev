@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Narrow_Down_Accounts</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Narrow Down Accounts</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>&lt;b&gt;Account Name: &lt;/b&gt; {!Loop_Each_Account.Name} 
+&lt;b&gt;Last Statement Sent: &lt;/b&gt;{!Loop_Each_Account.ZVP_Last_Statement_Sent__c} 
+&lt;b&gt;Account Ext ID: &lt;/b&gt;{!Loop_Each_Account.ZVP_External_ID__c} 
+&lt;b&gt;Franchise Short Name: &lt;/b&gt;{!Loop_Each_Account.ZVP_Franchise_Short_Name__c} 
+&lt;b&gt;Account Owner: &lt;/b&gt; {!fAccountOwner}
+&lt;b&gt;Bill to Contact: &lt;/b&gt; {!fBillToContact}
+&lt;b&gt;Unpaid Invoice Balance: &lt;/b&gt;{!Loop_Each_Account.ZVP_Unpaid_Invoice_Balance__c}
+&lt;a href=&quot;{!fxAccountURL}&quot; target=&quot;_blank&quot;&gt;View Account&lt;/a&gt;&lt;br&gt;&lt;span style=&quot;display:none&quot;&gt;Salesforce Account ID: {!Loop_Each_Account.Id}&lt;/span&gt;
+&lt;hr&gt;
+</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Each_Account</targetReference>
+        </connector>
+    </assignments>
+    <description>Finds Accounts eligible to for a Statement Resend</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fAccountOwner</name>
+        <dataType>String</dataType>
+        <expression>{!Loop_Each_Account.Owner.FirstName} &amp; &quot; &quot; &amp; {!Loop_Each_Account.Owner.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>fBillToContact</name>
+        <dataType>String</dataType>
+        <expression>{!Loop_Each_Account.ZVP_BillToContact__r.FirstName} &amp; &quot; &quot; &amp; {!Loop_Each_Account.ZVP_BillToContact__r.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>fxAccountURL</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_260})) &amp; {!Loop_Each_Account.Id}</expression>
+    </formulas>
+    <interviewLabel>Find Eligible Accounts for Statement Resend {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Find Eligible Accounts for Statement Resend</label>
+    <loops>
+        <name>Loop_Each_Account</name>
+        <label>Loop Each Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Eligible_Accounts</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Narrow_Down_Accounts</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>PromptFlow</processType>
+    <recordLookups>
+        <name>Get_Eligible_Accounts</name>
+        <label>Get Eligible Accounts</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Each_Account</targetReference>
+        </connector>
+        <filterLogic>(1 OR 2) AND 3 AND 4 AND 5 AND 6 AND 7</filterLogic>
+        <filters>
+            <field>ZVP_Last_Statement_Sent__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Last_Statement_Sent__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Mass_Action_Statement__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>All Activity</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_No_Statement__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Invoice_Delivery_Method__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Client_Franchise_Using_Billing__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Billing_Contact_Email_Addresses__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <capabilityTypes>
+            <name>FlexTemplate://Find_Account_for_Statement_Resend</name>
+            <capabilityName>FlexTemplate://Find_Account_for_Statement_Resend</capabilityName>
+            <inputs>
+                <name>Account_Name</name>
+                <capabilityInputName>Account_Name</capabilityInputName>
+                <dataType>String</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+        </capabilityTypes>
+        <connector>
+            <targetReference>Get_Eligible_Accounts</targetReference>
+        </connector>
+        <triggerType>Capability</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

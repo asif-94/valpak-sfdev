@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If you see a &apos;refused to connect&apos; error due to Cross-Origin Embedder Policy (COEP) or clickjack protection, try opening the page in a new tab. These restrictions are typically enforced via session settings in Salesforce --></help>
+    <label><!-- Open In New Tab --></label>
+    <name>cwbtool__Open_In_New_Tab__c</name>
+</CustomFieldTranslation>

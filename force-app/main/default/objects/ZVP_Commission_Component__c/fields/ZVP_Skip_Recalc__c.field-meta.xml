@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Skip_Recalc__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Skip Recalculate Existing Compensation records while changing the Plan</description>
+    <inlineHelpText>Skip Recalculate Existing Compensation records while changing the Plan</inlineHelpText>
+    <label>Skip Recalc</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

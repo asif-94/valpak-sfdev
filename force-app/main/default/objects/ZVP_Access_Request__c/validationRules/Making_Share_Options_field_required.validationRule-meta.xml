@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Making_Share_Options_field_required</fullName>
+    <active>true</active>
+    <description>Make share options field required when Yes is selected for Share Records.</description>
+    <errorConditionFormula>AND(ISPICKVAL( ZVP_Share_Records__c , &apos;yes&apos;), ISBLANK( ZVP_Share_Options__c ))</errorConditionFormula>
+    <errorDisplayField>ZVP_Share_Options__c</errorDisplayField>
+    <errorMessage>Please add details as to who the user will be sharing the Leads, Accounts, Opportunities, etc with.  Hover your curser over the &quot;?&quot; to the left for additional information.</errorMessage>
+</ValidationRule>

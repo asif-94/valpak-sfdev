@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Dist_Start_Date__c</fullName>
+    <description>Earliest Dist Start Date</description>
+    <formula>IF( ISNULL(ZVP_Local_Dist_Start_Date__c ) , ZVP_Outbound_Dist_Start_Date__c,  
+ IF(ISNULL(ZVP_Outbound_Dist_Start_Date__c), ZVP_Local_Dist_Start_Date__c , 
+   IF(  ZVP_Local_Dist_Start_Date__c &lt;  ZVP_Outbound_Dist_Start_Date__c , 
+       ZVP_Local_Dist_Start_Date__c , ZVP_Outbound_Dist_Start_Date__c
+    )
+ )
+)</formula>
+    <inlineHelpText>Earliest Dist Start Date</inlineHelpText>
+    <label>Earliest Dist Start Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

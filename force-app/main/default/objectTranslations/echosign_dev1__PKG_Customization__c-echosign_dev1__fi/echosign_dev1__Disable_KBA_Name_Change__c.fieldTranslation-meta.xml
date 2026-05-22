@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Check this box if you want to disable changing name when replacing recipient authenticated by KBA. --></help>
+    <label>Poista KBA:n nimenmuutos käytöstä</label>
+    <name>echosign_dev1__Disable_KBA_Name_Change__c</name>
+</CustomFieldTranslation>

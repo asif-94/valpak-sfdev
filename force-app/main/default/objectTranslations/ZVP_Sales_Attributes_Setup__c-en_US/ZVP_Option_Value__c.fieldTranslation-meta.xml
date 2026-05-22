@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Option Value --></help>
+    <label><!-- Option Value --></label>
+    <name>ZVP_Option_Value__c</name>
+</CustomFieldTranslation>

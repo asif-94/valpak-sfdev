@@ -1,0 +1,171 @@
+<!--
+ - Created by smandell on 2019-03-26
+ -->
+
+<aura:component description="CPQ_MultiClient" controller="CPQ_NTALightningController">
+
+    <aura:method name="getSalesLineHeaderQuoteCount" description="Method to calculate how many Quotes are associated with a Sales Line Header">
+        <aura:attribute name="slhId" type="String" />
+    </aura:method>
+
+    <aura:attribute name="sObjectName" type="string" />
+    <aura:attribute name="recordId" type="string" />
+    <aura:attribute name="radioOptions" type="List" default="[{'label': 'New multi-client deal', 'value': 'newmcdeal'},{'label': 'Existing multi-client deal', 'value': 'existingmcdeal'},]" />
+    <aura:attribute name="radioValue" type="String" description="Valid values: newmcdeal | existingmcdeal"/>
+
+    <aura:attribute name="existingSLHListOptions" type="List" />
+    <aura:attribute name="selectedExistingMCDeal" type="String" /> 
+    <aura:attribute name="selectedItem" type="Map" />
+    <aura:attribute name="searchText" type="String" />
+    <aura:attribute name="isMultiClient" type="boolean" default="false" />
+    <aura:attribute name="quoteType" type="String" />
+    <aura:attribute name="disabled" type="boolean" />
+    <aura:attribute name="disabledDismissed" type="boolean" default="false" />
+    <aura:attribute name="tempDealName" type="string" />
+    <aura:attribute name="editDealName" type="boolean" default="false" />
+
+    <aura:attribute name="productId" type="String" />   
+    <aura:attribute name="franchiseId" type="String" /> 
+    <aura:attribute name="salesLineHeader" type="ZVP_Sales_Line_Header__c" description="Sales line header - will be queried or created if it does not exist" />
+
+    <aura:attribute name="formattedPlaceHolderName" type="String" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="CPQ_EV_ComboBox" event="c:CPQ_EV_ComboBox" action="{!c.onSLHChange}"/>
+
+    <aura:registerEvent name="CPQ_EV_MultiClientChange" type="c:CPQ_EV_MultiClientChange" />
+
+    <lightning:layout verticalAlign="start" class="slds-m-vertical_medium" >
+        <lightning:layoutItem flexibility="no-flex" class="slds-m-vertical_medium">
+            <label class="slds-checkbox_toggle slds-grid">
+                <span class="slds-form-element__label slds-m-bottom_none"><Strong>Multi-Client</Strong></span>
+                <ui:inputCheckbox value="{!v.isMultiClient}" change="{!c.onMultiClientToggle}" disabled="{!v.disabled}"/>
+                <span class="slds-checkbox_faux_container" aria-live="assertive">
+                    <span class="slds-checkbox_faux"></span>
+                    <span class="slds-checkbox_on"></span>
+                    <span class="slds-checkbox_off"></span>
+                </span>
+            </label>
+        </lightning:layoutItem>
+        <aura:if isTrue="{!v.isMultiClient}">
+            <lightning:layoutItem flexibility="no-flex" class="slds-m-horizontal_x-large slds-m-vertical_x-small">
+
+                <lightning:radioGroup
+                    aura:id=""
+                    name="radioButtonGroup"
+                    label=""
+                    options="{!v.radioOptions}"
+                    value="{!v.radioValue}"
+                    type="radio"
+                    onchange="{!c.onRadioChange}"
+                    disabled="{!v.disabled}"
+                />              
+            </lightning:layoutItem>
+            <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                <aura:if isTrue="{!v.radioValue == 'newmcdeal'}">
+                    <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                            <lightning:input name="new-mc-deal-name" label="Multi-Client Deal Name" value="{!v.salesLineHeader.ZVP_Short_Name__c}" required="true" disabled="{!v.disabled}"/>
+                        </div>
+                    </div>                    
+                </aura:if>
+                <aura:if isTrue="{!v.radioValue == 'existingmcdeal'}">
+                    <aura:if isTrue="{!and(v.selectedItem, v.editDealName)}">
+
+                        <!--EDIT MC DEAL NAME MODE-->
+                        <lightning:layout verticalAlign="start" class="slds-m-vertical_medium" >
+                            <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                <lightning:input name="edit-mc-deal-name" label="Multi-Client Deal Name" value="{!v.tempDealName}" required="true"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem class="slds-m-top--large">
+                                <lightning:buttonIcon variant="bare" iconName="utility:close" title="cancel" onclick="{!c.cancelEditDealName}" />
+                                <lightning:buttonIcon variant="brand" iconName="utility:save" title="save" onclick="{!c.saveDealName}" />
+                            </lightning:layoutItem>
+                        </lightning:layout>
+
+
+                        <aura:set attribute="else">
+
+                            <!--SELECT MC DEAL NAME MODE-->
+                            <lightning:layout verticalAlign="start" class="slds-m-vertical_medium" >
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                    <!--
+                                        The reason that the placeholder is the selectedItem.label is because on initial load
+                                        it seemed to always show the placeholder no matter what until the user clicked somewhere on the page
+                                        
+                                    -->
+                                    <c:CPQ_ComboBox
+                                        items="{!v.existingSLHListOptions}"
+                                        selectedItem="{!v.selectedItem}"
+                                        placeholder="{!v.selectedItem ? v.selectedItem.label : 'Choose existing multi-client deal'}"
+                                        showLabel="true"
+                                        showIcons="true"
+                                        disabled="{!v.disabled}"
+                                        showClear="false"
+                                        label="Multi-Client Deal Name"
+                                    />
+                                </lightning:layoutItem>
+                                <lightning:layoutItem class="slds-m-top--large slds-p-top--xx-small">
+                                    <lightning:buttonIcon variant="bare" iconName="utility:edit" title="edit" onclick="{!c.editDealName}" />
+                                </lightning:layoutItem>
+                            </lightning:layout>
+
+
+
+                        </aura:set>
+                    </aura:if>
+                </aura:if>               
+            </lightning:layoutItem>
+        </aura:if>
+        <aura:if isTrue="{!v.isMultiClient}">
+            <lightning:layoutItem class="slds-m-horizontal_x-large slds-m-vertical_x-small">
+                <div class="slds-notify__content">
+                    <b> 
+                    <h2 class="slds-text-heading_small ">Distribution for this Multi-Client Quote is shared with other clients.</h2>
+                    </b>
+                </div>
+            </lightning:layoutItem>
+
+        </aura:if>
+        <aura:if isTrue="{!and(and(!v.isMultiClient, v.disabled), !v.disabledDismissed)}">
+            <lightning:layoutItem class="slds-m-horizontal_x-large slds-m-vertical_x-small">
+                <div>
+                    <div class="slds-notify_container slds-is-relative">
+                        <div class="slds-notify slds-notify_toast slds-theme_info disabled-alert slds-m-top--none" role="alert">
+                            <span class="slds-assistive-text">error</span>
+                            <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top">
+                            <lightning:icon variant="bare" alternativeText="close" iconName="utility:info" size="small" />
+                        </span>
+                            <div class="slds-notify__content">
+                                <h2 class="slds-text-heading_small ">Multi-client changes are only allowed for new quote line bundles.</h2>
+                            </div>
+                            <div class="slds-m-left--medium">
+                                <lightning:buttonIcon variant="bare" iconName="utility:close" iconClass="slds-button_icon-inverse" title="close" onclick="{!c.dismissDisable}" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </lightning:layoutItem>
+        </aura:if>
+    </lightning:layout>
+    <lightning:layout>
+        <!--IF multi-client is shown but disabled, show error message below-->
+        <aura:if isTrue="{!and(and(v.isMultiClient, v.disabled), !v.disabledDismissed)}">
+            <div>
+                <div class="slds-notify_container slds-is-relative">
+                    <div class="slds-notify slds-notify_toast slds-theme_info disabled-alert slds-m-top--none" role="alert">
+                        <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top">
+                            <lightning:icon variant="bare" alternativeText="warning" iconName="utility:info" size="small" />
+                        </span>
+                        <div class="slds-notify__content">
+                            <h2 class="slds-text-heading_small ">Multi-client changes are only allowed for new quote line bundles.</h2>
+                        </div>
+                        <div class="slds-m-left--medium">
+                            <lightning:buttonIcon variant="bare" iconName="utility:close" iconClass="slds-button_icon-inverse" title="close" onclick="{!c.dismissDisable}" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+    </lightning:layout>
+</aura:component>

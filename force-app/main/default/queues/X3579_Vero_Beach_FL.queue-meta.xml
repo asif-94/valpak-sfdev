@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>treasure_coast@valpak.com.invalid</email>
+    <name>3579-Vero Beach FL</name>
+    <queueMembers>
+        <users>
+            <user>dean_marrone@valpak.com</user>
+            <user>nancy_hearon@valpak.com</user>
+            <user>theresa_moser@valpak.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>RDNACadence__Sequence_Action__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

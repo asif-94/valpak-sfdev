@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Temp - OPS Pardon Our Dust</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;We have started getting errors in Salesforce and it appears that it is related to an AWS and Salesforce outage. We are monitoring and &lt;span style=&quot;color: rgb(68, 68, 68);&quot;&gt;have a support case open with Salesforce.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&amp;nbsp;&lt;/p&gt;&lt;p&gt;We do see the errors on Generate Document amongst other areas.&lt;/p&gt;</body>
+        <customApplication>Franchise_Operations</customApplication>
+        <delayDays>1</delayDays>
+        <description>Use this template for Operations Pardon our dust</description>
+        <displayType>DockedComposer</displayType>
+        <endDate>2023-09-20</endDate>
+        <header>SALESFORCE MAINTENANCE</header>
+        <imageAltText>Under Maintenance</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>Temp - OPS Pardon Our Dust</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>true</shouldIgnoreGlobalDelay>
+        <startDate>2023-09-20</startDate>
+        <targetPageKey1>home</targetPageKey1>
+        <targetPageType>standard__namedPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>Salesforce Maintenance</title>
+        <userAccess>Everyone</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

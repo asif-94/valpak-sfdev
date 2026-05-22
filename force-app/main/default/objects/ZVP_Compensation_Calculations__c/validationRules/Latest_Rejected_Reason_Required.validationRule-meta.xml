@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Latest_Rejected_Reason_Required</fullName>
+    <active>true</active>
+    <description>Latest Rejected Reason Required if Comp Status = &quot;Rejected&quot; or vice versa</description>
+    <errorConditionFormula>OR(
+AND(
+ISCHANGED(ZVP_Latest_Rejected_Reason__c),
+NOT(ISBLANK(TEXT(ZVP_Latest_Rejected_Reason__c))),
+TEXT(ZVP_Compensation_Status__c) &lt;&gt; &quot;Rejected&quot;
+),
+AND(ISCHANGED( ZVP_Compensation_Status__c ),
+   TEXT( ZVP_Compensation_Status__c ) = &quot;Rejected&quot;, 
+   ISBLANK(TEXT( ZVP_Latest_Rejected_Reason__c))
+   )
+)</errorConditionFormula>
+    <errorMessage>Rejecting requires status to be Rejected and Latest Rejected Reason selected.</errorMessage>
+</ValidationRule>

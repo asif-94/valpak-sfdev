@@ -1,0 +1,246 @@
+<template>
+    <template if:true={loading}>
+        <lightning-spinner variant="brand" size="large" alternative-text="loading"></lightning-spinner>
+    </template>
+
+    <div class="slds-m-horizontal_small slds-m-vertical_medium">
+
+        <!-- Include Completed Toggle -->
+        <div class="slds-grid slds-grid_align-end slds-m-bottom_small">
+            <lightning-input type="toggle" label="Include Completed Bundles" 
+                checked={includeCompleted} onchange={handleCheck}>
+            </lightning-input>
+        </div>
+
+        <!-- Error / Info Messages -->
+       
+  <template if:true={informationMessage}>
+        <div class="slds-notify_container slds-is-relative">
+            <div class="slds-notify slds-notify_alert slds-theme_info w-100" role="alert">
+                <span class="slds-assistive-text">info</span>
+                <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top">
+                    <lightning-icon icon-name="utility:info" size="small"
+                                    alternative-text="status message" variant="bare">
+                    </lightning-icon>
+                </span>
+                <div class="slds-notify__content">
+                    <h2 class="slds-text-heading_small">{informationMessage}</h2>
+                </div>
+            </div>
+        </div>
+    </template>
+
+
+    <template if:true={errorMessage}>
+        <div class="slds-notify_container slds-is-relative">
+            <div class="slds-notify slds-notify_toast slds-theme_error w-100" role="status">
+                <div class="slds-notify__content">
+                    <h2 class="slds-text-heading_small">{errorMessage}</h2>
+                </div>
+            </div>
+        </div>
+    </template>
+
+&nbsp;
+
+        <!-- Action Buttons -->
+        <template if:true={overRideBillingDatesAllowed}>
+            <div class="slds-m-bottom_small slds-flex slds-gap_small">
+                <lightning-button label="Undo" onclick={handleUndo} icon-name="utility:undo" 
+        icon-position="Right" ></lightning-button>&nbsp;
+                <lightning-button label="Save" variant="brand" onclick={handleSave}></lightning-button>&nbsp;
+                <lightning-button label="Invoice Now" onclick={handleInvoiceNow}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Table -->
+         <div class="table-container">
+        <table class="slds-table slds-table_cell-buffer slds-no-row-hover custom-table">
+            <thead>
+                <tr class="custom-table-header">
+                   
+                    <th>Product</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Total
+                        <lightning-helptext content="Includes Tax"></lightning-helptext>
+                    </th>
+                    <th>Next Inv
+                          <lightning-helptext content="Exstimated Next Charge Amount"></lightning-helptext>
+                    </th>
+                    <th>Start Date</th>
+                    <th>Contract#</th>
+                    <th>Payment Consents</th>
+                     <th>Billing Date</th>
+
+                    <th>Status</th>
+                    
+                   
+                </tr>
+            </thead>
+        <tbody>
+    <template for:each={flattenedTree} for:item="item">
+        <tr key={item.id} class={item.fullRowClass}>
+            <!-- Product / Label column with indentation + chevrons -->
+            <td>
+                <div style={item.indentStyle} class="slds-truncate slds-flex slds-align-center">
+                    
+                    <!-- Chevron if children or revisions -->
+                    <template if:true={item.showChevron}>
+                        <lightning-icon icon-name="utility:chevrondown"
+                                        size="xx-small"
+                                        alternative-text="chevron"
+                                        class="slds-icon-text-default slds-m-right_x-small">
+                        </lightning-icon>
+                    </template>
+             
+
+                    <!-- Label -->
+                    <template if:true={item.isTotalRow}>
+                        <span class="totals-label">{item.label}</span>
+                    </template>
+                    <template if:false={item.isTotalRow}>
+                        <span>{item.label}</span>
+                    </template>
+
+                    <!-- Revised help icon -->
+                    <template if:true={item.hasRevisions}>
+                        <lightning-helptext
+                            icon-name="utility:standard_objects"
+                            content="Indicates original order product has been amended">
+                        </lightning-helptext>
+                    </template>
+                </div>
+            </td>
+
+            <!-- Item column as hyperlink -->
+            <td>
+                <template if:true={item.orderItemLink}>
+                    <a href={item.orderItemLink} target="_blank">{item.OrderItemNumber}</a>
+                </template>
+                <template if:false={item.orderItemLink}>
+                    {item.OrderItemNumber}
+                </template>
+            </td>
+
+            <td>{item.totalQuantity}</td>
+            <td>{item.totalAmount}</td>
+            <td>{item.estNextCharge}</td>
+            <td>
+                <lightning-formatted-date-time 
+                    value={item.ServiceDate}
+                    month="short"
+                    day="numeric"
+                    year="numeric"
+                    time-zone="UTC">
+                </lightning-formatted-date-time>
+            </td>
+
+            <!-- Contract hyperlink -->
+            <td>
+                <template if:true={item.contractLink}>
+                    <a href={item.contractLink} target="_blank">{item.contract}</a>
+                </template>
+                <template if:false={item.contractLink}>
+                    {item.contract}
+                </template>
+            </td>
+
+            <!-- Payment Consents (only root) -->
+            <td>
+                <template if:true={item.isRootItem}>
+                    <div class="consent-pill-column">
+                        <template for:each={item.paymentConsentGroups} for:item="group">
+                            <span key={group.type}
+                                  class="consent-pill-container"
+                                  data-rowid={item.id}
+                                  data-grouptype={group.type}
+                                  onmouseenter={handlePopoverMouseEnter}
+                                  onmouseleave={handlePopoverMouseLeave}>
+
+                                <lightning-badge 
+                                    label={group.type}
+                                    variant={group.variant}>
+                                </lightning-badge>
+
+                                <template if:true={group.show}>
+                                    <div class="consent-popover rich-popover">
+                                        <template for:each={group.consents} for:item="c">
+                                            <div key={c.Id} class="consent-record">
+                                                <span class="consent-record-icon">
+                                                    <lightning-icon icon-name="standard:task" size="xx-small"></lightning-icon>
+                                                </span>
+                                                <div class="consent-record-details">
+                                                    <a href="javascript:void(0)" 
+                                                       data-id={c.Id} 
+                                                       onclick={navigateToConsentRecord}>
+                                                        {c.Name}
+                                                    </a>
+                                                     <span class="consent-record-status style={getStatusClass(c.ZVP_Payment_Recurrence__c)}">
+                                                        {c.ZVP_Payment_Recurrence__c}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </span>
+                        </template>
+                    </div>
+                </template>
+            </td>
+            <!-- Billing Date column -->
+      <td class={item.billingDateClass}>
+                <template if:true={overRideBillingDatesAllowed}>
+                    <template if:true={item.isRootItem}>
+                        <template if:false={item.isCompletedBundle}>
+                             <div class="date-wrapper">
+                            <lightning-input 
+                                type="date" 
+                                data-id={item.id} 
+                                value={item.userOverrideDate} 
+                                onchange={handleDateChange}>
+                            </lightning-input>
+                            </div>
+                        </template>
+                        <template if:true={item.isCompletedBundle}>
+                            <lightning-formatted-date-time 
+                                value={item.userOverrideDate}
+                                month="short"
+                                day="numeric"
+                                year="numeric"
+                                time-zone="UTC">
+                            </lightning-formatted-date-time>
+                        </template>
+                    </template>
+                    <template if:false={item.isRootItem}>
+                        <lightning-formatted-date-time 
+                            value={item.userOverrideDate}
+                            month="short"
+                            day="numeric"
+                            year="numeric"
+                            time-zone="UTC">
+                        </lightning-formatted-date-time>
+                    </template>
+                </template>
+                <template if:false={overRideBillingDatesAllowed}>
+                    <lightning-formatted-date-time 
+                        value={item.userOverrideDate}
+                        month="short"
+                        day="numeric"
+                        year="numeric"
+                        time-zone="UTC">
+                    </lightning-formatted-date-time>
+                </template>
+            </td>
+            <!-- Status -->
+            <td>{item.InvRunStatus}</td>
+        </tr>
+    </template>
+</tbody>
+
+
+        </table>
+        </div>
+    </div>
+</template>

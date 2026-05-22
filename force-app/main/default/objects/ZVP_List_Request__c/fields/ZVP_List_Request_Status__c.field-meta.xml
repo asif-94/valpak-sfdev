@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_List_Request_Status__c</fullName>
+    <description>Data Request Status</description>
+    <label>Data Request Status</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>true</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>Coordinator Review</fullName>
+                <default>false</default>
+                <label>Coordinator Review</label>
+            </value>
+            <value>
+                <fullName>Coordinator Approved</fullName>
+                <default>false</default>
+                <label>Coordinator Approved</label>
+            </value>
+            <value>
+                <fullName>Assigned</fullName>
+                <default>false</default>
+                <label>Assigned</label>
+            </value>
+            <value>
+                <fullName>Working</fullName>
+                <default>false</default>
+                <label>Working</label>
+            </value>
+            <value>
+                <fullName>Count Sent</fullName>
+                <default>false</default>
+                <label>Count Sent</label>
+            </value>
+            <value>
+                <fullName>Client Approved</fullName>
+                <default>false</default>
+                <label>Client Approved</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>On Hold</fullName>
+                <default>false</default>
+                <label>On Hold</label>
+            </value>
+            <value>
+                <fullName>Canceled</fullName>
+                <default>false</default>
+                <label>Canceled</label>
+            </value>
+            <value>
+                <fullName>Cancelled by Rep</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cancelled by Rep</label>
+            </value>
+            <value>
+                <fullName>Count</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Count</label>
+            </value>
+            <value>
+                <fullName>List Order</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>List Order</label>
+            </value>
+            <value>
+                <fullName>Quantity of the Order</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quantity of the Order</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

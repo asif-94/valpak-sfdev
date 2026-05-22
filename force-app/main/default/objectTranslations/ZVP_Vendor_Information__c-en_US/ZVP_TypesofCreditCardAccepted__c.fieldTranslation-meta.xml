@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Types of Credit Card Accepted --></label>
+    <name>ZVP_TypesofCreditCardAccepted__c</name>
+    <picklistValues>
+        <masterLabel>AMEX</masterLabel>
+        <translation><!-- AMEX --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mastercard</masterLabel>
+        <translation><!-- Mastercard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Visa</masterLabel>
+        <translation><!-- Visa --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Flag Will be Set for Lines Decommissioned with Decommission Button from Quote. --></help>
+    <label><!-- Decommission Button Used --></label>
+    <name>ZVP_Decommission_Button_Used__c</name>
+</CustomFieldTranslation>

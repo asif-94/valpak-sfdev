@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of Records Per will give Pagination or load Initial records in Grid. Grid Infinite scrolling control by this parameter. Set 0 to show All in one Page. --></help>
+    <label><!-- S03:Records Per Page --></label>
+    <name>Records_Per_Page__c</name>
+</CustomFieldTranslation>

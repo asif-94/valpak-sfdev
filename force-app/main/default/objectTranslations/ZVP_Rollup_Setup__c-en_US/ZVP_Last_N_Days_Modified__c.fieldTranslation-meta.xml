@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- find the Child records to Roll-up last modified since given Days in this Parameter. If this Parameter is greater than Zero(0) then Last Run Date Time is Ignore. --></help>
+    <label><!-- Last N Days Modified --></label>
+    <name>ZVP_Last_N_Days_Modified__c</name>
+</CustomFieldTranslation>

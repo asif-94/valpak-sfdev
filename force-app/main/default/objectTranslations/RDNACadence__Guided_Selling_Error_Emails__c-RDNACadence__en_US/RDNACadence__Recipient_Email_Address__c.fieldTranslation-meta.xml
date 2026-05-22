@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Comma separated list of email addresses of Guided Selling Exception email recipients. The running user will receive a copy of the email if the value current_user is added to the list. --></help>
+    <label><!-- Recipient Email Address --></label>
+    <name>RDNACadence__Recipient_Email_Address__c</name>
+</CustomFieldTranslation>

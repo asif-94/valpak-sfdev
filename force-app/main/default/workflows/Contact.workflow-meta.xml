@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Notify_record_owner_of_Contact_that_the_Contact_wants_to_be_contacted</fullName>
+        <description>Notify record owner of Contact that the Contact wants to be contacted</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Workflow_ONLY/Contacts_Existing_Contact_filled_out_a_form_notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>ringdna100__Unset_Contact_RingDNA_Context</fullName>
+        <field>ringdna100__RingDNA_Context__c</field>
+        <literalValue>0</literalValue>
+        <name>Unset Contact RingDNA Context</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>ringdna100__Unset Contact RingDNA Context</fullName>
+        <actions>
+            <name>ringdna100__Unset_Contact_RingDNA_Context</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Contact.ringdna100__RingDNA_Context__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

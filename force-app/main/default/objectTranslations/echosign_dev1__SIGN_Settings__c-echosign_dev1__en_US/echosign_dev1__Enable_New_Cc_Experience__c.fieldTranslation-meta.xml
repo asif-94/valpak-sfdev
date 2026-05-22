@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enable this setting to display and enable the new CC experience in the agreement template and send agreement page. --></help>
+    <label><!-- Enable New CC Experience --></label>
+    <name>echosign_dev1__Enable_New_Cc_Experience__c</name>
+</CustomFieldTranslation>

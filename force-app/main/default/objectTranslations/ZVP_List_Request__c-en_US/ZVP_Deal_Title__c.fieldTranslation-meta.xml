@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Final copy of Deal Title to be passed to Clipp.com.  Composed of &quot;Deal Price&quot; &amp; &quot;Deal Value&quot; &amp; &quot;Value Description.&quot; --></help>
+    <label><!-- Deal Title --></label>
+    <name>ZVP_Deal_Title__c</name>
+</CustomFieldTranslation>

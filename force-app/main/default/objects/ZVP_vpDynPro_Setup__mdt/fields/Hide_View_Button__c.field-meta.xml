@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hide_View_Button__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Hide View Button</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Hide View Button</inlineHelpText>
+    <label>S13:Hide View Button</label>
+    <type>Checkbox</type>
+</CustomField>

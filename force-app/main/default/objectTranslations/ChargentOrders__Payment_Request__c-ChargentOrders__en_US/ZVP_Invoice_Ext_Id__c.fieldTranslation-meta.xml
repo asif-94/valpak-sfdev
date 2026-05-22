@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is used so that an invoice can be created with a lookup without knowing the id of the record --></help>
+    <label><!-- Invoice Ext Id --></label>
+    <name>ZVP_Invoice_Ext_Id__c</name>
+</CustomFieldTranslation>

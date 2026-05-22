@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Was this record already printed or emailed? --></help>
+    <label><!-- Sent? --></label>
+    <name>ZVP_Sent__c</name>
+</CustomFieldTranslation>

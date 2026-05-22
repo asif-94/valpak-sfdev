@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- A “no hit” ACH Validation Response is neither positive or negative. It indicates that ACH validation couldn’t be completed as this account is not listed in the reference database at this time. --></help>
+    <label><!-- Allow &quot;No-Hit&quot; Transactions --></label>
+    <name>ChargentBase__Allow_No_Hit_Transactions__c</name>
+</CustomFieldTranslation>

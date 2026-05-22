@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>3</activeVersionNumber>
+    <description>Transfer to Franchise Default Owner for Inactive Owner Accounts - set to 10 days (5/16/2023)</description>
+    <masterLabel>Accounts Transfer to Franchise Default Owner</masterLabel>
+</FlowDefinition>

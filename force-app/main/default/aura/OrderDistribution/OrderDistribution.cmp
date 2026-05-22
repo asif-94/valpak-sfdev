@@ -1,0 +1,102 @@
+<aura:component controller="OrderDistributionController"
+implements="force:appHostable,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,flexipage:availableForAllPageTypes"
+access="global" >
+    
+<aura:dependency resource="markup://c:OrderDistribution" type="COMPONENT"/>	
+    
+<aura:attribute name="heading" type="String" access="global" default="Distribution"/> 
+<aura:attribute name="pageSize" type="Integer" access="global"  default="4"/>
+
+<!-- Id of the Order the page hosting this component is showing -->  
+<!-- <aura:attribute name="recordId" type="Id" /> -->
+
+<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+<aura:attribute name="OrderDistList" type="OrderDistributionController.OrderDist[]"/>
+<aura:attribute name="paginationList" type="OrderDistributionController.OrderDist[]"/>
+      
+<aura:attribute name="totalRecords" type="Integer"  default="0" />
+<aura:attribute name="currentPage" type="Integer"  default="1" />
+<aura:attribute name="totalPages" type="Integer"  default="1" /> 
+ 
+ <!-- Component Heading and Buttons with Page Numbers Display -->  
+
+<article class="slds-card">   
+<!-- HEADER ICON AND TITLE -->
+    <div class="slds-card__header slds-grid">
+        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+            <div class="slds-media__figure">
+                <span class="slds-icon_container slds-icon-standard-contact">
+                    <lightning:icon iconName="custom:custom41" size="small"/>
+                </span>
+            </div>
+            <div class="slds-media__body">
+            <h2>
+                <a href="javascript:void(0);" class="slds-card__header-link slds-truncate">
+                    <span class="slds-text-heading_small">Distribution</span>
+                </a>
+            </h2>
+            </div>
+        </header> 
+    </div>    
+<!-- END OF HEADER ICON AND TITLE -->
+<!-- NAVIGATION BUTTONS -->
+    <div class="slds slds-align_absolute-center slds-p-bottom_small">    
+        <lightning:button label="First" disabled="{!v.currentPage == 1}"  onclick="{!c.first}" />
+    	<lightning:button label="Previous" disabled="{!v.currentPage == 1}"  onclick="{!c.previous}" />
+             Page: {!v.currentPage} of {!v.totalPages}
+    	<lightning:button label="Next" disabled="{!v.currentPage >= v.totalPages}" onclick="{!c.next}" />
+    	<lightning:button label="Last" disabled="{!v.currentPage >= v.totalPages}" onclick="{!c.last}" />
+	</div>
+<!-- END OF NAVIGATION BUTTONS -->
+<!-- COMPONENT DATA TABLE DISPLAY -->  
+    <div class="slds-p-around_small">
+        <table class="slds-table slds-table_cell-buffer slds-no-row-hover">
+            <thead>
+                <tr class=""> 
+                    <th scope="col">
+                        <div class="slds-text-color_error slds-text-title_caps" title="Mail Date">Mail Date</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-text-color_error slds-text-title_caps" title="Franchise">Franchise</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-text-color_error slds-text-title_caps" title="Job">Job</div>
+                    </th>
+                    <th scope="col">
+                        <div class="head slds-text-align_center slds-text-color_error" title="#NTAs">#NTAs</div>
+                    </th>
+                </tr>  
+            </thead>
+        <tbody> 
+        <aura:iteration items="{!v.paginationList}" var="d"> 
+            <tr> 
+                 <td class="cell slds-p-bottom--none"> 
+                     <ui:outputDate value="{!d.Maildate}" format="MM/DD/YYYY" /> 
+                 </td>
+                 <td class="cell slds-p-bottom--none"> 
+                    <ui:outputText value="{!d.Franchise}" /> 
+                 </td> 
+                 <td class="cell slds-p-bottom--none "> 
+                    <ui:outputText value="{!d.Job}" /> 
+                 </td> 
+                 <td class="cell  slds-p-bottom--none slds-text-align_center"> 
+                    <ui:outputNumber value="{!d.Num_NTAs}"  /> 
+                 </td>         
+            </tr> 
+            
+            <tr class="slds-p-top--none slds-p-bottom--none"> 
+                <td class="slds-p-top--none slds-p-bottom--none"/>
+                <td class="cell slds-p-top--none slds-p-bottom--none slds-cell-wrap " colspan="3" > 
+                    <ui:outputText value="{!d.NTAs}" /> 
+                </td> 
+            </tr> 
+        </aura:iteration>
+        </tbody>    
+        </table>
+    </div>
+<!-- END OF COMPONENT DATA TABLE DISPLAY -->  
+    
+
+</article>     
+</aura:component>

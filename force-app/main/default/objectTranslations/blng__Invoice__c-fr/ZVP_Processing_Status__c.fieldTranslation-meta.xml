@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Status will update to &quot;In Process&quot; when the invoice is being sent. Once an invoice is sent successfully the status will show &quot;Sent&quot;. If the invoice process has not been initiated or has failed the status will show &quot;Not Sent&quot;. --></help>
+    <label><!-- Processing Status --></label>
+    <name>ZVP_Processing_Status__c</name>
+    <picklistValues>
+        <masterLabel>Error</masterLabel>
+        <translation><!-- Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>In Process</masterLabel>
+        <translation><!-- In Process --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Processed</masterLabel>
+        <translation><!-- Not Processed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed</masterLabel>
+        <translation><!-- Processed --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

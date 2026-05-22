@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Payment_Recurrence__c</fullName>
+    <label>Payment Recurrence</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>One Time</fullName>
+                <default>false</default>
+                <label>One Time</label>
+            </value>
+            <value>
+                <fullName>Fixed Recurring</fullName>
+                <default>false</default>
+                <label>Fixed Recurring</label>
+            </value>
+            <value>
+                <fullName>One Time + Fixed Recurring</fullName>
+                <default>false</default>
+                <label>One Time + Fixed Recurring</label>
+            </value>
+            <value>
+                <fullName>Flat Amount Recurring</fullName>
+                <default>false</default>
+                <label>Flat Amount Recurring</label>
+            </value>
+            <value>
+                <fullName>Variable Recurring</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Variable Recurring</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

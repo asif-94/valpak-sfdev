@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Monthly average collected by this AC Process --></help>
+    <label><!-- AC Process Avg / Month --></label>
+    <name>ChargentBase__AC_Process_Avg_Month__c</name>
+</CustomFieldTranslation>

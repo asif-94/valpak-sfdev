@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Do you need a Custom PRIZM Profile?  Note: To complete segmentation, we need 2,500 (ideally 5,000+ or past 2-3 years) of customer records with address, city, state, and ZIP in separate columns. Or, we can use unduplicated counts at the ZIP+4 level (not ZIP code).  If less than 2,500 records,  can still provide customer penetration at NTA and carrier routes.  Acceptable forms are Excel, .csv, or .txt. Not acceptable forms are PDF, Word, or website links. --></help>
+    <label><!-- Custom PRIZM Profile --></label>
+    <name>ZVP_Custom_PRIZM_Profile__c</name>
+</CustomFieldTranslation>

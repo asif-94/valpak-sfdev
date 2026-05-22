@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>&quot;Estado de cálculo de la programación de ingresos. Puede ser:
+
+            Pendiente
+            En cola
+            Activo
+            Completo&quot;</help>
+    <label><!-- Revenue Transaction Status --></label>
+    <name>blng__RevenueTransactionStatus__c</name>
+</CustomFieldTranslation>

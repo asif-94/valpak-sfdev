@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Check this box to waive the surcharge fee for this Chargent Order. --></help>
+    <label><!-- Waive Fee --></label>
+    <name>ChargentOrders__Waive_Fee__c</name>
+</CustomFieldTranslation>

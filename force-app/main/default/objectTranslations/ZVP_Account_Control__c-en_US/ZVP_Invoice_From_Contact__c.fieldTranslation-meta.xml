@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Emailed Invoices will be sent from this contact&apos;s email address. If this field is blank emails will be sent from the Sales Rep. --></help>
+    <label><!-- Invoice From Contact --></label>
+    <name>ZVP_Invoice_From_Contact__c</name>
+    <relationshipLabel><!-- Account Controls (Invoice From Contact) --></relationshipLabel>
+</CustomFieldTranslation>

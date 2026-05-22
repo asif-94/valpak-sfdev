@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Who was responsible for the Quality Issue? If not found, note in Findings. --></help>
+    <label><!-- Employee --></label>
+    <name>ZVP_Employee__c</name>
+    <relationshipLabel><!-- Quality Issues (Employee) --></relationshipLabel>
+</CustomFieldTranslation>

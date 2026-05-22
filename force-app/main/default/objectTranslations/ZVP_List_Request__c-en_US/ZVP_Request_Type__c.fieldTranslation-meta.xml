@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Maps from LDS SmartSheet &quot;Job Type&quot; field --></help>
+    <label><!-- Request Type --></label>
+    <name>ZVP_Request_Type__c</name>
+    <picklistValues>
+        <masterLabel>Address Pull</masterLabel>
+        <translation><!-- Address Pull --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>List Count</masterLabel>
+        <translation><!-- List Count --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>List Order</masterLabel>
+        <translation><!-- List Order --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is Checked when Flow or Apex code is Updated ATF Status, so Validation will Skip it. When User ATF this is Not Checked so Validation Enforced. --></help>
+    <label><!-- Programmatic Update --></label>
+    <name>ZVP_Programmatic_Update__c</name>
+</CustomFieldTranslation>

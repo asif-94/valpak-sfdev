@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Lookup to the Debit Note Item that is the source of this Revenue Schedule --></help>
+    <label>Partida de nota de débito</label>
+    <name>blng__DebitNoteLine__c</name>
+    <relationshipLabel>Programaciones de ingresos</relationshipLabel>
+</CustomFieldTranslation>

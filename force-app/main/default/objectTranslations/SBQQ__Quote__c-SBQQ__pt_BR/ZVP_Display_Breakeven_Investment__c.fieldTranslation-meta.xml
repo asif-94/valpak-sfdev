@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Optional field to display the breakeven investment section on the Quote document. --></help>
+    <label><!-- Display Breakeven Investment on Document --></label>
+    <name>ZVP_Display_Breakeven_Investment__c</name>
+</CustomFieldTranslation>

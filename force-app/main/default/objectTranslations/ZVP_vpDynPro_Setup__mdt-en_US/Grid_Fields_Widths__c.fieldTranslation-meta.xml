@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Enter Width in Pixel Size numeric format for Each Field to set the Initial Width in the same Order of Fields display.
+Ex. 60,125,50,0,250. If Blank All Fields are Auto Sized. Note: 0 indicate that Column will be set as Auto Width. -->
+    </help>
+    <label><!-- S19:Grid Fields Widths --></label>
+    <name>Grid_Fields_Widths__c</name>
+</CustomFieldTranslation>

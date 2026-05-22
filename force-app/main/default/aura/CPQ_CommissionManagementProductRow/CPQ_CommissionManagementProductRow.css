@@ -1,0 +1,11 @@
+/**
+ * Created by austin.turner on 2019-03-14.
+ */
+.THIS .parent-table-cell {
+    border-top-width: thick;
+}
+
+.THIS .text-color-brand {
+    color: #1589ee;
+    cursor: pointer;
+}

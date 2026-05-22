@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Profile__c</fullName>
+    <inlineHelpText>For Salesforce Admins only.</inlineHelpText>
+    <label>Profile</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Is a Sales Rep</fullName>
+                <default>true</default>
+                <label>Is a Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Is a Telemarketer for the reps</fullName>
+                <default>false</default>
+                <label>Is a Telemarketer for the reps</label>
+            </value>
+            <value>
+                <fullName>Manages the reps</fullName>
+                <default>false</default>
+                <label>Manages the reps</label>
+            </value>
+            <value>
+                <fullName>Can Create Clients in VPO</fullName>
+                <default>false</default>
+                <label>Can Create Clients in VPO</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

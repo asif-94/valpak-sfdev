@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Tax_Jurisdiction_Code__c</fullName>
+    <description>Tax Jurisdiction Code</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Tax Jurisdiction Code</inlineHelpText>
+    <label>Tax Jurisdiction Code</label>
+    <length>15</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

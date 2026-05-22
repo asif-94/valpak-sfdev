@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Automation will not create more payment requests for contract if true --></help>
+    <label><!-- Stops Auto Contract Additional --></label>
+    <name>ZVP_Stops_Auto_Contract_Additional__c</name>
+</CustomFieldTranslation>

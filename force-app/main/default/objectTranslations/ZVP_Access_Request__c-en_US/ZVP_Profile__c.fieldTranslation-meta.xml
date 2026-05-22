@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For Salesforce Admins only. --></help>
+    <label><!-- Profile --></label>
+    <name>ZVP_Profile__c</name>
+    <picklistValues>
+        <masterLabel>Can Create Clients in VPO</masterLabel>
+        <translation><!-- Can Create Clients in VPO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Is a Sales Rep</masterLabel>
+        <translation><!-- Is a Sales Rep --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Is a Telemarketer for the reps</masterLabel>
+        <translation><!-- Is a Telemarketer for the reps --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manages the reps</masterLabel>
+        <translation><!-- Manages the reps --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

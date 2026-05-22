@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Дополнительный получатель 2 (интерес)</label>
+    <name>echosign_dev1__Recipient_Lead3__c</name>
+    <relationshipLabel>Связанные соглашения (2)</relationshipLabel>
+</CustomFieldTranslation>

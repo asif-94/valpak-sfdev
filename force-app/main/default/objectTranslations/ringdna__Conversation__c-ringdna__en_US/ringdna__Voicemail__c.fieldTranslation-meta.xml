@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If checked this indicates that this call activity was created as the result of an inbound call that went to VM --></help>
+    <label><!-- Voicemail --></label>
+    <name>ringdna__Voicemail__c</name>
+</CustomFieldTranslation>

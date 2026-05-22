@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sub Component Child Record Title field API Name --></help>
+    <label><!-- SP08: Sub Comp Child Record  field Name --></label>
+    <name>SP08_Sub_Comp_Child_Record_field_Name__c</name>
+</CustomFieldTranslation>

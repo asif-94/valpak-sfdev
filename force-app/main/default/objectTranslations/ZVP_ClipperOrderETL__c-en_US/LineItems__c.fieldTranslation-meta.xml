@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- LineItems - Extra Prices Value if any --></help>
+    <label><!-- LineItems --></label>
+    <name>LineItems__c</name>
+</CustomFieldTranslation>

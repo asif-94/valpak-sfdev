@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Give the AR Team Edit access to One Time Charge Amount, One Time Requested Date, 
+Contract.  CRM-47648</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_Payment_Consent__c.ZVP_Contract__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_Payment_Consent__c.ZVP_One_Time_Charge_Amount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_Payment_Consent__c.ZVP_One_Time_Requested_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Payment Consent Edit</label>
+</PermissionSet>

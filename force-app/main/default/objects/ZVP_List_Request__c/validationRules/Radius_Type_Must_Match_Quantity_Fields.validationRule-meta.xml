@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Radius_Type_Must_Match_Quantity_Fields</fullName>
+    <active>true</active>
+    <description>For List Requests, Radius Type selections must match the associated number fields:
+Distance -&gt; Number of Miles
+Closest -&gt; Quantity Closest Addresses
+Drive Time -&gt; Drive Time Minutes</description>
+    <errorConditionFormula>RecordType.DeveloperName = &apos;ZVP_List_Request&apos; &amp;&amp;
+OR (
+NOT( ISBLANK( ZVP_Number_of_Miles__c )) &amp;&amp;  
+NOT( ISPICKVAL( ZVP_Radius_Type__c , &quot;Distance&quot;)),
+
+NOT(ISBLANK( ZVP_Quantity_Closest_Addresses__c )) &amp;&amp;  
+NOT(ISPICKVAL( ZVP_Radius_Type__c , &quot;Closest&quot;)),
+
+NOT(ISBLANK( ZVP_Drive_Time_Minutes__c )) &amp;&amp;  
+NOT(ISPICKVAL( ZVP_Radius_Type__c , &quot;Drive Time&quot;)))</errorConditionFormula>
+    <errorDisplayField>ZVP_Radius_Type__c</errorDisplayField>
+    <errorMessage>Radius Type selections must match the associated number field.  Distance goes with Number of Miles field; Closest goes with Quantity Closest Addresses field; Drive Time goes with Drive Time Minutes field.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Access_Request_Completed</fullName>
+        <description>Access Request Completed</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Access_Request_Completed_Email</template>
+    </alerts>
+    <alerts>
+        <fullName>Access_Request_Rejected_by_Approver</fullName>
+        <description>Access Request Rejected by Approver</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Access_Request_Rejected_by_Approver</template>
+    </alerts>
+    <alerts>
+        <fullName>Alert_for_Unsubmitted_Access_Request_24</fullName>
+        <description>Alert for Unsubmitted Access Request-24</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Alert_for_Unsubmitted_Access_Request_24</template>
+    </alerts>
+    <alerts>
+        <fullName>Alert_for_Unsubmitted_Access_Request_7</fullName>
+        <description>Alert for Unsubmitted Access Request-7</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Alert_for_Unsubmitted_Access_Request_7</template>
+    </alerts>
+    <alerts>
+        <fullName>Alert_for_Unsubmitted_Access_Request_72</fullName>
+        <description>Alert for Unsubmitted Access Request-72</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Alert_for_Unsubmitted_Access_Request_72</template>
+    </alerts>
+    <alerts>
+        <fullName>Notify_CRM_Team_Request_Completed</fullName>
+        <ccEmails>salesforceCRM@valpak.com</ccEmails>
+        <description>Notify CRM Team Request Completed</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Access_Request_Completed_Email</template>
+    </alerts>
+    <alerts>
+        <fullName>Recalled_Access_Request</fullName>
+        <description>Recalled Access Request</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>tim_haig@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Access_Request_Recalled</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Access_Request_Approval_Entered</fullName>
+        <description>Update Status to Pending on Access Request once &quot;Submit for Approval&quot; has been chosen.</description>
+        <field>ZVP_Status__c</field>
+        <literalValue>Pending</literalValue>
+        <name>Access Request Approval Entered</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Access_Request_Approved</fullName>
+        <description>Update Status to Completed on Access Request once &quot;Approved&quot; has been chosen.</description>
+        <field>ZVP_Status__c</field>
+        <literalValue>Completed</literalValue>
+        <name>Access Request Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Access_Request_Recalled</fullName>
+        <description>Update Status to Recalled on Access Request once &quot;Recall Approval Request&quot; has been chosen.</description>
+        <field>ZVP_Status__c</field>
+        <literalValue>Recalled</literalValue>
+        <name>Access Request Recalled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Access_Request_Rejected</fullName>
+        <description>Update Status to Rejected on Access Request once &quot;Rejected&quot; has been chosen.</description>
+        <field>ZVP_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Access Request Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

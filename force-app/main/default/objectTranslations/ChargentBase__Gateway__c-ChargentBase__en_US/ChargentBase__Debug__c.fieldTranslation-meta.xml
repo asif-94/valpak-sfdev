@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Checking this box will return the entire string sent from the gateway for debugging purposes. --></help>
+    <label><!-- Debug --></label>
+    <name>ChargentBase__Debug__c</name>
+</CustomFieldTranslation>

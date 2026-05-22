@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Clipper_Book_Pagination_Status__c</fullName>
+    <description>Clipper Book Pagination Status</description>
+    <inlineHelpText>Clipper Book Pagination Status</inlineHelpText>
+    <label>Clipper Book Pagination Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Started</fullName>
+                <default>false</default>
+                <label>Started</label>
+            </value>
+            <value>
+                <fullName>Send to Proof</fullName>
+                <default>false</default>
+                <label>Send to Proof</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

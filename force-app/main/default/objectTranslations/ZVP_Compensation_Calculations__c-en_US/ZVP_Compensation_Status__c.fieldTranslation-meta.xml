@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Draft is initial value. Earned equals Quote is Accepted. Pending Paid Invoice is Invoice is Posted. Eligible for Approval is once Invoice is Paid in Full or Manual Comp record created. Ready for Submission is once approved. Submitted is once finalized. --></help>
+    <label><!-- Compensation Status --></label>
+    <name>ZVP_Compensation_Status__c</name>
+    <picklistValues>
+        <masterLabel>Draft</masterLabel>
+        <translation><!-- Draft --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Earned</masterLabel>
+        <translation><!-- Earned --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Eligible for Approval</masterLabel>
+        <translation><!-- Eligible for Approval --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending Paid Invoice</masterLabel>
+        <translation><!-- Pending Paid Invoice --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ready for Submission</masterLabel>
+        <translation><!-- Ready for Submission --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rejected</masterLabel>
+        <translation><!-- Rejected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Submitted</masterLabel>
+        <translation><!-- Submitted --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

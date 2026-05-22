@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If you need to clear the transaction manually from reports and list views because it has been cancelled or handled by other means, check the box and press Save. --></help>
+    <label><!-- Remove --></label>
+    <name>ZVP_Remove__c</name>
+</CustomFieldTranslation>

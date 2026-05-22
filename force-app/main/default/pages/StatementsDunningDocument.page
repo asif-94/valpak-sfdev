@@ -1,0 +1,539 @@
+<!--
+ - Created by pmelech on 5/17/2019.
+
+ -->
+
+<apex:page id="StatementsDunningDocument" controller="StatementsDunningDocumentController" renderAs="{!RenderType}" applyBodyTag="false" applyHtmlTag="false" showHeader="false">
+    <html>
+    <head>
+        <style type="text/css">
+
+            table, tr, th, td{
+                border-collapse: collapse;
+                padding: 1%;
+            //border: 1px solid #000;
+            }
+
+            table{
+                width: 100% !important;
+            }
+
+            th{
+                text-align: center;
+            }
+
+            h1{
+                width: 100%;
+                text-align: center;
+                padding: 0%;
+                font-size: 20px;
+            }
+
+            h2{
+                width: 100%;
+                text-align: center;
+                padding: 1%;
+                font-size: 16px;
+            }
+
+            h3{
+                font-size: 12px;
+            }
+
+            p{
+                margin: 0%;
+                font-size: 14px;
+            }
+
+            .headerTable table, .headerTable tr, .headerTable td{
+                width: 100%;
+                height: 20%;
+                font-size: 14px;
+                border: none;
+                vertical-align: text-top;
+                text-align: left;
+            }
+
+            .headerTable td{
+                overflow: hidden;
+            }
+
+            .dunningLetter{
+                page-break-after: always;
+            }
+
+            .dunningLetter h3{
+                font-size: 18px;
+                margin-top: 8%;
+                margin-bottom: 4%;
+            }
+
+            .dunningLetter p{
+                font-size: 14px;
+                margin-bottom: 2%;
+            }
+
+            .balanceRow{
+                text-align: right;
+                border: 1px solid #000;
+                border-bottom: none;
+                font-size: 14px;
+            }
+
+            .allocTable {
+                border: none;
+                font-size: 14px;
+            }
+            .allocTable th{
+                border-bottom: 1px solid #000;
+            }
+
+            .allocTable th, .allocTable td, .unallocationsTable th, .unallocationsTable td{
+                width: 20%;
+  
+            }
+            
+
+            .allocTableGroup {
+                border: 1px solid #000;
+
+            //  font-weight: bold;
+            }
+
+            .allocTableAlloc, .unallocationsTableUnalloc{
+                text-align: center;
+                border: none;
+            }
+
+            .agingTable th, .agingTable td{
+              //  width: 20%;
+                border: 1px solid #000;
+                font-size: 14px;
+            }
+
+            .agingTable td{
+                text-align: right;
+                padding-right: 5px;
+                margin-right: 2%;
+            }
+
+            .unallocationsTable{
+                border: none;
+                font-size: 14px;
+            }
+
+            .unallocationsTable td{
+                margin-top: 1px;
+            }
+
+            .unallocationsTable th{
+                border-top: 1px solid #000;
+                border-bottom: 1px solid #000;
+                margin-bottom: 2px;
+            }
+
+            .counterReset {
+                -fs-page-sequence: start;
+            }
+
+            @page
+            {
+                @bottom-left
+                {
+                    content: element(footer);
+                    font-size: 10px;
+                }
+                @bottom-right {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-size: 10px;
+                }
+            }
+
+            div.footer
+            {
+                position: running(footer);
+                page-break-inside: avoid;
+                font-size: 10px;
+            }
+
+            .remittance{
+                border: 1px solid #000;
+                page-break-inside: avoid;
+                vertical-align: bottom;
+                margin-top: 5%;
+                font-size: 12px;
+                padding: 1.5%;
+            //page-break-after: always;
+            //bottom: 250px;
+                position: page;
+            //position: fixed;
+                bottom: 0px;
+            //width: 100%;
+            }
+
+        </style>
+    </head>
+    <body>
+    <apex:repeat value="{!Accounts}" var="account" rendered="true" >
+        <div class="accountsDiv counterReset">
+            <div class="footer">{!account.ZVP_External_ID__c}</div>
+
+            <apex:outputPanel id="outputPanelId" rendered="{!ShowDunning}" >
+                <div>
+                    <c:DocumentLetterhead account="{!account}" documentDate="{!TODAY()}" showSalesRepInfo="false"/>
+                </div>
+                <div class="dunningLetter">
+                    <apex:outputPanel id="dunning30PanelId" rendered="{!DunningActivityRange = 30}">
+                        <h3>RE: {!account.ZVP_Billing_Brand__c} Past Due Invoices</h3>
+
+                        <p>Dear {!account.blng__BillToContact__r.Name},</p>
+
+                        <p>During a recent review of your account it has been noticed we have not received payment for one or more of your invoices.</p>
+
+                        <p>We realize this was probably an oversight and your immediate attention is appreciated. In an effort to assist you,
+                            I have enclosed a copy of your statement which also contains remit instructions.</p>
+
+                        <p>If you feel our records are incorrect or need to make payment arrangements, please contact the Billing Department at 866-509-0021.</p>
+
+                        <p>We appreciate your cooperation with this matter.</p>
+
+                        <p>Sincerely,</p>
+
+                        <p>Accounts Receivable</p>
+                        <p style="color:White;">Ref:{!account.ZVP_18_Account_ID__c}</p>
+
+                    </apex:outputPanel>
+                    <apex:outputPanel id="dunning60PanelId" rendered="{!DunningActivityRange = 60}">
+                        <h3>RE:{!account.ZVP_Billing_Brand__c} Payment Follow Up</h3>
+
+                        <p>Dear {!account.blng__BillToContact__r.Name},</p>
+
+                        <p>Following a recent review of your account, it appears there is an outstanding balance of 
+                            <apex:outputText value=" {0, Number, Currency}"><apex:param value="{!account.ZVP_Total_Balance_Due__c}"/></apex:outputText>.
+                            We appreciate your quick attention to this matter.</p>
+
+                        <p>If you need assistance to make payment or have any questions regarding this balance, please contact us at 866-509-0021.</p>
+
+                        <p>If payment has been sent recently, please disregard this notification.</p>
+
+                        <p>Sincerely,</p>
+ 
+                        <p>Accounts Receivable</p>
+                        <p style="color:White;">Ref:{!account.ZVP_18_Account_ID__c}</p>
+                    </apex:outputPanel>
+                    <apex:outputPanel id="dunning90PanelId" rendered="{!DunningActivityRange = 90}">
+                        <h3>RE: {!account.ZVP_Billing_Brand__c} Past Due Invoices</h3>
+
+                        <p>Dear {!account.blng__BillToContact__r.Name},</p>
+
+                        <p>We have previously attempted to contact you about a past due balance on your account in the amount of
+                            <apex:outputText value=" {0, Number, Currency}"><apex:param value="{!account.ZVP_Total_Balance_Due__c}"/></apex:outputText>.
+                            Since we have not received your payment, we ask that you please direct your IMMEDIATE attention to this matter.</p>
+
+                        <p>Please remit payment for the past due balance within 14 days of the date of this letter to prevent further collection action, 
+                            including submission of your account to a collection agency which might impair your credit rating.</p>
+
+                        <p>If you feel our records are incorrect or need to make payment arrangements, please contact the Billing Department at 866-509-0021.</p>
+
+                        <p>If payment has been sent recently, thank you and please disregard this notification.</p>    
+
+                        <p>Sincerely,</p>
+
+                        <p>Accounts Receivable</p>
+                        <p style="color:White;">Ref:{!account.ZVP_18_Account_ID__c}</p>
+                    </apex:outputPanel>
+    
+                    <apex:outputPanel id="dunningFinalPanelId" rendered="{!DunningActivityRange = 0}"> 
+                        <h3>RE: {!account.ZVP_Billing_Brand__c} Final Demand Notice</h3>
+
+                        <p>Dear {!account.blng__BillToContact__r.Name},</p>
+
+                        <p>Despite repeated requests for payment, there is still a past due balance on your account in the amount of
+                            <apex:outputText value=" {0, Number, Currency}"><apex:param value="{!account.ZVP_Total_Balance_Due__c}"/></apex:outputText>. 
+                            Your account is being scheduled for transfer to our collection agency. This will occur within 10 days from the date of this notification. 
+                            All subsequent collection costs may become your responsibility.</p>
+
+                        <p>We do not wish to take this action, which might impair your credit rating, and therefore request that you give this matter your most immediate attention 
+                            and schedule a payment within this time period which would cancel the transfer to collections.</p>
+
+                        <p>If you feel our records are incorrect or need to make payment arrangements, please contact the Billing Department at 866-509-0021.</p>
+
+                        <p>Sincerely,</p>
+
+                        <p>Accounts Receivable</p>
+                        <p style="color:White;">Ref:{!account.ZVP_18_Account_ID__c}</p>
+                    </apex:outputPanel>
+                </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel id="statementPanelId" rendered="{!ShowStatement}">
+
+                <div>
+                    <c:DocumentLetterhead account="{!account}" documentDate="{!TODAY()}" showSalesRepInfo="true"
+                                          documentTitle="ACCOUNT STATEMENT"  />
+                </div>
+                <div>
+                    <h2 style="margin-top: 2%; text-align: center;">Balance Aging</h2>
+                    <table>
+
+                   <!--    <tr><td style="height:20px; border-bottom: 1px solid #000;"></td></tr> -->
+                         <tr>
+                            <td>
+                                <table class="agingTable">
+                                    <tr>
+                                        <th> 
+                                            <p>Current</p>
+                                        </th>
+                                        <th>
+                                            <p>1 - 30 Days</p>
+                                        </th>
+                                        <th>
+                                            <p>31 - 60 Days</p>
+                                        </th>
+                                        <th>
+                                            <p>61 - 90 Days</p>
+                                        </th>
+                                        <th>
+                                            <p>Over 90 Days</p>
+                                        </th>
+                                        <th > <!--style="background-color:#b6edff"-->
+                                            <p>Total</p>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_Current_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_1_30_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_31_60_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_61_90_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_90_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_Total_Balance_Due__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+ </table>
+                    </div>
+                <br/>
+                    <div>
+                        
+                    <h2 style="margin-top: 2%; text-align: center; ">Unpaid Invoices</h2>
+                      <!--  <tr ><td style="height: 20px; "></td></tr> <!--border-left: 1px solid #000; border-right: 1px solid #000;-->
+               
+                                <table class="allocTable">
+                                    <tr>
+                                        <th style="border: 1px solid #000;">Invoice Date</th> <!--style="border-left: 1px solid #000;"-->
+                                        <th style="border: 1px solid #000;">Invoice Number</th>
+                                        <th style="border: 1px solid #000;">Description</th>
+                                        <th style="border: 1px solid #000;">Invoice Amount</th>
+                                        <th style="border: 1px solid #000;">Balance Due</th> <!--style="border-right: 1px solid #000;"-->
+                                    </tr>
+                                    <apex:repeat value="{!InvoiceWrappersByAccountIdMap[account.Id]}" var="wrapper" >
+                                        <tr>
+                                            <td class="allocTableGroup" style="border-left: 1px solid #000; text-align: center;"> <!--border-left: 1px solid #000;-->
+                                                <apex:outputText value="{!wrapper.PostingDateDisplay}"/>
+                                            </td>
+                                            <td class="allocTableGroup" style="text-align: center;">
+                                                <apex:outputText value="{!wrapper.Invoice.Name}"/>
+                                            </td>
+                                            <td class="allocTableGroup" style="text-align: center;">
+                                                <apex:outputText value="{!wrapper.Description}"/>
+                                            </td>
+                                            <td class="allocTableGroup" style="text-align: right; padding-right: 5px;">
+                                                <apex:outputText value="{0, Number, Currency}">
+                                                    <apex:param value="{!wrapper.Invoice.blng__TotalAmount__c}" />
+                                                </apex:outputText>
+                                            </td>
+                                            <td class="allocTableGroup" style="border-right: 1px solid #000;text-align: right; padding-right: 5px;"> <!--border-right: 1px solid #000;-->
+                                                <apex:outputText value="{0, Number, Currency}">
+                                                    <apex:param value="{!wrapper.Invoice.blng__Balance__c}"/>
+                                                </apex:outputText>
+                                            </td>
+                                       
+                                            <td style="border-bottom: 1px solid #000;"></td>
+                                            <td style="border-bottom: 1px solid #000;"></td>
+                                            <td style="border-bottom: 1px solid #000;"></td>
+                                            <td style="border-bottom: 1px solid #000;"></td>
+                                            <td style="border-bottom: 1px solid #000;"></td>
+                                        </tr>
+                                    </apex:repeat>
+
+                                </table>
+<P>
+    ESD: Earliest service date of products invoiced
+                        </P>            
+
+                </div>
+                <div></div>
+
+              
+
+         
+
+                
+                <div class="remittance">
+                     <table >
+                        <tr>
+                            <td style="width: 35%; vertical-align: top;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <apex:outputText value="{!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Client_Presentation_Name__c}"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <apex:outputText value="{!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_Street__c}"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <apex:outputText value="{!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_City__c}, {!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_State__c}
+                                                                                {!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_Zip_Postal_Code__c}"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <apex:outputText value="866-509-0021"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 20px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 6%;">
+                                                        <apex:outputText value="As of Date:"/>
+                                                    </td>
+                                                    <td style="text-align: left">
+                                                        <apex:outputText value="{!CurrentDate}"/>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 6%;">
+                                                        <apex:outputText value="Client ID:"/>
+                                                    </td>
+                                                    <td style="text-align: left">
+                                                        <apex:outputText value="{!account.ZVP_External_ID__c}"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 6%;">
+                                                        <apex:outputText value="Balance:"/>
+                                                    </td>
+                                                    <td style="text-align: left; width: 15%!important;">
+                                                        <apex:outputText value="{0, Number, Currency}">
+                                                            <apex:param value="{!account.ZVP_Total_Balance_Due__c}"/>
+                                                        </apex:outputText>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 20px"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p style="font-size: 12px">If paying by check, please enclose this stub with your payment and mail to the address above</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width: 30%; vertical-align: top;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <h2>ACCOUNT STATEMENT</h2>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <h2>Remittance Advice</h2>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="height: 70px"></td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width: 35%; vertical-align: top;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <td style="width: 50%;"></td>
+                                                    <td style="text-align: left;">
+                                                        <table>
+                                                            <tr>
+                                                                <td>
+                                                                    <h3>Amount Enclosed</h3>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #000; width: 50px; height: 18px"></td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <tr><td style="height: 50px"></td></tr>
+                                    <tr>
+                                        <td>
+                                            <h3>If you'd like to pay by debit or credit card, please call us at 866-509-0021 and a secure payment link will be emailed to you.</h3>
+                                            <h3>Thank you!</h3>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <apex:outputPanel rendered="{! !(Accounts[(Accounts.size - 1)].Id = account.Id)}">
+                    <div style="page-break-after: always; padding-bottom: 0px; margin-bottom: 0px;" />
+                </apex:outputPanel>
+            </apex:outputPanel>
+
+        </div>
+    </apex:repeat>
+
+
+    </body>
+    </html>
+</apex:page>

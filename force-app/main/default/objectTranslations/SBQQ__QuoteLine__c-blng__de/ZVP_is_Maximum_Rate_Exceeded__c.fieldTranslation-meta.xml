@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Evaluates to True if List Price exceeds Max allowed --></help>
+    <label><!-- Is Maximum Rate Exceeded --></label>
+    <name>ZVP_is_Maximum_Rate_Exceeded__c</name>
+</CustomFieldTranslation>

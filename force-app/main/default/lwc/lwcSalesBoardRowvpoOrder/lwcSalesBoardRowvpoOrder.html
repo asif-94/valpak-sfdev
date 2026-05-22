@@ -1,0 +1,49 @@
+<template>
+   
+    <td class="slds-cell-shrink slds-color__background_gray-4"  data-label="Account">
+        <div class="slds-truncate" >
+        <lightning-formatted-url value={clientIdUrl} label={clientName} title={item.AccountName} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+    <td class="slds-cell-shrink" data-label="Ext Id">
+        <div class="slds-truncate">{item.ClientExtId}</div>
+    </td>
+
+    <td class="slds-cell-shrink" data-label="Churn%">
+        <lightning-formatted-number value={item.churnScore} maximum-fraction-digits="2" ></lightning-formatted-number>
+    </td>
+    <td class="slds-cell-shrink" data-label="Start Date">
+        <lightning-formatted-date-time class={qtTypeColor} value={item.EarliestDeliveryDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+    </td>
+    <td class="slds-cell-shrink slds-color__background_gray-4"  data-label="VPO Order">
+        <div class="slds-truncate" >
+        <lightning-formatted-url value={vpoOrderIdUrl} label={item.vpoOrderNum} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+    <td class="slds-cell-shrink" data-label="Ord Status">
+        <div class="slds-truncate">{item.OrderStatus}</div>
+    </td>
+    <td class="slds-cell-shrink slds-color__background_gray-4"  data-label="Graphic">
+        <div class="slds-truncate" >
+        <lightning-formatted-url value={graphicUrl} label={graphicStatus} title={graphicStatus} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+
+
+    <td class="slds-cell-shrink" data-label="Product">
+        <div class="slds-truncate">{item.ProductCode}</div>
+    </td>
+    <td class="slds-cell-shrink" data-label="Ver Name">
+        <div class="slds-truncate">{item.VersionName}</div>
+    </td>    
+    <td class="slds-cell-shrink" data-label="Qty">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.Quantity}  >  </lightning-formatted-number>
+        </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Sales Rep">
+        <div class="slds-truncate">{item.AccountOwnerName}</div>
+    </td>
+ 
+
+</template>

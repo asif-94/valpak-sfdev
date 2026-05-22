@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Guided Selling will attempt to complete a Lead Sequence with 3 actions. If all goes well this field&apos;s value will be set to &quot;Pass&quot;, else it will be set to &quot;Fail&quot;. --></help>
+    <label><!-- Lead Test Result --></label>
+    <name>RDNACadence__Lead_Test_Result__c</name>
+</CustomFieldTranslation>

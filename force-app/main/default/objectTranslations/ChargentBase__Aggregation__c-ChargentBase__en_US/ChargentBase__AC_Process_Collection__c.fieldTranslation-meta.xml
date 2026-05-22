@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The % of successful collections by this AC Process --></help>
+    <label><!-- AC Process Collection % --></label>
+    <name>ChargentBase__AC_Process_Collection__c</name>
+</CustomFieldTranslation>

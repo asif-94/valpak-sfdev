@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Mappage des champs de formulaire</label>
+    <name>echosign_dev1__Form_Field_Mapping__c</name>
+    <relationshipLabel>Entrées de mappage des champs de formulaire</relationshipLabel>
+</CustomFieldTranslation>

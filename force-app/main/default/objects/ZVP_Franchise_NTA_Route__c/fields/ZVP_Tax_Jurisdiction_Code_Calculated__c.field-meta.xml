@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Tax_Jurisdiction_Code_Calculated__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ZVP_Tax_Jurisdiction_Code__c = null,  ZVP_FranchiseNTA__r.ZVP_Tax_Jurisdiction_Code__c , ZVP_Tax_Jurisdiction_Code__c )</formula>
+    <inlineHelpText>Use FranchiseNTA Tax code if missing</inlineHelpText>
+    <label>Tax Jurisdiction Code Calculated</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

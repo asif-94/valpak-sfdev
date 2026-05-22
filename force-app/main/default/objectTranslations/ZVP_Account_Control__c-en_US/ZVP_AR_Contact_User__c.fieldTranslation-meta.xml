@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- AR Collections point of contact for the franchise --></help>
+    <label><!-- AR Contact (User) --></label>
+    <name>ZVP_AR_Contact_User__c</name>
+    <relationshipLabel><!-- Account Controls --></relationshipLabel>
+</CustomFieldTranslation>

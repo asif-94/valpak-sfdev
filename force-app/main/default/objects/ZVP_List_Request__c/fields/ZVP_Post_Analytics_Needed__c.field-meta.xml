@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Post_Analytics_Needed__c</fullName>
+    <label>Post Analytics Needed</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Yes, Response/ROI Analysis</fullName>
+                <default>false</default>
+                <label>Yes, Response/ROI Analysis</label>
+            </value>
+            <value>
+                <fullName>Yes, NTA Matchback/Lift</fullName>
+                <default>false</default>
+                <label>Yes, NTA Matchback/Lift</label>
+            </value>
+            <value>
+                <fullName>Yes, Other</fullName>
+                <default>false</default>
+                <label>Yes, Other</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Not sure</fullName>
+                <default>false</default>
+                <label>Not sure</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

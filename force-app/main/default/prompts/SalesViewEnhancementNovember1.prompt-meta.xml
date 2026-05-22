@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Sales View Enhancement November Copy</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;New Enhancements have arrived for the Sales View. Some of the changes you can expect to see are:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;New Data View options&lt;/li&gt;&lt;li&gt;Page and Grand Totals on the Quote and Contract View&lt;/li&gt;&lt;li&gt;Help Text&amp;nbsp;&lt;/li&gt;&lt;li&gt;And more!&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Please take a moment to watch this quick&amp;nbsp;&lt;a href=&quot;https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcdn.jwplayer.com%2Fpreviews%2FfwesJnDH-5xHismyu&amp;amp;data=05%7C02%7CKatie_Melech%40valpak.com%7C1b18f59eeac04d23c29608dd0a30ee1b%7C621f25d3fb9a4a08a1cf47eef37a3a1f%7C0%7C0%7C638677927474951697%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;amp;sdata=w%2F5Ymc6xb%2By6IIIJE3LA1uWeNKjVcpRkYoZuETLOEu8%3D&amp;amp;reserved=0&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Video&lt;/a&gt;&amp;nbsp;for all the information around the Sales View Enhancements.&lt;/p&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2024-11-27</endDate>
+        <header>SALESFORCE ENHANCEMENT</header>
+        <imageAltText>Sales View Enhancements!</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>Sales View Enhancement November Copy</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>true</shouldIgnoreGlobalDelay>
+        <startDate>2024-11-21</startDate>
+        <targetPageKey1>Sales_View</targetPageKey1>
+        <targetPageType>standard__navItemPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>Sales View Enhancement</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

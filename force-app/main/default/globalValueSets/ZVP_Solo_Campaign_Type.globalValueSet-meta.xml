@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>B2B</fullName>
+        <default>false</default>
+        <label>B2B</label>
+    </customValue>
+    <customValue>
+        <fullName>B2C</fullName>
+        <default>false</default>
+        <label>B2C</label>
+    </customValue>
+    <description>Configuration Attribute for Solo Wrapper</description>
+    <masterLabel>Solo Campaign Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

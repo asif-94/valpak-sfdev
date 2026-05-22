@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Dieses Kontrollkästchen zeigt an, dass die E-Mail-Adresse des Benutzers in der Adobe Sign-API validiert wurde.</help>
+    <label><!-- Adobe Acrobat Sign Email Verified --></label>
+    <name>echosign_dev1__EchoSign_Email_Verified__c</name>
+</CustomFieldTranslation>

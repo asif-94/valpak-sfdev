@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- is SLH Latest Dist End Date in Past --></help>
+    <label><!-- is Past Distribution --></label>
+    <name>ZVP_is_Past_Distribution__c</name>
+</CustomFieldTranslation>

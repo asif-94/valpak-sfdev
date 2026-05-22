@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- PCI standards prefer that card security codes are not stored after the first time a card is used by a merchant.   Chargent recommends setting this field to TRUE. --></help>
+    <label><!-- Clear Card Security Code --></label>
+    <name>ChargentBase__Clear_CCV2_Code__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Wird aus dem Umsatzplan übernommen. Das Umsatzverfahren, das zur Berechnung dieser Transaktion verwendet wird.</help>
+    <label><!-- Revenue Recognition Treatment --></label>
+    <name>blng__RevenueRecognitionTreatment__c</name>
+</CustomFieldTranslation>

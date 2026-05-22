@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldOverrides>
+        <field>ChargentOrders__Payment_Status__c</field>
+        <literalValue>Stopped</literalValue>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ChargentOrders__Status__c</field>
+        <literalValue>Canceled</literalValue>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ZVP_Active_Payment_Method__c</field>
+        <formula>False</formula>
+    </fieldOverrides>
+    <label>Deactivate Payment Method</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <quickActionLayout>
+        <layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle>
+        <quickActionLayoutColumns>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>Name</field>
+                <uiBehavior>Readonly</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ChargentOrders__Order_Note__c</field>
+                <uiBehavior>Required</uiBehavior>
+            </quickActionLayoutItems>
+        </quickActionLayoutColumns>
+        <quickActionLayoutColumns>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ZVP_Payment_Method_Details__c</field>
+                <uiBehavior>Readonly</uiBehavior>
+            </quickActionLayoutItems>
+        </quickActionLayoutColumns>
+    </quickActionLayout>
+    <successMessage>Payment method has been deactivated.</successMessage>
+    <type>Update</type>
+</QuickAction>

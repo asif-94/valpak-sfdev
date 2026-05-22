@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Retired__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Documents that have been retired</description>
+    <inlineHelpText>If checked, document is no longer applicable to our Salesforce environment.</inlineHelpText>
+    <label>Retired</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

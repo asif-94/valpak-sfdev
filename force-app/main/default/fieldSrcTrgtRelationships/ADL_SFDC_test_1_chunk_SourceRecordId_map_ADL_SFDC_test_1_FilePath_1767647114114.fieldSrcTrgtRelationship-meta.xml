@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FieldSrcTrgtRelationship xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <definitionCreationType>System</definitionCreationType>
+    <lookupFieldName>ADL_SFDC_test_1_chunk__dlm.rel_1767647114114_end__c</lookupFieldName>
+    <masterLabel>ADL_SFDC_test_1_chunk_SourceRecordId_map_ADL_SFDC_test_1_FilePath_1767647114114</masterLabel>
+    <owner>DataCloud</owner>
+    <relationshipCardinality>ManyToOne</relationshipCardinality>
+    <sourceFieldName>ADL_SFDC_test_1_chunk__dlm.SourceRecordId__c</sourceFieldName>
+    <targetEntity xsi:nil="true"/>
+    <targetFieldName>ADL_SFDC_test_1__dlm.FilePath__c</targetFieldName>
+</FieldSrcTrgtRelationship>

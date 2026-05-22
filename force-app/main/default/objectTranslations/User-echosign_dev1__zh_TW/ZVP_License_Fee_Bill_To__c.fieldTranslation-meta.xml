@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enter the franchise paying the Salesforce/Engage license fee(s), e.g., Valpak of Atlanta. If the user is working a single franchise, enter the franchise. If the user works in multiple markets, choose the largest market (e.g., choose the Macro market, not the Micro). If the markets are the same size, ask the market default owner(s) to choose. --></help>
+    <label><!-- License Fee Bill To --></label>
+    <name>ZVP_License_Fee_Bill_To__c</name>
+</CustomFieldTranslation>

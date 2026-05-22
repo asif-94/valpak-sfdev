@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Telemarketing appointment date and time. --></help>
+    <label><!-- Appt Date &amp; Time --></label>
+    <name>ZVP_APPT1_DATE_TIME__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Doc Link Status (Deprecated) --></label>
+    <name>SDOC__SDoc_Rel_GD_Status__c</name>
+    <picklistValues>
+        <masterLabel>Linked to Attachment</masterLabel>
+        <translation><!-- Linked to Attachment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Linked to Google Doc</masterLabel>
+        <translation><!-- Linked to Google Doc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Linked</masterLabel>
+        <translation><!-- Not Linked --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

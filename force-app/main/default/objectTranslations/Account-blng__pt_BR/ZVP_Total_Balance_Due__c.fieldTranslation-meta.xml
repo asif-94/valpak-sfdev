@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sum of all aging on account. Current + 31-60 Day Balance + 61-90 Day Balance + 90 Day Balance --></help>
+    <label><!-- Total Balance Due --></label>
+    <name>ZVP_Total_Balance_Due__c</name>
+</CustomFieldTranslation>

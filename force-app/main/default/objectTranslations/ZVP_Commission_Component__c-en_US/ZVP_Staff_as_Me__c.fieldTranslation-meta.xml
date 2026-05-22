@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Staff Record as Assigned to Login User --></help>
+    <label><!-- Staff as Me --></label>
+    <name>ZVP_Staff_as_Me__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Please enter the bank ID number with no spaces or dashes.
+
+Goes by many names: SWIFT, IBAN, BIC, Bank Code, BSB or Routing Number -->
+    </help>
+    <label><!-- Routing Number --></label>
+    <name>ChargentBase__Routing_Number__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,20 @@
+/**
+ * Created by austin.turner on 2019-03-01.
+ */
+.THIS .detail-grouping-cell {
+    background-color: rgb(255, 255, 255) !important;
+    vertical-align: top;
+}
+
+
+.THIS .date-select-separator {
+    line-height: 32px;
+}
+
+.THIS .date-select-options > label {
+    display: none !important;
+}
+
+.THIS .text-color-brand {
+    color: #1589ee;
+}

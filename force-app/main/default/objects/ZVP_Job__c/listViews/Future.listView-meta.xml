@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Future</fullName>
+    <columns>ZVP_Job_Franchise_Region_Desc__c</columns>
+    <columns>NAME</columns>
+    <columns>ZVP_NumberofNTAs__c</columns>
+    <columns>ZVP_Franchise__c</columns>
+    <columns>ZVP_MailDate__c</columns>
+    <columns>ZVP_InhomeDt1__c</columns>
+    <columns>ZVP_MP_CYCLE__c</columns>
+    <columns>ZVP_MP_MONTH__c</columns>
+    <columns>ZVP_MP_YEAR__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_MailDate__c</field>
+        <operation>greaterThan</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>ZVP_MailDate__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>LAST_N_MONTHS:2</value>
+    </filters>
+    <label>Future</label>
+</ListView>

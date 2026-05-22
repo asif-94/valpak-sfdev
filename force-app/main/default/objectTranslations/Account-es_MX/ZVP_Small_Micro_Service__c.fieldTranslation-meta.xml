@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If checked Franchise is part of a Small/Micro Service --></help>
+    <label><!-- Small/Micro/Service? --></label>
+    <name>ZVP_Small_Micro_Service__c</name>
+</CustomFieldTranslation>

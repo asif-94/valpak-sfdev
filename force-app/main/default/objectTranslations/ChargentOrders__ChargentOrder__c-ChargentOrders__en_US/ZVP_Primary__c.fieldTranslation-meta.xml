@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This Chargent Order is the default payment method used if the customer enrolls in Auto-Pay or Standard Payments. &quot;See Payment Collection Type&quot; --></help>
+    <label><!-- Primary --></label>
+    <name>ZVP_Primary__c</name>
+</CustomFieldTranslation>

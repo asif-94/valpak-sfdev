@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Returns explicitly allowed products for given Account(s), no fallback.</description>
+    <developerName>Get_Allowed_Products</developerName>
+    <invocationTarget>GetAllowedProductsForAccount</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>Quick Quote Allowed Products</masterLabel>
+    <progressIndicatorMessage>Getting Allowed Products for Quick Quote</progressIndicatorMessage>
+</GenAiFunction>

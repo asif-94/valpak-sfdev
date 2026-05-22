@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <name>3169-Chicago South IL</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>X3169_Chicago_South_IL_Owner</publicGroup>
+        </publicGroups>
+        <users>
+            <user>andy_riesch@valpak.com</user>
+            <user>eric.birtch@clippermagazine.com</user>
+            <user>lisa.robak@clippermagazine.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>RDNACadence__Sequence_Action__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

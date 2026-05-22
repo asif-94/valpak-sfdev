@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Magazine Client Cover Wrap Card --></help>
+    <label><!-- Magazine Client Cover Wrap Card --></label>
+    <name>ZVP_Magazine_Client_Cover_Wrap_Card__c</name>
+</CustomFieldTranslation>

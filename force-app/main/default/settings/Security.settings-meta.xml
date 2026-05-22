@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SecuritySettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <canUsersGrantLoginAccess>false</canUsersGrantLoginAccess>
+    <enableAdminLoginAsAnyUser>true</enableAdminLoginAsAnyUser>
+    <enableAuditFieldsInactiveOwner>true</enableAuditFieldsInactiveOwner>
+    <enableAuraSecureEvalPref>true</enableAuraSecureEvalPref>
+    <enableCoepHeader>false</enableCoepHeader>
+    <enableCoopHeader>false</enableCoopHeader>
+    <enableCrossOrgRedirects>false</enableCrossOrgRedirects>
+    <enablePermissionsPolicy>false</enablePermissionsPolicy>
+    <enableRequireHttpsConnection>true</enableRequireHttpsConnection>
+    <networkAccess>
+        <ipRanges>
+            <description>Cloudingo IP Range - 1.11.2018</description>
+            <end>184.172.128.239</end>
+            <start>184.172.128.224</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Cloudingo IP Whitelist Range - 2020/09/29</description>
+            <end>169.61.150.238</end>
+            <start>169.61.150.226</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Eric @ Chargent Support</description>
+            <end>98.31.61.128</end>
+            <start>98.31.61.128</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Pardot</description>
+            <end>67.228.223.107</end>
+            <start>67.228.223.106</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Pardot</description>
+            <end>67.228.168.141</end>
+            <start>67.228.168.139</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Pardot</description>
+            <end>67.228.95.145</end>
+            <start>67.228.95.145</start>
+        </ipRanges>
+        <ipRanges>
+            <end>67.183.140.117</end>
+            <start>67.183.140.117</start>
+        </ipRanges>
+        <ipRanges>
+            <description>OwnBackup for Salesforce</description>
+            <end>52.71.225.201</end>
+            <start>52.71.225.201</start>
+        </ipRanges>
+        <ipRanges>
+            <description>OwnBackup for Salesforce</description>
+            <end>52.71.168.217</end>
+            <start>52.71.168.217</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Adobe Sign</description>
+            <end>52.71.63.255</end>
+            <start>52.71.63.224</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Adobe Sign</description>
+            <end>52.35.253.95</end>
+            <start>52.35.253.64</start>
+        </ipRanges>
+        <ipRanges>
+            <description>OwnBackup Archiver</description>
+            <end>52.1.80.130</end>
+            <start>52.1.80.130</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Cloudingo IP Range - 1.11.2018</description>
+            <end>50.22.78.6</end>
+            <start>50.22.78.2</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Adobe Sign</description>
+            <end>40.67.155.185</end>
+            <start>40.67.155.185</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Adobe Sign</description>
+            <end>40.67.155.147</end>
+            <start>40.67.155.147</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Adobe Sign</description>
+            <end>40.67.155.119</end>
+            <start>40.67.155.112</start>
+        </ipRanges>
+        <ipRanges>
+            <description>Adobe Sign</description>
+            <end>40.67.154.255</end>
+            <start>40.67.154.249</start>
+        </ipRanges>
+        <ipRanges>
+            <description>OwnBackup Archiver</description>
+            <end>18.209.216.97</end>
+            <start>18.209.216.97</start>
+        </ipRanges>
+        <ipRanges>
+            <description>OwnBackup Archiver</description>
+            <end>3.208.161.146</end>
+            <start>3.208.161.146</start>
+        </ipRanges>
+    </networkAccess>
+    <passwordPolicies>
+        <complexity>AlphaNumeric</complexity>
+        <expiration>Never</expiration>
+        <historyRestriction>2</historyRestriction>
+        <lockoutInterval>FifteenMinutes</lockoutInterval>
+        <maxLoginAttempts>ThreeAttempts</maxLoginAttempts>
+        <minimumPasswordLength>8</minimumPasswordLength>
+        <minimumPasswordLifetime>false</minimumPasswordLifetime>
+        <obscureSecretAnswer>false</obscureSecretAnswer>
+        <questionRestriction>DoesNotContainPassword</questionRestriction>
+    </passwordPolicies>
+    <redirectBlockModeEnabled>false</redirectBlockModeEnabled>
+    <sendCspForUncommonClients>false</sendCspForUncommonClients>
+    <sessionSettings>
+        <allowUserAuthenticationByCertificate>false</allowUserAuthenticationByCertificate>
+        <allowUserCertBasedAuthenticationWithOcspValidation>false</allowUserCertBasedAuthenticationWithOcspValidation>
+        <auraBoxcarReductionPref>false</auraBoxcarReductionPref>
+        <canConfirmEmailChangeInLightningCommunities>true</canConfirmEmailChangeInLightningCommunities>
+        <canConfirmIdentityBySmsOnly>true</canConfirmIdentityBySmsOnly>
+        <disableTimeoutWarning>false</disableTimeoutWarning>
+        <enableBuiltInAuthenticator>false</enableBuiltInAuthenticator>
+        <enableCSPOnEmail>true</enableCSPOnEmail>
+        <enableCSRFOnGet>true</enableCSRFOnGet>
+        <enableCSRFOnPost>true</enableCSRFOnPost>
+        <enableCacheAndAutocomplete>false</enableCacheAndAutocomplete>
+        <enableClickjackNonsetupSFDC>true</enableClickjackNonsetupSFDC>
+        <enableClickjackNonsetupUser>true</enableClickjackNonsetupUser>
+        <enableClickjackNonsetupUserHeaderless>false</enableClickjackNonsetupUserHeaderless>
+        <enableClickjackSetup>true</enableClickjackSetup>
+        <enableCoepHeader>false</enableCoepHeader>
+        <enableContentSniffingProtection>true</enableContentSniffingProtection>
+        <enableCoopHeader>false</enableCoopHeader>
+        <enableLightningLogin>true</enableLightningLogin>
+        <enableLightningLoginOnlyWithUserPerm>false</enableLightningLoginOnlyWithUserPerm>
+        <enableMFADirectUILoginOptIn>false</enableMFADirectUILoginOptIn>
+        <enableOauthCorsPolicy>false</enableOauthCorsPolicy>
+        <enablePermissionsPolicy>false</enablePermissionsPolicy>
+        <enablePostForSessions>false</enablePostForSessions>
+        <enableSMSIdentity>true</enableSMSIdentity>
+        <enableU2F>false</enableU2F>
+        <enforceIpRangesEveryRequest>false</enforceIpRangesEveryRequest>
+        <enforceUserDeviceRevoked>false</enforceUserDeviceRevoked>
+        <forceLogoutOnSessionTimeout>true</forceLogoutOnSessionTimeout>
+        <forceRelogin>false</forceRelogin>
+        <grantCameraAccess>TrustedUrls</grantCameraAccess>
+        <grantMicrophoneAccess>TrustedUrls</grantMicrophoneAccess>
+        <hasRetainedLoginHints>false</hasRetainedLoginHints>
+        <hasUserSwitching>true</hasUserSwitching>
+        <identityConfirmationOnEmailChange>false</identityConfirmationOnEmailChange>
+        <identityConfirmationOnTwoFactorRegistrationEnabled>true</identityConfirmationOnTwoFactorRegistrationEnabled>
+        <lockSessionsToDomain>true</lockSessionsToDomain>
+        <lockSessionsToIp>false</lockSessionsToIp>
+        <lockerServiceCSP>false</lockerServiceCSP>
+        <lockerServiceNext>false</lockerServiceNext>
+        <lockerServiceNextControl>false</lockerServiceNextControl>
+        <lockerTrustedMode>false</lockerTrustedMode>
+        <redirectBlockModeEnabled>false</redirectBlockModeEnabled>
+        <redirectionWarning>false</redirectionWarning>
+        <referrerPolicy>true</referrerPolicy>
+        <referrerPolicyDirective>strict-origin-when-cross-origin</referrerPolicyDirective>
+        <requireHttpOnly>true</requireHttpOnly>
+        <sendCspForUncommonClients>false</sendCspForUncommonClients>
+        <sessionTimeout>TwoHours</sessionTimeout>
+        <sidToken3rdPartyAuraApp>false</sidToken3rdPartyAuraApp>
+        <skipSFAWhenMFADirectUILogin>false</skipSFAWhenMFADirectUILogin>
+        <terminateUserSessionsWhenAdminResetsPassword>false</terminateUserSessionsWhenAdminResetsPassword>
+        <untrustedRedirect>AlwaysAllowed</untrustedRedirect>
+        <useEAPIRateLimitForConnectAPI>false</useEAPIRateLimitForConnectAPI>
+        <useLocalStorageForLogoutUrl>false</useLocalStorageForLogoutUrl>
+    </sessionSettings>
+    <singleSignOnSettings>
+        <enableCaseInsensitiveFederationID>false</enableCaseInsensitiveFederationID>
+        <enableForceDelegatedCallout>false</enableForceDelegatedCallout>
+        <enableMultipleSamlConfigs>true</enableMultipleSamlConfigs>
+        <enableSamlJitProvisioning>false</enableSamlJitProvisioning>
+        <enableSamlLogin>false</enableSamlLogin>
+        <isLoginWithSalesforceCredentialsDisabled>true</isLoginWithSalesforceCredentialsDisabled>
+    </singleSignOnSettings>
+</SecuritySettings>

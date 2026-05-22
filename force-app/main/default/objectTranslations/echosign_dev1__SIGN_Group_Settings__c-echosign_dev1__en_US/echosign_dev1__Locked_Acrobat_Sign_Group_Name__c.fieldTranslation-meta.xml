@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Set to an Acrobat Sign group to which the Salesforce org is locked. If left blank or an invalid Sign group name is entered, the user will see all Sign groups from which he/she can send an agreement. --></help>
+    <label><!-- Locked Acrobat Sign Group Name --></label>
+    <name>echosign_dev1__Locked_Acrobat_Sign_Group_Name__c</name>
+</CustomFieldTranslation>

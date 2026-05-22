@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used to find the matching rate cards for the product selected by the user.  Ask the user for the Frequency, Quantity, and Discount Promo and also use the Salesforce Product ID from the product they selected to find the correct rate card.</description>
+    <developerName>Find_Rate_Cards_for_Selected_Product</developerName>
+    <invocationTarget>Find_Rate_Cards_for_Selected_Product</invocationTarget>
+    <invocationTargetType>generatePromptResponse</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Find_Rate_Cards_for_Selected_Product</localDeveloperName>
+    <masterLabel>Find Rate Cards for Selected Product</masterLabel>
+    <progressIndicatorMessage>Finding the Rate Card...</progressIndicatorMessage>
+</GenAiFunction>

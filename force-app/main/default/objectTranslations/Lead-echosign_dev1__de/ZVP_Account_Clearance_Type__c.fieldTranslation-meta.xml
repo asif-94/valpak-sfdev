@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Account Clearance Type --></label>
+    <name>ZVP_Account_Clearance_Type__c</name>
+    <picklistValues>
+        <masterLabel>Agency – See End Advertiser [AGENCY]</masterLabel>
+        <translation><!-- Agency – See End Advertiser [AGENCY] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Only</masterLabel>
+        <translation><!-- Clipp Only --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer Package Goods TMI [CPGTMI]</masterLabel>
+        <translation><!-- Consumer Package Goods TMI [CPGTMI] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer Package Goods [CPG]</masterLabel>
+        <translation><!-- Consumer Package Goods [CPG] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Direct Response Agency Only [DRA]</masterLabel>
+        <translation><!-- Direct Response Agency Only [DRA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Direct Response TMI [DRTMI]</masterLabel>
+        <translation><!-- Direct Response TMI [DRTMI] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Direct Response [DR]</masterLabel>
+        <translation><!-- Direct Response [DR] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Marketing Related [MKTREL]</masterLabel>
+        <translation><!-- Marketing Related [MKTREL] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Promotion [PROMO]</masterLabel>
+        <translation><!-- Promotion [PROMO] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail B List Agency Only [RETBA]</masterLabel>
+        <translation><!-- Retail B List Agency Only [RETBA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail B List [RETB]</masterLabel>
+        <translation><!-- Retail B List [RETB] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail C List Agency Only [RETCA]</masterLabel>
+        <translation><!-- Retail C List Agency Only [RETCA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail C List [RETC]</masterLabel>
+        <translation><!-- Retail C List [RETC] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail TMI [RETTMI]</masterLabel>
+        <translation><!-- Retail TMI [RETTMI] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo [SOLO]</masterLabel>
+        <translation><!-- Solo [SOLO] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VMP</masterLabel>
+        <translation><!-- VMP --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>standard__DataManager</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Access to the Data Manager App will give the user access to Analytics Studio.  Assign to users with Mandy, David, or Jessi approval.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Data Manager App Access</label>
+</PermissionSet>

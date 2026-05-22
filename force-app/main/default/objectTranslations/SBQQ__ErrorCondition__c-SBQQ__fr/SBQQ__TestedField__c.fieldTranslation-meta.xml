@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field on the Quote object that should be used in testing this condition. --></help>
+    <label>Champ testé</label>
+    <name>SBQQ__TestedField__c</name>
+    <picklistValues>
+        <masterLabel>Group Line Items</masterLabel>
+        <translation><!-- Group Line Items --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Id</masterLabel>
+        <translation><!-- Id --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__Bundle__c</masterLabel>
+        <translation><!-- SBQQ__Bundle__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__Description__c</masterLabel>
+        <translation><!-- SBQQ__Description__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__EffectiveQuantity__c</masterLabel>
+        <translation><!-- SBQQ__EffectiveQuantity__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__ListPrice__c</masterLabel>
+        <translation><!-- SBQQ__ListPrice__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__NetTotal__c</masterLabel>
+        <translation><!-- SBQQ__NetTotal__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__OptionLevel__c</masterLabel>
+        <translation><!-- SBQQ__OptionLevel__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__PricebookEntryId__c</masterLabel>
+        <translation><!-- SBQQ__PricebookEntryId__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__ProductCode__c</masterLabel>
+        <translation><!-- SBQQ__ProductCode__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__ProductFamily__c</masterLabel>
+        <translation><!-- SBQQ__ProductFamily__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__Quantity__c</masterLabel>
+        <translation><!-- SBQQ__Quantity__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__RequiredBy__c</masterLabel>
+        <translation><!-- SBQQ__RequiredBy__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__Source__c</masterLabel>
+        <translation><!-- SBQQ__Source__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__StartDate__c</masterLabel>
+        <translation><!-- SBQQ__StartDate__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__TotalDiscountRate__c</masterLabel>
+        <translation><!-- SBQQ__TotalDiscountRate__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__Type__c</masterLabel>
+        <translation><!-- SBQQ__Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unit Price</masterLabel>
+        <translation><!-- Unit Price --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Aggregated_Quantity__c</masterLabel>
+        <translation><!-- ZVP_Aggregated_Quantity__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Allow_CCO_Unsold_Certs__c</masterLabel>
+        <translation><!-- ZVP_Allow_CCO_Unsold_Certs__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Allow_Quantity_Exceptions__c</masterLabel>
+        <translation><!-- ZVP_Allow_Quantity_Exceptions__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_CCO_Deal_Options__c</masterLabel>
+        <translation><!-- ZVP_CCO_Deal_Options__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_CCO_Deal_Price__c</masterLabel>
+        <translation><!-- ZVP_CCO_Deal_Price__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Current_User__c</masterLabel>
+        <translation><!-- ZVP_Current_User__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Discount_Promotion__c</masterLabel>
+        <translation><!-- ZVP_Discount_Promotion__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Exception_Sale__c</masterLabel>
+        <translation><!-- ZVP_Exception_Sale__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_External_ID__c</masterLabel>
+        <translation><!-- ZVP_External_ID__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Franchise_Account_Number__c</masterLabel>
+        <translation><!-- ZVP_Franchise_Account_Number__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Franchise_Status__c</masterLabel>
+        <translation><!-- ZVP_Franchise_Status__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Imprinting__c</masterLabel>
+        <translation><!-- ZVP_Imprinting__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Is_CurrentPrice_less_than_PrevPrice__c</masterLabel>
+        <translation><!-- ZVP_Is_CurrentPrice_less_than_PrevPrice__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Is_New_Client_for_Artwork__c</masterLabel>
+        <translation><!-- ZVP_Is_New_Client_for_Artwork__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Is_Qty_greater_than_Options_max_Qty__c</masterLabel>
+        <translation><!-- ZVP_Is_Qty_greater_than_Options_max_Qty__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Is_Qty_less_than_Options_min_Qty__c</masterLabel>
+        <translation><!-- ZVP_Is_Qty_less_than_Options_min_Qty__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Is_Qty_less_than_Product_min_Qty__c</masterLabel>
+        <translation><!-- ZVP_Is_Qty_less_than_Product_min_Qty__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Is_Start_Date_less_Prod_Min_Start__c</masterLabel>
+        <translation><!-- ZVP_Is_Start_Date_less_Prod_Min_Start__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Late_Amendments_Allowed__c</masterLabel>
+        <translation><!-- ZVP_Late_Amendments_Allowed__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Line_can_not_be_Amended__c</masterLabel>
+        <translation><!-- ZVP_Line_can_not_be_Amended__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_List_Price_Change_Per__c</masterLabel>
+        <translation><!-- ZVP_List_Price_Change_Per__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Mailings_Less_Than_Frequency__c</masterLabel>
+        <translation><!-- ZVP_Mailings_Less_Than_Frequency__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Original_Quote_Line_Start_Date__c</masterLabel>
+        <translation><!-- ZVP_Original_Quote_Line_Start_Date__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Parent_Line_Qty__c</masterLabel>
+        <translation><!-- ZVP_Parent_Line_Qty__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Parent_Source_Id__c</masterLabel>
+        <translation><!-- ZVP_Parent_Source_Id__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Print_Minimum__c</masterLabel>
+        <translation><!-- ZVP_Print_Minimum__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Quote_Line_Type__c</masterLabel>
+        <translation><!-- ZVP_Quote_Line_Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Sales_Promo__c</masterLabel>
+        <translation><!-- ZVP_Sales_Promo__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Schedule_Allowed__c</masterLabel>
+        <translation><!-- ZVP_Schedule_Allowed__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Start_Days__c</masterLabel>
+        <translation><!-- ZVP_Start_Days__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_VDA_Exception_Quote__c</masterLabel>
+        <translation><!-- ZVP_VDA_Exception_Quote__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Valid_Qty_Increments__c</masterLabel>
+        <translation><!-- ZVP_Valid_Qty_Increments__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_is_Brand_Allowed__c</masterLabel>
+        <translation><!-- ZVP_is_Brand_Allowed__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_is_Maximum_Rate_Exceeded__c</masterLabel>
+        <translation><!-- ZVP_is_Maximum_Rate_Exceeded__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_is_Minimum_Rate_met__c</masterLabel>
+        <translation><!-- ZVP_is_Minimum_Rate_met__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_is_Promo_Allowed__c</masterLabel>
+        <translation><!-- ZVP_is_Promo_Allowed__c --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

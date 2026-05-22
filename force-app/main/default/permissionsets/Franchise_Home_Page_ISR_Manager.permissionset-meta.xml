@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Franchise_Home_Page_InsideSales_Manager</name>
+    </customPermissions>
+    <description>Used to display the  ISR Team Dashboard on the Franchise Home Page specific to ISR managers with the 0001c - SDR and ISR with CPQ Pardot and Engage profile. This applies to the Franchise Sales App.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Event.ZVP_Owner_Profile__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Task.ZVP_Owner_Profile__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Franchise Home Page ISR Manager</label>
+</PermissionSet>

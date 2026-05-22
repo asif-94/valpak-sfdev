@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Ezidebit Pass Fees to Payer --></label>
+    <name>ChargentBase__Ezidebit_Pass_Fees_to_Payer__c</name>
+</CustomFieldTranslation>

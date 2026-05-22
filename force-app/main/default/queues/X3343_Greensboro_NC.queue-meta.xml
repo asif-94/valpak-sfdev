@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>the_triad@valpak.com.invalid</email>
+    <name>3343-Greensboro NC</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>X3343_Greensboro_NC_Owner</publicGroup>
+            <publicGroup>SE_Region_Manger</publicGroup>
+        </publicGroups>
+        <users>
+            <user>gene_aleman@valpak.com</user>
+            <user>nancy_hearon@valpak.com</user>
+            <user>theresa_moser@valpak.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>RDNACadence__Sequence_Action__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

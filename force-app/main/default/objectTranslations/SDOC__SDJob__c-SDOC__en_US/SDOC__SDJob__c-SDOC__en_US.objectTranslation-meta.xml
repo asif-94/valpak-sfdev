@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>SDoc Job</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>S-Docs Jobs</value>
+    </caseValues>
+    <layouts>
+        <layout>SDJob Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Job Execution Details --></label>
+            <section>Job Execution Details</section>
+        </sections>
+        <sections>
+            <label><!-- Optional Job Parameters --></label>
+            <section>Optional Job Parameters</section>
+        </sections>
+        <sections>
+            <label><!-- Required Job Parameters --></label>
+            <section>Required Job Parameters</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Delete_Logs --></label>
+        <name>SDOC__Delete_Logs</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Debit Note Allocation (Invoice Line)</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Debit Note Allocations (Invoice Line)</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Debit Note Allocation Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Rules and Treatments --></label>
+            <section>Rules and Treatments</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Debit Note Allocation Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Debit Note Allocation Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Debit Note Allocation Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Rules and Treatments --></label>
+            <section>Rules and Treatments</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Rules and Treatments --></label>
+            <section>Tax Rules and Treatments</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Allocation is Not Possible for Wrapper Lines --></errorMessage>
+        <name>Not_Allow_for_Wrapper_Products</name>
+    </validationRules>
+</CustomObjectTranslation>

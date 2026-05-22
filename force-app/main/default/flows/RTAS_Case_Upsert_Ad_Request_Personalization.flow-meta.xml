@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Create case comment for ad request cases when personalization fields are set
+12.13.2022 Added text
+11.11.2022 Only run if case open</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fCommentBody</name>
+        <dataType>String</dataType>
+        <expression>&quot;Side 1 Personalization Count: &quot; &amp; TEXT({!$Record.ZVP_Side_1_Personalization_Count__c}) &amp; 
+&quot;. Side 2 Personalization Count: &quot; &amp; TEXT({!$Record.ZVP_Side_2_Personalization_Count__c}) &amp;
+IF( ISBLANK({!$Record.ZVP_Side_1_Personalization_Text_1__c}),&quot;&quot;, &quot;. Side 1 Personalization Text 1: &quot; &amp; {!$Record.ZVP_Side_1_Personalization_Text_1__c}) &amp;
+IF( ISBLANK({!$Record.ZVP_Side_1_Personalization_Text_2__c}),&quot;&quot;, &quot;. Side 1 Personalization Text 2: &quot; &amp; {!$Record.ZVP_Side_1_Personalization_Text_2__c}) &amp;
+IF( ISBLANK({!$Record.ZVP_Side_2_Personalization_Text_1__c}),&quot;&quot;, &quot;. Side 2 Personalization Text 1: &quot; &amp; {!$Record.ZVP_Side_2_Personalization_Text_1__c}) &amp;
+IF( ISBLANK({!$Record.ZVP_Side_2_Personalization_Text_2__c}),&quot;&quot;, &quot;. Side 2 Personalization Text 2: &quot; &amp; {!$Record.ZVP_Side_2_Personalization_Text_2__c})</expression>
+    </formulas>
+    <interviewLabel>RTAS: Case Upsert Ad Request Personalization {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS: Case Upsert Ad Request Personalization</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Case_Comment</name>
+        <label>Create Case Comment</label>
+        <locationX>176</locationX>
+        <locationY>335</locationY>
+        <inputAssignments>
+            <field>CommentBody</field>
+            <value>
+                <elementReference>fCommentBody</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ParentId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>CaseComment</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_Case_Comment</targetReference>
+        </connector>
+        <filterFormula>AND({!$Record.RecordType.DeveloperName} = &quot;ZVP_AD_Request_Record_Type&quot;, 
+NOT({!$Record.IsClosed}),
+OR(
+AND( ISNEW(), OR( {!$Record.ZVP_Side_1_Personalization_Count__c} &lt;&gt; 0, {!$Record.ZVP_Side_2_Personalization_Count__c} &lt;&gt; 0)),
+ISCHANGED({!$Record.ZVP_Side_1_Personalization_Count__c}), 
+ISCHANGED({!$Record.ZVP_Side_2_Personalization_Count__c}),
+ISCHANGED({!$Record.ZVP_Side_1_Personalization_Text_1__c}),
+ISCHANGED({!$Record.ZVP_Side_1_Personalization_Text_2__c}),
+ISCHANGED({!$Record.ZVP_Side_2_Personalization_Text_1__c}),
+ISCHANGED({!$Record.ZVP_Side_2_Personalization_Text_2__c})
+))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

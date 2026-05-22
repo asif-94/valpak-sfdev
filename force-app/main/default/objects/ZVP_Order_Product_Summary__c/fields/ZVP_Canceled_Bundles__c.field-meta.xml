@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Canceled_Bundles__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Canceled Bundles</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Number of Canceled Bundles, if Contract/OPS is Canceled</inlineHelpText>
+    <label>Canceled Bundles</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,9 @@
+<!--
+ - Created by akantipu on 1/18/2020.
+ -->
+
+<aura:event type="APPLICATION" description="Event to change Page" >
+    <aura:attribute name="pageNo" type="Integer"/>
+    <aura:attribute name="dispSize" type="Integer"/>
+    <aura:attribute name="tableName" type="String"/>
+</aura:event>

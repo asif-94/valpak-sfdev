@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sent to Client By --></label>
+    <name>ZVP_Sent_to_Client_By__c</name>
+    <relationshipLabel><!-- Quotes (Sent to Client By) --></relationshipLabel>
+</CustomFieldTranslation>

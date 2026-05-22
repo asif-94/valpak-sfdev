@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Return True when Max Dates are &lt; 13 Months or Null --></help>
+    <label><!-- Is New Client for Artwork --></label>
+    <name>ZVP_Is_New_Client_for_Artwork__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Content and Design -</fullName>
+        <default>false</default>
+        <label>Content and Design -</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - Composing</fullName>
+        <default>false</default>
+        <label>Content and Design - Composing</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - CSR</fullName>
+        <default>false</default>
+        <label>Content and Design - CSR</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - Franchise</fullName>
+        <default>false</default>
+        <label>Content and Design - Franchise</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - Misc</fullName>
+        <default>false</default>
+        <label>Content and Design - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - OQC</fullName>
+        <default>false</default>
+        <label>Content and Design - OQC</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - Platemaking</fullName>
+        <default>false</default>
+        <label>Content and Design - Platemaking</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - PPA</fullName>
+        <default>false</default>
+        <label>Content and Design - PPA</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - PPA/OQC</fullName>
+        <default>false</default>
+        <label>Content and Design - PPA/OQC</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - Preflight</fullName>
+        <default>false</default>
+        <label>Content and Design - Preflight</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - Technical/System</fullName>
+        <default>false</default>
+        <label>Content and Design - Technical/System</label>
+    </customValue>
+    <customValue>
+        <fullName>Content and Design - Valpak.Com</fullName>
+        <default>false</default>
+        <label>Content and Design - Valpak.Com</label>
+    </customValue>
+    <customValue>
+        <fullName>Digital - Misc</fullName>
+        <default>false</default>
+        <label>Digital - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>Franchise - Misc</fullName>
+        <default>false</default>
+        <label>Franchise - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>Franchise Ops</fullName>
+        <default>false</default>
+        <label>Franchise Ops</label>
+    </customValue>
+    <customValue>
+        <fullName>ITSS - Misc</fullName>
+        <default>false</default>
+        <label>ITSS - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>List Data - List Data</fullName>
+        <default>false</default>
+        <label>List Data - List Data</label>
+    </customValue>
+    <customValue>
+        <fullName>List Data - Misc</fullName>
+        <default>false</default>
+        <label>List Data - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>Marketing</fullName>
+        <default>false</default>
+        <label>Marketing</label>
+    </customValue>
+    <customValue>
+        <fullName>National Sales</fullName>
+        <default>false</default>
+        <label>National Sales</label>
+    </customValue>
+    <customValue>
+        <fullName>National Sales - Addendum</fullName>
+        <default>false</default>
+        <label>National Sales - Addendum</label>
+    </customValue>
+    <customValue>
+        <fullName>National Sales - Misc</fullName>
+        <default>false</default>
+        <label>National Sales - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>National Sales - Solo</fullName>
+        <default>false</default>
+        <label>National Sales - Solo</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Bindery</fullName>
+        <default>false</default>
+        <label>Other Dept - Bindery</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Delivery</fullName>
+        <default>false</default>
+        <label>Other Dept - Delivery</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Envelope</fullName>
+        <default>false</default>
+        <label>Other Dept - Envelope</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Folder</fullName>
+        <default>false</default>
+        <label>Other Dept - Folder</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Glue</fullName>
+        <default>false</default>
+        <label>Other Dept - Glue</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Insertion</fullName>
+        <default>false</default>
+        <label>Other Dept - Insertion</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Misc</fullName>
+        <default>false</default>
+        <label>Other Dept - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Planning</fullName>
+        <default>false</default>
+        <label>Other Dept - Planning</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Platemaking</fullName>
+        <default>false</default>
+        <label>Other Dept - Platemaking</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Print</fullName>
+        <default>false</default>
+        <label>Other Dept - Print</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Slit</fullName>
+        <default>false</default>
+        <label>Other Dept - Slit</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Supplied Insert</fullName>
+        <default>false</default>
+        <label>Other Dept - Supplied Insert</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Technical/System</fullName>
+        <default>false</default>
+        <label>Other Dept - Technical/System</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Trim</fullName>
+        <default>false</default>
+        <label>Other Dept - Trim</label>
+    </customValue>
+    <customValue>
+        <fullName>Other Dept - Warehouse</fullName>
+        <default>false</default>
+        <label>Other Dept - Warehouse</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC -</fullName>
+        <default>false</default>
+        <label>Production - VMC -</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Bindery</fullName>
+        <default>false</default>
+        <label>Production - VMC - Bindery</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Delivery</fullName>
+        <default>false</default>
+        <label>Production - VMC - Delivery</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Envelope</fullName>
+        <default>false</default>
+        <label>Production - VMC - Envelope</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Folder</fullName>
+        <default>false</default>
+        <label>Production - VMC - Folder</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Glue</fullName>
+        <default>false</default>
+        <label>Production - VMC - Glue</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Insertion</fullName>
+        <default>false</default>
+        <label>Production - VMC - Insertion</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Misc</fullName>
+        <default>false</default>
+        <label>Production - VMC - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Planning</fullName>
+        <default>false</default>
+        <label>Production - VMC - Planning</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Platemaking</fullName>
+        <default>false</default>
+        <label>Production - VMC - Platemaking</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Print</fullName>
+        <default>false</default>
+        <label>Production - VMC - Print</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Slit</fullName>
+        <default>false</default>
+        <label>Production - VMC - Slit</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Supplied Insert</fullName>
+        <default>false</default>
+        <label>Production - VMC - Supplied Insert</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Technical/System</fullName>
+        <default>false</default>
+        <label>Production - VMC - Technical/System</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Trim</fullName>
+        <default>false</default>
+        <label>Production - VMC - Trim</label>
+    </customValue>
+    <customValue>
+        <fullName>Production - VMC - Warehouse</fullName>
+        <default>false</default>
+        <label>Production - VMC - Warehouse</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Bindery</fullName>
+        <default>false</default>
+        <label>Vendor - Bindery</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Delivery</fullName>
+        <default>false</default>
+        <label>Vendor - Delivery</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Folder</fullName>
+        <default>false</default>
+        <label>Vendor - Folder</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Glue</fullName>
+        <default>false</default>
+        <label>Vendor - Glue</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Misc</fullName>
+        <default>false</default>
+        <label>Vendor - Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Platemaking</fullName>
+        <default>false</default>
+        <label>Vendor - Platemaking</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Print</fullName>
+        <default>false</default>
+        <label>Vendor - Print</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Slit</fullName>
+        <default>false</default>
+        <label>Vendor - Slit</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Supplied Insert</fullName>
+        <default>false</default>
+        <label>Vendor - Supplied Insert</label>
+    </customValue>
+    <customValue>
+        <fullName>Vendor - Trim</fullName>
+        <default>false</default>
+        <label>Vendor - Trim</label>
+    </customValue>
+    <masterLabel>Department</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- A picklist value for Mailing Type --></help>
+    <label><!-- Mailing Type --></label>
+    <name>ZVP_Mailing_Type__c</name>
+    <picklistValues>
+        <masterLabel>Business [2]</masterLabel>
+        <translation><!-- Business [2] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Internet Only [6]</masterLabel>
+        <translation><!-- Internet Only [6] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mixed Residential &amp; Business [3]</masterLabel>
+        <translation><!-- Mixed Residential &amp; Business [3] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Non-Mailing [5]</masterLabel>
+        <translation><!-- Non-Mailing [5] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Preferred [4]</masterLabel>
+        <translation><!-- Preferred [4] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Residential [1]</masterLabel>
+        <translation><!-- Residential [1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Undefined [0]</masterLabel>
+        <translation><!-- Undefined [0] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

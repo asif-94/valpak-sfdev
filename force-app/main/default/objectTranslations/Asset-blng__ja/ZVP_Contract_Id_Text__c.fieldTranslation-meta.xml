@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Contract Id, populated through order product --></help>
+    <label><!-- Contract Id Text --></label>
+    <name>ZVP_Contract_Id_Text__c</name>
+</CustomFieldTranslation>

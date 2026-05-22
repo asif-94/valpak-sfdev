@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Blue Envelope pitched/presented with GBB options, volume and/or format --></help>
+    <label><!-- Blue Envelope Presented Date --></label>
+    <name>ZVP_Blue_Envelope_Presented_Date__c</name>
+</CustomFieldTranslation>

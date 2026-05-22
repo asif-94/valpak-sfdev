@@ -1,0 +1,148 @@
+<template>
+	<lightning-card title="Life Event Zips">
+
+        <!--Filters-->
+        <div class="slds-align_absolute-center">
+            <lightning-layout  vertical-align="end" >
+                <!--Program-->
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-combobox
+                    name="Program"
+                    label="Program"
+                    placeholder="Select Program"
+                    required="true"
+                    options={programOptions}
+                    onchange={handleProgramChange}></lightning-combobox>
+                </lightning-layout-item>
+                <!--Franchises-->
+                <template if:true={showFranchise}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleFranchiseChange} selected-values={selectedFranchises} options={FranchiseOptions} label="Franchise"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--DMA-->
+                <template if:true={showDma}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-helptext content="Designated Market Area"></lightning-helptext>
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleDmaChange} options={DmaOptions}  label="DMA" title="Designated Market Area" ></c-lwc-multi-select-combobox>
+                        
+                    </lightning-layout-item>
+                </template>
+                <!--CBSA-->
+                <template if:true={showCbsa}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleCbsaChange} options={CbsaOptions}  label="CBSA" title="Core Based Statistical Area"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--State-->
+                <template if:true={showState}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleStateChange} options={StateOptions}  label="State"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--County-->
+                <template if:true={showCounty}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox data-id="county" multi-select="true" onselect={handleCountyChange} options={CountyOptions} label="County"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--City-->
+                <template if:true={showCity}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox data-id="city" multi-select="true" onselect={handleCityChange} options={CityOptions} label="City"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--Zip Codes-->
+                <template if:true={programSelected}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input type="text" label="Zip Codes" placeholder="Ex. 12345,23456,67890" onchange={handleZipSearch}></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                <!--Clear Filters NOT WORKING PILLS STAY-->
+               <!-- <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div if:true={programSelected}>
+                        <lightning-button icon-name="utility:clear" variant="brand" label="Clear Filters" onclick={clearFilters}></lightning-button>
+                    </div>
+                </lightning-layout-item> -->
+        </lightning-layout>
+		</div>
+
+		<div class="slds-p-horizontal_small"></div>
+            <lightning-layout multiple-rows="true" vertical-align="end">
+                <lightning-layout-item size="12" padding="around-small">
+                    <div if:true={DataTableResponseWrappper}>
+                        <div class="slds-text-heading_small">{DataTableResponseWrappper.TableTitle}</div> 
+                        <lightning-datatable data={currentPage} 
+                                            columns={DataTableResponseWrappper.lstDataTableColumns} 
+                                            key-field="Name"
+                                            sorted-by={sortBy}
+                                            sorted-direction={sortDirection}
+                                            onsort={handleSortdata}
+                                            selected-rows={selectedZips}
+                                            onrowselection={rowSelection}
+                                            ></lightning-datatable> 
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <template if:true={DataTableResponseWrappper}>
+               <!-- <div class="slds-p-horizontal_small">Returns first 1000 rows to meet criteria. Use filters to drill down to desired data.</div>-->
+                <div class="slds-align_absolute-center">
+                        <lightning-button-group>
+                            <lightning-button label="First" onclick={firstPage} disabled={bDisableFirst}>
+                            </lightning-button>
+                            <lightning-button label="Previous" onclick={previousPage} disabled={bDisableFirst}>
+                            </lightning-button>
+                            <div class="slds-m-horizontal_medium slds-align_absolute-center">
+                                {pageNumber} of {maxPageNumber}
+                            </div>
+                            <lightning-button label="Next" onclick={nextPage} disabled={bDisableLast}>
+                            </lightning-button>
+                            <lightning-button label="Last" onclick={lastPage} disabled={bDisableLast}>
+                            </lightning-button>
+                        </lightning-button-group>
+                    </div>
+            </template>
+
+            <!--Selected Records table-->
+            <div class="slds-p-horizontal_small"></div>
+            <lightning-layout multiple-rows="true" vertical-align="end">
+                <lightning-layout-item size="12" padding="around-small">
+                    <div if:true={showFinalTable}>
+                        <div class="slds-text-heading_small">Selected Zips</div> 
+                        <lightning-datatable data={selectedRecords} 
+                                            columns={DataTableResponseWrappper.lstDataTableColumns} 
+                                            key-field="Name"
+                                            selected-rows={selectedZips} 
+                                            onrowselection={rowSelectionFinal}
+                                            show-row-number-column="true"
+                                            ></lightning-datatable> 
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small" class="slds-text-align_left">
+                    Data Last Updated: {updateDate.data}
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small" class="slds-text-align_right">
+                    <div if:true={showFinalTable}>
+                        <lightning-button icon-name="utility:copy_to_clipboard" variant="brand" label="Copy" onclick={handleCopyZipsClick}></lightning-button>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small" class="slds-text-align_right">
+                    <div if:true={showFinalTable}>
+                        <c-export-to-excell tabledata={selectedRecords} tabledatacolumns={dataCols} filename={newfileName}></c-export-to-excell>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+
+    <!-- SPINNER -->
+    <template if:false={loaded}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <!-- ERRORS -->
+    <template if:true = {error}> 
+        {error} 
+    </template>
+
+	</lightning-card>
+</template>

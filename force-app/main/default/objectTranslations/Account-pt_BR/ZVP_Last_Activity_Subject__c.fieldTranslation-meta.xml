@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Last Activity Subject from Task, Event and Opportunity --></help>
+    <label><!-- Last Activity Subject --></label>
+    <name>ZVP_Last_Activity_Subject__c</name>
+</CustomFieldTranslation>

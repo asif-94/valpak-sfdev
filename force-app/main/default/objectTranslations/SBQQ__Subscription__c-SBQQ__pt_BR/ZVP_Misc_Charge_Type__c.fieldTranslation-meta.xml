@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used to Twin Field Misc Charge Type on Amendments --></help>
+    <label><!-- Misc Charge Type --></label>
+    <name>ZVP_Misc_Charge_Type__c</name>
+</CustomFieldTranslation>

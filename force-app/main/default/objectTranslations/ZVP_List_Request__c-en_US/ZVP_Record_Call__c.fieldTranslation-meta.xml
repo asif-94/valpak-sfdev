@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sensitive information will be automatically redacted from recordings. --></help>
+    <label><!-- Record Call --></label>
+    <name>ZVP_Record_Call__c</name>
+</CustomFieldTranslation>

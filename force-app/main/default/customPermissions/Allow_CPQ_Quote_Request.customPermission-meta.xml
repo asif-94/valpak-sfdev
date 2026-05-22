@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>user access to the Case type - &apos;CPQ Quote Request&apos;</description>
+    <isLicensed>false</isLicensed>
+    <label>Allow CPQ Quote Request</label>
+</CustomPermission>

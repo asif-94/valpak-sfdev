@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Action__c</fullName>
+    <label>Action</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mail Date Change</fullName>
+                <default>false</default>
+                <label>Mail Date Change</label>
+            </value>
+            <value>
+                <fullName>Deadline Changes</fullName>
+                <default>false</default>
+                <label>Deadline Changes</label>
+            </value>
+            <value>
+                <fullName>Qty Change</fullName>
+                <default>false</default>
+                <label>Qty Change</label>
+            </value>
+            <value>
+                <fullName>Delete Flag</fullName>
+                <default>false</default>
+                <label>Delete Flag</label>
+            </value>
+            <value>
+                <fullName>Exp Date Change</fullName>
+                <default>false</default>
+                <label>Exp Date Change</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

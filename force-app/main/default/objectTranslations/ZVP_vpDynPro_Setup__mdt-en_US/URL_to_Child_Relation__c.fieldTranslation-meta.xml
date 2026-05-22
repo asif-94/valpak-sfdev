@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Show Url Link on Component to a Standard Child Relation --></help>
+    <label><!-- S18: URL to Child Relation --></label>
+    <name>URL_to_Child_Relation__c</name>
+</CustomFieldTranslation>

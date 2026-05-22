@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Clipp Supplied Actual Revenue --></help>
+    <label><!-- Clipp Supplied Actual Revenue --></label>
+    <name>ZVP_Clipp_Supplied_Actual_Revenue__c</name>
+</CustomFieldTranslation>

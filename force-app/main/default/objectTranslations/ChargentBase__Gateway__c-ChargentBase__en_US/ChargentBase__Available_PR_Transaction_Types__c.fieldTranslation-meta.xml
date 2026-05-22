@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Charge Full Amount/none will send the total value as an auth and capture
+Authorize Full Amount will send the total value as a preauth. aka auth only
+Authorize Minimum Amount will send a $0.00, $0.01 or $1 whichever is allowed by the card network/gateway -->
+    </help>
+    <label><!-- Available PR Transaction Types --></label>
+    <name>ChargentBase__Available_PR_Transaction_Types__c</name>
+    <picklistValues>
+        <masterLabel>Authorize Full Amount</masterLabel>
+        <translation><!-- Authorize Full Amount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Authorize Minimum Amount</masterLabel>
+        <translation><!-- Authorize Minimum Amount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Charge Full Amount</masterLabel>
+        <translation><!-- Charge Full Amount --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

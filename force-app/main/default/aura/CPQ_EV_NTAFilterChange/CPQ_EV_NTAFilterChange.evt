@@ -1,0 +1,13 @@
+<!--
+ - Created by austinturner on 3/19/18.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_EV_NTAFilterChange">
+
+    <aura:attribute name="jobNtaFilter" type="string" />
+    <aura:attribute name="mailFromFilter" type="string" />
+    <aura:attribute name="mailToFilter" type="string" />
+    <aura:attribute name="showSelected" type="boolean" />
+
+
+</aura:event>

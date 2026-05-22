@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Non_CRM_User_Email</name>
+        <label>Send Non CRM User Email</label>
+        <locationX>165</locationX>
+        <locationY>452</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>varEmailTextBoday</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>An existing lead in SalesForce was on our web site again! {!sobjLead.Company}</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailAddressesArray</name>
+            <value>
+                <elementReference>SendAddressList</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_Send_Address_to_List</name>
+        <label>Add Send Address to List</label>
+        <locationX>163</locationX>
+        <locationY>311</locationY>
+        <assignmentItems>
+            <assignToReference>SendAddressList</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>EmailAddress</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_Non_CRM_User_Email</targetReference>
+        </connector>
+    </assignments>
+    <interviewLabel>Lead Alert Email to Non CRM Email Address {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead Alert Email to Non CRM Email Address</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>FindLead</name>
+        <label>FindLead</label>
+        <locationX>164</locationX>
+        <locationY>159</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Add_Send_Address_to_List</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>LeadId</elementReference>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <outputReference>sobjLead</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Company</queriedFields>
+        <queriedFields>Phone</queriedFields>
+        <queriedFields>pi__comments__c</queriedFields>
+        <queriedFields>Email</queriedFields>
+        <queriedFields>ZVP_Current_Id_URL__c</queriedFields>
+    </recordLookups>
+    <startElementReference>FindLead</startElementReference>
+    <status>Active</status>
+    <textTemplates>
+        <description>Email Body</description>
+        <name>varEmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;SPAN ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Hello &lt;/FONT&gt;&lt;/SPAN&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;&lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;One of your existing lead records from Salesforce.com was on the Valpak business website! Although they’re an existing lead of yours in the system, their recent activities on the website suggest they’d like your office to contact them again. The Pardot comments are shown below in case they left you a comment. &lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Company:  {!sobjLead.Company}&lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Lead Name:  {!sobjLead.Name}&lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Phone Number: &lt;FONT KERNING=&quot;1&quot;&gt;{!sobjLead.Phone}&lt;/FONT&gt; &lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Email:  &lt;FONT KERNING=&quot;1&quot;&gt;{!sobjLead.Email}&lt;/FONT&gt;&lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Comments: &lt;FONT KERNING=&quot;1&quot;&gt;{!sobjLead.pi__comments__c}&lt;/FONT&gt;&lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Review additional information here: &lt;FONT KERNING=&quot;1&quot;&gt; &lt;A HREF=&quot;/{!sobjLead.Id}&quot; TARGET=&quot;_blank&quot;&gt;{!sobjLead.Company} &lt;/A&gt;&lt;/FONT&gt;&lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;1&quot;&gt; &lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Thanks, &lt;/FONT&gt;&lt;/DIV&gt;&lt;DIV ALIGN=&quot;LEFT&quot;&gt;&lt;FONT FACE=&quot;Arial&quot; STYLE=&quot;font-size:12px&quot; COLOR=&quot;#000000&quot; LETTERSPACING=&quot;0&quot; KERNING=&quot;0&quot;&gt;Your Salesforce Team&lt;/FONT&gt;&lt;/DIV&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <description>Email Body in Text</description>
+        <name>varEmailTextBoday</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>Hello 
+
+One of your existing lead records from Salesforce.com was on the Valpak business website! Although they’re an existing lead of yours in the system, their recent activities on the website suggest they’d like your office to contact them again. The Pardot comments are shown below in case they left you a comment. 
+Company:  {!sobjLead.Company}
+Lead Name:  {!sobjLead.Name}
+Phone Number: {!sobjLead.Phone} 
+Email:  {!sobjLead.Email}
+Comments: {!sobjLead.pi__comments__c}
+
+Review additional information here:  {!sobjLead.ZVP_Current_Id_URL__c}
+ 
+Thanks, 
+Your Salesforce Team</text>
+    </textTemplates>
+    <variables>
+        <name>EmailAddress</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue></stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>LeadId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SendAddressList</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Franchise</description>
+        <name>sobjFranchise</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <description>Lead</description>
+        <name>sobjLead</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Lead</objectType>
+    </variables>
+</Flow>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>請求書品目</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Invoice Line Layout - Owner / Manager</layout>
+        <sections>
+            <label><!-- AR Balance --></label>
+            <section>AR Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Frequency Information --></label>
+            <section>Billing Frequency Information</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Rule Information --></label>
+            <section>Billing Rule Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- GL Rule Information --></label>
+            <section>GL Rule Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payments and Refunds --></label>
+            <section>Payments and Refunds</section>
+        </sections>
+        <sections>
+            <label><!-- Price Information --></label>
+            <section>Price Information</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Recognition Information --></label>
+            <section>Revenue Recognition Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Rule Information --></label>
+            <section>Tax Rule Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Invoice Line Layout - Read Only</layout>
+        <sections>
+            <label><!-- AR Balance --></label>
+            <section>AR Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Frequency Information --></label>
+            <section>Billing Frequency Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payments and Refunds --></label>
+            <section>Payments and Refunds</section>
+        </sections>
+        <sections>
+            <label><!-- Price Information --></label>
+            <section>Price Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Invoice Line Layout</layout>
+        <sections>
+            <label><!-- AR Balance --></label>
+            <section>AR Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Frequency Information --></label>
+            <section>Billing Frequency Information</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Rule Information --></label>
+            <section>Billing Rule Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- GL Rule Information --></label>
+            <section>GL Rule Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payments and Refunds --></label>
+            <section>Payments and Refunds</section>
+        </sections>
+        <sections>
+            <label><!-- Price Information --></label>
+            <section>Price Information</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Recognition Information --></label>
+            <section>Revenue Recognition Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Rule Information --></label>
+            <section>Tax Rule Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>商品名</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Need to resolve invoice line tax before posting invoice. --></errorMessage>
+        <name>Block_Post_if_Tax_Incomplete</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Revenue schedule needs to complete before rebill allowed --></errorMessage>
+        <name>Block_Rebill_for_Incomplete_Rev_Sched</name>
+    </validationRules>
+</CustomObjectTranslation>

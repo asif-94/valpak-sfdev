@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Related_to_Valpak__c</fullName>
+    <defaultValue>false</defaultValue>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Return option for Valpak related selection</inlineHelpText>
+    <label>Related to Valpak</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,126 @@
+{
+  "searchResult": {
+    "metaProperties": {
+      "didYouMean": "",
+      "errorCode": "",
+      "listingCount": 1,
+      "message": "",
+      "relatedCategories": {
+        "@xsi.type": "rServiceFacets",
+        "relatedCategory": [
+          {
+            "count": 6,
+            "name": "Veterinarians"
+          },
+          {
+            "count": 6,
+            "name": "Veterinary Clinics & Hospitals"
+          },
+          {
+            "count": 3,
+            "name": "Veterinary Specialty Services"
+          },
+          {
+            "count": 2,
+            "name": "Veterinarian Emergency Services"
+          },
+          {
+            "count": 2,
+            "name": "Veterinary Labs"
+          }
+        ]
+      },
+      "inputParams": {
+        "@xsi.type": "searchRequest",
+        "appId": "s66j1nx8x2",
+        "dnt": "",
+        "format": "json",
+        "userIpAddress": "10.3.8.15",
+        "userReferrer": "internalReferrer",
+        "requestId": "6c7892bf-3812-45e0-887f-ca8bcf481573",
+        "shortUrl": false,
+        "test": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:41.0) Gecko/20100101 Firefox/41.0",
+        "visitorId": "s66j1nx8x2",
+        "listingCount": 1,
+        "phoneSearch": false,
+        "radius": 1,
+        "searchLocation": "27.861348699999997:-82.6441202",
+        "sort": "distance",
+        "term": "veterinarycare",
+        "termType": ""
+      },
+      "requestId": "6c7892bf-3812-45e0-887f-ca8bcf481573",
+      "resultCode": "Success",
+      "searchCity": "Saint Petersburg",
+      "searchLat": 27.873764,
+      "searchLon": -82.640039,
+      "searchState": "FL",
+      "searchType": "Category",
+      "searchZip": 33716,
+      "totalAvailable": 6,
+      "trackingRequestURL": "http://c.ypcdn.com/2/i/rtd?vrid=s66j1nx8x2&rid=6c7892bf-3812-45e0-887f-ca8bcf481573&ptid=s66j1nx8x2&lsrc=MDM&cp=_",
+      "ypcAttribution": ""
+    },
+    "searchListings": {
+      "searchListing": [
+        {
+          "adImage": "",
+          "adImageClick": "",
+          "additionalText": " ",
+          "audioURL": "",
+          "averageRating": 0,
+          "baseClickURL": "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=6c7892bf-3812-45e0-887f-ca8bcf481573&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&lsrc=MDM",
+          "businessName": "Cat Hospital of Tampa Bay",
+          "businessNameURL": "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=6c7892bf-3812-45e0-887f-ca8bcf481573&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&tl=1600&lsrc=MDM&dest=http%3A%2F%2Fwww.yellowpages.com%2Fsaint-petersburg-fl%2Fmip%2Fcat-hospital-of-tampa-bay-474240886%3Ffrom%3Dpubapi_s66j1nx8x2",
+          "categories": " Veterinary Clinics & Hospitals|Veterinarians|Veterinary Specialty Services|Pet Services|Veterinarian Emergency Services|Pet Specialty Services|",
+          "city": "Saint Petersburg",
+          "claimed": false,
+          "claimedStatus": false,
+          "couponFlag": false,
+          "couponImageURL": "",
+          "couponTitle": "",
+          "couponURL": "",
+          "customLink": "",
+          "customLinkText": "",
+          "description1": "",
+          "description2": "",
+          "distance": 0.82,
+          "distribAdImage": "",
+          "distribAdImageClick": "",
+          "email": "",
+          "hasDisplayAddress": true,
+          "hasPriorityShading": false,
+          "isRedListing": false,
+          "latitude": 27.865576,
+          "listingId": 474240886,
+          "longitude": -82.6319,
+          "moreInfoURL": "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=6c7892bf-3812-45e0-887f-ca8bcf481573&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&tl=7&lsrc=MDM&dest=http%3A%2F%2Fwww.yellowpages.com%2Fsaint-petersburg-fl%2Fmip%2Fcat-hospital-of-tampa-bay-474240886%3Ffrom%3Dpubapi_s66j1nx8x2",
+          "noAddressMessage": "",
+          "omitAddress": false,
+          "omitPhone": false,
+          "openHours": "",
+          "openStatus": "",
+          "paymentMethods": "",
+          "phone": "(813) 645-5190",
+          "pricePerCall": "",
+          "primaryCategory": "Veterinary Clinics & Hospitals",
+          "printAdImage": "",
+          "printAdImageClick": "",
+          "ratingCount": 0,
+          "ringToNumberDisplay": "",
+          "searchResultType": "",
+          "services": "<ul> \n<li>Behavior Therapy</li> \n<li>Emergency Services</li> \n<li>Homeopathy</li> \n<li>Small Animals</li> \n</ul>",
+          "slogan": "",
+          "state": "FL",
+          "street": "10370 Gandy Blvd N",
+          "videoURL": "",
+          "viewPhone": "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=6c7892bf-3812-45e0-887f-ca8bcf481573&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&tl=1015&lsrc=MDM",
+          "websiteDisplayURL": "",
+          "websiteURL": "",
+          "zip": 33702
+        }
+      ]
+    }
+  }
+}

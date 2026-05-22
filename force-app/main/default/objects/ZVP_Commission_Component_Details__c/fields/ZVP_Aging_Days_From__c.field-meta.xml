@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Aging_Days_From__c</fullName>
+    <description>Aging Days From</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Used to determine which Commission Percentage Aging modifier rate to use.  It uses the rate if the number of days past due falls on or between the Aging Days From and the Aging Days To</inlineHelpText>
+    <label>Aging Days From</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

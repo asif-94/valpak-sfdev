@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Error</name>
+        <label>Error</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <customErrorMessages>
+            <errorMessage>Duplicate allocation blocked.  No admin action needed.  Error for information purposes.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Dupe_Found</name>
+        <label>Dupe Found</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Dupe</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Dupes</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error</targetReference>
+            </connector>
+            <label>Dupe</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <description>Considered duplicate if created in last 60 seconds</description>
+        <name>dupeDateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW() - (60/(24*60*60))</expression>
+    </formulas>
+    <formulas>
+        <name>fAllocDate</name>
+        <dataType>DateTime</dataType>
+        <expression>IF( AND(
+    ISPICKVAL({!$Record.blng__Payment__r.blng__BillingFinancePeriod__r.blng__PeriodStatus__c}, &quot;Open&quot;), 
+    {!$Record.blng__DebitNoteLine__r.blng__DebitNote__r.blng__DebitNoteDate__c} &lt;= {!$Record.blng__Payment__r.blng__PaymentDate__c},
+    {!$Record.blng__Payment__r.blng__PaymentDate__c} &lt; DATEVALUE({!$Record.blng__Payment__r.CreatedDate})
+	), 
+{!$Record.blng__Payment__r.ZVP_Chargent_Transaction__r.ChargentOrders__Gateway_Date__c}, NOW())</expression>
+    </formulas>
+    <interviewLabel>RTAS: Payment Allocation Debit Note Line Follow-Up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS: Payment Allocation Debit Note Line Follow-Up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Dupes</name>
+        <label>Get Dupes</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Dupe_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>blng__Payment__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.blng__Payment__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>blng__DebitNoteLine__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.blng__DebitNoteLine__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>blng__Amount__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.blng__Amount__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>blng__Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.blng__Type__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <elementReference>dupeDateTime</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>blng__PaymentAllocationDebitNoteLine__c</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Dupes</targetReference>
+        </connector>
+        <object>blng__PaymentAllocationDebitNoteLine__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

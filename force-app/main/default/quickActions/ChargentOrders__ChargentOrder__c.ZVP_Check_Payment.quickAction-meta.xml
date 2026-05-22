@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Client Payments made by Paper Check. These transactions are set to pending when entered and must be approved by an Owner, Manager, or Operations Management before processed in the system and sent to VPO.</description>
+    <fieldOverrides>
+        <field>ChargentOrders__Gateway_Date__c</field>
+        <formula>NOW()</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ChargentOrders__Payment_Method__c</field>
+        <literalValue>Check (Paper)</literalValue>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ChargentOrders__Response_Status__c</field>
+        <formula>&quot;Pending&quot;</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ChargentOrders__Type__c</field>
+        <literalValue>Charge</literalValue>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ZVP_Cash_Check_Approval_Status__c</field>
+        <literalValue>Pending</literalValue>
+    </fieldOverrides>
+    <label>Check Payment</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <quickActionLayout>
+        <layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle>
+        <quickActionLayoutColumns>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ChargentOrders__Gateway_Date__c</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ChargentOrders__Amount__c</field>
+                <uiBehavior>Required</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ChargentOrders__Description__c</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+        </quickActionLayoutColumns>
+        <quickActionLayoutColumns>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ZVP_Check_Number__c</field>
+                <uiBehavior>Required</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ZVP_Cash_Check_Approval_Status__c</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+        </quickActionLayoutColumns>
+    </quickActionLayout>
+    <successMessage>Check Payment Created Successfully</successMessage>
+    <targetObject>ChargentOrders__Transaction__c</targetObject>
+    <targetParentField>ChargentOrders__Order__c</targetParentField>
+    <type>Create</type>
+</QuickAction>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Action_Type__c</fullName>
+    <label>Action Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Find Rate Cards</fullName>
+                <default>false</default>
+                <label>Find Rate Cards</label>
+            </value>
+            <value>
+                <fullName>Log a Call</fullName>
+                <default>false</default>
+                <label>Log a Call</label>
+            </value>
+            <value>
+                <fullName>Log an Event</fullName>
+                <default>false</default>
+                <label>Log an Event</label>
+            </value>
+            <value>
+                <fullName>Send a Statement</fullName>
+                <default>false</default>
+                <label>Send a Statement</label>
+            </value>
+            <value>
+                <fullName>Send an Invoice</fullName>
+                <default>false</default>
+                <label>Send an Invoice</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

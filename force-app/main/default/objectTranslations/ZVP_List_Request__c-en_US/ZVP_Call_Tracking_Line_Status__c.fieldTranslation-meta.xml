@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Call Line Status is the last action taken between Provision, Activation, Deactivation and Deletion.  If no actions taken yet, then Status is &quot;None&quot;. --></help>
+    <label><!-- Call Tracking Line Status --></label>
+    <name>ZVP_Call_Tracking_Line_Status__c</name>
+</CustomFieldTranslation>

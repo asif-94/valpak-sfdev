@@ -1,0 +1,6 @@
+<!--
+ - Created by austinturner on 4/17/18.
+ -->
+
+<aura:event type="APPLICATION" description="CPQ_EV_NTAShowAllOutbound">
+</aura:event>

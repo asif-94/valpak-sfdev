@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Programmatic_Update__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This is Checked when Flow or Apex code is Updated ATF Status, so Validation will Skip it. When User ATF this is Not Checked so Validation Enforced.</description>
+    <inlineHelpText>This is Checked when Flow or Apex code is Updated ATF Status, so Validation will Skip it. When User ATF this is Not Checked so Validation Enforced.</inlineHelpText>
+    <label>Programmatic Update</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

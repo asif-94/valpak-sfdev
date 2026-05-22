@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_My_Commission_Percentage__c</fullName>
+    <description>My Commission %</description>
+    <formula>IF( ZVP_Staff_as_Me__c , ZVP_Commission_Percentage__c , 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>The Commission Percentage Rate modifier to be applied against the Flat or Override Commission Rates if applicable</inlineHelpText>
+    <label>My Commission %</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>4</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

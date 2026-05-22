@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Plan Type --></help>
+    <label><!-- Plan Type --></label>
+    <name>ZVP_Plan_Type__c</name>
+    <picklistValues>
+        <masterLabel>Aging</masterLabel>
+        <translation><!-- Aging --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Flat Sale</masterLabel>
+        <translation><!-- Flat Sale --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inherited</masterLabel>
+        <translation><!-- Inherited --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mark Up/Down</masterLabel>
+        <translation><!-- Mark Up/Down --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

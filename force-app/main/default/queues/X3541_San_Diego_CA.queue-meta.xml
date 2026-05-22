@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>san_diego@valpak.com.invalid</email>
+    <name>3541-San Diego CA</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>X3541_San_Diego_CA_Owner</publicGroup>
+        </publicGroups>
+        <users>
+            <user>karla.villa@clippermagazine.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>RDNACadence__Sequence_Action__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

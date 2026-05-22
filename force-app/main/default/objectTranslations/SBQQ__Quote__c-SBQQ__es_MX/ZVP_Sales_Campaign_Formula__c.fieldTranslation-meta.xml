@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Returns “Neighborly” or “NONE” based on the related Sales Campaign name --></help>
+    <label><!-- Sales Campaign Formula --></label>
+    <name>ZVP_Sales_Campaign_Formula__c</name>
+</CustomFieldTranslation>

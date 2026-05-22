@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Attribute_Key__c</fullName>
+    <description>Attribute Key is used to Show the Possible Values based on Other Filed Values in QLE: CCO added</description>
+    <inlineHelpText>Attribute Key is used to Show the Possible Values based on Other Filed Values in QLE</inlineHelpText>
+    <label>Attribute Key</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales Promo</fullName>
+                <default>false</default>
+                <label>Sales Promo</label>
+            </value>
+            <value>
+                <fullName>Neighborly NAIC</fullName>
+                <default>false</default>
+                <label>Neighborly NAIC</label>
+            </value>
+            <value>
+                <fullName>Frequency Incentive Check</fullName>
+                <default>false</default>
+                <label>Frequency Incentive Check</label>
+            </value>
+            <value>
+                <fullName>New Sale Check</fullName>
+                <default>false</default>
+                <label>New Sale Check</label>
+            </value>
+            <value>
+                <fullName>Authority Brands NAIC</fullName>
+                <default>false</default>
+                <label>Authority Brands NAIC</label>
+            </value>
+            <value>
+                <fullName>CCO NAIC</fullName>
+                <default>false</default>
+                <label>CCO NAIC</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

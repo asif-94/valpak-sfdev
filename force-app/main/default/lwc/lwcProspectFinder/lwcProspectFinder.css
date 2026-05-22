@@ -1,0 +1,657 @@
+.header-card {
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Make the lightning-icon blue like in the screenshot */
+.icon-wrap lightning-icon {
+    --slds-c-icon-color-foreground-default: #1b6cff; /* Salesforce-ish blue */
+}
+
+.text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.title {
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #0b0b0b;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 14px;
+    line-height: 1.3;
+    color: #5c6b7a;
+    margin: 0;
+}
+
+
+.card {
+    background: #fff;
+    border: 1px solid #d8dde6;
+    border-radius: 12px;
+    padding: 18px 20px 16px 20px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.grid-address {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 18px;
+  align-items: center; /* ✅ was start */
+}
+
+.grid-zip {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.field {
+    min-width: 0;
+}
+
+.lbl {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1f2a38;
+    margin-bottom: 6px;
+}
+
+.req {
+    color: #d93025;
+    margin-left: 2px;
+}
+
+.radio-row {
+    margin-top: 6px;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    --slds-c-icon-color-foreground-default: #7a8897;
+}
+
+.input-with-icon lightning-input {
+    display: block;
+}
+
+/* add padding-left so the text doesn't overlap icon */
+.input-with-icon :global(input) {
+    padding-left: 36px;
+}
+
+.helper {
+    font-size: 12px;
+    color: #6b7785;
+    margin-top: 6px;
+}
+
+.divider {
+    height: 1px;
+    background: #e6ebf1;
+    margin: 14px 0 10px;
+}
+
+.advanced-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    padding: 6px 0;
+    color: #1b6cff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chev {
+    --slds-c-icon-color-foreground-default: #1b6cff;
+}
+
+.advanced-shell {
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px dashed #c9d3df;
+    border-radius: 10px;
+}
+
+.advanced-placeholder {
+    color: #5c6b7a;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.search-btn {
+    --slds-c-button-brand-color-background: #1b6cff;
+    --slds-c-button-brand-color-border: #1b6cff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .grid-address {
+        grid-template-columns: 1fr;
+    }
+}
+/* Advanced panel matches Figma */
+.advanced-panel {
+    margin-top: 10px;
+    background: #f6f9fd;
+    border: 1px solid #dbe6f2;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.advanced-header {
+    padding: 6px 6px 0 6px;
+}
+
+.advanced-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2a38;
+}
+
+.advanced-divider {
+    height: 1px;
+    background: #dbe6f2;
+    margin: 12px 0 14px;
+}
+
+.section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #33455a;
+    margin: 0 0 10px;
+}
+
+.ac-card {
+    background: #ffffff;
+    border: 1px solid #e0e7f1;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.ac-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f2a38;
+    margin-bottom: 10px;
+}
+
+/* Top row inside advanced */
+.advanced-top {
+    margin-bottom: 6px;
+}
+
+.year-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* 4 cards row */
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.scroll-list {
+    max-height: 220px; /* gives scrollbar like Figma */
+    overflow: auto;
+    padding-right: 6px;
+}
+
+/* Quick Filters card */
+.quick-card {
+    background: #ffffff;
+    border: 1px solid #e0e7f1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.quick-row {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.quick-item {
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    .year-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Advanced List Cards: Native scroll like Salesforce ===== */
+
+.ac-card {
+    background: #ffffff;
+    border: 1px solid #e0e7f1;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.ac-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f2a38;
+    margin-bottom: 10px;
+    flex: 0 0 auto;
+}
+
+/* Basic cards (Business Name / Year) do NOT need a fixed height */
+.ac-card--basic {
+    min-height: auto;
+}
+
+/* List cards: keep same height across the row like SF screen */
+.ac-card--list {
+    min-height: 285px; /* adjust if you want taller/shorter */
+}
+
+/* Scroll area inside list cards */
+.scroll-list {
+    flex: 1 1 auto;
+    min-height: 0;        /* CRITICAL for overflow inside flex */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;   /* space before scrollbar */
+}
+
+/* Checkbox spacing like Figma/SF */
+.scroll-list lightning-input {
+    margin-bottom: 6px;
+}
+/* Dark blue background strip like your screenshot */
+.results-wrap {
+    background: #0b2d5c; /* deep navy */
+    border-radius: 14px;
+    padding: 18px;
+}
+
+/* Inner white card */
+.results-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    padding: 22px 22px 26px;
+    min-height: 220px;
+}
+
+.results-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2a38;
+    margin-bottom: 18px;
+}
+
+.empty {
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+}
+
+.empty-icon {
+    --slds-c-icon-color-foreground-default: #c7ced8;
+}
+
+.empty-text {
+    font-size: 14px;
+    color: #6b7785;
+    max-width: 520px;
+}
+
+/* placeholder only (remove later) */
+.placeholder {
+    color: #6b7785;
+    font-size: 14px;
+    padding: 14px 2px;
+}
+/* One consistent navy background for the whole page */
+.page {
+    background: #0b2d5c;
+    padding: 14px;
+    border-radius: 14px;
+}
+
+/* Space between header/search/results */
+.page-section {
+    margin-top: 14px;
+}
+
+/* Make results-wrap not add extra navy if page already has it */
+.results-wrap {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+.radio-row-inline {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 0.375rem;
+}
+
+.radio-item {
+  margin: 0; /* prevent vertical spacing */
+}
+.mt-6 { margin-top: .375rem; }
+
+.slds-input__icon_left {
+  left: .75rem;
+}
+
+.address-input {
+  height: 2.25rem;
+  line-height: 2.25rem;
+  padding-left: 2.25rem; /* room for icon */
+}
+
+.address-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  z-index: 2;
+  --slds-c-icon-color-foreground-default: #7a8897;
+}
+
+
+/* Force lightning-radio-group radios inline */
+.radio-inline :global(.slds-form-element__control) {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.radio-inline :global(.slds-radio) {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .grid-address {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+.pf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(47, 78, 111, 0.7); /* matches VF overlay vibe */
+  z-index: 9000;
+}
+
+.pf-modal {
+  position: fixed;
+  z-index: 9001;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 32px));
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Franchise title: same font feel as subtitle, not bold-black */
+.fran-title{
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;      /* lighter than headings */
+  color: #5c6b7a;        /* same family as subtitle */
+  margin: 0;
+}
+.pf-label {
+  display: inline-flex;
+  align-items: baseline; /* this is the key */
+  gap: 0.25rem;
+}
+.results-container {
+  position: relative;
+  min-height: 120px;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  z-index: 5;
+}
+
+.loading-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  min-width: 260px;
+}
+
+.loading-text {
+  font-weight: 700;
+  color: #1f2a38;
+}
+
+.dots span {
+  display: inline-block;
+  animation: pfDot 1.2s infinite;
+  opacity: 0.2;
+}
+
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pfDot {
+  0%, 100% { opacity: 0.2; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+/* ===== Header Row + Help link ===== */
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.help-link {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1b6cff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.help-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Help modal ===== */
+/* Header row layout */
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-right {
+  margin-left: auto;
+  padding-top: 6px;
+}
+
+.help-link {
+  color: #1b6cff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.help-link:hover {
+  text-decoration: underline;
+}
+
+/* Help modal */
+.pf-help-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 10000;
+}
+
+.pf-help-modal {
+  position: fixed;
+  z-index: 10001;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(780px, calc(100vw - 32px));
+  max-height: calc(100vh - 140px);
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pf-help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e6ebf1;
+}
+
+.pf-help-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2a38;
+}
+
+.pf-help-close {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: #5c6b7a;
+}
+
+.pf-help-body {
+  padding: 14px 16px;
+  overflow: auto;
+}
+
+.pf-help-body h3 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pf-help-body h4 {
+  margin: 14px 0 8px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #33455a;
+}
+
+.pf-help-body p,
+.pf-help-body li {
+  font-size: 13px;
+  color: #33455a;
+  line-height: 1.45;
+}
+
+.pf-help-footer {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.pf-help-actions {
+  padding: 12px 16px;
+  border-top: 1px solid #e6ebf1;
+  display: flex;
+  justify-content: flex-end;
+}

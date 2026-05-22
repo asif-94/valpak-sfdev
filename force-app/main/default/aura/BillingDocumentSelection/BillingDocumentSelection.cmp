@@ -1,0 +1,63 @@
+<!--
+ - Created by pmelech on 6/25/2019.
+ -->
+
+<aura:component description="BillingDocumentSelection" implements="force:appHostable,flexipage:availableForAllPageTypes,force:hasRecordId,flexipage:availableForRecordHome"
+                access="global">
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute type="String" name="url"/>
+    <aura:attribute name="documentType" type="String" default="statement" access="global"/>
+    <aura:attribute name="documentRange" type="String" default="All"/>
+    <aura:attribute name="statementType" type="String" default="Client Summary"/>
+    <aura:attribute name="ranges" type="String[]" default="30 Days  ,60 Days  ,90 Days  ,1 Year  "/>
+    <!--attributes for date range input default to 6 months ago-->
+    <aura:attribute name="fromDate" type="Date" />
+    <aura:attribute name="toDate" type="Date" />
+   <!-- <aura:attribute name="isDisabled" type="boolean" default="true"/>-->
+
+    
+    <div>
+        <aura:if isTrue="{!v.documentType == 'statement'}">
+            <table>
+                <tr><th style="padding-left: 3%">Statement Type</th></tr>
+            </table>
+            <table style="margin-bottom: 2%; margin-left: 3%; min-width: 300px; width: 50%; vertical-align: top">
+
+                <tr>
+                    
+                    
+
+                    <aura:if isTrue="{!v.statementType != 'Client Summary'}">
+    
+                   
+                    <aura:iteration items="{!v.ranges}" var="range">
+                        <td>
+                            <ui:inputRadio label="{!range}" aura:id="{!range}" change="{!c.onDateRangeChange}" name="documentRangeGroup" /> 
+                        </td>
+                    </aura:iteration>
+                    
+                    <td>
+                        <ui:inputRadio label="All Activity  " change="{!c.onDateRangeChange}" value="true" name="documentRangeGroup"/>
+                    </td>
+               
+                    </aura:if>
+
+                    <td>
+                        <ui:inputSelect aura:id="statementType" change="{!c.onStatementTypeChange}">
+                        	<ui:inputSelectOption text="Client Summary" label="Client Summary" value="true"/>
+    						<ui:inputSelectOption text="Client Detailed" label="Client Detailed"/>
+    						<ui:inputSelectOption text="Internal" label="Internal"/>
+                        </ui:inputSelect>
+                    </td>
+                    
+                    
+                </tr>
+            </table>
+        </aura:if>
+    </div>
+
+
+
+    <iframe src="{! v.url }" width="100%" height="800px"/>
+</aura:component>

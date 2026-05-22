@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Case_Comments_After_Close</name>
+    </customPermissions>
+    <description>Give users edit access to case comments after the case is closed</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Case Comments After Close</label>
+</PermissionSet>

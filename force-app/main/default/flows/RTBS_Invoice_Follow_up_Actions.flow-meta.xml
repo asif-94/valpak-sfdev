@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assign Default Values</description>
+        <name>Assign_Defaults</name>
+        <label>Assign Defaults</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Invoice_Delivery_Method__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.blng__Account__r.ZVP_Invoice_Delivery_Method__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.blng__BillToContact__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.blng__Account__r.blng__BillToContact__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Don_Not_Send</name>
+        <label>Set Don Not Send</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Invoice_Delivery_Method__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Do Not Send</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>is_Mass_Action_Change</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>This Sets the Mass Processing Status to In-Process and RTAS Flow will Insert the records into Out Bound Queue to do actual Mass Action Process.</description>
+        <name>Set_Mass_Processing_to_In_Process</name>
+        <label>Set Mass Processing to In Process</label>
+        <locationX>314</locationX>
+        <locationY>803</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Processing_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>In Process</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Invoice_Sent</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Set Posting Date time with Current Time</description>
+        <name>Set_Posting_Date_Time</name>
+        <label>Set Posting Date Time &amp; Posted By</label>
+        <locationX>314</locationX>
+        <locationY>1403</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Invoice_Posting_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Posted_By__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Set Invoice Sent By</description>
+        <name>Set_Send_Date</name>
+        <label>Set Sent By</label>
+        <locationX>314</locationX>
+        <locationY>1103</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Last_Send_by__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Invoice_was_posted</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Send Posted Invoice</description>
+        <name>Invoice_Sent</name>
+        <label>Invoice Sent</label>
+        <locationX>446</locationX>
+        <locationY>995</locationY>
+        <defaultConnector>
+            <targetReference>Is_Invoice_was_posted</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Sent</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Processing_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Processed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Send_Date</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Sent</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Up on invoice was posted</description>
+        <name>Is_Invoice_was_posted</name>
+        <label>Is Invoice was posted</label>
+        <locationX>446</locationX>
+        <locationY>1295</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Posted</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoiceStatus__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Posted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoicePostedDate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Posting_Date_Time</targetReference>
+            </connector>
+            <label>Posted</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>is_Mass_Action_Change</name>
+        <label>is Mass Action Change</label>
+        <locationX>446</locationX>
+        <locationY>695</locationY>
+        <defaultConnector>
+            <targetReference>Invoice_Sent</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Mass_Action_Updated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Mass_Action_Process__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Mass_Action_Process__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoiceStatus__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Posted</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Mass_Processing_to_In_Process</targetReference>
+            </connector>
+            <label>Mass Action Updated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Is New Invlice Create</description>
+        <name>is_New</name>
+        <label>is New</label>
+        <locationX>248</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>is_Non_Billable_Invoice</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isNewInvoice</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Defaults</targetReference>
+            </connector>
+            <label>New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Non Billable Invoice and No Mass Action Set Do Not Send</description>
+        <name>is_Non_Billable_Invoice</name>
+        <label>is Non Billable Invoice</label>
+        <locationX>446</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>is_Mass_Action_Change</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Non_Billable</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Mass_Action_Process__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Billable_Invoice_Lines__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Billable_Invoice_Lines__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Don_Not_Send</targetReference>
+            </connector>
+            <label>Non Billable</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>isNewInvoice</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>RTBS: Invoice Follow-up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS: Invoice Follow-up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>is_New</targetReference>
+        </connector>
+        <object>blng__Invoice__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

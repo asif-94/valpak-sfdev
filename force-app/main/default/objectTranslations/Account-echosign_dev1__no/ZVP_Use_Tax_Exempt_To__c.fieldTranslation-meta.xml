@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Client is exempt from Use Tax up to and including this date --></help>
+    <label><!-- Use Tax Exempt To --></label>
+    <name>ZVP_Use_Tax_Exempt_To__c</name>
+</CustomFieldTranslation>

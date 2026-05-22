@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Business Write-Up for Clipper Business Accounts --></help>
+    <label><!-- Business Write-Up --></label>
+    <name>ZVP_Business_Write_Up__c</name>
+</CustomFieldTranslation>

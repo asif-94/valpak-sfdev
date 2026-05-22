@@ -1,0 +1,97 @@
+<apex:page showHeader="false" sidebar="false" standardController="SBQQ__Quote__c" extensions="QuoteTemplateDistContentController" contentType="text/xml" >
+    
+    <block>  
+        <block>
+ 
+             <block font-size="10pt" text-align="left" font-weight="bold" padding-bottom="5px" padding-top="15px" >
+                        <apex:outputText value="Mailing Details" rendered="{!distFound}"/>  
+                        <apex:outputText value="No Mailing Details" rendered="{!distFound = false}"/>  
+                    </block>
+
+                    
+        <block>
+        <table width="96%">
+            <table-header>
+            
+               
+                <table-row >
+                    <table-cell number-columns-spanned="11" text-align="center" border="none" padding-bottom="5px" padding-top="5px" >
+                        <block>
+                            <apex:outputText value="Date" rendered="{!distFound}" />
+                        </block>
+                    </table-cell> 
+                    
+                    <table-cell number-columns-spanned="15" text-align="center"  border="none" padding-bottom="5px" padding-top="5px">
+                        <block>
+                            <apex:outputText value="Market" rendered="{!distFound}"/>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="11" text-align="center"  border="none" padding-bottom="5px" padding-top="5px">
+                        <block>
+                            <apex:outputText value="Mail Date" rendered="{!distFound}"/>                                    
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="65"  text-align="center"  border="none" padding-bottom="5px" padding-top="5px">
+                        <block>
+                            <apex:outputText value="NTAs" rendered="{!distFound}"/>                                    
+                        </block>
+                    </table-cell>
+                </table-row>
+                                
+            </table-header>
+
+            <table-body>
+                 <apex:repeat var="qld" value="{!QuoteLineDist}">
+                
+                    <apex:repeat var="job" value="{!qld.Jobs}">
+                        <table-row >
+                            <table-cell number-columns-spanned="11" text-align="left" border="solid" padding-bottom="5px" padding-top="5px" padding-left="5px">
+                                <block>
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                        <apex:param value="{!qld.StartDate}" />
+                                    </apex:outputText>
+                                </block>
+                            </table-cell> 
+                            
+                            <table-cell number-columns-spanned="15" text-align="left"  border="solid" padding-bottom="5px" padding-top="5px" padding-left="5px">
+                                <block>
+                                    <apex:outputText value="{!job.Market}"/>
+                                </block>
+                            </table-cell>
+                            
+                            <table-cell number-columns-spanned="11" text-align="left"  border="solid" padding-bottom="5px" padding-top="5px" padding-left="5px">
+                                <block>
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                        <apex:param value="{!job.maildate}" />
+                                    </apex:outputText>                                    
+                                </block>
+                            </table-cell>
+                        
+                            <table-cell number-columns-spanned="65" text-align="left"  border="solid" padding-bottom="5px" padding-top="5px" padding-left="5px">
+                                <block>
+                                    <apex:outputText value="{!job.NTAsDisplay}"/>
+                                </block>
+                            </table-cell>
+                        </table-row>
+                        
+                    </apex:repeat>             
+                    
+                    
+                </apex:repeat>  
+                
+                 
+                 <apex:outputText value="<table-row > <table-cell> <block> </block>  </table-cell>  <table-cell> <block> </block> </table-cell>  <table-cell> <block> </block> </table-cell>  <table-cell> <block> </block> </table-cell> </table-row>" rendered="{!distFound = false}"/> 
+                
+            </table-body>
+        </table>
+        </block>
+        
+ 
+      </block>
+                                             
+    </block>
+    
+    
+</apex:page>

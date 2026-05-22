@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- True if Zip Code Qty less than Expected Count Minimum --></help>
+    <label><!-- Review Zip Codes --></label>
+    <name>ZVP_Review_Zip_Codes__c</name>
+</CustomFieldTranslation>

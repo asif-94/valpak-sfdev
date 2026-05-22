@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enter a link to a PDF or other resource provided by the creator of the external lead list. --></help>
+    <label><!-- List Provided Link --></label>
+    <name>ZVP_List_Provided_Link__c</name>
+</CustomFieldTranslation>

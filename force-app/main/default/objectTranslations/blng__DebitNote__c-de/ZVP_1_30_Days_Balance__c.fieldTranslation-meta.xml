@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Amount available for allocation that have an age of 1 to 30 days. --></help>
+    <label><!-- 1-30 Days Balance --></label>
+    <name>ZVP_1_30_Days_Balance__c</name>
+</CustomFieldTranslation>

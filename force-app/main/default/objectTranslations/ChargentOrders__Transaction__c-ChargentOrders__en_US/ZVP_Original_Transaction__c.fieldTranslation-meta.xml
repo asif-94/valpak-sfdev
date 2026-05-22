@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For refunds, this is the transaction of the original record. --></help>
+    <label><!-- Original Transaction --></label>
+    <name>ZVP_Original_Transaction__c</name>
+    <relationshipLabel><!-- Refund Transactions --></relationshipLabel>
+</CustomFieldTranslation>

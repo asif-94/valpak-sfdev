@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_SF_Profile__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(ZVP_Engage_License__c, &apos;Yes&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Sales_Rep&apos;), &apos;0001a - Franchise Rep User wPardot and Engage&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;No&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Sales_Rep&apos;), &apos;0001a - Franchise Rep User wPardot&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;Yes&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Office_Manager&apos;), &apos;0001a - Franchise Manager wPardot and Engage&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;No&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Office_Manager&apos;), &apos;0001a - Franchise Manager wPardot&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;Yes&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Owner&apos;), &apos;0001a - Franchise Owner User wPardot and Engage&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;No&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Owner&apos;), &apos;0001a - Franchise Owner User wPardot&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;Yes&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Sales_Manager&apos;), &apos;0001a - Franchise Manager wPardot and Engage&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;No&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Sales_Manager&apos;), &apos;0001a - Franchise Manager wPardot&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;Yes&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Telemarketer&apos;), &apos;0001a - Franchise Telemarketer wPardot and Engage&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;No&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Telemarketer&apos;), &apos;0001a - Franchise Telemarketer wPardot&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;Yes&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Digital_Specialist&apos;), &apos;0001a - Franchise Rep User wPardot and Engage&apos;, 
+IF(ISPICKVAL(ZVP_Engage_License__c, &apos;No&apos;) &amp;&amp; (RecordType.DeveloperName = &apos;New_Franchise_Digital_Specialist&apos;), &apos;0001a - Franchise Rep User wPardot&apos;, 
+
+&apos;&apos;
+))))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Use this Profile when setting up the user account.</inlineHelpText>
+    <label>SF Profile</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

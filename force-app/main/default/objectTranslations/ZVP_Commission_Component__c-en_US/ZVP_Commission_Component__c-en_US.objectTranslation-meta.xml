@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Commission Component</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Commission Components</value>
+    </caseValues>
+    <layouts>
+        <layout>Commission Component Layout</layout>
+        <sections>
+            <label><!-- Commission --></label>
+            <section>Commission</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Commission Component Layout - Admin</layout>
+        <sections>
+            <label><!-- Commission --></label>
+            <section>Commission</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- System Generated Commission record for VP Franchise --></description>
+        <label><!-- Franchise Template Commission --></label>
+        <name>ZVP_Franchise_Template_Commission</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- System Generated Commission record for Franchise User --></description>
+        <label><!-- Franchise User Commission --></label>
+        <name>ZVP_Franchise_User_Commission</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Commission % cannot be blank for a Plan Type of Flat Sale --></errorMessage>
+        <name>Commission_Percentage_Required_for_Flat</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Commission % is Not allowed for Aging and Markup/down at Header Level. Use Scales to Enter Commission % --></errorMessage>
+        <name>Commission_percentage_not_allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Plan Record Key Fields is Not allowed to change. End Plan and Recreate a new Plan. --></errorMessage>
+        <name>Plan_Key_Field_Not_Allowed_to_Change</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Both User Staff and Account is Not Allowed --></errorMessage>
+        <name>User_Staff_or_Account_Not_Both</name>
+    </validationRules>
+</CustomObjectTranslation>

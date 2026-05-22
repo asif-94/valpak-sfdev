@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Order Product for which the commission applies --></help>
+    <label><!-- Order Product --></label>
+    <name>ZVP_Order_Product__c</name>
+    <relationshipLabel><!-- Compensation Calculations --></relationshipLabel>
+</CustomFieldTranslation>

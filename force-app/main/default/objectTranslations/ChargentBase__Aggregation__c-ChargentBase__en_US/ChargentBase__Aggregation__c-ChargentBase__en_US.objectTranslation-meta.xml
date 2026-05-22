@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Chargent Aggregation</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Chargent Aggregations</value>
+    </caseValues>
+    <layouts>
+        <layout>Aggregation Layout</layout>
+        <sections>
+            <label><!-- AC Process --></label>
+            <section>AC Process</section>
+        </sections>
+        <sections>
+            <label><!-- AC Stages --></label>
+            <section>AC Stages</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Usage --></label>
+            <section>Gateway Usage</section>
+        </sections>
+        <sections>
+            <label><!-- Indicators --></label>
+            <section>Indicators</section>
+        </sections>
+        <sections>
+            <label><!-- Time Aggregation Information --></label>
+            <section>Time Aggregation Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Automated Collections</layout>
+        <sections>
+            <label><!-- AC Process --></label>
+            <section>AC Process</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Stages --></label>
+            <section>Stages</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Gateway Usage</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Usage Indicators --></label>
+            <section>Gateway Usage Indicators</section>
+        </sections>
+        <sections>
+            <label><!-- Indicators --></label>
+            <section>Indicators</section>
+        </sections>
+        <sections>
+            <label><!-- Time Aggregation Information --></label>
+            <section>Time Aggregation Information</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Tracks which payment gateways have been actively used for transaction processing, stored as bitmasks for efficient reporting. --></description>
+        <label><!-- Active Gateways --></label>
+        <name>ChargentBase__Active_Gateways</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Metrics for Automated Collections --></description>
+        <label><!-- Automated Collections --></label>
+        <name>ChargentBase__Automated_Collections</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Metrics aggregated from gateway usage --></description>
+        <label><!-- Gateway Usage --></label>
+        <name>ChargentBase__Gateway_Usage</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Error</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>Error:  The call task was not created.  See below for details.
+{!$Flow.FaultMessage}
+</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Success_Response</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Success Response</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>&lt;a href=&quot;{!fxNewTaskURL}&quot; target=&quot;_blank&quot;&gt;Click here&lt;/a&gt; to view the created Call task.
+</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Agentforce_Log_Record</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Lead_or_Contact</name>
+        <label>Lead or Contact?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Lead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Input.RecordId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00Q</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Lead_Record_Info</targetReference>
+            </connector>
+            <label>Lead</label>
+        </rules>
+        <rules>
+            <name>Contact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Input.RecordId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>003</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Contact_Record_Info</targetReference>
+            </connector>
+            <label>Contact</label>
+        </rules>
+    </decisions>
+    <description>Creates a Call Task using a Prompt Template and Agentforce Action</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxDueDatetoDate</name>
+        <dataType>Date</dataType>
+        <expression>DATE(
+  VALUE(LEFT($Input.DueDate, 4)),
+  VALUE(MID($Input.DueDate, 6, 2)),
+  VALUE(RIGHT($Input.DueDate, 2))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>fxNewTaskURL</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_260})) &amp; {!Create_Call_Task.Id}</expression>
+    </formulas>
+    <formulas>
+        <name>fxSubjectwName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  BEGINS($Input.RecordId, &quot;003&quot;),
+  &quot;Call - &quot; &amp; {!Get_Contact_Record_Info.FirstName} &amp; &quot; &quot; &amp; {!Get_Contact_Record_Info.LastName},
+  IF(
+    BEGINS($Input.RecordId, &quot;00Q&quot;),
+    &quot;Call - &quot; &amp; {!Get_Lead_Record_Info.FirstName} &amp; &quot; &quot; &amp; {!Get_Lead_Record_Info.LastName},
+    &quot;&quot;
+  )
+)</expression>
+    </formulas>
+    <interviewLabel>AI: Create Call Task {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>AI: Create Call Task</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>PromptFlow</processType>
+    <recordCreates>
+        <name>Create_Call_Task</name>
+        <label>Create Call Task</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Success_Response</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>fxDueDatetoDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>*Task created by AI Agent*</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>fxSubjectwName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TaskSubtype</field>
+            <value>
+                <stringValue>Call</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Call</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>Get_Contact_Record_Info.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Contact_Record_Info</name>
+        <label>Get Contact Record Info</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Call_Task</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Lead_Record_Info</name>
+        <label>Get Lead Record Info</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Call_Task</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <capabilityTypes>
+            <name>FlexTemplate://CreateCallTask</name>
+            <capabilityName>FlexTemplate://CreateCallTask</capabilityName>
+            <inputs>
+                <name>DueDate</name>
+                <capabilityInputName>DueDate</capabilityInputName>
+                <dataType>String</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+            <inputs>
+                <name>RecordId</name>
+                <capabilityInputName>RecordId</capabilityInputName>
+                <dataType>String</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+        </capabilityTypes>
+        <connector>
+            <targetReference>Lead_or_Contact</targetReference>
+        </connector>
+        <triggerType>Capability</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Create_Agentforce_Log_Record</name>
+        <label>Create Agentforce Log Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>AI_Subflow_Create_Agentforce_Log_Record</flowName>
+        <inputAssignments>
+            <name>varActionType</name>
+            <value>
+                <stringValue>Log a Call</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varNotes</name>
+            <value>
+                <elementReference>ttLogNotes</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varRelatedRecordId</name>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <textTemplates>
+        <name>ttLogNotes</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Created Task Id:  {!Create_Call_Task.Id}</text>
+    </textTemplates>
+    <variables>
+        <name>varDueDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

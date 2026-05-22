@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Checked via Process Builder to determine if Notes should be displayed on the Agreement document. --></help>
+    <label><!-- Display Notes on Agreement --></label>
+    <name>ZVP_Display_Notes_on_Agreement__c</name>
+</CustomFieldTranslation>

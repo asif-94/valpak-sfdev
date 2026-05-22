@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If user with Sales Production Support access creates case, set owner to Sales Production queue --></help>
+    <label><!-- Sales Production Owner Override --></label>
+    <name>ZVP_Sales_Production_Owner_Override__c</name>
+</CustomFieldTranslation>

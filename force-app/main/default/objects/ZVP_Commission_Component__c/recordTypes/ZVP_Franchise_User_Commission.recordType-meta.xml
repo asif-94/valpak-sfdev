@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Franchise_User_Commission</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Commission_Component_Compact</compactLayoutAssignment>
+    <description>System Generated Commission record for Franchise User</description>
+    <label>Franchise User Commission</label>
+    <picklistValues>
+        <picklist>ZVP_Assignment_Type__c</picklist>
+        <values>
+            <fullName>Base</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inside Sales Account Executive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inside Sales Consultant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Commission</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Commission_Group__c</picklist>
+        <values>
+            <fullName>Call Tracking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Client Copies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clipper CSI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clipper Call Tracking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clipper Digital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clipper Misc Charge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clipper Online Coupon</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clipper Postage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Digital Agency</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Digital Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LDP - C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LDP - D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LDP - V</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Life Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Misc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Off Page Insert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Page</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Page 1%2F3 Page</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Page 2 Page Spread</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PlusOne</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Postage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Save Insert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surcharge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade and Barter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valpak Bulk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valpak Digital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valpak Local</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valpak Outbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valpak Supplement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wrap</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Plan_Type__c</picklist>
+        <values>
+            <fullName>Aging</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Flat Sale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inherited</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mark Up%2FDown</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Left</fullName>
+        <default>false</default>
+        <label>Left</label>
+    </customValue>
+    <customValue>
+        <fullName>Right</fullName>
+        <default>false</default>
+        <label>Right</label>
+    </customValue>
+    <description>Page Side Preference</description>
+    <masterLabel>Page Side Preference</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

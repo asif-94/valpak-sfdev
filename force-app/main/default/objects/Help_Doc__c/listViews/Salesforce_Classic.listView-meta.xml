@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Salesforce_Classic</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Description__c</columns>
+    <columns>ZVP_Type__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Type__c</field>
+        <operation>equals</operation>
+        <value>Salesforce Classic</value>
+    </filters>
+    <label>Salesforce Classic</label>
+</ListView>

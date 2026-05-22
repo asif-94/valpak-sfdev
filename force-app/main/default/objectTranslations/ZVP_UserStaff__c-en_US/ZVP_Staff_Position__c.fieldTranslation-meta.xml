@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Staff Position --></label>
+    <name>ZVP_Staff_Position__c</name>
+    <picklistValues>
+        <masterLabel>Administration[AD]</masterLabel>
+        <translation><!-- Administration[AD] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Advertising Agency[ADA]</masterLabel>
+        <translation><!-- Advertising Agency[ADA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Associate[A]</masterLabel>
+        <translation><!-- Associate[A] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CSR-Franchise[CSR-F]</masterLabel>
+        <translation><!-- CSR-Franchise[CSR-F] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CSR-HomeOffice[CSR]</masterLabel>
+        <translation><!-- CSR-HomeOffice[CSR] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Collections[CO]</masterLabel>
+        <translation><!-- Collections[CO] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Independent Agency[IA]</masterLabel>
+        <translation><!-- Independent Agency[IA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Independent Contractor[IC]</masterLabel>
+        <translation><!-- Independent Contractor[IC] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inside Sales Account Executive[ISAE]</masterLabel>
+        <translation><!-- Inside Sales Account Executive[ISAE] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inside Sales Consultant[ISC]</masterLabel>
+        <translation><!-- Inside Sales Consultant[ISC] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inside Service Rep[ISR]</masterLabel>
+        <translation><!-- Inside Service Rep[ISR] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manager[M]</masterLabel>
+        <translation><!-- Manager[M] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Office Manager[OM]</masterLabel>
+        <translation><!-- Office Manager[OM] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Owner[O]</masterLabel>
+        <translation><!-- Owner[O] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Associate[SA]</masterLabel>
+        <translation><!-- Sales Associate[SA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Manager[SM]</masterLabel>
+        <translation><!-- Sales Manager[SM] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Representative[S]</masterLabel>
+        <translation><!-- Sales Representative[S] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Telemarketer[T]</masterLabel>
+        <translation><!-- Telemarketer[T] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Telesales[TS]</masterLabel>
+        <translation><!-- Telesales[TS] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unknown[U]</masterLabel>
+        <translation><!-- Unknown[U] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

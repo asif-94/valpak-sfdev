@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Origin Order Product where the Initial Sale Order Product, so All Amendments will be Accumulated the same line. --></help>
+    <label><!-- Origin Order Product --></label>
+    <name>ZVP_Origin_Order_Product__c</name>
+    <relationshipLabel><!-- Order Product Summaries --></relationshipLabel>
+</CustomFieldTranslation>

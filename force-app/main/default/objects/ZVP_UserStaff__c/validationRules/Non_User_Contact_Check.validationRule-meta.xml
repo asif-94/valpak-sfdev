@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_User_Contact_Check</fullName>
+    <active>true</active>
+    <description>Non User Contact Should be a Contact on Franchise Account</description>
+    <errorConditionFormula>ZVP_Non_User_Contact__c &lt;&gt; null  &amp;&amp; 
+ ZVP_Account__c &lt;&gt;  ZVP_Non_User_Contact__r.AccountId</errorConditionFormula>
+    <errorDisplayField>ZVP_Non_User_Contact__c</errorDisplayField>
+    <errorMessage>Non User Contact is not belong to the User Staff Franchise. Choose Contact of this Staff Franchise.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Change_Allowed_Paid_In_Other_System</fullName>
+    <active>true</active>
+    <description>Updating a rejection when the reason was Paid in the Previous System is not allowed.</description>
+    <errorConditionFormula>AND(
+ISCHANGED(ZVP_Latest_Rejected_Reason__c) ,
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c), &apos;Rejected&apos;))
+&amp;&amp;
+((ISPICKVAL( PRIORVALUE(ZVP_Latest_Rejected_Reason__c), &quot;Paid in the Previous System&quot;)))</errorConditionFormula>
+    <errorMessage>This record must remain rejected as it was previously paid in other system.</errorMessage>
+</ValidationRule>

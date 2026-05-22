@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Total_Cost_to_Be_Billed__c</fullName>
+    <description>Total List Cost + Processing Cost</description>
+    <formula>ZVP_Calculated_List_Cost__c + ZVP_Processing_Cost__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Contains legacy data; Replaced by Total Billing Cost calculated field
+Total List Cost + Processing Cost</inlineHelpText>
+    <label>Total Cost to Be Billed (old)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

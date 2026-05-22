@@ -1,0 +1,20 @@
+/**
+ * Created by austinturner on 10/24/18.
+ */
+.THIS.refund-card {
+    min-height: 400px;
+}
+
+.THIS.notify-container {
+    min-height: 150px;
+}
+
+.THIS.modal-body {
+    min-height: 400px !important;
+    height: 400px !important;
+}
+
+.THIS .modal-body {
+    min-height: 400px !important;
+    height: 400px !important;
+}

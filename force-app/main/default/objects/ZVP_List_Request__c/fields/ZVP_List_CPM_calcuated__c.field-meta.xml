@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_List_CPM_calcuated__c</fullName>
+    <description>Cost per 1000 pieces based on List Type Ordered</description>
+    <formula>CASE( TEXT (ZVP_List_Type_Ordered__c) ,
+&apos;Automotive Targeted&apos;, 45, 
+&apos;Business Targeted&apos;, 30, 
+&apos;Business Targeted (Multi Use)&apos;, 60, 
+&apos;Consumer Targeted&apos;, 20, 
+&apos;Consumer Targeted (Multi Use)&apos;,40, 
+&apos;New Construction&apos;, 70, 
+&apos;New Homeowner Targeted&apos;, 45,
+&apos;New Mover Targeted&apos;, 45,
+&apos;Pre Mover Targeted&apos;, 70,
+&apos;New Sales Listings&apos;, 70,
+&apos;New Business Listings&apos;, 100,
+&apos;Reverse Appends of Consumer Data&apos;, 30,
+&apos;Saturated&apos;, IF( ZVP_Date_Order_Placed__c &lt; DATETIMEVALUE(&apos;2023-01-01 00:00:00&apos;), 3, 3.5),
+&apos;Saturated with Names&apos;, IF( ZVP_Date_Order_Placed__c &lt; DATETIMEVALUE(&apos;2023-01-01 00:00:00&apos;), 6, 7),
+0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Cost per 1000 pieces based on List Type Ordered</inlineHelpText>
+    <label>List CPM</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

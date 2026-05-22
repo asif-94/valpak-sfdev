@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Origin_Order_Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Origin Order Product where the Initial Sale Order Product, so All Amendments will be Accumulated the same line.</description>
+    <inlineHelpText>Origin Order Product where the Initial Sale Order Product, so All Amendments will be Accumulated the same line.</inlineHelpText>
+    <label>Origin Order Product</label>
+    <referenceTo>OrderItem</referenceTo>
+    <relationshipLabel>Order Product Summaries</relationshipLabel>
+    <relationshipName>Order_Product_Summaries</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Remove Participant from Sequence  When an email is Flagged as an Auto Reply --></help>
+    <label><!-- &lt;Email&gt; Exit When Flagged Auto Reply --></label>
+    <name>RDNACadence__email_ExitWhenFlaggedAutoReply__c</name>
+</CustomFieldTranslation>

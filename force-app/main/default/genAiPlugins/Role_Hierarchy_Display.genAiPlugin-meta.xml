@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Classify and handle user requests related to displaying the role hierarchy for a given user.</description>
+    <developerName>Role_Hierarchy_Display</developerName>
+    <genAiPluginInstructions>
+        <description>Retrieve the role hierarchy for the user based on the provided input.</description>
+        <developerName>instruction_0_1761681978186</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1761681978186</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Ask for additional details such as user ID or username if not provided.</description>
+        <developerName>instruction_1_1761681978193</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1_1761681978193</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the user is not found, suggest verifying the input or escalating to support.</description>
+        <developerName>instruction_2_1761681978193</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_2_1761681978193</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Present the role hierarchy in a clear and structured format.</description>
+        <developerName>instruction_3_1761681978193</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_3_1761681978193</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Role_Hierarchy_Display</localDeveloperName>
+    <masterLabel>Role Hierarchy Display</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>My job is only to retrieve and display the role hierarchy for a specified user, ensuring clarity and accuracy in the information provided.</scope>
+</GenAiPlugin>

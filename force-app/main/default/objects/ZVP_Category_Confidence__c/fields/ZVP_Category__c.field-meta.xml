@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Category__c</fullName>
+    <description>Category</description>
+    <label>Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Auto / Transportation [1]</fullName>
+                <default>false</default>
+                <label>Auto / Transportation [1]</label>
+            </value>
+            <value>
+                <fullName>Dining / Food / Beverage [2]</fullName>
+                <default>false</default>
+                <label>Dining / Food / Beverage [2]</label>
+            </value>
+            <value>
+                <fullName>Entertainment / Recreation / Leisure [3]</fullName>
+                <default>false</default>
+                <label>Entertainment / Recreation / Leisure [3]</label>
+            </value>
+            <value>
+                <fullName>General Services [4]</fullName>
+                <default>false</default>
+                <label>General Services [4]</label>
+            </value>
+            <value>
+                <fullName>Health / Beauty / Fitness [5]</fullName>
+                <default>false</default>
+                <label>Health / Beauty / Fitness [5]</label>
+            </value>
+            <value>
+                <fullName>Home / Garden [6]</fullName>
+                <default>false</default>
+                <label>Home / Garden [6]</label>
+            </value>
+            <value>
+                <fullName>Medical [7]</fullName>
+                <default>false</default>
+                <label>Medical [7]</label>
+            </value>
+            <value>
+                <fullName>Other [8]</fullName>
+                <default>false</default>
+                <label>Other [8]</label>
+            </value>
+            <value>
+                <fullName>Retail [9]</fullName>
+                <default>false</default>
+                <label>Retail [9]</label>
+            </value>
+            <value>
+                <fullName>Valpak Piece [10]</fullName>
+                <default>false</default>
+                <label>Valpak Piece [10]</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

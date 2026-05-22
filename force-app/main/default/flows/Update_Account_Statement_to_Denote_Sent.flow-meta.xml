@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Account_Not_Found</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Account Not Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>The statement send process failed due to the below error.
+Error: {!$Flow.FaultMessage}
+</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_AF_Log_Values</name>
+        <label>Assign AF Log Values</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varActionType</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Send a Statement</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varRelatedRecordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Agentforce_Log</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Error_Instructions</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Error Instructions</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>The statement send process failed due to the below error.
+Error: {!$Flow.FaultMessage}
+</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Ineligibility_Reasons</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Ineligibility Reasons</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>{!fxIneligibilityReasons}
+</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Success_Instructions</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Success Instructions</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>The statement send process has been successfully initiated.
+</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_AF_Log_Values</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Is_the_Account_Eligible</name>
+        <label>Is the Account Eligible?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Ineligibility_Reasons</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No, Send Reasons</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Proceed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Last_Statement_Sent__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Mass_Action_Statement__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>All Activity</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_No_Statement__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Invoice_Delivery_Method__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Email</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Client_Franchise_Using_Billing__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Billing_Contact_Email_Addresses__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Billing_Contacts__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Billing_Contacts__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_BillToContact__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Franchise_Business_Account</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Account_to_Trigger_Statement_Send</targetReference>
+            </connector>
+            <label>Yes, Proceed</label>
+        </rules>
+    </decisions>
+    <description>Once an account is selected by the user in the Agent, this flow runs to update the Mass Action fields so that the statement will be resent.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxIneligibilityReasons</name>
+        <dataType>String</dataType>
+        <expression>LEFT(
+  &quot;This account is ineligible for a statement resend due to the following:  &quot; &amp;
+  IF({!Get_Account.ZVP_Billing_Contacts__c} = 0, &quot;No billing contacts found | &quot;, &quot;&quot;) &amp;
+  IF(ISBLANK({!Get_Account.ZVP_BillToContact__c}), &quot;Missing Bill To Contact | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.ZVP_No_Statement__c} = TRUE, &quot;Account marked &apos;No Statement&apos; | &quot;, &quot;&quot;) &amp;
+  IF(TEXT({!Get_Account.ZVP_Invoice_Delivery_Method__c}) &lt;&gt; &quot;Email&quot;, &quot;Invoice Delivery Method not Email | &quot;, &quot;&quot;) &amp;
+  IF(TEXT({!Get_Account.ZVP_Mass_Action_Statement__c}) = &quot;All Activity&quot;, &quot;Mass Action Statement is &apos;All Activity&apos; | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.ZVP_Client_Franchise_Using_Billing__c} = FALSE, &quot;Client Franchise Using Billing is False | &quot;, &quot;&quot;) &amp;
+  IF(ISBLANK({!Get_Account.ZVP_Billing_Contact_Email_Addresses__c}), &quot;Missing Billing Contact Email | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.ZVP_Last_Statement_Sent__c} = TODAY(), &quot;Statement already sent today | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.RecordType.DeveloperName} &lt;&gt; &quot;ZVP_Franchise_Business_Account&quot;, &quot;Record Type not eligible | &quot;, &quot;&quot;),
+LEN(
+  &quot;This account is ineligible for a statement resend due to the following:  &quot; &amp;
+  IF({!Get_Account.ZVP_Billing_Contacts__c} = 0, &quot;No billing contacts found | &quot;, &quot;&quot;) &amp;
+  IF(ISBLANK({!Get_Account.ZVP_BillToContact__c}), &quot;Missing Bill To Contact | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.ZVP_No_Statement__c} = TRUE, &quot;Account marked &apos;No Statement&apos; | &quot;, &quot;&quot;) &amp;
+  IF(TEXT({!Get_Account.ZVP_Invoice_Delivery_Method__c}) &lt;&gt; &quot;Email&quot;, &quot;Invoice Delivery Method not Email | &quot;, &quot;&quot;) &amp;
+  IF(TEXT({!Get_Account.ZVP_Mass_Action_Statement__c}) = &quot;All Activity&quot;, &quot;Mass Action Statement is &apos;All Activity&apos; | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.ZVP_Client_Franchise_Using_Billing__c} = FALSE, &quot;Client Franchise Using Billing is False | &quot;, &quot;&quot;) &amp;
+  IF(ISBLANK({!Get_Account.ZVP_Billing_Contact_Email_Addresses__c}), &quot;Missing Billing Contact Email | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.ZVP_Last_Statement_Sent__c} = TODAY(), &quot;Statement already sent today | &quot;, &quot;&quot;) &amp;
+  IF({!Get_Account.RecordType.DeveloperName} &lt;&gt; &quot;ZVP_Franchise_Business_Account&quot;, &quot;Record Type not eligible | &quot;, &quot;&quot;)
+) - 2
+)</expression>
+    </formulas>
+    <interviewLabel>Update Account Statement to Denote Sent {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>AI: Update Account to Denote Statement Sent</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>PromptFlow</processType>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_the_Account_Eligible</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Account_Not_Found</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Input.Account_Name.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Account_to_Trigger_Statement_Send</name>
+        <label>Update Account to Trigger Statement Send</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Success_Instructions</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Instructions</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ZVP_Mass_Action_Process__c</field>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Mass_Action_Statement__c</field>
+            <value>
+                <stringValue>All Activity</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <capabilityTypes>
+            <name>FlexTemplate://Update_Account_to_Denote_Statement_Sent</name>
+            <capabilityName>FlexTemplate://Update_Account_to_Denote_Statement_Sent</capabilityName>
+            <inputs>
+                <name>Account_Name</name>
+                <capabilityInputName>Account_Name</capabilityInputName>
+                <dataType>SOBJECT://Account</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+        </capabilityTypes>
+        <connector>
+            <targetReference>Get_Account</targetReference>
+        </connector>
+        <triggerType>Capability</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Create_Agentforce_Log</name>
+        <label>Create Agentforce Log</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>AI_Subflow_Create_Agentforce_Log_Record</flowName>
+        <inputAssignments>
+            <name>varActionType</name>
+            <value>
+                <elementReference>varActionType</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varNotes</name>
+            <value>
+                <elementReference>varNotes</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varRelatedRecordId</name>
+            <value>
+                <elementReference>varRelatedRecordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>varActionType</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNotes</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varRelatedRecordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

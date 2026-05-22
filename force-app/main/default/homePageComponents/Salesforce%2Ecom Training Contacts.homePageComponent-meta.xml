@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HomePageComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <body>&lt;span style=&quot;color: rgb(31, 73, 125); font-family: arial,sans-serif; font-size: 12px;&quot;&gt;For Salesforce.com training, please contact your Franchise Sales Coach&lt;/span&gt;</body>
+    <pageComponentType>htmlArea</pageComponentType>
+    <width>narrow</width>
+</HomePageComponent>

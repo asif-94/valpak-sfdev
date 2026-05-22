@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Cloning Enhancement 1.16.25</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;We are excited to inform you that the cloning function has been updated to support the Clipp mail date schedule.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;When cloning an on-page ad, CPQ will only pull mail dates for that publication type.  For example, if the ad that you select to clone is Clipp, the clone function will only pull in the next Clipp mail dates.  If you clone a Prestigious Living ad, then only the next Prestigious Living mail dates will populate.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;While this enhancement should make things much easier for you, it is still important that you check the information that is being pulled to ensure that you have the correct information on your quote.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;If you have any questions or experience an issue, please contact FAST.&lt;/p&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <description>Enhancement to separate mail dates by publication type.</description>
+        <displayType>DockedComposer</displayType>
+        <endDate>2025-01-23</endDate>
+        <experience>Lightning</experience>
+        <header>Enhancement</header>
+        <imageAltText>TIP:  If you select &quot;Keep the Same Bundle&quot;, it will add the bundle name to all of your cloned bundles.</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>Cloning Enhancement 1.16.25</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>false</shouldIgnoreGlobalDelay>
+        <startDate>2025-01-16</startDate>
+        <targetPageKey1>SBQQ__Quote__c</targetPageKey1>
+        <targetPageKey2>view</targetPageKey2>
+        <targetPageType>standard__recordPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>Cloning Enhancement!</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Life Event list req zip codes are different/ unknown from prior list request and need review --></help>
+    <label><!-- Review Zip Codes --></label>
+    <name>ZVP_Review_Zip_Codes__c</name>
+</CustomFieldTranslation>

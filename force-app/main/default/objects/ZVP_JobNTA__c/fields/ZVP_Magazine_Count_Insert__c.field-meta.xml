@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Magazine_Count_Insert__c</fullName>
+    <description>Magazine Count Unq Inserts</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Magazine Count Unq Inserts</inlineHelpText>
+    <label>Magazine Count Insert</label>
+    <precision>10</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

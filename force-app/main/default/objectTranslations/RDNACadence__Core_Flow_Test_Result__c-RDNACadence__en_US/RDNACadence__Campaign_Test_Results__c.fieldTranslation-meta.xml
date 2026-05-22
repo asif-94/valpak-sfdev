@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- JSON representation of the Campaign Core Flow Test --></help>
+    <label><!-- Campaign Test Results (Deprecated) --></label>
+    <name>RDNACadence__Campaign_Test_Results__c</name>
+</CustomFieldTranslation>

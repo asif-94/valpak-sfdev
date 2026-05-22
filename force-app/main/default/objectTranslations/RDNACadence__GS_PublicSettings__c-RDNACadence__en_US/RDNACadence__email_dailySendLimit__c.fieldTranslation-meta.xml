@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Limit to the number of emails that can be sent via Guided Selling. --></help>
+    <label><!-- &lt;Email&gt; Daily limit for emails sent --></label>
+    <name>RDNACadence__email_dailySendLimit__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used to grant access to Ad Request Out Queue Records</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <name>Out Queue Ad Request Editors</name>
+</Group>

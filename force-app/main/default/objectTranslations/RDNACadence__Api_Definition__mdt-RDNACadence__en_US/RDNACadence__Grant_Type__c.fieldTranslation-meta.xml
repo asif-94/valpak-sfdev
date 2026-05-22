@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For use with connected apps, if integrating with RingDNA server leave blank --></help>
+    <label><!-- Grant Type --></label>
+    <name>RDNACadence__Grant_Type__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,12 @@
+<!--
+ - Created by austinturner on 3/19/18.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_EV_NTASelectionChange">
+    <!-- type: 'local' | 'outbound' -->
+    <aura:attribute name="type" type="string" />
+    <aura:attribute name="isDoubleInsertChange" type="boolean" default="false" />
+    <aura:attribute name="isNtaOwnershipChange" type="boolean" default="false" />
+    <aura:attribute name="selectedNtasByMarket" type="object" />
+
+</aura:event>

@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Franchise_Ops_to_Franchise_Ops</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Franchise Ops Sharing</description>
+        <label>Franchise Ops to Franchise Ops</label>
+        <sharedTo>
+            <role>Franchise_Operations</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Operations</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Solo_Coordinators_Edit_All</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Edit All by Solo Coordinators</description>
+        <label>Solo Coordinators Edit All</label>
+        <sharedTo>
+            <group>Solo_Coordinator</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Franchise_Operations</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3103_Owner_Grp_to_Owner_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Owner Grp Account Sharing rule for DRs</description>
+        <label>3103 Owner Grp to Owner Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3103_Maryland_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3103_Maryland_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3121_Owner_Grp_to_Mngr_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Manager Grp Account Sharing rule for DRs</description>
+        <label>3121 Owner Grp to Mngr Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3121_Virginia_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3121_Virginia_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3121_Owner_Grp_to_Owner_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Owner Grp Account Sharing rule for DRs</description>
+        <label>3121 Owner Grp to Owner Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3121_Virginia_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3121_Virginia_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3155_Owner_to_Owner_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>3155 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_3155</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3155</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3163_Owner_Grp_to_Owner_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Owner Grp Account Sharing rule for DRs</description>
+        <label>3163 Owner Grp to Owner Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3163_Southeast_Wisconsin_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3163_Southeast_Wisconsin_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3163_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3163 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3163</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3163</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3171_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3171 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3171</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3171</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3171_Owner_to_Owner_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>3171 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_3171</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3171</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3185_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3185 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3185</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3185</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3199_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3199 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3199</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3199</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3199_Owner_to_Owner_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>3199 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_3199</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3199</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3227_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3227 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3227_Owner_to_Owner_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>3227 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3259_Owner_Grp_to_Owner_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Owner Grp Account Sharing rule for DRs</description>
+        <label>3259 Owner Grp to Owner Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3259_San_Antonio_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3259_San_Antonio_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3271_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3271 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3271</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3271</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3295_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3295 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3295</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3295</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3321_Owner_Grp_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Manager Account Sharing rule for DRs</description>
+        <label>3321 Owner Grp to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3321</role>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3321_N_Colorado_S_Wyoming_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3329_Owner_Grp_to_Mngr_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Manager Grp Account Sharing rule for DRs</description>
+        <label>3329 Owner Grp to Mngr Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3329_Southern_Utah_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3329_Southern_Utah_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3345_Owner_Grp_to_Owner_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Owner Grp Account Sharing rule for DRs</description>
+        <label>3345 Owner Grp to Owner Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3345_Coastal_Carolina_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3345_Coastal_Carolina_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3441_Owner_Grp_to_Mngr_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Manager Grp Account Sharing rule for DRs</description>
+        <label>3441 Owner Grp to Mngr Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3441_Grand_Rapids_MI_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3441_Grand_Rapids_MI_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3445_3567_4334_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>3445_3567_4334 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_3445_3567_4334</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3445_3567_4334</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3449_Owner_Grp_to_Mngr_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Manager Grp Account Sharing rule for DRs</description>
+        <label>3449 Owner Grp to Mngr Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3449_Northwest_Washington_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3449_Northwest_Washington_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3477_Owner_Grp_to_Owner_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Owner Grp Account Sharing rule for DRs</description>
+        <label>3477 Owner Grp to Owner Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3477_Staten_Island_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3477_Staten_Island_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3477_Owner_to_Mngr_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Manager Account Sharing rule for DRs</description>
+        <label>3477 Owner to Mngr Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3477</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3477</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3525_Owner_to_Owner_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>3525 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_3525</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3525</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3581_Owner_to_Owner_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>3581 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_3581</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3581</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3601_Owner_Grp_to_Mngr_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Manager Grp Account Sharing rule for DRs</description>
+        <label>3601 Owner Grp to Mngr Grp Data Request Access</label>
+        <sharedTo>
+            <group>X3601_Hawaii_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3601_Hawaii_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X4079_Owner_to_Owner_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner to Owner Account Sharing rule for DRs</description>
+        <label>4079 Owner to Owner Data Request Access</label>
+        <sharedTo>
+            <role>Franchise_Owner_4079</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_4079</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X4270_Owner_Grp_to_Mngr_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Manager Grp Account Sharing rule for DRs</description>
+        <label>4270 Owner Grp to Mngr Grp Data Request Access</label>
+        <sharedTo>
+            <group>X4270_Boston_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X4270_Boston_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X4378_Owner_Grp_to_Owner_Grp_Data_Request_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mirror Owner Grp to Owner Grp Account Sharing rule for DRs</description>
+        <label>4378 Owner Grp to Owner Grp Data Request Access</label>
+        <sharedTo>
+            <group>X4378_Long_Island_East_End_NY_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X4378_Long_Island_East_End_NY_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

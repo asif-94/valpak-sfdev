@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Request Type --></label>
+    <name>ZVP_RequestType__c</name>
+    <picklistValues>
+        <masterLabel>Employee Concur T&amp;E Expense Reimbursement - New</masterLabel>
+        <translation><!-- Employee Concur T&amp;E Expense Reimbursement - New --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Employee Concur T&amp;E Expense Reimbursement - Update</masterLabel>
+        <translation><!-- Employee Concur T&amp;E Expense Reimbursement - Update --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Independent Contractor</masterLabel>
+        <translation><!-- Independent Contractor --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New</masterLabel>
+        <translation><!-- New --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Update</masterLabel>
+        <translation><!-- Update --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

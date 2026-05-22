@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Franchise Status , Same Values from Franchise Master, if this is Related to User Staff at Franchise Status Level --></help>
+    <label><!-- Franchise Status --></label>
+    <name>Franchise_Status__c</name>
+    <picklistValues>
+        <masterLabel>Dormant</masterLabel>
+        <translation><!-- Dormant --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Others</masterLabel>
+        <translation><!-- Others --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Owned &amp; Operated</masterLabel>
+        <translation><!-- Owned &amp; Operated --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Transition Markets</masterLabel>
+        <translation><!-- Transition Markets --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

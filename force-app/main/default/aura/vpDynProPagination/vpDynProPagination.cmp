@@ -1,0 +1,42 @@
+<!--
+ - Created by akantipu on 1/18/2020.
+ -->
+<aura:component description="vp DynPro Pagination">
+
+    <aura:attribute name="currentPageNumber" type="Integer" required="true" />
+    <aura:attribute name="maxPageNumber" type="Integer" />
+    <aura:attribute name="listSize" type="Integer" required="true" />
+    <aura:attribute name="dispSize" type="Integer" required="true" />
+    <aura:attribute name="tableName" type="String" required="true" />
+
+    <aura:registerEvent name="vpDynProPaginationEvent" type="c:vpDynProPaginationEvent"/>
+    <aura:handler name="init" action="{!c.myAction}" value="{!this}" />
+
+    <table class="slds-table ">
+        <tr>
+            <td class="slds-size_1-of-3">
+                <button onclick="{!c.firstPage}" >
+                    &lt;&lt;
+                </button>
+
+                <button onclick="{!c.prevPage}" >
+                    &lt;
+                </button>
+            </td>
+
+            <td class="slds-size_1-of-3">
+                Page: {!v.currentPageNumber}/ {!v.maxPageNumber}
+            </td>
+
+            <td class="slds-size_1-of-3">
+                <button onclick="{!c.nextPage}">
+                    &gt;
+                </button>
+                <button onclick="{!c.lastPage}" >
+                    &gt;&gt;
+                </button>
+            </td>
+        </tr>
+    </table>
+
+</aura:component>

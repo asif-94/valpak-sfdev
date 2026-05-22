@@ -1,0 +1,10 @@
+<!--
+ - Created by austinturner on 3/14/18.
+ -->
+
+<aura:event type="APPLICATION" description="CPQ_EV_OutboundMarketSelected">
+
+    <aura:attribute name="franchiseAccountIds" type="List" />
+    <aura:attribute name="type" type="string" default="outbound" />
+
+</aura:event>

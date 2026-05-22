@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Auto Renew This Contract. Operations/Admin Can Uncheck to Remove Contract from Auto Renewal Process --></help>
+    <label><!-- Auto Renew --></label>
+    <name>ZVP_Auto_Renew__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CRM_Analytics_Leader_Dashboards</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Valpak_CRM_Analytics_Einstein_Prediction</name>
+    </customPermissions>
+    <description>Gives the Leadership team (Executives and Regional Managers) visibility to the Analytic Studio dashboards displayed on the Franchise Sales Homepage.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Valpak CRM Analytics Leader Dashboards</label>
+    <tabSettings>
+        <tab>Churn</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Customer_Satisfaction</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Reactivation</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>X2026_Funded_Lead_CVR</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>X2026_New_Client_Tracker</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+</PermissionSet>

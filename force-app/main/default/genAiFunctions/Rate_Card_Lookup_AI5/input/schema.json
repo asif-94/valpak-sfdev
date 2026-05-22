@@ -1,0 +1,35 @@
+{
+  "required" : [ "DiscountPromotion", "Quantity", "SellingFrequency", "recordId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "DiscountPromotion" : {
+      "title" : "DiscountPromotion",
+      "description" : "Discount Promotion like 'Standard','CCO','Dinning'",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "Quantity" : {
+      "title" : "Quantity",
+      "description" : "Quantity of Sale",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "SellingFrequency" : {
+      "title" : "SellingFrequency",
+      "description" : "Frequency of the Sale",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "recordId" : {
+      "title" : "recordId",
+      "description" : "Prompt the Product Name or Product Code from the User and find the Product Record and Pass Product2->Id to recordId",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

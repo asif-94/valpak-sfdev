@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Variant --></label>
+    <name>ZVP_Variant__c</name>
+    <picklistValues>
+        <masterLabel>1 Panel/2 Panel HV [Q]</masterLabel>
+        <translation><!-- 1 Panel/2 Panel HV [Q] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>2FP Upgrade [M]</masterLabel>
+        <translation><!-- 2FP Upgrade [M] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Biz Booster [B]</masterLabel>
+        <translation><!-- Biz Booster [B] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business Builder [6]</masterLabel>
+        <translation><!-- Business Builder [6] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Reactivation [8]</masterLabel>
+        <translation><!-- Client Reactivation [8] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deals Ad No Cost [0]</masterLabel>
+        <translation><!-- Deals Ad No Cost [0] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dining 2 Panel [F]</masterLabel>
+        <translation><!-- Dining 2 Panel [F] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dining Non-Signature [G]</masterLabel>
+        <translation><!-- Dining Non-Signature [G] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dining Opt-In [X]</masterLabel>
+        <translation><!-- Dining Opt-In [X] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunkin Promo [K]</masterLabel>
+        <translation><!-- Dunkin Promo [K] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Entertainment &amp; Retail [E]</masterLabel>
+        <translation><!-- Entertainment &amp; Retail [E] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Extra NTAs [D]</masterLabel>
+        <translation><!-- Extra NTAs [D] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Local Remnant Piece [R]</masterLabel>
+        <translation><!-- Local Remnant Piece [R] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mid Volume [O]</masterLabel>
+        <translation><!-- Mid Volume [O] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Neighborly Brands [9]</masterLabel>
+        <translation><!-- Neighborly Brands [9] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Frequency Incentive [5]</masterLabel>
+        <translation><!-- New Frequency Incentive [5] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Non-Core Fly/Card/Circ/54LB [L]</masterLabel>
+        <translation><!-- Non-Core Fly/Card/Circ/54LB [L] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Non-Sig Reply Card [7]</masterLabel>
+        <translation><!-- Non-Sig Reply Card [7] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Pak [3]</masterLabel>
+        <translation><!-- On-Pak [3] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Promo Piece [P]</masterLabel>
+        <translation><!-- Promo Piece [P] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prospective Clients [C]</masterLabel>
+        <translation><!-- Prospective Clients [C] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SSO Non-Signature [T]</masterLabel>
+        <translation><!-- SSO Non-Signature [T] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seasonal Category [4]</masterLabel>
+        <translation><!-- Seasonal Category [4] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Special Client Agreement [U]</masterLabel>
+        <translation><!-- Special Client Agreement [U] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Special Print Pricing [N]</masterLabel>
+        <translation><!-- Special Print Pricing [N] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Standard Non-Signature [2]</masterLabel>
+        <translation><!-- Standard Non-Signature [2] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Standard Printing Price [1]</masterLabel>
+        <translation><!-- Standard Printing Price [1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Strategic Selling Opp [S]</masterLabel>
+        <translation><!-- Strategic Selling Opp [S] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TMC Ramp-Up [Y]</masterLabel>
+        <translation><!-- TMC Ramp-Up [Y] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TMC Spill Over [A]</masterLabel>
+        <translation><!-- TMC Spill Over [A] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TMC [Z]</masterLabel>
+        <translation><!-- TMC [Z] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unique Imprinting [I]</masterLabel>
+        <translation><!-- Unique Imprinting [I] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VP Lead Generation Co-op Piece [V]</masterLabel>
+        <translation><!-- VP Lead Generation Co-op Piece [V] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Media Partners [J]</masterLabel>
+        <translation><!-- Valpak Media Partners [J] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Most Wanted [H]</masterLabel>
+        <translation><!-- Valpak Most Wanted [H] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Winter Nappers [W]</masterLabel>
+        <translation><!-- Winter Nappers [W] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

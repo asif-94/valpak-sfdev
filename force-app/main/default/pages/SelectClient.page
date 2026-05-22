@@ -1,0 +1,167 @@
+<apex:page id="selectClientPage"
+    standardController="Account"
+    extensions="SelectClientController"
+  standardStylesheets="true"
+  action="{!initialize}">
+
+  <head>
+        <style type="text/css">
+            .customPopup {
+                background-color: white;
+                border: 2px solid #CC0000;
+                z-index: 12;
+                left: 50%;
+                padding: 10px;
+                padding-bottom: 0px;
+                position: absolute;
+                width: 450px;
+                margin-left: -320px;
+                top: 65px;
+                border-radius: 15px;
+                -moz-border-radius: 15px;
+                border-radius: 15px;
+                -moz-box-shadow: 5px 5px 5px #333;
+                -webkit-box-shadow: 5px 5px 5px #333;
+                box-shadow: 5px 5px 5px #333;
+            }
+
+            .popupBackground {
+                background-color: #2F4E6F;
+                opacity: 0.70;
+                filter: alpha(opacity =   70);
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                z-index: 2;
+            }
+        </style>
+  </head>
+
+  <apex:form id="clientForm">
+
+    <apex:detail subject="{!accountId}" relatedList="true" title="true" />
+
+        <apex:outputPanel styleClass="draggablePanel" rendered="{!showMessageDialog}">
+            <apex:outputPanel styleClass="popupBackground" layout="block"/>
+        <apex:outputPanel styleClass="customPopup" layout="block" style="width: 400x;">
+
+                <apex:sectionHeader title="Valpak" subtitle="Messages"/>
+                <apex:pageBlock >
+                                        <apex:outputPanel layout="block" style="width: 90%; text-align: center; margin-top: 15px; margin-bottom: 15px;">
+                        <apex:outputText value="{!message}" style="width: 100%; text-align: center;"/>
+                                        </apex:outputPanel>
+                                        
+                                        <apex:outputPanel layout="block" style="width: 90%; text-align: center;">
+                      <apex:commandButton value="Ok" action="{!dismissMessageDialog}" title="Close this dialog."/>
+                    </apex:outputPanel>
+
+                </apex:pageBlock>
+            </apex:outputPanel>
+        </apex:outputPanel>
+
+        <apex:outputPanel styleClass="draggablePanel" rendered="{!NOT(showMessageDialog)}">
+            <apex:variable var="first" value="true"/>
+            <apex:outputPanel styleClass="popupBackground" layout="block"/>
+        <apex:outputPanel styleClass="customPopup" layout="block" style="width: 800px;">
+
+                <apex:sectionHeader title="Valpak" subtitle="VPOffice Client Creation Process"/>
+                <apex:pageBlock >
+                    <apex:pageMessages />
+
+                    <apex:pageBlockSection columns="1" title="Select existing record to link a client, or choose 'New' to create." collapsible="false">
+                        <apex:pageBlockSectionItem >
+                            <apex:pageBlockTable value="{!clients}" var="client" style="width: 100%;">
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Select" />
+                                    </apex:facet>
+                                    <apex:outputPanel rendered="{!first='true'}">
+                                        <input name="uniqueId" type="radio" value="{!client.uniqueId}" checked="checked"/>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!NOT(first='true')}">
+                                        <input name="uniqueId" type="radio" value="{!client.uniqueId}"/>
+                                    </apex:outputPanel>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Score"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.score}"/>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Business Name"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.businessName}"/>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Address"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.address}"/>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="City"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.city}"/>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="State"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.state}"/>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Postal Code"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.postalCode}"/>
+                                    <apex:variable var="first" value=""/>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Phone"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.phone}"/>
+                                </apex:column>
+
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Client Id"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.clientId}" rendered="{!client.clientId != -1}"/>
+                                </apex:column>
+                                
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Org Id"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!client.organizationId}" rendered="{!client.organizationId != -1}"/>
+                                </apex:column>
+
+                            </apex:pageBlockTable>
+                        </apex:pageBlockSectionItem>
+                    </apex:pageBlockSection>
+
+                    <apex:outputPanel style="width: 90%; text-align: center;" layout="block">
+                        <apex:commandButton value=" Continue " action="{!selectClient}" disabled="{!isContinueDisabled}"  title="Select the client and continue." />
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <apex:commandButton value=" Cancel " action="{!cancel}" title="Cancel selecting the client."/>
+                    </apex:outputPanel>
+                </apex:pageBlock>
+            </apex:outputPanel>
+        </apex:outputPanel>
+
+  </apex:form>
+</apex:page>

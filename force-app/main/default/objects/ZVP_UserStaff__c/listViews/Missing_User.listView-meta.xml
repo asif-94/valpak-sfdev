@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Missing_User</fullName>
+    <columns>ZVP_Active__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_User__c</columns>
+    <columns>NAME</columns>
+    <columns>ZVP_Primary_ID__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>ZVP_Account_Control__c</columns>
+    <columns>ZVP_Franchise_Status__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Franchise_Status__c</field>
+        <operation>contains</operation>
+        <value>owned</value>
+    </filters>
+    <filters>
+        <field>ZVP_User__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Missing User</label>
+    <sharedTo>
+        <group>Admin</group>
+    </sharedTo>
+</ListView>

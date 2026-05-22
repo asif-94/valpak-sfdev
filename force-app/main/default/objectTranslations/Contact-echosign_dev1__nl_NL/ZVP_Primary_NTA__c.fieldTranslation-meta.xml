@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Accounts Primary NTA --></help>
+    <label><!-- Primary NTA --></label>
+    <name>ZVP_Primary_NTA__c</name>
+</CustomFieldTranslation>

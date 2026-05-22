@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Overeenkomstsjabloon</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Overeenkomstsjablonen</value>
+    </caseValues>
+    <gender>Neuter</gender>
+    <layouts>
+        <layout>0001c Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Naam overeenkomstsjabloon</nameFieldLabel>
+    <validationRules>
+        <errorMessage>Het bevestigingswachtwoord komt niet overeen met het wachtwoord dat de ontvanger moet invoeren.</errorMessage>
+        <name>echosign_dev1__Confirm_Password</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Voer het wachtwoord in dat de ontvanger moet invoeren.</errorMessage>
+        <name>echosign_dev1__Enabled_Password_Set</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Er geldt een maximum van 180 dagen voordat het document vervalt.</errorMessage>
+        <name>echosign_dev1__Maximum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Er geldt een minimum van 1 dag voordat het document vervalt.</errorMessage>
+        <name>echosign_dev1__Minimum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Het inschakelen van persoonlijke velden of van voorvertonings- en positievelden is niet toegestaan wanneer automatisch verzenden is ingeschakeld.</errorMessage>
+        <name>echosign_dev1__Preview_Hosted_With_Auto_Send</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Het voorstellen van revisies is niet mogelijk in geval van een schriftelijke handtekening.</errorMessage>
+        <name>echosign_dev1__Written_Without_Revisions</name>
+    </validationRules>
+</CustomObjectTranslation>

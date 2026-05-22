@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Hard code to 30 for pr created before 2/7/2026 as Chargent stores settings from create time. Go forward use updated value. --></help>
+    <label><!-- Link Expiration Date --></label>
+    <name>ZVP_Link_Expiration_Date__c</name>
+</CustomFieldTranslation>

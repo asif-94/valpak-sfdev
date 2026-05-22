@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Call Tracking Resources - Owned</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;We are streamlining Call Tracking by merging both brand processes together! To assist you with navigating this process, we have compiled the following resources for you to use:&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:f6fd3039-8932-4828-a25b-5a95e130eff0&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Call Tracking Webinar Slides: &lt;/a&gt;- Includes integration specific information including what is and is not changing, timing information, etc.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://cdn.jwplayer.com/previews/mAKDXRbq-5xHismyu&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Call Tracking Training Tutorial&lt;/a&gt; - Step-by-step instructions for entering in CPQ, Data Requests, Call Tracking Support cases and more.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:e20ff4ad-0c7b-4646-acaf-1915a69e9f69&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Call Tracking Checklist&lt;/a&gt; - A checklist to ensure that you are completing all steps and providing the necessary information.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://cdn.jwplayer.com/previews/PLS7sNKG-5xHismyu&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Advisor Webinar&lt;/a&gt; - Recording of the #GetSmart Advisor webinar&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:0a25fe3c-8990-4d31-a358-876e8672ada2&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Advisor Presentation Slides - &lt;/a&gt;The presentation from the #GetSmart Advisor webinar&lt;/li&gt;&lt;/ul&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2025-02-14</endDate>
+        <experience>Lightning</experience>
+        <header>Call Tracking Combined Processes</header>
+        <imageAltText>PowerPoint opening screen</imageAltText>
+        <imageLocation>Top</imageLocation>
+        <isPublished>true</isPublished>
+        <masterLabel>Call Tracking Resources - Owned</masterLabel>
+        <publishedDate>2025-02-08</publishedDate>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>true</shouldIgnoreGlobalDelay>
+        <startDate>2025-02-07</startDate>
+        <targetPageKey1>home</targetPageKey1>
+        <targetPageType>standard__namedPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>Live February 10th!</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

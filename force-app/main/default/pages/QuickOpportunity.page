@@ -1,0 +1,7 @@
+<apex:page standardController="Account" Extensions="QuickOpportunity">
+<flow:interview name="NSQuick_Opportinuty_Create"  Interview="{!myQOpptFlow}"
+             finishLocation="{!MyOpptPage}">
+<apex:param name="vAccountID" value="{!Account.Id}"> </apex:param>
+</flow:interview>
+
+</apex:page>

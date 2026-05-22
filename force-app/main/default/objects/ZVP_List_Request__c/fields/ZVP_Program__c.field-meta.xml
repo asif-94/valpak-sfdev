@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Program__c</fullName>
+    <label>Program</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Birthdays</fullName>
+                <default>false</default>
+                <label>Birthdays</label>
+            </value>
+            <value>
+                <fullName>New Homeowners</fullName>
+                <default>false</default>
+                <label>New Homeowners</label>
+            </value>
+            <value>
+                <fullName>New Movers</fullName>
+                <default>false</default>
+                <label>New Movers</label>
+            </value>
+            <value>
+                <fullName>Pre-Medicare</fullName>
+                <default>false</default>
+                <label>Medicare</label>
+            </value>
+            <value>
+                <fullName>1-Year Home Anniversary</fullName>
+                <default>false</default>
+                <label>1-Year Home Anniversary</label>
+            </value>
+            <value>
+                <fullName>Insurance and Warranty</fullName>
+                <default>false</default>
+                <label>Insurance and Warranty</label>
+            </value>
+            <value>
+                <fullName>Retirement Funds</fullName>
+                <default>false</default>
+                <label>Retirement Funds</label>
+            </value>
+            <value>
+                <fullName>Custom</fullName>
+                <default>false</default>
+                <label>Custom</label>
+            </value>
+            <value>
+                <fullName>Homeowners</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Homeowners</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

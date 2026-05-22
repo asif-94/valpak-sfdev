@@ -1,0 +1,7 @@
+<!--
+ - Created by austin.turner on 2019-01-23.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_EV_NTAChangeVersion">
+    <aura:attribute name="key" type="integer" required="false"/>
+</aura:event>

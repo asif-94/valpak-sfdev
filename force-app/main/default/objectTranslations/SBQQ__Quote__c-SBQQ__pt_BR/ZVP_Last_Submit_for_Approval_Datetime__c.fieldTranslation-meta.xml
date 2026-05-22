@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Last Submit for Approval Datetime --></label>
+    <name>ZVP_Last_Submit_for_Approval_Datetime__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Platform --></label>
+    <name>ZVP_Platform__c</name>
+    <picklistValues>
+        <masterLabel>Android</masterLabel>
+        <translation><!-- Android --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BlackBerry</masterLabel>
+        <translation><!-- BlackBerry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Firefox</masterLabel>
+        <translation><!-- Firefox --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nokia</masterLabel>
+        <translation><!-- Nokia --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Palm</masterLabel>
+        <translation><!-- Palm --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Symbian</masterLabel>
+        <translation><!-- Symbian --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Windows</masterLabel>
+        <translation><!-- Windows --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>iOS</masterLabel>
+        <translation><!-- iOS --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

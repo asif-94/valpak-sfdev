@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Job NTA</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Job NTAs</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c JOB NTA Layout - Admin</layout>
+        <sections>
+            <label><!-- Blue Env --></label>
+            <section>Blue Env</section>
+        </sections>
+        <sections>
+            <label><!-- Blue Env Summary --></label>
+            <section>Blue Env Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Clipp --></label>
+            <section>Clipp</section>
+        </sections>
+        <sections>
+            <label><!-- Clipp Summary --></label>
+            <section>Clipp Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c JOB NTA Layout - Read Only</layout>
+        <sections>
+            <label><!-- Blue Env --></label>
+            <section>Blue Env</section>
+        </sections>
+        <sections>
+            <label><!-- Blue Env Summary --></label>
+            <section>Blue Env Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Clipp --></label>
+            <section>Clipp</section>
+        </sections>
+        <sections>
+            <label><!-- Clipp Summary --></label>
+            <section>Clipp Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>JOB NTA Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

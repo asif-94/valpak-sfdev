@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Previous Stage --></label>
+    <name>ringdna100__Previous_Stage__c</name>
+    <picklistValues>
+        <masterLabel>Prev 1</masterLabel>
+        <translation><!-- Prev 1 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prev 2</masterLabel>
+        <translation><!-- Prev 2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prev 3</masterLabel>
+        <translation><!-- Prev 3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prev 4</masterLabel>
+        <translation><!-- Prev 4 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prev 5</masterLabel>
+        <translation><!-- Prev 5 --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

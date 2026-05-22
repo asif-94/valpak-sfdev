@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This indicator is calculated dividing the &quot;AC Stage Times Collected&quot; by the &quot;AC Stage Times Triggered&quot; --></help>
+    <label><!-- AC Stage Success Rate --></label>
+    <name>ChargentBase__AC_Stage_Success_Rate__c</name>
+</CustomFieldTranslation>

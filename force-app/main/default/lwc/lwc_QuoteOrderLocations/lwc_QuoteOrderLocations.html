@@ -1,0 +1,175 @@
+<template>
+    <div class="slds-theme_default">
+        
+       <!-- <div class="slds-text-body_regular slds-var-p-left_x-small">
+            Testing version 8
+        </div>-->
+
+        <!--no locations needed-->
+        <template if:false={locationEligible}> 
+            <div class="slds-text-body_regular slds-var-p-left_x-small">
+                Quote does not contain CCO or Client Copies.
+            </div>
+        </template>
+
+        <template if:false={availLocOnAccount}> 
+            <div class="slds-text-body_regular slds-var-p-left_x-small">
+                No locations available. Auto Location Creating Triggered. Refresh again or  Go to account to add Required Locations.
+            </div>
+        </template>
+
+
+        <!--quote line options-->
+        <template if:true={showTable}>
+            
+            <div class="slds-align_absolute-center">
+                <lightning-layout  vertical-align="end" >
+                    <template if:true={optionsLoaded}>
+                        <lightning-layout-item flexibility="auto" padding="around-small">
+                            <lightning-combobox
+                                name="quoteLineCombo"
+                                label="Quote Line"
+                                value={quoteLineValue}
+                                options={QuoteLineOptions}
+                                onchange={handleQuoteLineComboChange} >
+                            </lightning-combobox>
+                        </lightning-layout-item>
+                    </template>
+                    
+                </lightning-layout>
+            </div>        
+
+            <div class="slds-grid slds-grid_vertical-align-end">
+                <template if:true={showLocBased_Disable5132025}><!--325.16. CCO Remove Option for create a Non Location Based Deal-->
+                    <div class="slds-p-bottom_x-small ">
+                        <lightning-input 
+                        type="checkbox" 
+                        label="Location Based Deal" 
+                        name="locationBasedCheckBox"
+                        checked={locationBasedDeal}
+                        disabled={locBasedCheckReadOnly}
+                        onchange={handleCheckboxLocationBasedChange}></lightning-input>
+                    </div>
+                    <div class="slds-p-bottom_x-small ">
+                        <lightning-helptext content="Local Service-Based Businesses Require Location(s)"></lightning-helptext>
+                    </div>
+                </template>
+                <div class="slds-col_bump-right"></div>
+                <template if:true={availLocLoaded}>
+                    <div class="slds-p-bottom_x-small">
+                        <lightning-input 
+                        type="toggle" 
+                        label="Inactive Locations" 
+                        name="toggleInactive"
+                        onchange={changeToggle}
+                        message-toggle-active="Exclude" 
+                        message-toggle-inactive="Include"
+                        checked={toggled}
+                        ></lightning-input>
+                    </div>
+                </template>
+
+            </div>
+
+      <!--      <lightning-layout  vertical-align="end" >
+                <template if:true={availLocLoaded}>
+                    <lightning-layout-item flexibility="auto" padding="around-small" class="slds-text-align_right">
+                        <lightning-input 
+                        type="toggle" 
+                        label="Inactive Locations" 
+                        name="toggleInactive"
+                        onchange={changeToggle}
+                        message-toggle-active="Exclude" 
+                        message-toggle-inactive="Include"
+                        checked={toggled}
+                        ></lightning-input>
+                    </lightning-layout-item>
+                </template>
+            </lightning-layout> -->
+
+        
+
+            <!--available locations  hide-checkbox-column={readOnly}-->
+            <template if:true={availLocLoaded}>
+                <lightning-datatable
+                key-field="Location_Id"
+                data={displayAvailLoc}
+                columns={colLocations}
+                column-widths-mode="auto"
+                onrowselection={getSelectedRecords}
+                max-row-selection={maxSelections}
+                selected-rows={selectedRows}                
+                ></lightning-datatable>
+            </template>
+
+            <template if:true={isClientCopy}>
+                <div class="slds-p-top_x-small">
+                <lightning-input 
+                    type="checkbox" 
+                    label="Use this location for all client copies" 
+                    name="useSameAddress"
+                    checked={useSameAddress}
+                    onchange={handleCheckboxAddressChange}></lightning-input>
+                </div>
+            </template>
+
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-medium" class="slds-text-align_right">
+                    <template if:false={readOnly}>
+                        <lightning-button icon-name="utility:save"
+                                label="Save"
+                                variant="brand"
+                                onclick={handleSaveButtonClick}>
+                        </lightning-button>
+                    </template>
+                </lightning-layout-item>
+            </lightning-layout>
+
+        </template>
+
+        <!-- SPINNER -->
+        <template if:false={loaded}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+        <template if:true={bShowModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-modal_medium slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close"
+                                alternative-text="close"
+                                variant="inverse"
+                                size="small" ></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Following Records Failed Status Change</h2>
+                    </header>
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <!-- DATA GRID -->
+                        <template if:true={bShowModal}>
+                            <div style="height: 300px;">
+                                <lightning-datatable
+                                    key-field="Id"    
+                                    data={updateReturn}
+                                    hide-checkbox-column
+                                    columns={columnsErr}
+                                >
+                                </lightning-datatable>
+                            </div>
+                        </template>
+    
+                    </div>
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={closeModal}>Close</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </div>
+</template>

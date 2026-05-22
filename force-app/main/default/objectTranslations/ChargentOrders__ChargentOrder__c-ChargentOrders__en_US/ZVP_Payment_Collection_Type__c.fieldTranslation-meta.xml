@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field controls what will happen to the primary Chargent Order when a new invoice is created. (Salesforce Billing Users).  Payment Status controls automated recurring. --></help>
+    <label><!-- Payment Collection Type --></label>
+    <name>ZVP_Payment_Collection_Type__c</name>
+    <picklistValues>
+        <masterLabel>Auto-Pay Variable Amount</masterLabel>
+        <translation><!-- Auto-Pay Variable Amount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other (Manual)</masterLabel>
+        <translation><!-- Other (Manual) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recurring Fixed Amount</masterLabel>
+        <translation><!-- Recurring Fixed Amount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Standard Payment</masterLabel>
+        <translation><!-- Standard Payment --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

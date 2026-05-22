@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- On dunning tab. Shows the last dunning sent date regardless of which one (30+, 60+ or 90+) --></help>
+    <label><!-- Last Dunning Sent --></label>
+    <name>ZVP_Last_Dunning_Sent__c</name>
+</CustomFieldTranslation>

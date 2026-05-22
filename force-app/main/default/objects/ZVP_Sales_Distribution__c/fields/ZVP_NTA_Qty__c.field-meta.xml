@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_NTA_Qty__c</fullName>
+    <description>NTA Qty</description>
+    <externalId>false</externalId>
+    <formula>ZVP_Job_NTA_Selection__r.ZVP_JobNTA__r.ZVP_NTA_Qty__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>NTA Qty</inlineHelpText>
+    <label>NTA Qty</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

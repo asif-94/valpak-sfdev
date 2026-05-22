@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>支払トランザクション</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Payment Transaction Layout - Admin</layout>
+        <sections>
+            <label><!-- ACH Details --></label>
+            <section>ACH Details</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card Details --></label>
+            <section>Credit Card Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Response --></label>
+            <section>Gateway Response</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Processing Details --></label>
+            <section>Payment Processing Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Payment Transaction Layout - Read Only</layout>
+        <sections>
+            <label><!-- ACH Details --></label>
+            <section>ACH Details</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card Details --></label>
+            <section>Credit Card Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Response --></label>
+            <section>Gateway Response</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Processing Details --></label>
+            <section>Payment Processing Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Payment Transaction Layout</layout>
+        <sections>
+            <label><!-- ACH Details --></label>
+            <section>ACH Details</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card Details --></label>
+            <section>Credit Card Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Response --></label>
+            <section>Gateway Response</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Processing Details --></label>
+            <section>Payment Processing Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>支払トランザクション名</nameFieldLabel>
+    <quickActions>
+        <aspect>Master</aspect>
+        <label>返金 &amp; 請求書のロック解除</label>
+        <name>blng__Refund</name>
+    </quickActions>
+    <webLinks>
+        <label>返金 &amp; 請求書のロック解除</label>
+        <name>blng__Refund</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Void --></label>
+        <name>blng__Void</name>
+    </webLinks>
+</CustomObjectTranslation>

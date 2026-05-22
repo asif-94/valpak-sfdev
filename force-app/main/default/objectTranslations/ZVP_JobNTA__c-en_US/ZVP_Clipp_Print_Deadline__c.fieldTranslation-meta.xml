@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Clipp Print Deadline based on Type of NTA and Job Level Deadline Date --></help>
+    <label><!-- Clipp Print Deadline --></label>
+    <name>ZVP_Clipp_Print_Deadline__c</name>
+</CustomFieldTranslation>

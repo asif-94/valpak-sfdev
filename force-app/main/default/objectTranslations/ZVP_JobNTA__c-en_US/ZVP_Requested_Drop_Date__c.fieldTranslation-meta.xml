@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Requested Drop Date --></help>
+    <label><!-- Requested Drop Date --></label>
+    <name>ZVP_Requested_Drop_Date__c</name>
+</CustomFieldTranslation>

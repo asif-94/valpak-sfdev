@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Inbound_Key__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(ZVP_Clipp_Business_Id__c) &amp; &apos;-&apos; &amp;  TEXT(ZVP_Deal_Id__c) &amp; &apos;-&apos; &amp;  ZVP_Batch_Id__c &amp; &apos;-&apos; &amp;  ZVP_Transaction_ID__c &amp; &apos;-&apos; &amp;   ZVP_Transaction_Type__c</formula>
+    <inlineHelpText>Use for uniqueness</inlineHelpText>
+    <label>Inbound Key</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

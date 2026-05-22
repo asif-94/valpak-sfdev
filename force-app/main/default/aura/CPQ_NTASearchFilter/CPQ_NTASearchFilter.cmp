@@ -1,0 +1,66 @@
+<!--
+ - Created by austinturner on 3/6/18.
+ -->
+
+<aura:component description="CPQ_NTASearchFilter">
+
+    <aura:attribute name="jobNtaFilter" type="string" />
+    <aura:attribute name="mailFromFilter" type="string" />
+    <aura:attribute name="mailToFilter" type="string" />
+    <aura:attribute name="showSelected" type="string" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:registerEvent name="CPQ_EV_NTAFilterChange" type="c:CPQ_EV_NTAFilterChange" />
+
+    <lightning:layout >
+        <lightning:layoutItem >
+            <lightning:input value="{!v.jobNtaFilter}"
+                type="text"
+                label="Filter Job / NTA"
+                name="jobNtaFilter"
+                placeholder="Filter Job / NTA"
+                onchange="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem>
+        <lightning:layoutItem padding="horizontal-medium">
+            <lightning:input value="{!v.mailFromFilter}"
+                type="date"
+                label="Mail From Date"
+                name="mailFromFilter"
+                onchange="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem>
+        <lightning:layoutItem >
+            <lightning:input value="{!v.mailToFilter}"
+                type="date"
+                label="Mail To Date"
+                name="mailToFilter"
+                onchange="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem>
+    </lightning:layout>
+
+    <lightning:layout >
+        <lightning:layoutItem >
+            <lightning:input checked="{!v.showSelected}"
+                type="checkbox"
+                label="Only Show Selected"
+                name="showSelected"
+                onchange="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem>
+    </lightning:layout>
+
+    <div class="slds-grid slds-gutters">
+
+
+
+
+
+
+
+
+    </div>
+
+</aura:component>

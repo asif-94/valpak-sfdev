@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- True means an edited email was sent, False means the original template was sent. --></help>
+    <label><!-- Template Edited --></label>
+    <name>RDNACadence__Is_Template_Edited__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Order_Product_Summary__c</fullName>
+    <description>Order Product Summary</description>
+    <inlineHelpText>Order Product Summary</inlineHelpText>
+    <label>Order Product Summary</label>
+    <referenceTo>ZVP_Order_Product_Summary__c</referenceTo>
+    <relationshipLabel>Sales Distribution</relationshipLabel>
+    <relationshipName>Sales_Distribution</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

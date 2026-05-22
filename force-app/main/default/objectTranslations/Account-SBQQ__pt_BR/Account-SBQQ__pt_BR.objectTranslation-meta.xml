@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Guided Selling by Revenue.io Account Field Set --></label>
+        <name>RDNACadence__ringdna_sequence_accounts</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001a National Sales Account</layout>
+        <sections>
+            <label><!-- Clearance Info --></label>
+            <section>Clearance Info</section>
+        </sections>
+        <sections>
+            <label><!-- Fees --></label>
+            <section>Fees</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001a National Sales Account - Admin</layout>
+        <sections>
+            <label><!-- Clearance Info --></label>
+            <section>Clearance Info</section>
+        </sections>
+        <sections>
+            <label><!-- Fees --></label>
+            <section>Fees</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Audience Solution Group Account</layout>
+        <sections>
+            <label><!-- Sales Support --></label>
+            <section>Sales Support</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Franchise Account Simplified</layout>
+        <sections>
+            <label><!-- Invoice / Statement / Dunning --></label>
+            <section>Invoice / Statement / Dunning</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Options --></label>
+            <section>Invoice Options</section>
+        </sections>
+        <sections>
+            <label><!-- Order Details --></label>
+            <section>Order Details</section>
+        </sections>
+        <sections>
+            <label><!-- Sales Support --></label>
+            <section>Sales Support</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Franchise Account Simplified - Admin</layout>
+        <sections>
+            <label><!-- Invoice / Statement / Dunning --></label>
+            <section>Invoice / Statement / Dunning</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Options --></label>
+            <section>Invoice Options</section>
+        </sections>
+        <sections>
+            <label><!-- Order Details --></label>
+            <section>Order Details</section>
+        </sections>
+        <sections>
+            <label><!-- Related Counts --></label>
+            <section>Related Counts</section>
+        </sections>
+        <sections>
+            <label><!-- Sales Support --></label>
+            <section>Sales Support</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c VP of Franchise Account</layout>
+        <sections>
+            <label><!-- Account Assignments --></label>
+            <section>Account Assignments</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Info and Controls --></label>
+            <section>Additional Info and Controls</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c VP of Franchise Account - Home Office</layout>
+        <sections>
+            <label><!-- Account Assignments --></label>
+            <section>Account Assignments</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Info and Controls --></label>
+            <section>Additional Info and Controls</section>
+        </sections>
+        <sections>
+            <label><!-- Training &amp; Development Info --></label>
+            <section>Training &amp; Development Info</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Account (Marketing) Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Account (Sales) Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Account (Support) Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Account Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Billing Account Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Renewal/Co-Term Information --></label>
+            <section>Renewal/Co-Term Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>CPQ Account Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Renewal/Co-Term Information --></label>
+            <section>Renewal/Co-Term Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- New Opportunity --></label>
+        <name>Audience_Solution_Group</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Launch --></label>
+        <name>Launch</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Quick Quote --></label>
+        <name>Quick_Quote_2</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Quick Quote --></label>
+        <name>Quick_Quote_ClipHome</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Send Statement --></label>
+        <name>Send_Statement_Flow</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Share to Leader --></label>
+        <name>Share_to_Leader</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Show RingDNA Solution Pack --></label>
+        <name>Show_RingDNA_Solution_Pack</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Chargent Order --></label>
+        <name>ZVP_New_Chargent_Order_flow</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Quick Opportunity --></label>
+        <name>ZVP_New_Franchise_Opportunity</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Adobe Acrobat Sign --></label>
+        <name>echosign_dev1__EchoSign_Account_Publisher_Action</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Add to Nurture List --></label>
+        <name>pi__Add_to_Nurture_List</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Call with RingCentral --></label>
+        <name>rcsfl__Call_with_RingCentral</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- SMS with RingCentral --></label>
+        <name>rcsfl__SMS_with_RingCentral</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Business Account for Person Account --></description>
+        <label><!-- Business Account --></label>
+        <name>Business_Account</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Selling Franchise Accounts - Broker accounts and contacts --></description>
+        <label><!-- Selling Franchises Account --></label>
+        <name>Selling_Franchises_Account</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Valpak of Franchise. Not a Client, Prospect or Other. --></description>
+        <label><!-- VP Franchise --></label>
+        <name>VP_Franchise</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Audience Solution Group Account --></description>
+        <label><!-- Audience Solution Group Account --></label>
+        <name>ZVP_Audience_Solution_Group_Account</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Franchise Business Account --></description>
+        <label><!-- Franchise Business Account --></label>
+        <name>ZVP_Franchise_Business_Account</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Innovation Business Account and not an Innovation Entitlement Account --></description>
+        <label><!-- Innovation Business Account --></label>
+        <name>ZVP_Innovation_Business_Account</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- National Sales Business Account --></description>
+        <label><!-- National Sales Business Account --></label>
+        <name>ZVP_National_Sales_Business_Account</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- The Associated Franchise Can&apos;t be Changed for Account Synced with External System --></errorMessage>
+        <name>Acc_Franchise_Change_Not_External_Data</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Client Account Names are unable to be modified in Salesforce. Please reach out to your Office Manager. --></errorMessage>
+        <name>Acc_Name_Change_Not_External_Data</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Type Can&apos;t be Changed for Account Synced with External System --></errorMessage>
+        <name>Acc_Type_Change_Not_External_Data</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Type can be changed to Client, Prospect, or Reactivation only --></errorMessage>
+        <name>Acc_Type_Change_Not_allowed_for_Orgs</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Accounts cannot be associated to this Franchise since its for second mailings only or is Inactive. --></errorMessage>
+        <name>Assosiated_Franchise_is_not_a_Primary</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Bill to Contact must be Current Account Contact --></errorMessage>
+        <name>Bill_To_Contact_must_be_Acct_Contact</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- BillingCountry should be US or CA --></errorMessage>
+        <name>Country_Code_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Mass Action is NOT Allowed with Zero(0) Billing Contacts --></errorMessage>
+        <name>DEP_Mass_Action_NOT_Allowed_Zero_Billing</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Account Source is Prospect Finder so the Minority Owned indicator cannot be changed. --></errorMessage>
+        <name>Disallow_Minority_Change_Prospect_Finder</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Franchise Using Billing Flag Not allowed to Turn off. Contact System Admin. --></errorMessage>
+        <name>Franchise_Using_Billing_Not_Allow_Off</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Franchise field must not be blank. --></errorMessage>
+        <name>Franchise_not_null_for_Franchise_Type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_CompanyId_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_Company_Id_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Mass Action Process (Print/Email) is required for Mass Action --></errorMessage>
+        <name>Mass_Action_Input_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- No Bill to Contact or Bill to Contact Email --></errorMessage>
+        <name>Mass_Action_Require_Bill_to_Contact</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Account Name, Type, Account Number and/or Address information cannot be changed. --></errorMessage>
+        <name>NS_AE_Not_Allowed_to_Change_Acct_Info</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Blocked Account Not Allowed to Change. --></errorMessage>
+        <name>NS_AE_Not_Allowed_to_Change_Blocked</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Billing Address(Street, City, State, Zip, Country) Required for this Account --></errorMessage>
+        <name>NS_Acc_Business_Address_Req</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Only Sold-to Party is allowed if an opportunity exists on the Account. --></errorMessage>
+        <name>NS_Account_Type_Change_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- NS Sold-to/End Advt Required Sales District, 470 or 480 Flag. --></errorMessage>
+        <name>NS_Accounts_Required_Fields</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Account Type of Data Only required when its a Sales Group of &quot;NS Data&quot;. --></errorMessage>
+        <name>NS_Acct_w_NSDATA_Must_be_DataOnly</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Franchise Referral Vendor Id should be Numbers only --></errorMessage>
+        <name>NS_Referral_Vendor_Id_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- NS Sold-to/End Advt is Not Allowed to Remove 470/480 Flags --></errorMessage>
+        <name>NS_Unselect_SalesOrg_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Mass Action NOT Allowed when No Dunning Checked --></errorMessage>
+        <name>No_Dunning_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Mass Action NOT Allowed when No Statement Checked --></errorMessage>
+        <name>No_Statement_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Billing/Shipping ZIP must be 5 digits or 5-4 format (e.g., 12345 or 12345-6789). --></errorMessage>
+        <name>PostalCode_Format_Validate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Account Source selected is Not Allowed for this Account --></errorMessage>
+        <name>Prevent_Account_Source_Changes</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Only Prospect Accounts can use Account Status selection &quot;Recycle&quot; --></errorMessage>
+        <name>Prevent_Account_Status_selections</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Account Source cannot be changed for Externally loaded Accounts. --></errorMessage>
+        <name>Prevent_External_loaded_source_updates</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Changes to the Block Reason are not allowed. Please contact the Support Center. --></errorMessage>
+        <name>Prevent_FranBusAcct_BlockReason_Update</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Transferring record ownership is not allowed in Salesforce if the account has an external id.  Please update VP Office, once updated in VPO the record ownership will change in Salesforce. --></errorMessage>
+        <name>Prevent_Users_from_changing_Sales_Reps</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- An account Name change is not allowed on Valpak Franchise records --></errorMessage>
+        <name>Prevent_VPFranchise_AcctName_Change</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Billing State must be exactly two uppercase letters. --></errorMessage>
+        <name>State_Format_Validate</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- AR_Balance --></label>
+        <name>AR_Balance</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- AltavistaNews --></label>
+        <name>AltavistaNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleNews --></label>
+        <name>GoogleNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- HooversProfile --></label>
+        <name>HooversProfile</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Manta --></label>
+        <name>Manta</name>
+    </webLinks>
+    <webLinks>
+        <label>Alterar ativos</label>
+        <name>SBQQ__Amend_Assets</name>
+    </webLinks>
+    <webLinks>
+        <label>Renovar ativos</label>
+        <name>SBQQ__Renew_Assets</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Docs --></label>
+        <name>SDOC__Email_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- S_Docs --></label>
+        <name>SDOC__S_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Payment_Request --></label>
+        <name>Send_Payment_Request</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooMaps --></label>
+        <name>YahooMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Create_VPO_Client --></label>
+        <name>ZVP_Create_VPO_Client</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Facebook --></label>
+        <name>ZVP_Facebook</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Linked_In --></label>
+        <name>ZVP_Linked_In</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Quick_Opportunity_Create --></label>
+        <name>ZVP_Quick_Opportunity_Create</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Yelp --></label>
+        <name>ZVP_Yelp</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CreditCenter --></label>
+        <name>blng__CreditCenter</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PaymentVirtualTerminal --></label>
+        <name>blng__PaymentVirtualTerminal</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Refund --></label>
+        <name>blng__Refund</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_to_EchoSign --></label>
+        <name>echosign_dev1__Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Pardot_Emails --></label>
+        <name>pi__Send_Pardot_Emails</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Single_Pardot_Email --></label>
+        <name>pi__Send_Single_Pardot_Email</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_To_Prospect_Insight --></label>
+        <name>pi__Send_To_Prospect_Insight</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Billing --></label>
+        <name>ringdna100__Billing</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- who will Approve Quotes above Threshold --></help>
+    <label><!-- Approver1 --></label>
+    <name>ZVP_Approver1__c</name>
+    <relationshipLabel><!-- User Defaults (Approver1) --></relationshipLabel>
+</CustomFieldTranslation>

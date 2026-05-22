@@ -1,0 +1,37 @@
+<!--
+ - Created by akantipu on 1/19/2020.
+ -->
+
+<aura:component description="vpDynProCarouselImage">
+    <aura:attribute name="dataline" type="SObject" />
+    <aura:attribute name="fieldsArray" type="List" />
+
+    <aura:attribute name="imageName" type="String" />
+    <aura:attribute name="header" type="String" />
+    <aura:attribute name="description" type="String" />
+    <aura:attribute name="lineid" type="String" />
+
+
+    <!--
+        -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <!--
+    fieldsArray:
+    <aura:iteration items="{!v.fieldsArray}" var="s">
+        {!s}
+    </aura:iteration>
+
+    imageName:{!v.imageName}
+ <ui:outputText aura:Id="outputTextId" />
+    -->
+
+
+    <lightning:carouselImage
+            src = "{!v.imageName}"
+            header = "{!v.header}"
+            description = "{!v.description}"
+            alternativeText = "{!v.header}"
+            href = "{! '/' + v.lineid}" >
+    </lightning:carouselImage>
+</aura:component>

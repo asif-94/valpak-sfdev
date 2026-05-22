@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field indicates if the agreement&apos;s group value comes from an agreement template from which it was generated. --></help>
+    <label>Sopimusmallin ryhmä</label>
+    <name>echosign_dev1__Group_From_Template__c</name>
+</CustomFieldTranslation>

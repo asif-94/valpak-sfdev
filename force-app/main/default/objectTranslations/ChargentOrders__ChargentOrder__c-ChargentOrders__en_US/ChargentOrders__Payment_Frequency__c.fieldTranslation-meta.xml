@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Once - a single transaction will occur
+Weekly - one transaction per calendar week on the same weekday
+Biweekly - one transaction every two weeks on the same weekday
+Monthly - one transaction per calendar month -->
+    </help>
+    <label><!-- Payment Frequency --></label>
+    <name>ChargentOrders__Payment_Frequency__c</name>
+    <picklistValues>
+        <masterLabel>Annual</masterLabel>
+        <translation><!-- Annual --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Biennial</masterLabel>
+        <translation><!-- Biennial --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bimonthly</masterLabel>
+        <translation><!-- Bimonthly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Biweekly</masterLabel>
+        <translation><!-- Biweekly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Daily</masterLabel>
+        <translation><!-- Daily --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Monthly</masterLabel>
+        <translation><!-- Monthly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Once</masterLabel>
+        <translation><!-- Once --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quarterly</masterLabel>
+        <translation><!-- Quarterly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Semiannual</masterLabel>
+        <translation><!-- Semiannual --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Weekly</masterLabel>
+        <translation><!-- Weekly --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

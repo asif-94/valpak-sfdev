@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- External ID to Create Parent Child and Oppt Link and Ref External Business Data --></help>
+    <label><!-- Opportunity External ID --></label>
+    <name>ZVP_Opportunity_External_ID__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Solo_Cancel_Validation</fullName>
+    <active>true</active>
+    <description>Solo Cancelation Fee Required Number of Bundles Cancel</description>
+    <errorConditionFormula>CONTAINS(ZVP_Product_Code__c  , &apos;Cancelation&apos;)  &amp;&amp; 
+ ISPICKVAL(  ZVP_ATF_Status__c , &apos;Approved&apos;)  &amp;&amp; 
+ZVP_Canceled_Bundles__c  &lt; 1</errorConditionFormula>
+    <errorDisplayField>ZVP_Canceled_Bundles__c</errorDisplayField>
+    <errorMessage>Enter Number of Bundles Canceled</errorMessage>
+</ValidationRule>

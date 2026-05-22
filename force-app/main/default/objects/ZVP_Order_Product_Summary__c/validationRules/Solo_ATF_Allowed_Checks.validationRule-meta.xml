@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Solo_ATF_Allowed_Checks</fullName>
+    <active>true</active>
+    <description>Requirements to set ATF Status to Approved</description>
+    <errorConditionFormula>ISPICKVAL(ZVP_ATF_Status__c , &apos;Approved&apos;)  &amp;&amp; 
+ISCHANGED(ZVP_ATF_Status__c )  &amp;&amp; 
+CONTAINS(ZVP_Product_Code__c, &apos;SOLO_Postcard&apos;) &amp;&amp;
+NOT(CONTAINS(ZVP_Product_Code__c, &apos;_BLK&apos;)) &amp;&amp;
+OR ( ZVP_List_Request__c  = null ,
+     ZVP_Ad_Request__c = null  , 
+     ZVP_Ad_Request__r.ZVP_External_Graphic_ID__c = null ,
+     ZVP_Pre_Payment_Completed__c = false,
+     NOT(CONTAINS(TEXT(ZVP_Ad_Request__r.ZVP_Material_Codes__c), &apos;SOLO&apos;)),
+     ZVP_Quantity__c = 0,
+     ISBLANK(ZVP_Account__r.ZVP_Valpak_Org_ID__c),  
+     ISBLANK(ZVP_Account__r.ZVP_External_ID__c ),
+     AND(
+         CONTAINS(ZVP_Product_Code__c, &apos;SOLO_Postcard_6x9_Life_Event&apos;),        
+         OR(ZVP_Quantity__c != ZVP_List_Request__r.ZVP_Order_Quantity__c,
+         ISBLANK(ZVP_List_Request__r.ZVP_Order_Quantity__c)
+            )
+         )
+    )</errorConditionFormula>
+    <errorDisplayField>ZVP_ATF_Status__c</errorDisplayField>
+    <errorMessage>ATF Status Requirements: Values cannot be blank, Pre Payment, List Request, Ad Request (with External Graphic ID and Solo material), Account&apos;s Valpak Enabled Id, Account&apos;s Ext ID.  And Product Qty Cannot be Zero and LE List Qty must match LE Postcard Qty.</errorMessage>
+</ValidationRule>

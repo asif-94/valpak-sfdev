@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Top</fullName>
+        <default>false</default>
+        <label>Top</label>
+    </customValue>
+    <customValue>
+        <fullName>Mid</fullName>
+        <default>false</default>
+        <label>Mid</label>
+    </customValue>
+    <customValue>
+        <fullName>Bottom</fullName>
+        <default>false</default>
+        <label>Bottom</label>
+    </customValue>
+    <description>Page Position Preference</description>
+    <masterLabel>Page Position Preference</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

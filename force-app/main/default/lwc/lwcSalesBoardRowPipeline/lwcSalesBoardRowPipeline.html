@@ -1,0 +1,48 @@
+<template>
+    <!--
+    <th data-label="Client" scope="row">
+        <div class="slds-truncate">{item.Account.Name}</div>
+    </th>
+    -->
+    <td class="slds-cell-shrink slds-color__background_gray-4"  data-label="Account">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={AccountIdUrl} label={clientName} title={item.Account.Name} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Ext Id">
+        <div class="slds-truncate">{item.Account.ZVP_External_ID__c}</div>
+    </td> 
+    <td class="slds-cell-shrink" data-label="Churn%">
+        <lightning-formatted-number value={item.Account.ZVP_Prediction_Score__c} maximum-fraction-digits="2" ></lightning-formatted-number>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Opportunity">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={IdUrl} label={item.Name} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Type">
+        <div class="slds-truncate">{item.Type}</div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Stage">
+        <div class="slds-truncate" >{item.StageName}</div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Probability %">
+        <lightning-formatted-number value={item.Probability} format-style="percent"></lightning-formatted-number>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Amount">
+        <lightning-formatted-number value={item.Amount} format-style="currency" currency-code="USD"></lightning-formatted-number>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Catg">
+        <div class="slds-truncate">{item.ZVP_VIC_Category1__c}</div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Sub Catg">
+        <div class="slds-truncate">{item.ZVP_VIC_Category2__c}</div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Close Date">
+        <lightning-formatted-date-time value={item.CloseDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Sales Rep">
+        <div class="slds-truncate">{item.Owner.Name}</div>
+    </td>
+</template>

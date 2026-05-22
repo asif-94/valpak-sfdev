@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is not representative of the Geographic region or Mailing region. --></help>
+    <label><!-- Franchise Region Desc --></label>
+    <name>ZVP_Franchise_Region_Desc__c</name>
+</CustomFieldTranslation>

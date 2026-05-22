@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deactivate__c</fullName>
+    <defaultValue>false</defaultValue>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Deactivate - When Checked Component will Not Display. This Can be used to Inactivate Component but keep the Setup.</inlineHelpText>
+    <label>S00: Deactivate</label>
+    <type>Checkbox</type>
+</CustomField>

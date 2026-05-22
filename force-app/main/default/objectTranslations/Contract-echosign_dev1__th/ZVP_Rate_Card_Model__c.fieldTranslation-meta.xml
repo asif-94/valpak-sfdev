@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Contract Date = Find rate card based on Contract’s Original Quote’s Start Date
+Quote Date = Find rate card based on Quote Start Date -->
+    </help>
+    <label><!-- Rate Card Model --></label>
+    <name>ZVP_Rate_Card_Model__c</name>
+    <picklistValues>
+        <masterLabel>Contract Date</masterLabel>
+        <translation><!-- Contract Date --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote Date</masterLabel>
+        <translation><!-- Quote Date --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

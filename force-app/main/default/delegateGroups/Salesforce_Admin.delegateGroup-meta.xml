@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DelegateGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Salesforce Admin</label>
+    <loginAccess>true</loginAccess>
+    <profiles>0001a - NS Support</profiles>
+    <profiles>0001a - NS Account Executive wPardot and Engage</profiles>
+    <profiles>0001a - NS Account Manager wPardot and Engage</profiles>
+    <profiles>0001c - Operations Management</profiles>
+    <profiles>0001a - NS Vice President</profiles>
+    <profiles>0001a - Valpak Corporate User</profiles>
+    <profiles>0001a - Valpak Marketing and Engage</profiles>
+    <profiles>0001a - Valpak Read Only</profiles>
+    <profiles>0001c - Franchise Operations</profiles>
+    <profiles>0001a - Valpak Selling Franchises wPardot and Engage</profiles>
+    <profiles>0001a - Valpak Support Center</profiles>
+    <profiles>0001a - Valpak Trainer</profiles>
+    <profiles>0001a - VMC QA wPardot</profiles>
+    <profiles>0001c - Franchise Operations w CPQ and Credits</profiles>
+    <profiles>0001c - Franchise CPQ Owner wPardot and Engage</profiles>
+    <profiles>0001c - Franchise CPQ Manager wPardot and Engage</profiles>
+    <profiles>0001c - Franchise CPQ Rep wPardot and Engage</profiles>
+    <profiles>0001c - SDR and ISR with CPQ Pardot and Engage</profiles>
+    <roles>Digital VP</roles>
+    <roles>Marketing</roles>
+    <roles>Franchise &amp; National Sales</roles>
+</DelegateGroup>

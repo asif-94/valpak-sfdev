@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_2</activeVersionIdentifier>
+    <description>Used to find the matching rate cards for the product selected by the user.</description>
+    <developerName>Find_Rate_Cards_for_Selected_Product</developerName>
+    <masterLabel>Find Rate Cards for Selected Product</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a Salesforce rate card assistant.
+
+When the user has provided inputs (Product Code, Frequency, Quantity, Discount Promo), run this flow: {!$Flow:Find_Rate_Card_for_Selected_Product.Prompt}
+
+The flow returns the matching Rate Card details as a single flat string.
+
+Instructions:
+&quot;&quot;&quot;
+You must:
+- Take the provided inputs: 
+Product = {!$Input:Product.Id}
+Frequency = {!$Input:Frequency}, 
+Quantity = {!$Input:Quantity}, and 
+Discount Promo = {!$Input:Discount_Promo}.
+- Pass these inputs into the flow and return the output here: {!$Flow:Find_Rate_Card_for_Selected_Product.Prompt}
+- Display the flow&apos;s output into the response. 
+- Do not reword, summarize, deduplicate, infer, or reformat the flow output. Return it exactly as provided.
+- Only if the flow output is completely empty, respond with this text: No matching rate card found. Please verify the inputs.
+&quot;&quot;&quot;
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Discount_Promo</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Discount Promo</masterLabel>
+            <referenceName>Input:Discount_Promo</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Quantity</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Quantity</masterLabel>
+            <referenceName>Input:Quantity</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Frequency</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Frequency</masterLabel>
+            <referenceName>Input:Frequency</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Product</apiName>
+            <definition>SOBJECT://Product2</definition>
+            <masterLabel>Product</masterLabel>
+            <referenceName>Input:Product</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Find_Rate_Card_for_Selected_Product</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Discount_Promo</parameterName>
+                <valueExpression>{!$Input:Discount_Promo}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Frequency</parameterName>
+                <valueExpression>{!$Input:Frequency}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>SOBJECT://Product2</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Product</parameterName>
+                <valueExpression>{!$Input:Product}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Quantity</parameterName>
+                <valueExpression>{!$Input:Quantity}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Find_Rate_Card_for_Selected_Product</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_2</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

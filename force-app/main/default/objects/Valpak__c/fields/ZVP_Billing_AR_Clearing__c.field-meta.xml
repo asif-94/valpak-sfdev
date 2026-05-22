@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Billing_AR_Clearing__c</fullName>
+    <description>Used in Process Builder to default product on Debit &amp; Credit Note Lines.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Used in Process Builder to default product on Debit &amp; Credit Note Lines.</inlineHelpText>
+    <label>Billing AR Clearing</label>
+    <length>18</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldOverrides>
+        <field>ChargentOrders__Status__c</field>
+        <formula>IF( ISBLANK( ChargentOrders__ChargentOrder__c.ChargentOrders__Tokenization__c),&quot;Initiated&quot;, &quot;Active&quot;)</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ZVP_Active_Payment_Method__c</field>
+        <formula>true</formula>
+    </fieldOverrides>
+    <label>Reactivate Payment Method</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <quickActionLayout>
+        <layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle>
+        <quickActionLayoutColumns>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>Name</field>
+                <uiBehavior>Readonly</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ChargentOrders__Order_Note__c</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+        </quickActionLayoutColumns>
+        <quickActionLayoutColumns>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ZVP_Payment_Method_Details__c</field>
+                <uiBehavior>Readonly</uiBehavior>
+            </quickActionLayoutItems>
+        </quickActionLayoutColumns>
+    </quickActionLayout>
+    <successMessage>Successfully reactivated.  Recurring payment settings will need to be manually updated.</successMessage>
+    <type>Update</type>
+</QuickAction>

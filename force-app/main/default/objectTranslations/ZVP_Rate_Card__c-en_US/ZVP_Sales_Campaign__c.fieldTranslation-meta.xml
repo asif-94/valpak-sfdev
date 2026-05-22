@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sales Campaign --></label>
+    <name>ZVP_Sales_Campaign__c</name>
+    <relationshipLabel><!-- Rate Cards --></relationshipLabel>
+</CustomFieldTranslation>

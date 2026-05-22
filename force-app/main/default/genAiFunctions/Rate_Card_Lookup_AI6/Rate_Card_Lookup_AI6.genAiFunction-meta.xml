@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Look Up for Rate Card for Product, Promotion, Frequency, Quantity</description>
+    <developerName>Rate_Card_Lookup_AI6</developerName>
+    <invocationTarget>Rate_Card_Lookup_AI</invocationTarget>
+    <invocationTargetType>flow</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <masterLabel>Rate Card Lookup AI</masterLabel>
+    <progressIndicatorMessage>Rate Cards....</progressIndicatorMessage>
+</GenAiFunction>

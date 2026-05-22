@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Data Source --></label>
+    <name>ZVP_Data_Source__c</name>
+    <picklistValues>
+        <masterLabel>360 DATA GROUP</masterLabel>
+        <translation><!-- 360 DATA GROUP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ACCUDATA</masterLabel>
+        <translation><!-- ACCUDATA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ADMALL</masterLabel>
+        <translation><!-- ADMALL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>AGGDATA</masterLabel>
+        <translation><!-- AGGDATA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>AVRICK</masterLabel>
+        <translation><!-- AVRICK --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CATALINA</masterLabel>
+        <translation><!-- CATALINA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CHAIN STORE GUIDE</masterLabel>
+        <translation><!-- CHAIN STORE GUIDE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CIS</masterLabel>
+        <translation><!-- CIS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CLARITAS BUYING POWER</masterLabel>
+        <translation><!-- CLARITAS BUYING POWER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CLARITAS DEMOS</masterLabel>
+        <translation><!-- CLARITAS DEMOS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CUSTOMER FILES</masterLabel>
+        <translation><!-- CUSTOMER FILES --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DATA STACK (MICROSTRATEGY)</masterLabel>
+        <translation><!-- DATA STACK (MICROSTRATEGY) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DATABASE USA</masterLabel>
+        <translation><!-- DATABASE USA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DMA</masterLabel>
+        <translation><!-- DMA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EXPERIAN</masterLabel>
+        <translation><!-- EXPERIAN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FIRST AMERICAN</masterLabel>
+        <translation><!-- FIRST AMERICAN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>GIS</masterLabel>
+        <translation><!-- GIS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>GLOBAL SOLUTIONS</masterLabel>
+        <translation><!-- GLOBAL SOLUTIONS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INFUTOR</masterLabel>
+        <translation><!-- INFUTOR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MRI-SIMMONS</masterLabel>
+        <translation><!-- MRI-SIMMONS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NONE</masterLabel>
+        <translation><!-- NONE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTHER</masterLabel>
+        <translation><!-- OTHER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PRIZM</masterLabel>
+        <translation><!-- PRIZM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SAP</masterLabel>
+        <translation><!-- SAP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>V12-AUTO</masterLabel>
+        <translation><!-- V12-AUTO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>V12-CONSUMER</masterLabel>
+        <translation><!-- V12-CONSUMER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>V12-NEW MOVER</masterLabel>
+        <translation><!-- V12-NEW MOVER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>V12-PREMOVER</masterLabel>
+        <translation><!-- V12-PREMOVER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VALASSIS</masterLabel>
+        <translation><!-- VALASSIS --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

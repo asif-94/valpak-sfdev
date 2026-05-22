@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Call_Tracking_Line_Status__c</fullName>
+    <description>Return Line Status from Greatest Date value of Date Fields.  If all are blank, then Stauts is &quot;None&quot;.
+Max function only works with numbers. Convert Date to num by subtracking Date then take Max.
+If Date is blank, then set to -1 so always the smallest number.
+Ref:  https://trailhead.salesforce.com/trailblazer-community/feed/0D54S00000A7o55SAB</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISBLANK(ZVP_Call_Tracking_Line__c),
+  &quot;N/A&quot;,
+  IF( 
+    AND(
+      ISBLANK(ZVP_Line_Provision_Date__c), 
+      ISBLANK(ZVP_Line_Activation_Date__c),
+      ISBLANK(ZVP_Line_Deactivation_Date__c),
+      ISBLANK(ZVP_Line_Deletion_Date__c)
+    ), 
+    &quot;None&quot;,
+    CASE(
+      MAX(
+        IF(
+          NOT(ISBLANK(ZVP_Line_Deletion_Date__c)) &amp;&amp; ZVP_Line_Deletion_Date__c &lt;= TODAY(), 
+          ZVP_Line_Deletion_Date__c - DATE(1900, 1, 1), 
+          -1
+        ),
+        IF(
+          NOT(ISBLANK(ZVP_Line_Deactivation_Date__c)) &amp;&amp; ZVP_Line_Deactivation_Date__c &lt;= TODAY(), 
+          ZVP_Line_Deactivation_Date__c - DATE(1900, 1, 1), 
+          -1
+        ),
+        IF(
+          NOT(ISBLANK(ZVP_Line_Activation_Date__c)) &amp;&amp; ZVP_Line_Activation_Date__c &lt;= TODAY(), 
+          ZVP_Line_Activation_Date__c - DATE(1900, 1, 1), 
+          -1
+        ),
+        IF(
+          NOT(ISBLANK(ZVP_Line_Provision_Date__c)) &amp;&amp; ZVP_Line_Provision_Date__c &lt;= TODAY(), 
+          ZVP_Line_Provision_Date__c - DATE(1900, 1, 1), 
+          -1
+        )
+      ) + DATE(1900, 1, 1),
+      ZVP_Line_Deletion_Date__c, &quot;Deleted&quot;,
+      ZVP_Line_Deactivation_Date__c, &quot;Deactivated&quot;,
+      ZVP_Line_Activation_Date__c, &quot;Activated&quot;,
+      ZVP_Line_Provision_Date__c, &quot;Provisioned&quot;,
+      &quot;None&quot;
+    )
+  )
+)</formula>
+    <inlineHelpText>Call Line Status is the last action taken between Provision, Activation, Deactivation and Deletion.  If no actions taken yet, then Status is &quot;None&quot;.</inlineHelpText>
+    <label>Call Tracking Line Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

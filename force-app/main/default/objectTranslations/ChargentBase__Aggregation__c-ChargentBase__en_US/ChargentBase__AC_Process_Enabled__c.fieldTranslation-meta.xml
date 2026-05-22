@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This checkbox is active when the AC Process Config related is enabled --></help>
+    <label><!-- AC Process Enabled --></label>
+    <name>ChargentBase__AC_Process_Enabled__c</name>
+</CustomFieldTranslation>

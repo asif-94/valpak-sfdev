@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>CSVParser_2</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>LoadLeadBatch</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>ValpakLoadLeadsController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Load Leads Permissions</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Load Leads - Valpak</label>
+    <license>Salesforce</license>
+    <pageAccesses>
+        <apexPage>ValpakLoadLeadsFromCSV</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>ValpakLoadLeadsFromCSVTemplate</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <tabSettings>
+        <tab>Load_Leads</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

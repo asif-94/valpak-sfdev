@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transfer_Owner</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Execution_Order__c</columns>
+    <columns>ZVP_Active__c</columns>
+    <columns>ZVP_Apex_Class_Name__c</columns>
+    <columns>ZVP_Frequency__c</columns>
+    <columns>ZVP_Minutes_Frequency__c</columns>
+    <columns>ZVP_Last_Run__c</columns>
+    <columns>ZVP_Description__c</columns>
+    <columns>ZVP_Job_Type__c</columns>
+    <columns>ZVP_Batch_Size__c</columns>
+    <columns>ZVP_Str_Param_1__c</columns>
+    <columns>Background_Job_Key__c</columns>
+    <columns>ZVP_Str_Param_2__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>ZVP_Last_Run_Data_Processed__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Apex_Class_Name__c</field>
+        <operation>contains</operation>
+        <value>bkgjobTransferOwner</value>
+    </filters>
+    <label>Transfer Owner</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- WARNING: Update only when advised by support
+
+This setting changes the number of records per set sent to the gateway during batches. Lowering this will slow the speed of your batch increasing this may cause errors. Please email support for assistance. -->
+    </help>
+    <label><!-- Payment Batch Chunk Size Limit --></label>
+    <name>ChargentBase__Payment_Batch_Chunk_Size_Limit__c</name>
+</CustomFieldTranslation>

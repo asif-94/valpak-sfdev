@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Lookup to Franchise (Valpak of) to Setup Franchise Level Template. This will be blank for records at the Staff Level --></help>
+    <label><!-- Account --></label>
+    <lookupFilter>
+        <errorMessage><!-- Franchise Account only Allowed --></errorMessage>
+    </lookupFilter>
+    <name>ZVP_Account__c</name>
+    <relationshipLabel><!-- Commission Components --></relationshipLabel>
+</CustomFieldTranslation>

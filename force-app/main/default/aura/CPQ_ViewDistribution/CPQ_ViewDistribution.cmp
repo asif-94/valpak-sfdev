@@ -1,0 +1,229 @@
+<!--
+- Created by austinturner on 5/21/18.
+-->
+<aura:component description="CPQ_ViewDistribution" implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName" controller="CPQ_NTALightningController">
+
+    <ltng:require scripts="{!join(',', $Resource.CPQ_Utils, $Resource.lodash, $Resource.momentjs)}" afterScriptsLoaded="{!c.doInit}" />
+
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="isClassicUi" type="boolean" default="false" />
+    <aura:attribute name="ntaDistData" type="Object[]" default="[]"/>
+
+    <aura:attribute name="loading" type="boolean" default="true" />
+
+    <aura:attribute name="allowDistUpdate" type="boolean" default="true" />
+    <aura:attribute name="openAmendmentQuotes" type="List" />
+
+    <aura:attribute name="hasError" type="boolean" default="false" />
+    <aura:attribute name="errorMessage" type="string" />
+    <aura:attribute name="qleURL" type="string" />
+    
+    <!--user configurable attributes-->
+    <!--DEPRECATED - BUT CANNOT REMOVE BECAUSE DESIGN WONT ALLOW REMOVING ATTRIBUTES-->
+    <aura:attribute name="labelNotAllowed" type="string" default="Distribution updates are not allowed." />
+    <aura:attribute name="labelNotAllowedSubheading" type="string" default="Please complete or cancel all open amendment quotes to allow distribution changes." />
+
+    <aura:attribute name="labelNotAllowedContract" type="string" default="Distribution updates are not allowed." />
+    <aura:attribute name="labelNotAllowedContractSubheading" type="string" default="Please complete or cancel all open amendment quotes to allow distribution changes." />
+
+    <aura:attribute name="labelNotAllowedQuote" type="string" default="Distribution updates are not allowed." />
+    <aura:attribute name="labelNotAllowedQuoteSubheading" type="string" default="This quote is locked for editing and distributions cannot be changed at this time." />
+
+    <aura:attribute name="cardIcon" type="string" default="action:map" />
+    <aura:attribute name="warningIcon" type="string" default="utility:warning" />
+    <aura:attribute name="warningIconSize" type="string" default="small" />
+
+    <lightning:card title="Distribution" iconName="{!v.cardIcon}" >
+        <aura:if isTrue="{! v.isClassicUi }">
+            <lightning:layout horizontalAlign="end" > 
+                <lightning:layoutItem>
+                    <lightning:button label="Cancel" type="button" title="Leave Distribution Screen" variant="neutral" accesskey="c"  class="slds-text-align_right" iconName="utility:back" onclick="{!c.onCancel}" />
+                </lightning:layoutItem>
+            </lightning:layout>
+        </aura:if>
+        <aura:if isTrue="{! v.loading }">
+            <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+        </aura:if>
+
+        <aura:if isTrue="{! v.hasError }">
+            <lightning:icon variant="error" iconName="{!v.warningIcon}" size="{!v.warningIconSize}" />
+            <span class="slds-text-heading_small slds-text-color_error slds-m-bottom--medium">
+            {!v.errorMessage}
+        </span>
+
+            <aura:set attribute="else">
+
+                <aura:if isTrue="{! not(v.allowDistUpdate) }">
+                    <div class="slds-m-around--medium">
+
+                        <aura:if isTrue="{! v.sObjectName == 'SBQQ__Quote__c' }">
+
+                            <span class="slds-text-color_error slds-m-bottom--medium">
+                                <p class="slds-text-heading_small">
+                                    <lightning:icon variant="error" iconName="{!v.warningIcon}" size="{!v.warningIconSize}" />
+                                    {#v.labelNotAllowedQuote}
+                                </p>
+                                <p>{#v.labelNotAllowedQuoteSubheading}</p>
+                            </span>
+
+                        </aura:if>
+
+                        <aura:if isTrue="{! v.sObjectName == 'Contract' }">
+
+                            <span class="slds-text-color_error slds-m-bottom--medium">
+                                <p class="slds-text-heading_small">
+                                    <lightning:icon variant="error" iconName="{!v.warningIcon}" size="{!v.warningIconSize}" />
+                                    {#v.labelNotAllowedContract}
+                                </p>
+                                <p>{#v.labelNotAllowedContractSubheading}</p>
+                            </span>
+
+                        </aura:if>
+
+                        <aura:if isTrue="{! and(v.sObjectName == 'Contract', !empty(v.openAmendmentQuotes)) }">
+                            <!--Open Amendment Quotes-->
+                            <div class="slds-m-bottom--large">
+                                <!--show open amendment quotes-->
+                                <div class="slds-text-heading_small slds-m-vertical--small">Open Amendment Quotes</div>
+                                <table class="slds-table">
+                                    <thead>
+                                    <tr class="slds-text-title_caps">
+                                        <th>Quote</th>
+                                        <th>Status</th>
+                                        <th>Expiration Date</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <aura:iteration items="{!v.openAmendmentQuotes}" var="quote">
+                                        <th scope="row"><a onclick="{!c.navigateToQuote}" id="{#quote.Id}" target="_blank">{#quote.Name}</a></th>
+                                        <td>
+                                            {#quote.SBQQ__Status__c}
+                                        </td>
+                                        <td>
+                                            <ui:outputDate value="{# quote.SBQQ__ExpirationDate__c}" />
+                                        </td>
+                                    </aura:iteration>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </aura:if>
+
+                    </div>
+                </aura:if>
+
+                <!--NTA Distributions Table-->
+                <div>
+                    <table class="slds-table slds-no-row-hover">
+                        <thead>
+                        <tr class="slds-text-title_caps">
+                            <th>Product</th>
+                            <th>Dist</th>
+                            <th>Start Date</th>
+                            <th>Print</th>
+                            <th>Dist</th>
+                        <!-- MULTI-CLIENT Temporary Commented till Prod Go-live Open DEV/TST -->
+                            <th>MC</th> 
+                        
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <aura:iteration items="{!v.ntaDistData}" var="currLine">
+                            <tr class="bundle-wrapper-row">
+                                <th scope="row">
+                            <span>
+                                <lightning:icon iconName="utility:chevrondown" size="xx-small" class="slds-m-right--xx-small" />
+                                <aura:if isTrue="{! or(v.allowDistUpdate) }">
+                                    <a href="{#currLine.link}">{!currLine.name}</a>
+                                    <aura:set attribute="else">
+                                        <span>{!currLine.name}</span>
+                                    </aura:set>
+                                </aura:if>
+                            </span>
+                                </th>
+                                <td>
+                                    <aura:if isTrue="{! or(v.allowDistUpdate) }">
+                                        <aura:if isTrue="{! or(currLine.distreview_required) }">
+                                            <a href="{#currLine.link}">
+                                                <!--click to open dist page w/ Review Icon-->
+                                                <lightning:icon
+                                                        iconName="utility:touch_action"
+                                                        size="small"
+                                                        title="Edit Distribution to match the Print Quantity.  If DIST QTY displays in Red, too many NTAs are selected.  Yellow, not enough NTAs are selected, or Green the selected quantity matches the Print Quantity."
+                                                        alternativeText="Edit distribution"
+                                                />
+                                            </a>
+                                        
+                                            <aura:set attribute="else">                                       
+                                            <a href="{#currLine.link}">
+                                                <!--click to open dist page-->
+                                                <lightning:icon
+                                                        iconName="utility:topic"
+                                                        size="small"
+                                                        title="Edit Distribution to match the Print Quantity.  If DIST QTY displays in Red, too many NTAs are selected.  Yellow, not enough NTAs are selected, or Green the selected quantity matches the Print Quantity."
+                                                        alternativeText="Edit distribution"
+                                                />
+                                            </a>
+                                            </aura:set>
+                                        </aura:if>
+                                        <aura:set attribute="else">
+                                            <lightning:icon
+                                                    iconName="utility:topic"
+                                                    size="small"
+                                                    title="Edit distribution"
+                                                    alternativeText="Edit distribution"
+                                                    class="disabled-dist-icon"
+                                            />
+                                        </aura:set>
+                                    </aura:if>
+                                </td>
+                                <td>
+                                    <ui:outputDate value="{!currLine.startDate}"/>
+                                </td>
+                                
+                                <td>
+                                    <lightning:formattedNumber value="{!currLine.qty}" />
+                                </td>
+                                <td>
+                                <span class="{!currLine.selectedDistQtyClass}">
+                                    <lightning:formattedNumber value="{!currLine.selectedDistQty}"/>
+                                </span>
+                                </td>
+                                <!-- MULTI-CLIENT Temporary Commented till Prod Go-live  Open DEV/TST -->
+                                <td>
+                                    <ui:outputCheckbox aura:id="Multclient" value="{!currLine.Multclient}"/>
+                                </td>
+                                
+                            </tr>
+                            <aura:iteration items="{!currLine.distLines}" var="distLine">
+                                <tr>
+                                    <th scope="row">
+                                    <span class="slds-m-left--large">
+                                        {!distLine.name}
+                                    </span>
+                                    </th>
+                                    <td></td>
+                                    <td>
+                                        <ui:outputDate value="{!distLine.startDate}"/>
+                                    </td>
+                                    <td>
+                                        <lightning:formattedNumber value="{!distLine.qty}" />
+                                    </td>
+                                    <td>
+                                    <span class="{!distLine.selectedDistQtyClass}">
+                                        <lightning:formattedNumber value="{!distLine.selectedDistQty}" />
+                                    </span>
+                                    </td>
+                                </tr>
+                            </aura:iteration>
+                        </aura:iteration>
+                        </tbody>
+                    </table>
+                </div>
+
+            </aura:set>
+        </aura:if>
+    </lightning:card>
+
+</aura:component>

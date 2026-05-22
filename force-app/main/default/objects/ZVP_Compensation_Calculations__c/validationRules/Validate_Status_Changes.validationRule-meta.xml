@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Status_Changes</fullName>
+    <active>true</active>
+    <description>Validate Status Changes</description>
+    <errorConditionFormula>ISCHANGED(  ZVP_Compensation_Status__c )   &amp;&amp; 
+
+      NOT(  OR(  
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Draft&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Earned&apos; ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Pending Paid Invoice&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Eligible for Approval&apos; ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Eligible for Approval&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Ready for Submission&apos; ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c), &apos;Eligible for Approval&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Pending Paid Invoice&apos;  ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c), &apos;Ready for Submission&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Pending Paid Invoice&apos;  ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Eligible for Approval&apos;)  &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Rejected&apos;  ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Ready for Submission&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Eligible for Approval&apos;  ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c), &apos;Ready for Submission&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Submitted&apos;  ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Ready for Submission&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Rejected&apos;  ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Ready for Submission&apos;)  &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Eligible for Approval&apos; ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Submitted&apos; ) &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Eligible for Approval&apos;  ,
+
+ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c),  &apos;Rejected&apos;)  &amp;&amp; 
+                 Text(ZVP_Compensation_Status__c ) = &apos;Eligible for Approval&apos;
+              )
+  )</errorConditionFormula>
+    <errorDisplayField>ZVP_Compensation_Status__c</errorDisplayField>
+    <errorMessage>Invalid Status Change.</errorMessage>
+</ValidationRule>

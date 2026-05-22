@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Toggle to enable Guided Selling attribution of conversion events --></help>
+    <label><!-- &lt;Participant&gt; Enable attribution --></label>
+    <name>RDNACadence__participant_isAttributionEnabled__c</name>
+</CustomFieldTranslation>

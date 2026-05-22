@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Billable Invoice Lines Start with a High Number and are Then populated using VP Rollup and Vp Bkg Job to Calculate the Correct Number of Billable Lines. RollUp Key Invoice_Line_Billable_Lines_to_Invoice. --></help>
+    <label><!-- Billable Invoice Lines --></label>
+    <name>ZVP_Billable_Invoice_Lines__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of months elapsed since Start Date --></help>
+    <label><!-- Ramp Month --></label>
+    <name>ringdna100__Ramp_Month__c</name>
+</CustomFieldTranslation>

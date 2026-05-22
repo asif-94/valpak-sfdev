@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Franchise__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Lookup to Franchise Account</description>
+    <label>Franchise</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>VP Franchise</value>
+        </filterItems>
+        <infoMessage>Select the Franchise related to the record</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Zip Codes</relationshipLabel>
+    <relationshipName>Zip_Codes</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

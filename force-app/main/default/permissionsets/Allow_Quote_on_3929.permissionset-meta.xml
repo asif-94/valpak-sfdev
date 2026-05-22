@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Quote_on_3929</name>
+    </customPermissions>
+    <description>Allow user to quote on Valpak of Valpak Solutions 3929</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Quote on 3929</label>
+</PermissionSet>

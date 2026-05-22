@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_VP_Error_Reason__c</fullName>
+    <label>VP Error Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Copy Missing</fullName>
+                <default>false</default>
+                <label>Copy Missing</label>
+            </value>
+            <value>
+                <fullName>Graphics Design</fullName>
+                <default>false</default>
+                <label>Graphics Design</label>
+            </value>
+            <value>
+                <fullName>Incorrect Art/Logo</fullName>
+                <default>false</default>
+                <label>Incorrect Art/Logo</label>
+            </value>
+            <value>
+                <fullName>Incorrect Copy</fullName>
+                <default>false</default>
+                <label>Incorrect Copy</label>
+            </value>
+            <value>
+                <fullName>Instruction Not Followed</fullName>
+                <default>false</default>
+                <label>Instruction Not Followed</label>
+            </value>
+            <value>
+                <fullName>Legal Issues</fullName>
+                <default>false</default>
+                <label>Legal Issues</label>
+            </value>
+            <value>
+                <fullName>Material Code</fullName>
+                <default>false</default>
+                <label>Material Code</label>
+            </value>
+            <value>
+                <fullName>Not Best Practice Design</fullName>
+                <default>false</default>
+                <label>Not Best Practice Design</label>
+            </value>
+            <value>
+                <fullName>OQC/CSR Error</fullName>
+                <default>false</default>
+                <label>OQC/CSR Error</label>
+            </value>
+            <value>
+                <fullName>Policy/Procedure Error</fullName>
+                <default>false</default>
+                <label>Policy/Procedure Error</label>
+            </value>
+            <value>
+                <fullName>Revised Proof - Courtesy</fullName>
+                <default>false</default>
+                <label>Revised Proof - Courtesy</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

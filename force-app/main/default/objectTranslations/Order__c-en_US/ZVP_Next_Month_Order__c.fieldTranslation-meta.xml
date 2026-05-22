@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Months/Year between Earliest Delivery Date and Today Date . If Gap is one Month then next Month Order.
+Note: Convert Year Gap into Months by Multiply 12 first and then Add Months Gap. -->
+    </help>
+    <label><!-- Next Month Order --></label>
+    <name>ZVP_Next_Month_Order__c</name>
+</CustomFieldTranslation>

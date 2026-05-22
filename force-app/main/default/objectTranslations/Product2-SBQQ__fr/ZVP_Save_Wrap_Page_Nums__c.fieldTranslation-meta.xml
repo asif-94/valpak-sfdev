@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Save Wrap Page Numbers as Per Product Definition --></help>
+    <label><!-- Save Wrap Page Nums --></label>
+    <name>ZVP_Save_Wrap_Page_Nums__c</name>
+</CustomFieldTranslation>

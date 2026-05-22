@@ -1,0 +1,292 @@
+.selector-scroll-panel {
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid #d8dde6;
+    border-radius: 6px; 
+  /*  padding: 6px;*/
+}
+
+.jobs-header,
+.job-row {
+    display: grid;
+    grid-template-columns: 25% 25% 50%;
+    align-items: center;
+}
+
+.jobs-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.5rem;
+  /*  border-bottom: 1px solid #d8dde6;
+    background: white;*/
+}
+
+.job-row {
+    
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background .12s ease;
+   
+}
+
+.job-row.selected {
+    border-left: 4px solid #0176d3;
+    background: #eef4ff;
+}
+
+.job-row.selected:hover {
+    background: #e4efff;
+}
+
+.job-maildate {
+    font-weight: 600;
+}
+ 
+.job-number,
+.job-brand {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.job-row:last-child {
+    border-bottom: none;
+}
+
+/* desktop only */
+@media (min-width: 768px) {
+    .selector-grid {
+        display: flex;
+        align-items: stretch;
+        height: 420px;
+    }
+
+    .column {
+    /* overflow-y: auto;*/
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .nta-panel {
+        display: flex;
+        flex-direction: column;
+        /*max-height: 390px;*/
+        height: 100%;
+        min-height: 0;
+    }
+
+
+    .nta-table {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+
+.column-header {
+    font-weight: 600;
+    padding: 8px;
+    font-size: 1rem;
+    /*border-bottom: 1px solid #d8dde6;*/
+}
+
+
+.market-row,
+.job-row {
+    /*padding: 8px;
+    border-bottom: 1px solid #f3f3f3;*/
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* NTA handled separately */
+.nta-row {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+
+.nta-row td {
+
+    border-bottom: 1px solid #0176d3; /*  #f1f1f1;*/
+}
+
+.market-row:hover,
+.job-row:hover,
+.nta-row:hover {
+    background: #f3f6f9;
+}
+
+.selected {
+    background: #e5f3ff;
+    border-left: 3px solid #0176d3;
+}
+
+/*
+.nta-selected {
+    background: #edf7ed;
+}*/
+
+.nta-selected td {
+    background: #edf7ed;
+   /* border-left: 3px solid #2e844a;*/
+}
+
+
+
+
+/* Sticky header background: white; */
+.nta-table thead th {
+    position: sticky;
+    top: 0;
+    background: white;  /* #f3f3f3;*/
+    z-index: 2;
+    border-bottom: 1px solid #d8dde6;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+   /* text-transform: uppercase;*/
+
+    padding: 0.35rem 0.5rem;
+    box-shadow: 0 2px 0 #d8dde6;
+}
+
+
+.distribution-card {
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: white;
+}
+
+.dist-title {
+    font-weight: 600;
+}
+
+.dist-subtitle {
+    font-size: 12px;
+    color: #706e6b;
+}
+
+.dist-summary {
+    font-size: 13px;
+}
+
+.dist-qty {
+    font-weight: 600;
+}
+
+.nta-list {
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+
+
+.action-button-green {
+    --slds-c-button-success-color-background: #2e844a;
+    --slds-c-button-success-color-border:  #2e844a;
+    --slds-c-button-success-text-color: white;
+
+    --slds-c-button-success-color-background-hover: #256f3a;
+
+    font-weight: 600;
+}
+
+
+
+.action-button-wrapper {
+   /* margin-top: 0.15rem;*/
+   margin-top: auto; 
+}
+    
+.job-row.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ================= BUTTON SIZE CONTROL ================= */
+/*
+.action-button-green {
+    --slds-c-button-spacing-block-start: 0.3rem;
+    --slds-c-button-spacing-block-end: 0.3rem;
+    --slds-c-button-radius-border: 0.35rem;
+    --slds-c-button-font-weight: 600;
+}*/
+
+@media (max-width: 768px) {
+    .selector-grid {
+        height: auto;
+        min-height: 70vh;   /* optional, gives nice fill */
+    }
+
+    .selector-scroll-panel {
+       /* max-height: 60vh; */  /* responsive height */
+        flex: 1;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    .nta-panel {
+        max-height: none;
+        height: auto;
+    }
+
+    .nta-table {
+        max-height: 70vh;
+    }
+
+    .distribution-selector {
+        height: 100%;
+    }
+
+}
+
+
+/* Kill SLDS default row hover */
+.nta-table .slds-table tbody tr:hover > td {
+    background: transparent !important;
+}
+
+/* Apply YOUR system hover */
+.nta-row:hover td {
+    background: #f3f6f9;
+}
+
+
+
+.nta-table .slds-table {
+    border: none;
+}
+
+
+.nta-table td:first-child {
+    width: 32px;
+}
+
+/* Kill SLDS borders */
+/*
+.nta-table .slds-table td,
+.nta-table .slds-table th {
+    border: none;
+}
+*/
+/* NTA table — restore row separators to match jobs/markets */
+.nta-table .slds-table tbody tr td {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Keep header line distinct */
+.nta-table .slds-table thead th {
+    border-bottom: 1px solid #d8dde6;
+}
+
+.nta-row:last-child td {
+    border-bottom: none;
+}

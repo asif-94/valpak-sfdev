@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#002940</headerColor>
+        <logo>valpak_logo_v_4c_USE_for_APPS1</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Audience Solution Group</label>
+    <navType>Standard</navType>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Corporate User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Corporate User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Marketing and Engage</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Marketing and Engage</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Support Center</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Support Center</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak System Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak System Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Audience Solution Group</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Lead_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Lead</pageOrSobjectType>
+        <recordType>Lead.ZVP_Audience_Solution_Group_Lead</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Audience Solution Group</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Audience Solution Group</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Audience Solution Group</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Corporate User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Corporate User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Marketing and Engage</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Marketing and Engage</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Support Center</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Support Center</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak System Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak System Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Franchise Operations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Franchise Operations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Operations Management</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Account_Workspace1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.ZVP_Audience_Solution_Group_Account</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Operations Management</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - BI Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - BI Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Corporate User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Corporate User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Marketing and Engage</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Marketing and Engage</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Support Center</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak Support Center</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak System Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001a - Valpak System Administrator</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Audience Solution Group</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Audience Solution Group</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Franchise Operations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Franchise Operations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Operations Management</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Audience_Solution_Group_Opportunity_Workspace</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Opportunity</pageOrSobjectType>
+        <recordType>Opportunity.ZVP_Audience_Solution_Group_Opp</recordType>
+        <type>Flexipage</type>
+        <profile>0001c - Operations Management</profile>
+    </profileActionOverrides>
+    <tabs>standard-home</tabs>
+    <tabs>Virtual_Envelope_Redirect</tabs>
+    <tabs>standard-Lead</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Task</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Event</tabs>
+    <tabs>pi__Lead_Deck</tabs>
+    <tabs>engage_reports__Engage_Team_Reports</tabs>
+    <tabs>standard-Campaign</tabs>
+    <tabs>standard-Feed</tabs>
+    <tabs>Blue_Vue_Redirect</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Audience_Solution_Group_UtilityBar</utilityBar>
+</CustomApplication>

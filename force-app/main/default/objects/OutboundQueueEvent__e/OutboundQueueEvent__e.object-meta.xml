@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>This is a generic platform event. consumers should implement logic conditionally based on the Action_c field.</description>
+    <eventType>HighVolume</eventType>
+    <label>OutboundQueueEvent</label>
+    <pluralLabel>OutboundQueueEvent</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

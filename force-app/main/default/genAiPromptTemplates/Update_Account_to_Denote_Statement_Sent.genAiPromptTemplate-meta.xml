@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_4</activeVersionIdentifier>
+    <description>Updates the Account to denote proper fields to trigger Send a Statement process.</description>
+    <developerName>Update_Account_to_Denote_Statement_Sent</developerName>
+    <masterLabel>Update Account to Denote Statement Sent</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user has provided the input for the Account Name, run this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+
+The flow updates the Account record.
+
+Instructions:
+&quot;&quot;&quot;
+You must:
+- Take the provided input: 
+Account {!$Input:Account_Name.Id}
+- Update the Account using this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+- Once the flow has run, you must say: The resend statement process has been initiated.
+&quot;&quot;&quot;
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Update_Account_Statement_to_Denote_Sent</definition>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Update_Account_Statement_to_Denote_Sent</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user has provided the input for the Account Name, run this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+
+The flow updates the Account record.
+
+Instructions:
+&quot;&quot;&quot;
+You must:
+- Take the provided input: 
+Account {!$Input:Account_Name.Id}
+- Update the Account using this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+- Once the flow has run, return the output response back to the chat, exactly as it is written without rewriting it. 
+&quot;&quot;&quot;
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Update_Account_Statement_to_Denote_Sent</definition>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Update_Account_Statement_to_Denote_Sent</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user has provided the input for the Account Name, run this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+
+The flow updates the Account record.
+
+Instructions:
+&quot;&quot;&quot;
+You must:
+- Take the provided input: 
+Account {!$Input:Account_Name.Id}
+- Update the Account using this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+- Once the flow has run, return the output response back to the chat, exactly as it is written without rewriting it. 
+&quot;&quot;&quot;
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Update_Account_Statement_to_Denote_Sent</definition>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Update_Account_Statement_to_Denote_Sent</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user has provided the input for the Account Name, run this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+
+The flow updates the Account record.
+
+Instructions:
+&quot;&quot;&quot;
+You must:
+- Take the provided input: 
+Account {!$Input:Account_Name.Id}
+- Update the Account using this flow: {!$Flow:Update_Account_Statement_to_Denote_Sent.Prompt}
+- Then return the output response back to the chat, exactly as it is written without rewriting it. 
+&quot;&quot;&quot;
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Update_Account_Statement_to_Denote_Sent</definition>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Update_Account_Statement_to_Denote_Sent</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_4</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

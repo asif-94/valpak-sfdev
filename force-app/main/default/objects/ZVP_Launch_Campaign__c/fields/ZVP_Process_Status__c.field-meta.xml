@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Process_Status__c</fullName>
+    <description>Launch Order Process Steps. This is to Process Launch Order in SFDC</description>
+    <inlineHelpText>Launch Order Process Steps</inlineHelpText>
+    <label>Process Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending</fullName>
+                <default>true</default>
+                <label>Pending</label>
+            </value>
+            <value>
+                <fullName>Finalized</fullName>
+                <default>false</default>
+                <label>Finalized</label>
+            </value>
+            <value>
+                <fullName>Initialized</fullName>
+                <default>false</default>
+                <label>Initialized</label>
+            </value>
+            <value>
+                <fullName>Validated</fullName>
+                <default>false</default>
+                <label>Validated</label>
+            </value>
+            <value>
+                <fullName>Quote Header</fullName>
+                <default>false</default>
+                <label>Quote Header</label>
+            </value>
+            <value>
+                <fullName>Quote Lines</fullName>
+                <default>false</default>
+                <label>Quote Lines</label>
+            </value>
+            <value>
+                <fullName>Distribution</fullName>
+                <default>false</default>
+                <label>Distribution</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Error</fullName>
+                <default>false</default>
+                <label>Error</label>
+            </value>
+            <value>
+                <fullName>Business Error</fullName>
+                <default>false</default>
+                <label>Business Error</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

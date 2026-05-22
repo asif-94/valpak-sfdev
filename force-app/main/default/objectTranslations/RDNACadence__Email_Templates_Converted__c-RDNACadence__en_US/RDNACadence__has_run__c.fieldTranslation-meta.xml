@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Has the Email Template conversion batch job run in this org previously? --></help>
+    <label><!-- has run --></label>
+    <name>RDNACadence__has_run__c</name>
+</CustomFieldTranslation>

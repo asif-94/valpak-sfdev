@@ -1,0 +1,77 @@
+<apex:page id="ZVP_QuoteLines_Update" controller="ZVP_QuoteLines_Update_Controller" showHeader="false" standardStylesheets="false" lightningStyleSheets="true"  >
+<apex:slds />
+<div class="slds-scope">
+<apex:form >
+    <apex:pageBlock id="updateQLs" title="Quote: {!qt.Name} Account: {!qt.SBQQ__Account__r.Name} " >
+
+        <apex:pageBlockButtons location="top" >
+            <apex:outputPanel id="buttons">
+
+
+                    <apex:commandButton id="BackBtn" value="Back"  action="{!back}" status="loading"  disabled="{!hasBeenClickedAlready}" title="Go Back to Quote Line Editor" >
+                        <apex:actionSupport event="onclick" action="{!captureButtonClick}" reRender="buttons"/> 
+                    </apex:commandButton>
+                    <apex:commandButton id="DecommissionBtn" value="Decommission"  action="{!processDecommission}" status="loading"   disabled="{!hasBeenClickedAlready}"  title="Cancel Selected Bundles">
+                        <apex:actionSupport event="onclick" action="{!captureButtonClick}" reRender="buttons"/> 
+                    </apex:commandButton>
+
+                    <apex:commandButton id="ReplaceBtn" value="Replace" action="{!processReplace}" status="loading"   disabled="{!hasBeenClickedAlready}"  title="Cancel Selected Bundles and then Create New Bundles with Same Graphic and Distribution">
+                        <apex:actionSupport event="onclick" action="{!captureButtonClick}" reRender="buttons"/>  
+                    </apex:commandButton>
+
+                    <apex:outputText rendered="{!hasBeenClickedAlready}" > in Progress .... 
+                        <img src="/img/loading.gif" /> 
+                    </apex:outputText>
+
+            </apex:outputPanel>
+        </apex:pageBlockButtons>
+        
+        <apex:pageBlockTable value="{!wrapQLList}" var="QlWrap" id="table" title="All Quote Print Bundles">
+                    <apex:column >
+                        <apex:facet name="header">
+                            <apex:inputCheckbox onclick="selectAllCheckboxes(this,'inputId')"/>
+                        </apex:facet>
+                        <apex:inputCheckbox value="{!QlWrap.selected}" id="inputId"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">#</apex:facet>
+                        {!QlWrap.qtl.SBQQ__Number__c}
+                    </apex:column>
+                    <apex:column value="{!QlWrap.qtl.SBQQ__ProductCode__c}" />
+                    <apex:column value="{!QlWrap.qtl.SBQQ__ProductName__c}" />
+                    <apex:column value="{!QlWrap.qtl.SBQQ__StartDate__c}" />
+                    <apex:column value="{!QlWrap.qtl.SBQQ__Quantity__c}" />
+                    <apex:column >
+                        <apex:facet name="header">Parent #</apex:facet>
+                        {!QlWrap.qtl.SBQQ__RequiredBy__r.SBQQ__Number__c}
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Parent Product</apex:facet>
+                        {!QlWrap.qtl.SBQQ__RequiredBy__r.SBQQ__ProductName__c}
+                    </apex:column>
+
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    <p>
+        <b>Replace</b> - Cancel Selected Bundles and then Create New Bundles with Same Graphic and Distribution 
+    </p>
+    <p>
+        <b>Decommission</b> - Cancel Selected Bundles
+    </p>
+
+    
+</apex:form>
+</div>
+
+<script type="text/javascript">
+    function selectAllCheckboxes(obj,receivedInputID){
+        var inputCheckBox = document.getElementsByTagName("input");
+        for(var i=0; i<inputCheckBox.length; i++){
+            if(inputCheckBox[i].id.indexOf(receivedInputID)!=-1){
+                inputCheckBox[i].checked = obj.checked;
+            }
+        }
+    }
+</script>
+
+</apex:page>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>« Statut de calcul du calendrier des revenus. Cela peut être :
+
+            En suspens
+            En file d’attente
+            Actif
+            Complet »</help>
+    <label><!-- Revenue Transaction Status --></label>
+    <name>blng__RevenueTransactionStatus__c</name>
+</CustomFieldTranslation>

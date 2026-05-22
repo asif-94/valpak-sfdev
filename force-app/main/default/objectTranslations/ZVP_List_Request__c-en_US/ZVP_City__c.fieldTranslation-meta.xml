@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- City - Used when Target Geography  = Radius --></help>
+    <label><!-- City --></label>
+    <name>ZVP_City__c</name>
+</CustomFieldTranslation>

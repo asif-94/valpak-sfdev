@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Aggregation of all debit note allocations that impact commissions --></help>
+    <label><!-- Commissionable Debit Note Allocations --></label>
+    <name>ZVP_Commissionable_Debit_Note_Allocation__c</name>
+</CustomFieldTranslation>

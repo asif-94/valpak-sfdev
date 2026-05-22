@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Guided Selling by Revenue.io Lead Field Set --></label>
+        <name>RDNACadence__ringDNA_Sequence_Leads</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001a Inside Sales wPardot and Engage Outside SDR</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001a Marketing wPardot and Engage Simple</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001a National Sales Lead</layout>
+        <sections>
+            <label><!-- Clearance Info --></label>
+            <section>Clearance Info</section>
+        </sections>
+        <sections>
+            <label><!-- Valpak Prospect Finder Information --></label>
+            <section>Valpak Prospect Finder Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001a SDR-ISR-OPS wPardot and Engage Simple</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001a Selling Franchises wPardot Button and Engage Simple</layout>
+        <sections>
+            <label><!-- Nurturing --></label>
+            <section>Nurturing</section>
+        </sections>
+        <sections>
+            <label><!-- Pardot Activities --></label>
+            <section>Pardot Activities</section>
+        </sections>
+        <sections>
+            <label><!-- Selling Franchise - Application Information --></label>
+            <section>Selling Franchise - Application Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001b Audience Solution Group</layout>
+        <sections>
+            <label><!-- Valpak Prospect Finder Information --></label>
+            <section>Valpak Prospect Finder Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001b Franchise Lead wPardot Button and Engage Simple ADMIN ONLY</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+        <sections>
+            <label><!-- Key Account Info (only if applicable) --></label>
+            <section>Key Account Info (only if applicable)</section>
+        </sections>
+        <sections>
+            <label><!-- Valpak Prospect Finder Information --></label>
+            <section>Valpak Prospect Finder Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001b Franchise Lead wPardot and Engage Simple</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+        <sections>
+            <label><!-- Key Account Info (only if applicable) --></label>
+            <section>Key Account Info (only if applicable)</section>
+        </sections>
+        <sections>
+            <label><!-- Valpak Prospect Finder Information --></label>
+            <section>Valpak Prospect Finder Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0002a Innovation Lead</layout>
+        <sections>
+            <label><!-- Entitlement --></label>
+            <section>Entitlement</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Change Status --></label>
+        <name>Change_Status</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- LinkedIn InMail --></label>
+        <name>LID__LinkedIn_Message</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Launch --></label>
+        <name>Launch</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Show RingDNA Solution Pack --></label>
+        <name>Show_RingDNA_Solution_Pack</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Quick Convert --></label>
+        <name>ZVP_Valpak_Convert</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Adobe Acrobat Sign --></label>
+        <name>echosign_dev1__EchoSign_Lead_Publisher_Action</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Add to Nurture List --></label>
+        <name>pi__Add_to_Nurture_List</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Call with RingCentral --></label>
+        <name>rcsfl__Call_with_RingCentral</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- SMS with RingCentral --></label>
+        <name>rcsfl__SMS_with_RingCentral</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Audience Solution Group Lead --></description>
+        <label><!-- Audience Solution Group Lead --></label>
+        <name>ZVP_Audience_Solution_Group_Lead</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Franchise Lead --></description>
+        <label><!-- Franchise Lead --></label>
+        <name>ZVP_Franchise_Lead</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Innovation Lead --></description>
+        <label><!-- Innovation Lead --></label>
+        <name>ZVP_Innovation_Lead</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- National Sales Lead --></description>
+        <label><!-- National Sales Lead --></label>
+        <name>ZVP_National_Sales_Lead</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Selling Franchises Lead --></description>
+        <label><!-- Selling Franchises Lead --></label>
+        <name>ZVP_Selling_Franchises_Lead</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- Leads cannot be associated to this Franchise since its for second mailings only or is Inactive. --></errorMessage>
+        <name>Associated_Franchise_is_not_a_Primary</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Approved Clearance Status is required for conversion. --></errorMessage>
+        <name>Clearance_Approval_Req_At_Convert_KeyAcc</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Approved Clearance Status is required for conversion. --></errorMessage>
+        <name>Clearance_Approval_Required_Upon_Convert</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Cannot change Lead Source for Externally Loaded Leads. --></errorMessage>
+        <name>Disallow_External_loaded_source_change</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Lead Source is Prospect Finder so the Minority Owned indicator cannot be changed. --></errorMessage>
+        <name>Disallow_Minority_Change_Prospect_Finder</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Lead Address cannot be changed because the Clearance Status is &quot;Approved&quot;. --></errorMessage>
+        <name>Disallow_NS_Address_change_if_Approved</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_CompanyId_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_Company_Id_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Franchise is Required Entry for Lead --></errorMessage>
+        <name>Lead_Franchise_Value_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Lead Source change is not allowed for this Lead --></errorMessage>
+        <name>Prevent_Lead_Source_Changes</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please indicate a reason for Unqualified --></errorMessage>
+        <name>Require_Reason_if_Selling_Fran_Unqualif</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Email must not contain @valpak.com, @clippermagazine.com, @clipp.com, @cmag.com, @skulocal.com, @vpmidwest.com, @coxtarget.com or @valpakclipp.com --></errorMessage>
+        <name>Valid_Email_Address</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- AltavistaNews --></label>
+        <name>AltavistaNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleNews --></label>
+        <name>GoogleNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- HooversProfile --></label>
+        <name>HooversProfile</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Manta --></label>
+        <name>Manta</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Add_to_Sequence --></label>
+        <name>RDNACadence__Add_to_Sequence</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Add_to_Sequence_ListView --></label>
+        <name>RDNACadence__Add_to_Sequence_ListView</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Remove_From_Sequence --></label>
+        <name>RDNACadence__Remove_From_Sequence</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Docs --></label>
+        <name>SDOC__Email_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- S_Docs --></label>
+        <name>SDOC__S_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SendGmail --></label>
+        <name>SendGmail</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooMaps --></label>
+        <name>YahooMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Facebook --></label>
+        <name>ZVP_Facebook</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Franchise_Zip_Lookup --></label>
+        <name>ZVP_Franchise_Zip_Lookup</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Inside_Valpak --></label>
+        <name>ZVP_Inside_Valpak</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Linked_In --></label>
+        <name>ZVP_Linked_In</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_VP_Office --></label>
+        <name>ZVP_VP_Office</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Yelp --></label>
+        <name>ZVP_Yelp</name>
+    </webLinks>
+    <webLinks>
+        <label>Verzenden ter ondertekening</label>
+        <name>echosign_dev1__Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Pardot_Email --></label>
+        <name>pi__Send_Pardot_Email</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Pardot_Emails --></label>
+        <name>pi__Send_Pardot_Emails</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Single_Pardot_Email --></label>
+        <name>pi__Send_Single_Pardot_Email</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_to_Prospect_Insight --></label>
+        <name>pi__Send_to_Prospect_Insight</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SendSMS --></label>
+        <name>rcsfl__SendSMS</name>
+    </webLinks>
+</CustomObjectTranslation>

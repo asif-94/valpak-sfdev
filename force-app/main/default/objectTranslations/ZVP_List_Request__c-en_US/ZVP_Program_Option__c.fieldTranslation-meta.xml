@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Program Option --></label>
+    <name>ZVP_Program_Option__c</name>
+    <picklistValues>
+        <masterLabel>64 yrs and 5-9 months old (5 Touch)</masterLabel>
+        <translation><!-- 64 yrs and 5-9 months old (5 Touch) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>64 yrs and 6 months old (1 Touch)</masterLabel>
+        <translation><!-- 64 yrs and 6 months old (1 Touch) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>64 yrs and 6-8 months old (3 Touch)</masterLabel>
+        <translation><!-- 64 yrs and 6-8 months old (3 Touch) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>All Zip Codes</masterLabel>
+        <translation><!-- All Zip Codes --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Last 30 Days (1 Touch)</masterLabel>
+        <translation><!-- Last 30 Days (1 Touch) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Last 60 Days (2 Touch)</masterLabel>
+        <translation><!-- Last 60 Days (2 Touch) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Men</masterLabel>
+        <translation><!-- Men --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New to Zip Code</masterLabel>
+        <translation><!-- New to Zip Code --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Women</masterLabel>
+        <translation><!-- Women --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Updates the Account to denote proper fields to trigger Send a Statement process.</description>
+    <developerName>Update_Account_to_Denote_Statement_Sent</developerName>
+    <invocationTarget>Update_Account_to_Denote_Statement_Sent</invocationTarget>
+    <invocationTargetType>generatePromptResponse</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Update_Account_to_Denote_Statement_Sent</localDeveloperName>
+    <masterLabel>Update Account to Denote Statement Sent</masterLabel>
+    <progressIndicatorMessage>Initiating Send a Statement process</progressIndicatorMessage>
+</GenAiFunction>

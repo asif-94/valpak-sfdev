@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Deal_Title__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(ZVP_Deal_Price__c) &amp; &apos; For &apos; &amp;  TEXT(ZVP_Deal_Value__c) &amp; &apos; Worth Of &apos; &amp;  ZVP_Value_Description__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Final copy of Deal Title to be passed to Clipp.com.  Composed of &quot;Deal Price&quot; &amp; &quot;Deal Value&quot; &amp; &quot;Value Description.&quot;</inlineHelpText>
+    <label>Deal Title</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Commission Percentage Rate modifier to be applied against the Flat or Override Commission Rates if applicable --></help>
+    <label><!-- My Commission % --></label>
+    <name>ZVP_My_Commission_Percentage__c</name>
+</CustomFieldTranslation>

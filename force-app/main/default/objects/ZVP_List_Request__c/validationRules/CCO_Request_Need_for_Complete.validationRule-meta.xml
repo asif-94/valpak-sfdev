@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCO_Request_Need_for_Complete</fullName>
+    <active>true</active>
+    <description>Fields required in order to update CCO request as Complete</description>
+    <errorConditionFormula>AND( RecordType.DeveloperName = &apos;ZVP_CCO_Request&apos;, 
+ ISPICKVAL(ZVP_List_Request_Status__c , &apos;Completed&apos;),
+OR(
+ ISBLANK( ZVP_Business_Highlights__c ),
+ ISBLANK( ZVP_Deal_Price__c ),
+ ISBLANK( ZVP_Deal_Value__c ),
+ ISBLANK( ZVP_Deal_Write_Up__c ),
+ ISBLANK( ZVP_Disclaimer__c ),
+ ISBLANK( ZVP_Max_Gift_Qty_Per_Consumer__c ),
+ ISBLANK( ZVP_Max_Qty_Per_Consumer__c ),
+ ISBLANK( ZVP_Valid_For_Days__c ),
+ ISBLANK( ZVP_Value_Description__c )
+))</errorConditionFormula>
+    <errorMessage>In order to complete request, following fields need a value: Business Highlights, Deal Price, Deal Value, Deal Write-Up, Disclaimer, Max Gift Qty Per Consumer, Max Qty Per Consumer, Valid For Days, Value Description</errorMessage>
+</ValidationRule>

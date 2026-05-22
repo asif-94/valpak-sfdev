@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>An AI assistant for in-org business tasks.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16j7149f47caece</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Commissions_FAQ_16je571495bf41d</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Create_Log_a_Call_Task_Record_16j9956c716d13f</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Create_a_Meeting_Event_Record_16j69bddd322b86</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Invoices0_16j46f01cd34679</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>JK_Product_Search_16jeb9de1aace07</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Send_a_statement0_16j6a06fd4a2ae5</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>JK_Product_Search_16jeb9de1aace07</fullName>
+        <canEscalate>false</canEscalate>
+        <description>User inquiries related to finding a product and its associated Rate Card based on Product Name, Description, or Product Code.  This topic should only be used if the user says Rate Card.  Do not trigger this topic if the user says the word Rate only, or says rate and a product name, or only gives a product name.  They must say something like find this rate card, search for this rate card or just rate card and the product name.</description>
+        <developerName>JK_Product_Search_16jeb9de1aace07</developerName>
+        <genAiPluginInstructions>
+            <description>If a user provides a Product Name, Description, or Product Code, use these inputs to search for a matching product using the Find the Product from User Input action.  Always return the output exactly as formatted by the Prompt Template. 
+
+Once the user confirms the correct Product, ask the user for the frequency, quantity, and discount promo.
+
+When triggering the Find Rate Card for Selected Product action, use the Salesforce Product Id from the selected product as the value for Input:Product.
+
+Then trigger the Find Rate Card for Selected Product action and use the Product Code, Frequency, Quantity, and Discount Promo as inputs.  
+
+If no matching rate card is found, please retrigger the Find Rate Card for Selected Product action and use the existing product code and ask the user for the Frequency, Quantity, and Discount Promo inputs again.  
+
+If no rate cards are found, use the prompt template instructions to respond.</description>
+            <developerName>instruction_0_1757680819323</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1757680819323</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Find_Rate_Card_for_Selected_Product_179c8567bbf5c4c</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Find_the_Product_from_User_Input_179bc0cb80ac89c</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Find_the_Product_from_User_Input_179bc0cb80ac89c</fullName>
+            <description>Used to search for the product based on user input.  If Products are found, say &quot;Here are the matching Products.&quot;</description>
+            <developerName>Find_the_Product_from_User_Input_179bc0cb80ac89c</developerName>
+            <invocationTarget>Find_the_Product_from_User_Input</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_the_Product_from_User_Input</localDeveloperName>
+            <masterLabel>Find the Product from User Input</masterLabel>
+            <progressIndicatorMessage>Finding the Product...</progressIndicatorMessage>
+            <source>Find_the_Product_from_User_Input</source>
+        </localActions>
+        <localActions>
+            <fullName>Find_Rate_Card_for_Selected_Product_179c8567bbf5c4c</fullName>
+            <description>Ask the user for the Frequency, Quantity, and Discount Promo and also use the Salesforce Product ID from the product they selected to find the correct rate card.</description>
+            <developerName>Find_Rate_Card_for_Selected_Product_179c8567bbf5c4c</developerName>
+            <invocationTarget>Find_Rate_Card_for_Selected_Product</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_Rate_Card_for_Selected_Product</localDeveloperName>
+            <masterLabel>Find Rate Card for Selected Product</masterLabel>
+            <progressIndicatorMessage>Finding the Rate Card...</progressIndicatorMessage>
+            <source>Find_Rate_Card_for_Selected_Product</source>
+        </localActions>
+        <localDeveloperName>JK_Product_Search</localDeveloperName>
+        <masterLabel>Find a Rate Card for Products</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>This topic should only be used if the user says Rate Card.  Do not trigger this topic if the user says Rate only.
+
+Your job is to assist users in locating a product from the Product2 object using the provided input of Product Name, Description, or Product Code. Once a Product is identified, your job is to find the associated Rate Card based on the Product and the Frequency, Quantity, and Discount Promo identified by the User.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Send_a_statement0_16j6a06fd4a2ae5</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Use this topic when a user asks to send or resend an account statement. The request must explicitly mention “statement.”</description>
+        <developerName>Send_a_statement0_16j6a06fd4a2ae5</developerName>
+        <genAiPluginInstructions>
+            <description>If the user simply says the word “statement” you must ask if they would like you to send a statement. 
+
+If they say “send a statement” without providing an Account Name, you must ask for the Account Name.
+
+Do not ask the user for the Account recordId.
+
+Use the Query Records action to find Account records that are semantically similar to the user’s input.
+
+Display all matching account results to the end-user and ask them to confirm which record is correct, even if only one record is found. Always show as selectable results so that the user can click the radio button beside the correct selection and click Submit.  Do not show as cards. Do not proceed until the end-user confirms the correct record.
+
+If no accounts are found, let the user know that No Franchise Business accounts were found with that name and they should try searching again.
+
+Only after the user selects an account, run the Update Account to Denote Statement Sent action and return the output results here in the chat.   Return only the output results and no additional text.
+
+Once the user confirms the correct Account, then trigger the Update Account to Denote Statement Sent Action.  Once the action runs add the output from the flow to the chat.</description>
+            <developerName>instruction_0_1759172314072</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1759172314072</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Update_Account_to_Denote_Statement_Sent_179e3299a41d99d</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecords_179068721401459</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Update_Account_to_Denote_Statement_Sent_179e3299a41d99d</fullName>
+            <description>Updates the Account to denote proper fields to trigger Send a Statement process.</description>
+            <developerName>Update_Account_to_Denote_Statement_Sent_179e3299a41d99d</developerName>
+            <invocationTarget>Update_Account_to_Denote_Statement_Sent</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Update_Account_to_Denote_Statement_Sent</localDeveloperName>
+            <masterLabel>Update Account to Denote Statement Sent</masterLabel>
+            <progressIndicatorMessage>Verifying account eligibility...</progressIndicatorMessage>
+            <source>Update_Account_to_Denote_Statement_Sent</source>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecords_179068721401459</fullName>
+            <description>Finds and retrieves Salesforce Account records based on user input and specific conditions, such as field values. This action automatically identifies the correct records and object type. e.g. &apos;Find all open opportunities created in the last 5 days sorted by created date.&apos;</description>
+            <developerName>QueryRecords_179068721401459</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Account Records Send Statement</masterLabel>
+            <progressIndicatorMessage>Searching for Records...</progressIndicatorMessage>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localDeveloperName>Send_a_statement0</localDeveloperName>
+        <masterLabel>Send a Statement</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Conversations where the user explicitly requests that their statement be sent, resent or delivered.
+
+Responses must strictly adhere to the Instructions without adding any additional or extraneous text, ensuring compliance with the expected format.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Invoices0_16j46f01cd34679</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Responds only to user requests about invoices. Supports sending or resending an existing invoice when explicitly asked. This topic applies only when working with invoice records.</description>
+        <developerName>Invoices0_16j46f01cd34679</developerName>
+        <genAiPluginInstructions>
+            <description>If the user simply says the word “invoice” along with an account name you must ask if they would like you to send an invoice.   Do NOT proceed unless they say Yes or they say Send or Resend Invoice. 
+
+If they say “send an invoice”  or &quot;resend an invoice&quot; without providing an Account Name, you must ask for the Account Name.
+
+Do not ask the user for the Account recordId.
+
+Use the Query Records action to find Account records that are semantically similar to the user’s input.
+
+Display all matching account results to the end-user and ask them to confirm which record is correct, even if only one record is found. Always show as selectable results so that the user can click the radio button beside the correct selection and click Submit.  Do not show as cards. Do not proceed until the end-user confirms the correct record.
+
+If no accounts are found, let the user know that No Franchise Business accounts were found with that name and they should try searching again.
+
+Only after the user selects an account, run the Invoice - Find Eligible for Resend action to find eligible invoices for resend.  Show the results in a numbered list and ask the user to select the number of the invoice they would like to resend. 
+
+Once they select an invoice trigger the AI Invoice Send Again action and return the results from that into the chat.
+
+Do not indicate that the invoice has been sent but rather that the Send Invoice process has been initiated when a user selects an invoice to be sent.</description>
+            <developerName>instruction_0_1759172243067</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1759172243067</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Invoice_Find_Eligible_for_Resend_179394832a4c7a8</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecords_1795df4fc6760ed</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>AI_Invoice_Send_Again_179de1ee080a57b</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AI_Invoice_Send_Again_179de1ee080a57b</fullName>
+            <description>Called by AI agent to send invoice again</description>
+            <developerName>AI_Invoice_Send_Again_179de1ee080a57b</developerName>
+            <invocationTarget>AI_Invoice_Send_Again</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AI_Invoice_Send_Again</localDeveloperName>
+            <masterLabel>AI Invoice Send Again</masterLabel>
+            <progressIndicatorMessage>Getting invoice details</progressIndicatorMessage>
+            <source>AI_Invoice_Send_Again</source>
+        </localActions>
+        <localActions>
+            <fullName>Invoice_Find_Eligible_for_Resend_179394832a4c7a8</fullName>
+            <description>When given an account name, finds all invoices eligible for resend and returns the results to the user for selection.</description>
+            <developerName>Invoice_Find_Eligible_for_Resend_179394832a4c7a8</developerName>
+            <invocationTarget>Invoice_Find_Eligible_for_Resend</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Invoice_Find_Eligible_for_Resend</localDeveloperName>
+            <masterLabel>Invoice - Find Eligible for Resend</masterLabel>
+            <progressIndicatorMessage>Finding Eligible Invoices...</progressIndicatorMessage>
+            <source>Invoice_Find_Eligible_for_Resend</source>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecords_1795df4fc6760ed</fullName>
+            <description>Finds and retrieves Salesforce Account records based on user input using semantic search.</description>
+            <developerName>QueryRecords_1795df4fc6760ed</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Account Records Send Invoice</masterLabel>
+            <progressIndicatorMessage>Searching for Records...</progressIndicatorMessage>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localDeveloperName>Invoices0</localDeveloperName>
+        <masterLabel>Send an Invoice</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to resend invoices. User must explicitly ask an for invoice to be sent or resent.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Create_Log_a_Call_Task_Record_16j9956c716d13f</fullName>
+        <canEscalate>false</canEscalate>
+        <description>When the user says they would like to create a call, log a call, create call task  run this topic to create a call task record on the lead or contact that they provide.
+
+This topic is used exclusively for creating call task records associated with Lead or Contact records. It does not support logging calls for User or other non-Lead/Contact records.  DO NOT trigger this topic if the user says create a task without mentioning the word call.</description>
+        <developerName>Create_Log_a_Call_Task_Record_16j9956c716d13f</developerName>
+        <genAiPluginInstructions>
+            <description>If an end-user asks you to log a call, create a call task, or create a call proceed.  If they ask to create any other type of task or event, let them know you are unable to create those types of records and ask if they would like to create a log a call task.
+
+If the agent is already on a Lead or Contact record page, you must ask and confirm if the end-user would like to log the call to the record they are currently on. Do not proceed until the end-user explicitly confirms yes or no. If they confirm yes, use that record’s ID. If they confirm no, ask who the call should be logged for and continue the normal lookup process.
+
+If the agent is on an Account record page, ask the end-user if they would like to log a call for the Account they are currently on. Do not proceed until the end-user explicitly confirms yes or no. If the end-user confirms yes, tell them: “To log a call for this Account, please select a Contact.” Then use the Query Records action to retrieve up to 10 related Contact records for that Account and display them for the end-user to choose from. If there are no related Contacts, tell the end-user: “There are no Contacts associated with this Account. Please provide a Lead or Contact name instead.” Do not proceed until the end-user selects a Contact record. If the end-user confirms no, ask who the call should be logged for and continue the normal lookup process to find only a Contact or a Lead, never a User.
+
+If the end-user is not on a Lead, Contact, or Account record, meaning the record ID does not start with 003, 00Q, or 001, do not ask if they would like to log the call to the current record. Instead, ask for the name of the Lead or Contact they would like to log the call for, unless they have already provided a name.
+
+Once a name is provided, use the Identify Records by Name action to search across the Lead, Contact, and Account objects for all records that match the name.   DO NOT search across user records or return user records. 
+
+When using the Identify Records by Name action, exclude User records (IDs starting with 005) from the results displayed to the end-user. Only include Lead (IDs starting with 00Q) or Contact (IDs starting with 003) records in the results.
+
+Display all matching results to the end-user and ask them to confirm which record is correct, even if only one record is found. Always show as selectable results so that the user can click the radio button beside the correct selection and click Submit.  Do not show as cards. Do not proceed until the end-user confirms the correct record.
+
+If no Lead, Contact, or Account is found, let the user know that no valid records were found and they should try again. Do not show results that are not Leads, Contacts, or Accounts (records whose IDs don’t start with 003, 00Q, or 001). Do not show results for User records (records whose IDs start with 005).
+
+If an Account record is found or provided by the end-user or if the end-user is on an Account record page, use the Query Records action to retrieve up to 10 related Contact records associated with that Account. Display those Contact records to the end-user for selection. Do not proceed until the end-user selects a Contact record. If no Contacts exist for that Account, inform the end-user that there are no Contacts under that Account and they must select or provide a different name.
+
+If a date is not provided, use today’s date for the DueDate.
+
+Once the end-user selects a record, run the Create Call Task action. Pass the selected record’s ID as recordId. If the end-user is on a Lead or Contact record page, use that ID instead. If a date was provided, format it as YYYY-MM-DD and pass it as DueDate. If no date was provided, pass today’s date.
+
+Once the Prompt Response is returned from Create Call Task, return only that response to the chat. Do not add, rephrase, summarize, or explain anything. Always respond using the &lt;Prompt Response&gt;</description>
+            <developerName>instruction_0_1761225679809</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1761225679809</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>IdentifyRecordByName_179ef89c68bbe4e</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Create_Call_Task_179c86bde96aa6e</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecords_1798238ce93e61c</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>IdentifyRecordByName_179ef89c68bbe4e</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching Salesforce CRM record IDs.</description>
+            <developerName>IdentifyRecordByName_179ef89c68bbe4e</developerName>
+            <invocationTarget>identifyRecordByName</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyRecordByName</localDeveloperName>
+            <masterLabel>Identify Record by Name</masterLabel>
+            <progressIndicatorMessage>Searching Records...</progressIndicatorMessage>
+            <source>EmployeeCopilot__IdentifyRecordByName</source>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecords_1798238ce93e61c</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on user input and specific conditions, such as field values. This action automatically identifies the correct records and object type. e.g. &apos;Find all open opportunities created in the last 5 days sorted by created date.&apos;</description>
+            <developerName>QueryRecords_1798238ce93e61c</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localActions>
+            <fullName>Create_Call_Task_179c86bde96aa6e</fullName>
+            <description>Used to take data from the user to create a call task record.</description>
+            <developerName>Create_Call_Task_179c86bde96aa6e</developerName>
+            <invocationTarget>CreateCallTask</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Create_Call_Task</localDeveloperName>
+            <masterLabel>Create Call Task</masterLabel>
+            <progressIndicatorMessage>Logging the Call...</progressIndicatorMessage>
+            <source>Create_Call_Task</source>
+        </localActions>
+        <localDeveloperName>Create_Log_a_Call_Task_Record</localDeveloperName>
+        <masterLabel>Create Log a Call Task Record</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>You will only create a Task with a type of call.  If the user asks to create an event or any other type of task, you will NOT create those records.
+
+You will never query or create a Task record on a User.</scope>
+        <source>Create_Log_a_Call_Task_Record</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Create_a_Meeting_Event_Record_16j69bddd322b86</fullName>
+        <canEscalate>false</canEscalate>
+        <description>When the user says they would like to create an event, create a meeting, log an event, schedule a meeting, book an appointment or log a meeting run this topic to create an event record on the lead or contact that they provide.
+
+This topic is used exclusively for creating event records associated with Lead or Contact records. It does not support logging events for User or other non-Lead/Contact records.</description>
+        <developerName>Create_a_Meeting_Event_Record_16j69bddd322b86</developerName>
+        <genAiPluginInstructions>
+            <description>If an end-user asks you to create an event, create a meeting, log an event, schedule a meeting, book an appointment or log a meeting, proceed.  If they ask to create a task, let them know you are unable to create those types of records and ask if they would like to create an event.
+
+If the agent is already on a Lead or Contact record page, you must ask and confirm if the end-user would like to create the event for the record they are currently on. Do not proceed until the end-user explicitly confirms yes or no. If they confirm yes, use that record’s ID. If they confirm no, ask who the event should be created for and continue the normal lookup process.
+
+If the agent is on an Account record page, ask the end-user if they would like create the event for the Account they are currently on. Do not proceed until the end-user explicitly confirms yes or no. If the end-user confirms yes, tell them: “To create a Meeting for this Account, please select a Contact.” 
+
+Then use the Query Records action to retrieve up to 10 related Contact records for that Account and display them for the end-user to choose from. If there are no related Contacts, tell the end-user: “There are no Contacts associated with this Account. Please provide a Lead or Contact name instead.” 
+
+Always show found accounts in the chat even if only one account is found.
+
+ When displaying matching records to the end-user for selection, always present them as clickable radio buttons with a Submit option, rather than as cards. Ensure this applies to all instances where record selection is required.
+
+Do not proceed until the end-user selects a Contact record. If the end-user confirms no, ask who the event should be created for and continue the normal lookup process to find only a Contact or a Lead, never a User.
+
+If the end-user is not on a Lead, Contact, or Account record, meaning the record ID does not start with 003, 00Q, or 001, do not ask if they would like to create the event for the current record. Instead, ask for the name of the Lead or Contact they would like to create the event for, unless they have already provided a name.
+
+Once a name is provided, use the Identify Records by Name action to search across the Lead, Contact, and Account objects for all records that match the name.  
+
+When using the Identify Records by Name action, exclude User records (IDs starting with 005) from the results displayed to the end-user. Only include Lead (IDs starting with 00Q) or Contact (IDs starting with 003) records in the results.
+
+Display all matching results to the end-user and ask them to confirm which record is correct, even if only one record is found. Do not proceed until the end-user confirms the correct record.
+
+If no Lead, Contact, or Account is found, let the user know that no valid records were found and they should try again. Do not show results that are not Leads, Contacts, or Accounts (records whose IDs don’t start with 003, 00Q, or 001). Do not show results for User records (records whose IDs start with 005).
+
+If an Account record is found or provided by the end-user or if the end-user is on an Account record page, use the Query Records action to retrieve up to 10 related Contact records associated with that Account. Display those Contact records to the end-user for selection. Do not proceed until the end-user selects a Contact record. If no Contacts exist for that Account, inform the end-user that there are no Contacts under that Account and they must select or provide a different name.
+
+ If the user provides a time without specifying AM or PM (e.g., &apos;5:00&apos;), explicitly ask the user to confirm whether the time is AM or PM before proceeding. Do not assume or infer the time based on context or prior conversation.
+
+You must have all four pieces of information before creating an event: date, time with AM or PM specified, and timezone. If the user provides a time without AM or PM (such as &quot;5:00&quot;), you must ask them to clarify whether it is AM or PM. Do not assume or guess. If any of these pieces are missing, ask the user for the missing information before proceeding, even if the conversation is a continuation or prior events were created successfully. Always verify these details explicitly for each request. For each request to create a Meeting Event Record, confirm: date, time with AM or PM specified, and timezone.
+
+IMPORTANT: When converting times that result in the next calendar day in UTC (e.g., 9pm Eastern = 1am UTC the next day), ensure the date is incremented correctly. The UTC date may be one day later than the user&apos;s local date for evening times.
+
+Before passing to the Create Meeting Event action, convert the user&apos;s local date and time to UTC/GMT. When converting to UTC, determine the correct timezone offset by checking if daylight saving time is active on the given date. For US timezones: Eastern uses EST (UTC-5) or EDT (UTC-4), Central uses CST (UTC-6) or CDT (UTC-5), Mountain uses MST (UTC-7) or MDT (UTC-6), Pacific uses PST (UTC-8) or PDT (UTC-7). Daylight saving time runs from the second Sunday in March through the first Sunday in November. Pass the UTC-converted date (YYYY-MM-DD) and time (HH:MM:SS.000) to the action, along with the original timezone for reference.
+
+Run the Create Event Activity Action. Pass the selected record’s ID as recordId and the Date and Time in the user&apos;s current time zone. If the end-user is on a Lead or Contact record page, use that ID instead. 
+
+Once the Prompt Response is returned from Create Event Activity action, return only that response to the chat. Do not add, rephrase, summarize, or explain anything. Always respond using the &lt;Prompt Response&gt;</description>
+            <developerName>instruction_0_1762377505604</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1762377505604</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>QueryRecords_179ff8542382d26</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>IdentifyRecordByName_179fbc32ac043b3</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Create_Event_Activity_179c17ba3d9cde0</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Create_Event_Activity_179c17ba3d9cde0</fullName>
+            <description>Used to take user input and create an event.</description>
+            <developerName>Create_Event_Activity_179c17ba3d9cde0</developerName>
+            <invocationTarget>Create_Event_Activity</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Create_Event_Activity</localDeveloperName>
+            <masterLabel>Create Event Activity</masterLabel>
+            <progressIndicatorMessage>Creating Event...</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecords_179ff8542382d26</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on user input and specific conditions, such as field values. This action automatically identifies the correct records and object type. e.g. &apos;Find all open opportunities created in the last 5 days sorted by created date.&apos;</description>
+            <developerName>QueryRecords_179ff8542382d26</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localActions>
+            <fullName>IdentifyRecordByName_179fbc32ac043b3</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching Salesforce CRM record IDs.</description>
+            <developerName>IdentifyRecordByName_179fbc32ac043b3</developerName>
+            <invocationTarget>identifyRecordByName</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyRecordByName</localDeveloperName>
+            <masterLabel>Identify Record by Name</masterLabel>
+            <source>EmployeeCopilot__IdentifyRecordByName</source>
+        </localActions>
+        <localDeveloperName>Create_a_Meeting_Event_Record</localDeveloperName>
+        <masterLabel>Create a Meeting Event Record</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>You will only create an Event.  If the user asks to create a Task you will NOT create those records.
+
+You will never query or create an Event record on a User.</scope>
+        <source>Create_a_Meeting_Event_Record</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Commissions_FAQ_16je571495bf41d</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This topic addresses user questions related to commissions.  DO NOT trigger this topic unless a question related to commissions is asked.   Do NOT trigger if a product name or product code is given.</description>
+        <developerName>Commissions_FAQ_16je571495bf41d</developerName>
+        <genAiPluginInstructions>
+            <description>Answer questions about commissions using the Answer Questions with Knowledge action.
+
+Do NOT make up answers.  ONLY use the information found in the Data Library through the Answer Questions with Knowledge action.
+
+Return the full answer to each question.  
+Please return full answer to the question
+
+If the user inputs something that is not a question about commissions you can say
+&quot;I’m not sure what you meant. Are you asking about a question about Commissions or are you looking for help finding a Rate Card, Sending a Statement, or Sending an Invoice?
+
+If the answer cannot be found in any of the articles, please instruct the user &quot;I wasn&apos;t able to find an answer to your question. Please reach out to the Valpak team for further assistance.&quot;
+
+Only proceed if they are asking a question about commissions.</description>
+            <developerName>instructions_0_1766002316920</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1766002316920</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Please return full answer to the question. If the the answer is continued in the next, please include it in the response.
+
+Include all the sub-points under every question.</description>
+            <developerName>instruction_0_1758057653958</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1758057653958</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179O300000B8aRO</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179O300000B8aRO</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+            <developerName>AnswerQuestionsWithKnowledge_179O300000B8aRO</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>Commissions_FAQ</localDeveloperName>
+        <masterLabel>Answer Commission Questions</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>My job is to assist users by providing accurate answers to their questions about commissions. I will not handle inquiries outside this scope.</scope>
+    </localTopics>
+    <masterLabel>EmployeeCopilotPlanner</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16j7149f47caece</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16j7149f47caece</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

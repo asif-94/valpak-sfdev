@@ -1,0 +1,10 @@
+:host {
+    display: table-row;
+  }
+hc1 {
+    display: block;
+    border: 2px dashed orange;
+}
+ver {
+    font-weight:bold;
+}

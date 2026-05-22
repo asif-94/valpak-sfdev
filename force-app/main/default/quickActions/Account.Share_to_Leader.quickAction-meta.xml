@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This Will call Flow to Share to Public Group</description>
+    <flowDefinition>Account_Manual_Share_to_Public_Group</flowDefinition>
+    <label>Share to Leader</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

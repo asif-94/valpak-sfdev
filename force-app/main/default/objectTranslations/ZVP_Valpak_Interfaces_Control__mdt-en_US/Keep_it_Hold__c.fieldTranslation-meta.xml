@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Keep it Hold Records, so Interface Records Can Process Later as needed --></help>
+    <label><!-- Keep it Hold --></label>
+    <name>Keep_it_Hold__c</name>
+</CustomFieldTranslation>

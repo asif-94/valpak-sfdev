@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of employees matching this Persona whose profile was viewed or was saved as a lead by at least one of your Sales Navigator users over the past 12 months --></help>
+    <label><!-- Employees Researched --></label>
+    <name>linkedin_si__Employees_Researched__c</name>
+</CustomFieldTranslation>

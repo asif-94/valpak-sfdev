@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Default Number of subscription months used to set End Date in QLE --></help>
+    <label><!-- Default Subscription Months --></label>
+    <name>ZVP_Default_Subscription_Months__c</name>
+</CustomFieldTranslation>

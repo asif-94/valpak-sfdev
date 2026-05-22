@@ -1,0 +1,16 @@
+<template>
+    <!--
+    <template if:true={hasGroupId}>
+       
+        <lightning-community-group-feed group-id={groupId}></lightning-community-group-feed>
+    </template>
+    -->
+    <template if:false={hasGroupId}>
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error loading group: {error.body.message}</p>
+        </template>
+        <template if:false={error}>
+            <p>Loading Chatter Group Feed...</p>
+        </template>
+    </template>
+</template>

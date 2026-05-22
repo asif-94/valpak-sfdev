@@ -1,0 +1,76 @@
+<template>
+
+    <template if:true={hasMailings}>
+
+        <!-- MAILING ACCORDION -->
+        <lightning-accordion
+            allow-multiple-sections-open
+            active-section-name={activeSections}>
+
+            <template for:each={mailingSlots} for:item="slot">
+
+                <div key={slot.key} class="mailing-section">
+
+                    <!-- MAILING   -->
+                    <lightning-accordion-section
+                        
+                        name={slot.key}
+                        label={slot.label}>
+
+                        <!-- MAILING HEADER ACTIONS -->
+                         <!--
+                        <template if:true={slot.showCopyPrevious}>
+
+                            <lightning-button
+                                slot="actions"
+                                label="Copy Previous"
+                                icon-name="utility:copy"
+                                variant="outline-brand"
+                                data-index={slot.mailingNumber}
+                                onclick={handleCopyPreviousMailing}>
+                            </lightning-button>
+
+                        </template>
+                    -->
+
+                        <!-- VERSION HANDLING  product={product} engine={engine}--> 
+                        <template if:true={slot.showAddVersion}>
+                            <c-lwc-pricing-app-quote-version-tabs
+                                mailing-number={slot.mailingNumber}
+                                versions={slot.versions}
+                                active-version-index={slot.activeVersionIndex}
+                                onversionchange={handleVersionChange}
+                                onrenameversion={handleRenameVersion}
+                                ondeleteversion={handleDeleteVersion}
+                                onaddversion={handleAddVersion}>
+                            </c-lwc-pricing-app-quote-version-tabs>
+                        </template>
+
+                        <!-- DISTRIBUTION SELECTOR -->
+                            <!--onadddistribution={handleAddMarketJob} product={product}-->
+                            <div class="mailing-distribution-container">
+                                <c-lwc-pricing-app-quote-distribution-selector
+                                    market-jobs={marketJobs}
+                                    mailing-number={slot.mailingNumber}
+                                    active-version-index={slot.activeVersionIndex}
+                                    engine={engine}>
+                                </c-lwc-pricing-app-quote-distribution-selector>
+                            </div>
+                       
+                    </lightning-accordion-section>
+
+                </div>
+
+            </template>
+
+        </lightning-accordion>
+
+    </template>
+
+    <template if:false={hasMailings}>
+        <div class="slds-text-color_weak">
+            No mailings configured
+        </div>
+    </template>
+
+</template>

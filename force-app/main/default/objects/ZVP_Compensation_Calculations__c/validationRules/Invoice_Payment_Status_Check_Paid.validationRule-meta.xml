@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Payment_Status_Check_Paid</fullName>
+    <active>true</active>
+    <description>Prevent setting a compensation calculation to Pending Paid Invoice if the Invoice has been Paid</description>
+    <errorConditionFormula>AND (
+RecordType.DeveloperName = &apos;ZVP_System_Comp_Calculation&apos;,
+ISPICKVAL(ZVP_Compensation_Status__c, &apos;Pending Paid Invoice&apos;) ,
+ZVP_Invoice_Line__r.blng__Invoice__r.blng__Balance__c =  0 )</errorConditionFormula>
+    <errorMessage>Can only be set to &apos;Pending Paid Invoice&apos; if Invoice is not Paid</errorMessage>
+</ValidationRule>

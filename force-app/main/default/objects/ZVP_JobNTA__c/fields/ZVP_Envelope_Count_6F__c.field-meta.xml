@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Envelope_Count_6F__c</fullName>
+    <description>Envelope Count 6F</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Envelope Count 6F</inlineHelpText>
+    <label>Envelope Count 6F</label>
+    <precision>10</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

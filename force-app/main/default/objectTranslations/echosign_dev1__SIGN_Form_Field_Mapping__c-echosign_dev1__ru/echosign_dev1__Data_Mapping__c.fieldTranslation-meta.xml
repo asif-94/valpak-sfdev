@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Сопоставление данных Adobe Acrobat Sign</label>
+    <name>echosign_dev1__Data_Mapping__c</name>
+    <relationshipLabel>Сопоставление полей форм Adobe Acrobat Sign</relationshipLabel>
+</CustomFieldTranslation>

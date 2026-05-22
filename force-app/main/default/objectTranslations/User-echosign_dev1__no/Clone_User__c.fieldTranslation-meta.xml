@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Replaced this One with Screen flow and Link Clone This User --></help>
+    <label><!-- Clone User - OBSOLETE --></label>
+    <name>Clone_User__c</name>
+</CustomFieldTranslation>

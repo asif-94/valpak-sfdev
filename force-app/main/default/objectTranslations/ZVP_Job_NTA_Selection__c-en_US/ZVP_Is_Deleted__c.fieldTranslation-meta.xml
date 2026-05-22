@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Flag to indicate if this particular distribution has been removed or deleted from this record. --></help>
+    <label><!-- Is Deleted --></label>
+    <name>ZVP_Is_Deleted__c</name>
+</CustomFieldTranslation>

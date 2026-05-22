@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>返金</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- RefundFieldset --></label>
+        <name>blng__RefundFieldset</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001c Refund Layout - Admin</layout>
+        <sections>
+            <label><!-- Allocations --></label>
+            <section>Allocations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Refund Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Allocations --></label>
+            <section>Allocations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Refund Layout - Read Only</layout>
+        <sections>
+            <label><!-- Allocations --></label>
+            <section>Allocations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Refund Layout</layout>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>返金番号</nameFieldLabel>
+</CustomObjectTranslation>

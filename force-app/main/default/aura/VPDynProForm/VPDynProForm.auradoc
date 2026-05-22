@@ -1,0 +1,6 @@
+<aura:documentation>
+    <aura:description>
+        VPDynPro is a Dynamic Component which let Admin setup this on any record Page or Home page to show any level related data.
+    </aura:description>
+
+</aura:documentation>

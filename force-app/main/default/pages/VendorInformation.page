@@ -1,0 +1,84 @@
+<apex:page showHeader="false" controller="VendorInformationController" title="Valpak Vendor" id="VendorInformation">
+   <!-- <flow:interview name="Vendor_Information_Capture"/>-->
+    
+   <html>
+      <head>
+         <apex:includeLightning />
+         <apex:slds />
+      </head>
+      <body class="slds-scope">
+         <apex:form > 
+            <div class="slds-grid slds-wrap slds-grid_align-center">
+         
+               <!-- HEADING -->
+               <div class="slds-size--1-of-1 slds-medium-size--8-of-12 slds-large-size--5-of-12">
+                  <div class="slds-align_absolute-center" style="padding:10px; border-bottom:10px solid #82BC00;">
+                       <img src="https://storage.pardot.com/50492/143411/Valpak_logo.png" style="width:30%; max-width:120px;"/>
+                  </div>
+
+                  <!-- CONTENT --> 
+                  <div class="slds-box slds-theme_default" >
+            
+                     <!--Lightning flow-->
+                     <div id="flowContainer" />
+                     <script>
+                        var statusChange = function (event) {
+                           console.log('status: ' + event.getParam("status"));
+
+                           if(event.getParam("status") === "FINISHED" || event.getParam("status") === "FINISHED_SCREEN") {
+                              // Control what happens when the interview finishes
+            
+                              var outputVariables = event.getParam("outputVariables");
+                              var key;
+                              var strURL;
+                              console.log('strURL: ' + strURL);
+                              for(key in outputVariables) {
+                                 if(outputVariables[key].name == 'vToFile' && outputVariables[key].value == true) {
+                                    console.log('display file now');
+                                    strURL = '/Vendor/VendorFileUpload?ven=' + "{!$CurrentPage.parameters.ven}"
+                                 } else if(outputVariables[key].name == 'vToSuccess' && outputVariables[key].value == true){
+                                    strURL = '/Vendor/VendorSuccess';
+                                 }
+                              }
+                              window.open( strURL, '_self' );
+                           }
+                        };
+                        
+                        $Lightning.use("c:lightningFlowApp", function() {
+                           // Create the flow component and set the onstatuschange attribute
+                           $Lightning.createComponent("lightning:flow", {"onstatuschange":statusChange},
+                              "flowContainer",
+                              function (component) {
+                                 // Set the input variables
+                                 var inputVariables = [
+                                    {
+                                       name : 'vVenParam',
+                                       type : 'String',
+                                       value : "{!$CurrentPage.parameters.ven}"
+                                    }
+                                 ];
+                                 
+                                 // Start an interview in the flowContainer div, and 
+                                 // initializes the input variables.
+                                 component.startFlow("Vendor_Information_Capture", inputVariables);
+                              }
+                           );
+                        });
+                     </script>
+
+
+         
+
+                  </div> <!-- end box-->      
+               </div> <!-- end grid col -->
+            </div> <!-- end grid -->
+
+            <!-- FOOTER -->  
+          <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center slds-p-top_xx-small">Valpak is a registered trademark of Valpak Direct Systems, its subsidiaries and affiliates.</div>
+          <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center">&copy; <script>document.write(new Date().getFullYear())</script> Valpak Direct Marketing Systems, All Rights Reserved.</div>
+       
+         </apex:form>
+          
+      </body>
+   </html>
+</apex:page>

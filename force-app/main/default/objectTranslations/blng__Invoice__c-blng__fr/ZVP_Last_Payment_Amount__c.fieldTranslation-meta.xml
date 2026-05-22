@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field that houses last payment amount --></help>
+    <label><!-- Last Payment Amount --></label>
+    <name>ZVP_Last_Payment_Amount__c</name>
+</CustomFieldTranslation>

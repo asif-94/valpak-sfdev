@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Grid Save All or Nothing when Checked --></help>
+    <label><!-- S07:Grid All or Nothing --></label>
+    <name>Grid_All_or_Nothing__c</name>
+</CustomFieldTranslation>

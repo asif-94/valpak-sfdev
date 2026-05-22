@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enable to aid troubleshooting by seeing the exception message in Salesforce. --></help>
+    <label><!-- &lt;Logging&gt; Throw exceptions --></label>
+    <name>RDNACadence__logging_throwExceptions__c</name>
+</CustomFieldTranslation>

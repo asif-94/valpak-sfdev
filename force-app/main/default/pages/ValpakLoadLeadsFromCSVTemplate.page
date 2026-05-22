@@ -1,0 +1,2 @@
+<apex:page tabstyle="Lead" contentType="text/csv#LoadLeadsTemplateFile.csv">Company Name,Address,City Name,State Code,Zip Code,Country,Carrier Route,FirstName,LastName,Phone,Mobile,Fax,Email,Web Site,Description,Franchise ID,Title,NAIC Code,Category,Subcategory,Email Checker Status,Email Checker Reason 
+</apex:page>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Payment_Consent_Configured__c</fullName>
+    <description>Update once &quot;Other&quot; option is available</description>
+    <formula>AND( NOT(ISBLANK(TEXT(ZVP_Payment_Consent_Template__c))), 
+ ZVP_Payment_Consent_Start_Date__c &lt;= TODAY()
+)</formula>
+    <inlineHelpText>Flag if franchise is set up for payment consent process</inlineHelpText>
+    <label>Payment Consent Configured</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

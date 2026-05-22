@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- User Staff of this Quote&apos;s Franchise --></help>
+    <label><!-- UserStaff --></label>
+    <name>ZVP_UserStaff__c</name>
+    <relationshipLabel><!-- Staff Sales Details --></relationshipLabel>
+</CustomFieldTranslation>

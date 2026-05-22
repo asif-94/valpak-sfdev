@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_RollUp_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Roll-up Key - Unique Key</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Roll-up Key -  Unique key to Use to Call in PB</inlineHelpText>
+    <label>RollUp Key</label>
+    <length>80</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Activation_Status_and_Franchise_Blng</name>
+        <label>Activation Status and Franchise Blng</label>
+        <locationX>205</locationX>
+        <locationY>240</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Activation_Status</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Activated</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Order.Account.ZVP_Franchise__r.ZVP_Franchise_Using_Billing__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Invoice_Processing</targetReference>
+            </connector>
+            <label>Not Active</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>RTAS Order Product Follow-up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS Order Product Follow-up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Invoice_Processing</name>
+        <label>Update Invoice Processing</label>
+        <locationX>373</locationX>
+        <locationY>290</locationY>
+        <inputAssignments>
+            <field>blng__InvoiceRunProcessingStatus__c</field>
+            <value>
+                <stringValue>Will Not Invoice</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Legal_Entity</name>
+        <label>Update Legal Entity</label>
+        <locationX>366</locationX>
+        <locationY>146</locationY>
+        <connector>
+            <targetReference>Activation_Status_and_Franchise_Blng</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>blng__LegalEntity__c</field>
+            <value>
+                <elementReference>$Record.Order.Account.ZVP_Franchise__r.ZVP_Legal_Entity__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>530</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Update_Legal_Entity</targetReference>
+        </connector>
+        <object>OrderItem</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

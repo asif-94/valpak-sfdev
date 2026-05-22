@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Specify the Employee&apos;s job function --></help>
+    <label><!-- Emp Function --></label>
+    <name>ZVP_Emp_Function__c</name>
+    <picklistValues>
+        <masterLabel>AE</masterLabel>
+        <translation><!-- AE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>AM</masterLabel>
+        <translation><!-- AM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Analyst</masterLabel>
+        <translation><!-- Analyst --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CSR</masterLabel>
+        <translation><!-- CSR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise</masterLabel>
+        <translation><!-- Franchise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OQC</masterLabel>
+        <translation><!-- OQC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PPA</masterLabel>
+        <translation><!-- PPA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Preflt</masterLabel>
+        <translation><!-- Preflt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>System</masterLabel>
+        <translation><!-- System --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Trainer</masterLabel>
+        <translation><!-- Trainer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unknown</masterLabel>
+        <translation><!-- Unknown --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

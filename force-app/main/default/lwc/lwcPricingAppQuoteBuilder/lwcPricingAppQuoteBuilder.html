@@ -1,0 +1,536 @@
+<template>
+
+    <template if:true={isEditStep}>
+        <lightning-card>
+
+            <!-- HEADER  -->
+            <div class="slds-p-bottom_medium slds-p-horizontal_medium slds-border_bottom">
+
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+
+                    <!-- LEFT : Back -->
+                    <div class="slds-col slds-size_1-of-6 slds-medium-size_3-of-12">
+                        <lightning-button-icon
+                            icon-name="utility:back"
+                            alternative-text="Cancel Quote"
+                            variant="bare"
+                            onclick={handleCancel}>
+                        </lightning-button-icon>
+                    </div>
+
+                    <!-- CENTER : Title + Progress -->
+                    <div class="slds-col slds-size_5-of-6 slds-medium-size_6-of-12 slds-text-align_center">
+
+                        <h2 class="slds-text-heading_medium">
+                            Configure Quote for {selectedAccount.name}
+                        </h2>
+
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">
+                            {progressLabel}
+                        </p>
+                       
+                        <lightning-progress-bar
+                            value={progressValue}
+                            size="small">
+                        </lightning-progress-bar>
+                    
+
+                    </div>
+
+                    <!-- RIGHT : Navigation -->
+                    <template if:false={isMobile}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                            <div class="slds-button-group slds-float_right header-actions">
+                                <lightning-button
+                                    class="slds-p-right_xx-small"
+                                    label={previousLabel}
+                                    onclick={handlePrevious}
+                                    disabled={disablePrevious}>
+                                </lightning-button>
+
+                                <lightning-button
+                                    variant="brand"
+                                    label={nextButtonLabel}
+                                    onclick={handleNextOrReview}
+                                    disabled={isSubmitting}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+
+            </div>
+            <!-- PRODUCT PAGE product={currentProduct}--> 
+            <template if:true={engineReady}> 
+
+                <div class="slds-p-around_medium">
+
+                    <c-lwc-pricing-app-quote-product-panel
+                        engine={engine}
+                        onmailingchange={handleMailingChange}>
+                    </c-lwc-pricing-app-quote-product-panel>
+
+                </div>
+
+            </template>
+
+            <!-- FOOTER NAVIGATION -->
+            <div class="slds-p-around_medium slds-border_top">
+
+                <div class="slds-grid slds-grid_align-spread">
+
+                    <lightning-button
+                        label={cancelLabel}
+                        onclick={handleCancel}>
+                    </lightning-button>
+
+                    <div class="footer-actions">
+
+                        <lightning-button 
+                            class="slds-p-right_xx-small"
+                            label={previousLabel}
+                            onclick={handlePrevious}
+                            disabled={disablePrevious}>
+                        </lightning-button>
+
+                        <lightning-button
+                            variant="brand"
+                            label={nextButtonLabel}
+                            onclick={handleNextOrReview}
+                            >
+                        </lightning-button> 
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </lightning-card>
+    </template>
+
+    <!-- PREVIEW/ REVIEW QUOTE SCREEN -->
+    <template if:true={isPreviewStep}>
+
+        <div class="slds-card slds-p-around_medium">
+
+            <!-- HEADER  -->
+            <div class="slds-p-bottom_medium slds-p-horizontal_medium">
+
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+
+                    <!-- LEFT : Back -->
+                    <div class="slds-col slds-size_1-of-6 slds-medium-size_3-of-12">
+                        <lightning-button-icon
+                            icon-name="utility:back"
+                            alternative-text="Back to Edit"
+                            variant="bare"
+                            onclick={handleBackFromPreview}>
+                        </lightning-button-icon>
+                    </div>
+
+                    <!-- CENTER : Title + Progress -->
+                    <div class="slds-col slds-size_5-of-6 slds-medium-size_6-of-12 slds-text-align_center">
+
+                        <h2 class="slds-text-heading_medium">
+                            Preview Quote
+                        </h2>
+
+                    </div>
+
+                    <!-- RIGHT : Navigation -->
+                    <template if:false={isMobile}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                            <div class="slds-button-group slds-float_right header-actions">
+                                <template if:true={showPreviousFromPreview}>
+                                    <lightning-button
+                                        label="Previous"
+                                        class="slds-p-right_xx-small"
+                                        onclick={handleBackFromPreview}>
+                                    </lightning-button>
+                                </template>
+
+                                <lightning-button
+                                    label="Submit to CPQ"
+                                    variant="brand"
+                                    onclick={handleSubmitQuote}
+                                    disabled={isSubmitting}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+
+            </div>
+
+            <!-- Scrollable content -->
+            <div style="max-height:70vh; overflow-y:auto">
+
+                <!-- Account Info -->
+                <template if:true={selectedAccount}>
+                    <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">
+                            Account Information
+                        </h3>
+
+                        <div class="slds-grid slds-wrap">
+
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small"> 
+                                <p class="slds-text-title">Business Name</p>
+                                <p>{selectedAccount.name}</p>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <p class="slds-text-title">Bill To Contact</p>
+                                <p>{selectedAccount.contactName}</p>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_small">
+                                <p class="slds-text-title">Franchise</p>
+                                <p>{selectedAccount.franchise}</p>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_small">
+                                <p class="slds-text-title">Account Owner</p>
+                                <p>{selectedAccount.owner}</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </template>
+
+
+                <!-- Products + Distribution -->
+                <div class="slds-m-bottom_medium">
+
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                        Products ({nestedPreview.length})
+                    </h3>
+
+                    <template for:each={nestedPreview} for:item="product">
+
+                        <div key={product.id} class="slds-box slds-m-bottom_medium">
+
+                            <!-- Product Header -->
+                            <div class="slds-grid slds-grid_align-spread">
+
+                                <div>
+                                    <p class="slds-text-heading_small">
+                                        {product.productName}
+                                    </p>
+
+                                    <p class="slds-text-color_weak">
+                                        {product.sku}
+                                    </p>
+                                </div>
+
+                                <template if:true={product.allowDistribution}>
+                                    <lightning-button
+                                        label="Edit"
+                                        variant="base"
+                                        data-index={product.id}
+                                        onclick={handleEditProducts}>
+                                    </lightning-button>
+                                </template>
+
+                            </div>
+
+                            <!-- Mailings -->
+                          <!--  <template if:true={product.allowDistribution}> -->
+                                <template for:each={product.mailings} for:item="mailing">
+
+                                    <div key={mailing.id} class="slds-m-top_medium">
+
+                                        <p class="slds-text-title_bold">
+                                            Mailing {mailing.mailingNumber}{mailing.mailingDate}
+                                        </p>
+
+                                        
+
+                                        <!-- If versions should collapse -->
+                                        <template if:true={mailing.collapseVersions}>
+
+                                            <template for:each={mailing.distributions} for:item="dist">
+
+                                                <div key={dist.id}
+                                                    class="slds-m-left_medium slds-text-body_small slds-m-top_xx-small">
+
+                                                    {dist.display}
+
+                                                </div>
+
+                                            </template>
+
+                                        </template>
+
+                                        <!-- If multiple versions exist -->
+                                        <template if:false={mailing.collapseVersions}>
+
+                                            <template for:each={mailing.versions} for:item="version">
+
+                                                <div key={version.id} class="slds-m-left_medium slds-m-top_small">
+
+                                                    <p class="slds-text-title">
+                                                        {version.versionName}
+                                                    </p>
+
+                                                    <template for:each={version.distributions} for:item="dist">
+
+                                                        <div key={dist.id}
+                                                            class="slds-m-left_medium slds-text-body_small slds-m-top_xx-small">
+
+                                                            {dist.display}
+
+                                                        </div>
+
+                                                    </template>
+
+                                                </div>
+
+                                            </template>
+
+                                        </template>
+
+                                        <template if:true={mailing.pricing}>
+
+                                            <div class="slds-box slds-theme_default slds-m-top_x-small slds-m-bottom_small">
+
+                                                <div class="slds-grid slds-grid_align-spread">
+                                                    <span>Subtotal</span>
+                                                    <span>${mailing.pricing.subtotal}</span>
+                                                </div>
+
+                                                <div class="slds-grid slds-grid_align-spread">
+                                                    <span>P&H</span>
+                                                    <span>${mailing.pricing.processingHandling}</span>
+                                                </div>
+
+                                                <div class="slds-grid slds-grid_align-spread">
+                                                    <span>Surcharge</span>
+                                                    <span>${mailing.pricing.surcharge}</span>
+                                                </div>
+
+                                                <div class="slds-border_top slds-m-top_x-small slds-pt_x-small
+                                                            slds-grid slds-grid_align-spread">
+
+                                                    <strong>Total</strong>
+                                                    <strong>${mailing.pricing.total}</strong>
+
+                                                </div>
+
+                                            </div>
+
+                                        </template>
+
+                                    </div>
+
+                               <!-- </template> -->
+                            </template>
+
+                        </div>
+
+                    </template>
+
+                </div>
+
+
+                <!-- Pricing Summary -->
+                <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                        Pricing Summary
+                    </h3>
+
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>Subtotal</span>
+                        <span>${subtotal}</span>
+                    </div>
+
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>Processing & Handling</span>
+                        <span>${processingHandling}</span>
+                    </div>
+
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>Surcharge</span>
+                        <span>${surcharge}</span>
+                    </div>
+
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span>Tax</span>
+                        <span>TBD</span>
+                    </div>
+
+                    <div class="slds-border_top slds-m-top_small slds-pt_small
+                                slds-grid slds-grid_align-spread">
+
+                        <strong>Total</strong>
+                        <strong>${total}</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Notes -->
+                 <!--
+                <div class="slds-box slds-theme_shade">
+
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                        Optional Quote Internal Notes
+                    </h3>
+                    <p class="slds-text-color_weak slds-m-bottom_small">
+                        Use this field to provide any additional information or context for the quote. Adding notes will automatically open an operations support case.
+                    </p>
+                    <lightning-textarea
+                        value={estimateNotes}
+                        onchange={handleNotesChange}>
+                    </lightning-textarea>
+
+                </div>
+            -->
+
+            </div>
+
+
+            <!-- FOOTER NAVIGATION -->
+            <div class="slds-p-around_medium slds-border_top">
+
+                <div class="slds-grid slds-grid_align-spread">
+
+                    <lightning-button
+                        label={cancelLabel}
+                        onclick={handleBackToEstimate}>
+                    </lightning-button>
+
+                    <div class="footer-actions">
+
+                        <template if:true={showPreviousFromPreview}>
+                            <lightning-button
+                                label="Previous"
+                                class="slds-p-right_xx-small"
+                                onclick={handleBackFromPreview}>
+                            </lightning-button>
+                        </template>
+
+                        <lightning-button
+                            label="Submit to CPQ"
+                            variant="brand"
+                            onclick={handleSubmitQuote}
+                            disabled={isSubmitting}>
+                        </lightning-button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </template>
+
+    <!-- QUOTE SUCCESS SCREEN -->
+    <template if:true={isSuccessStep}>
+
+        <div class="success-container">
+
+            <lightning-icon
+                icon-name="action:approval"
+                size="large"
+               >
+            </lightning-icon>
+
+            <h2>Quote Generated</h2>
+
+            <p class="slds-m-bottom_medium">
+                Your Salesforce CPQ quote {quoteName} has been created successfully.
+            </p>
+
+         <!--   <div class="slds-notify slds-notify_alert slds-theme_info" role="alert">
+                <span class="slds-assistive-text">info</span>
+
+                <lightning-icon
+                    icon-name="utility:info"
+                    size="small"
+                    class="slds-m-right_small">
+                </lightning-icon>
+
+                <h2>
+                    Your draft quote is being built. Please give it a moment to complete, then review and submit for approval.
+                </h2>
+            </div> -->
+
+            <!-- Replaces the static info banner with a live building indicator -->
+            <template if:true={isCpqBuilding}>
+                <div class="slds-notify slds-notify_alert slds-theme_info" role="alert">
+                    <lightning-spinner size="x-small" class="slds-m-right_small"></lightning-spinner>
+                    <h2>Building your draft quote in CPQ — this takes a moment. 
+                        The button below will unlock when it's ready.</h2>
+                </div>
+            </template>
+
+            <template if:false={isCpqBuilding}>
+                <div class="slds-notify slds-notify_alert slds-theme_info" role="alert">
+                    <h2>Your draft quote is ready. Review and submit for approval.</h2>
+                </div>
+            </template>
+
+            <div class="quote-id">
+                <label>Quote #</label>
+                <div>{quoteName}</div>
+            </div>
+
+            <div class="actions">
+
+                <lightning-button
+                    label="Back to Estimate"
+                    class="slds-p-right_xx-small"
+                    onclick={handleBackToEstimate}>
+                </lightning-button>
+
+                <lightning-button
+                    variant="brand"
+                    label="View in Salesforce"
+                    onclick={handleViewQuote}
+                    disabled={isCpqBuilding}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </template>
+
+    <!-- SPINNER -->
+    <template if:true={isSubmitting}>
+        <div class="spinner-overlay">
+            <lightning-spinner
+                alternative-text="Creating Quote..."
+                size="large"
+                variant="brand">
+            </lightning-spinner>
+
+            <div class="spinner-text">
+                Creating your quote in CPQ...
+            </div>
+        </div>
+    </template>
+
+    <template if:true={isBuildingPreview}>
+        <div class="spinner-overlay">
+            <lightning-spinner
+                alternative-text="Generating Preview..."
+                size="large"
+                variant="brand">
+            </lightning-spinner>
+        </div>
+    </template>
+
+</template>

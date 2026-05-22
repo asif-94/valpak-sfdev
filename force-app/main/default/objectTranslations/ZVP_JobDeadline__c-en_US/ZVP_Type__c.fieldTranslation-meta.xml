@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Deadline Type --></label>
+    <name>ZVP_Type__c</name>
+    <picklistValues>
+        <masterLabel>2NDPRF</masterLabel>
+        <translation><!-- 2NDPRF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>APRPRF</masterLabel>
+        <translation><!-- APRPRF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ATP</masterLabel>
+        <translation><!-- ATP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CRX</masterLabel>
+        <translation><!-- CRX --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INS</masterLabel>
+        <translation><!-- INS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LOF</masterLabel>
+        <translation><!-- LOF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NPNLOF</masterLabel>
+        <translation><!-- NPNLOF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>POSTAL</masterLabel>
+        <translation><!-- POSTAL --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

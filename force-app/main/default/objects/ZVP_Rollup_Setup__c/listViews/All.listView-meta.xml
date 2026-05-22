@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Row_Limit__c</columns>
+    <columns>ZVP_RollUp_Key__c</columns>
+    <columns>ZVP_Active__c</columns>
+    <columns>ZVP_Description__c</columns>
+    <columns>ZVP_Child_Object__c</columns>
+    <columns>ZVP_Child_Object_Field__c</columns>
+    <columns>ZVP_Child_Object_Filter__c</columns>
+    <columns>ZVP_Function__c</columns>
+    <columns>ZVP_Lookup_Field__c</columns>
+    <columns>ZVP_Parent_Object__c</columns>
+    <columns>Parent_Object_Field__c</columns>
+    <columns>ZVP_Last_N_Days_Modified__c</columns>
+    <columns>ZVP_RollUp_Last_Run__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

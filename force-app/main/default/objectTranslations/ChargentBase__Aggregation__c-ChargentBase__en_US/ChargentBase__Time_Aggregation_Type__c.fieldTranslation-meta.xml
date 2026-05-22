@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Time Aggregation Type --></label>
+    <name>ChargentBase__Time_Aggregation_Type__c</name>
+    <picklistValues>
+        <masterLabel>ALL_TIME</masterLabel>
+        <translation><!-- ALL_TIME --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ANNUAL</masterLabel>
+        <translation><!-- ANNUAL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DAILY</masterLabel>
+        <translation><!-- DAILY --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MONTHLY</masterLabel>
+        <translation><!-- MONTHLY --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>WEEKLY</masterLabel>
+        <translation><!-- WEEKLY --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

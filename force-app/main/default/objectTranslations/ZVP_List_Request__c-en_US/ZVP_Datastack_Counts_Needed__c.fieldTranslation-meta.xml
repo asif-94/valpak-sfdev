@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Do you need any specific datastack counts (if available)? --></help>
+    <label><!-- Datastack Counts Needed --></label>
+    <name>ZVP_Datastack_Counts_Needed__c</name>
+</CustomFieldTranslation>

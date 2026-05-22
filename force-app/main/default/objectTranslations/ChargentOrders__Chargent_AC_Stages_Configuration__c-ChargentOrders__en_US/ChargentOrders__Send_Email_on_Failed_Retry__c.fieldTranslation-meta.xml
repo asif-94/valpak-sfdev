@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If the transaction attempted during this stage fails / is declined, Chargent will send the email template of your choice unless the “No Email” option is selected. --></help>
+    <label><!-- Send Email on Failed Retry --></label>
+    <name>ChargentOrders__Send_Email_on_Failed_Retry__c</name>
+</CustomFieldTranslation>

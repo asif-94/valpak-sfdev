@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Action --></label>
+    <name>ZVP_Action__c</name>
+    <picklistValues>
+        <masterLabel>Deadline Changes</masterLabel>
+        <translation><!-- Deadline Changes --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Delete Flag</masterLabel>
+        <translation><!-- Delete Flag --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Exp Date Change</masterLabel>
+        <translation><!-- Exp Date Change --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mail Date Change</masterLabel>
+        <translation><!-- Mail Date Change --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qty Change</masterLabel>
+        <translation><!-- Qty Change --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Earliest_Order_Deadline__c</fullName>
+    <description>Earliest Order Deadline Date Time</description>
+    <formula>IF(  ZVP_JobNTA__r.ZVP_Job__r.ZVP_Franchise__r.AccountNumber = &apos;4645&apos;, 
+  ZVP_JobNTA__r.ZVP_Job__r.ZVP_PlusOne_LOF__c  ,  
+
+ CASE(  Text(ZVP_Product__r.ZVP_Deadline_Type__c) , 
+      &apos;Non-Signature&apos;, ZVP_JobNTA__r.ZVP_Job__r.ZVP_NSig_LOFDT__c, 
+      &apos;OnPage&apos;, ZVP_JobNTA__r.ZVP_Job__r.ZVP_Sig_LOFDT__c,
+      &apos;OffPage&apos;, ZVP_JobNTA__r.ZVP_Job__r.ZVP_PlusOne_LOF__c  ,
+      &apos;PlusOne&apos;, ZVP_JobNTA__r.ZVP_Job__r.ZVP_PlusOne_LOF__c  ,
+      &apos;Envelope&apos;,   ZVP_JobNTA__r.ZVP_Job__r.ZVP_ONPAK_LOFDT__c ,
+      &apos;NonCore&apos;,  ZVP_JobNTA__r.ZVP_Job__r.ZVP_NCFCCIR_LOFDT__c  ,
+    ZVP_JobNTA__r.ZVP_Job__r.ZVP_Sig_LOFDT__c)
+)</formula>
+    <inlineHelpText>Earliest Order Deadline Date Time</inlineHelpText>
+    <label>Earliest Order Deadline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

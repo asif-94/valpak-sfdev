@@ -1,0 +1,30 @@
+<template>
+
+    <template if:true={messages}>
+        <!-- 
+    <lightning-card title="My To-Do List" icon-name="standard:task">
+      -->
+      <div class="fade-mask">
+        <div class={containerClass} style={dynamicStyle}>
+          <template for:each={messages} for:item="msg">
+            <div key={msg.text} class="marquee-item">
+              <template if:true={msg.url}>
+                <a href={msg.url} target="_blank" class="link">{msg.text}</a>
+              </template>
+              <template if:false={msg.url}>
+                {msg.text}
+              </template>
+            </div>
+          </template>
+        </div>
+      </div>
+      <!-- 
+  </lightning-card>
+  -->
+    </template>
+
+    <template if:true={error}>
+      <p class="slds-text-color_error">Error loading messages.</p>
+    </template>
+
+</template>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Charity</fullName>
+        <default>false</default>
+        <label>Charity</label>
+    </customValue>
+    <customValue>
+        <fullName>Dining</fullName>
+        <default>false</default>
+        <label>Dining</label>
+    </customValue>
+    <customValue>
+        <fullName>Entertainment/Retail</fullName>
+        <default>false</default>
+        <label>Entertainment/Retail</label>
+    </customValue>
+    <customValue>
+        <fullName>Standard</fullName>
+        <default>true</default>
+        <label>Standard</label>
+    </customValue>
+    <customValue>
+        <fullName>Frequency Incentive</fullName>
+        <default>false</default>
+        <label>Frequency Incentive</label>
+    </customValue>
+    <customValue>
+        <fullName>Valpak Piece</fullName>
+        <default>false</default>
+        <label>Valpak Piece</label>
+    </customValue>
+    <customValue>
+        <fullName>CCO</fullName>
+        <default>false</default>
+        <label>CCO</label>
+    </customValue>
+    <customValue>
+        <fullName>Promotion</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Promotion</label>
+    </customValue>
+    <customValue>
+        <fullName>Special Client Agreement</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Special Client Agreement</label>
+    </customValue>
+    <customValue>
+        <fullName>Seasonal</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Seasonal</label>
+    </customValue>
+    <customValue>
+        <fullName>Reactivation</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Reactivation</label>
+    </customValue>
+    <customValue>
+        <fullName>Business Booster</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Business Booster</label>
+    </customValue>
+    <customValue>
+        <fullName>Business Builder</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Business Builder</label>
+    </customValue>
+    <masterLabel>Discount Promotion</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

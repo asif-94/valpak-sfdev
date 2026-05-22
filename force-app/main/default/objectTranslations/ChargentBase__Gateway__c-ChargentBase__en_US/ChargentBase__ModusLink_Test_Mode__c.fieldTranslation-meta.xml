@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select the test mode for gateway (ModusLink, PlanetPayment, VeriPay). --></help>
+    <label><!-- Open Payment Platform Test Mode --></label>
+    <name>ChargentBase__ModusLink_Test_Mode__c</name>
+    <picklistValues>
+        <masterLabel>External</masterLabel>
+        <translation><!-- External --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Internal</masterLabel>
+        <translation><!-- Internal --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

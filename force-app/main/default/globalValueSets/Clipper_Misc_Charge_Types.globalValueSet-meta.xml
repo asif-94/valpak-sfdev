@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>ANNE - Half Sheet</fullName>
+        <default>false</default>
+        <label>ANNE - Half Sheet</label>
+    </customValue>
+    <customValue>
+        <fullName>Back Cover Indicias</fullName>
+        <default>false</default>
+        <label>Back Cover Indicias</label>
+    </customValue>
+    <customValue>
+        <fullName>Birthday Cards</fullName>
+        <default>false</default>
+        <label>Birthday Cards</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation Fees</fullName>
+        <default>false</default>
+        <label>Cancellation Fees</label>
+    </customValue>
+    <customValue>
+        <fullName>Clipper Graphics</fullName>
+        <default>false</default>
+        <label>Clipper Graphics</label>
+    </customValue>
+    <customValue>
+        <fullName>Internet Advertising</fullName>
+        <default>false</default>
+        <label>Internet Advertising</label>
+    </customValue>
+    <customValue>
+        <fullName>IT Consulting</fullName>
+        <default>false</default>
+        <label>IT Consulting</label>
+    </customValue>
+    <customValue>
+        <fullName>Mergers and Acquisitions</fullName>
+        <default>false</default>
+        <label>Mergers and Acquisitions</label>
+    </customValue>
+    <customValue>
+        <fullName>Miscellaneous Adjustments</fullName>
+        <default>false</default>
+        <label>Miscellaneous Adjustments</label>
+    </customValue>
+    <customValue>
+        <fullName>Prescription Benefits Management Program</fullName>
+        <default>false</default>
+        <label>Prescription Benefits Management Program</label>
+    </customValue>
+    <customValue>
+        <fullName>Screen Vision</fullName>
+        <default>false</default>
+        <label>Screen Vision</label>
+    </customValue>
+    <customValue>
+        <fullName>The Clipper Magazine Coupon Show</fullName>
+        <default>false</default>
+        <label>The Clipper Magazine Coupon Show</label>
+    </customValue>
+    <customValue>
+        <fullName>Web Development</fullName>
+        <default>false</default>
+        <label>Web Development</label>
+    </customValue>
+    <masterLabel>Clipper Misc Charge Types</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

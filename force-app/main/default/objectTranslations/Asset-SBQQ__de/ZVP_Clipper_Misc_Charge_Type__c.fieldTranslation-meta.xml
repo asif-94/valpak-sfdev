@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Clipper Misc Charge Type --></label>
+    <name>ZVP_Clipper_Misc_Charge_Type__c</name>
+</CustomFieldTranslation>

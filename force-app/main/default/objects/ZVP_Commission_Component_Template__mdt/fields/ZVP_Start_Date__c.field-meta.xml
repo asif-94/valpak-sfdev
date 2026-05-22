@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Start_Date__c</fullName>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Start Date</inlineHelpText>
+    <label>Start Date</label>
+    <required>false</required>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Current Month First Date = Today Year, Month, 1st 
+Last Month Last Date = Subtract 1 From Current Month First Date
+Compare Last Month Last Date YYYY-MM is Same as EDD YYYY-MM then it is Last Months order -->
+    </help>
+    <label><!-- Last Month Order --></label>
+    <name>ZVP_Last_Month_Order__c</name>
+</CustomFieldTranslation>

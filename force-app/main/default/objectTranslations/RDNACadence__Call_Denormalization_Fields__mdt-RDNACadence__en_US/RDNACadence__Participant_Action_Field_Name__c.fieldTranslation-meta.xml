@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Participant Action field to which the value in the Task Field Name path will be copied --></help>
+    <label><!-- Participant Action Field Name --></label>
+    <name>RDNACadence__Participant_Action_Field_Name__c</name>
+</CustomFieldTranslation>

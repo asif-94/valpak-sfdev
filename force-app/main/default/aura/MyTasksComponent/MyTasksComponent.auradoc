@@ -1,0 +1,8 @@
+<aura:documentation>
+	<aura:description>Valpak My Tasks Component</aura:description>
+	<aura:example name="ExampleName" ref="exampleComponentName" label="Label">
+		This Component will List all the Tasks owned by Login User by Activity Date Order.
+        If user Click on Subject will redirect to view mode of Task
+        If user click on Status will redirect to Edit mode of Task
+	</aura:example>
+</aura:documentation>

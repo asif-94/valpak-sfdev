@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Commission_Group__c</fullName>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Commission Group</inlineHelpText>
+    <label>Commission Group</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Call Tracking</fullName>
+                <default>false</default>
+                <label>Call Tracking</label>
+            </value>
+            <value>
+                <fullName>Digital Agency</fullName>
+                <default>false</default>
+                <label>Digital Agency</label>
+            </value>
+            <value>
+                <fullName>Digital Products</fullName>
+                <default>false</default>
+                <label>Digital Products</label>
+            </value>
+            <value>
+                <fullName>Misc</fullName>
+                <default>false</default>
+                <label>Misc</label>
+            </value>
+            <value>
+                <fullName>PlusOne</fullName>
+                <default>false</default>
+                <label>PlusOne</label>
+            </value>
+            <value>
+                <fullName>Postage</fullName>
+                <default>false</default>
+                <label>Postage</label>
+            </value>
+            <value>
+                <fullName>Solo</fullName>
+                <default>false</default>
+                <label>Solo</label>
+            </value>
+            <value>
+                <fullName>Surcharge</fullName>
+                <default>false</default>
+                <label>Surcharge</label>
+            </value>
+            <value>
+                <fullName>Valpak Bulk</fullName>
+                <default>false</default>
+                <label>Valpak Bulk</label>
+            </value>
+            <value>
+                <fullName>Valpak Digital</fullName>
+                <default>false</default>
+                <label>Valpak Digital</label>
+            </value>
+            <value>
+                <fullName>Valpak Local</fullName>
+                <default>false</default>
+                <label>Valpak Local</label>
+            </value>
+            <value>
+                <fullName>Valpak Outbound</fullName>
+                <default>false</default>
+                <label>Valpak Outbound</label>
+            </value>
+            <value>
+                <fullName>Valpak Supplement</fullName>
+                <default>false</default>
+                <label>Valpak Supplement</label>
+            </value>
+            <value>
+                <fullName>Trade and Barter</fullName>
+                <default>false</default>
+                <label>Trade and Barter</label>
+            </value>
+            <value>
+                <fullName>Life Event</fullName>
+                <default>false</default>
+                <label>Life Event</label>
+            </value>
+            <value>
+                <fullName>Client Copies</fullName>
+                <default>false</default>
+                <label>Client Copies</label>
+            </value>
+            <value>
+                <fullName>Clipper Call Tracking</fullName>
+                <default>false</default>
+                <label>Clipper Call Tracking</label>
+            </value>
+            <value>
+                <fullName>Clipper Online Coupon</fullName>
+                <default>false</default>
+                <label>Clipper Online Coupon</label>
+            </value>
+            <value>
+                <fullName>Clipper Misc Charge</fullName>
+                <default>false</default>
+                <label>Clipper Misc Charge</label>
+            </value>
+            <value>
+                <fullName>Clipper Postage</fullName>
+                <default>false</default>
+                <label>Clipper Postage</label>
+            </value>
+            <value>
+                <fullName>Clipper CSI</fullName>
+                <default>false</default>
+                <label>Clipper CSI</label>
+            </value>
+            <value>
+                <fullName>Clipper Digital</fullName>
+                <default>false</default>
+                <label>Clipper Digital</label>
+            </value>
+            <value>
+                <fullName>Off Page Insert</fullName>
+                <default>false</default>
+                <label>Off Page Insert</label>
+            </value>
+            <value>
+                <fullName>On Page</fullName>
+                <default>false</default>
+                <label>On Page</label>
+            </value>
+            <value>
+                <fullName>On Page 1/3 Page</fullName>
+                <default>false</default>
+                <label>On Page 1/3 Page</label>
+            </value>
+            <value>
+                <fullName>On Page 2 Page Spread</fullName>
+                <default>false</default>
+                <label>On Page 2 Page Spread</label>
+            </value>
+            <value>
+                <fullName>Save Insert</fullName>
+                <default>false</default>
+                <label>Save Insert</label>
+            </value>
+            <value>
+                <fullName>LDP - C</fullName>
+                <default>false</default>
+                <label>LDP - C</label>
+            </value>
+            <value>
+                <fullName>LDP - D</fullName>
+                <default>false</default>
+                <label>LDP - D</label>
+            </value>
+            <value>
+                <fullName>LDP - V</fullName>
+                <default>false</default>
+                <label>LDP - V</label>
+            </value>
+            <value>
+                <fullName>Wrap</fullName>
+                <default>false</default>
+                <label>Wrap</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

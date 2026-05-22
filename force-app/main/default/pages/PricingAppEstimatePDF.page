@@ -1,0 +1,198 @@
+<apex:page controller="PricingAppEstimatePDFController"
+           renderAs="pdf"
+           showHeader="false"
+           standardStylesheets="false"
+           readonly="true">
+
+<html>
+<head>
+<style>
+@page {
+    size: letter;
+    margin: 40px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+/* Prevent ugly table splits */
+table {
+    page-break-inside: auto;
+}
+tr {
+    page-break-inside: avoid;
+}
+thead {
+    display: table-header-group;
+}
+
+/* Spacing helpers */
+.section-gap {
+    margin-top: 40px;
+}
+
+.avoid-break {
+    page-break-inside: avoid;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<table style="width:100%; margin-bottom:12px; border:none;">
+<tr>
+    <td style="width:50%; vertical-align:top;">
+        <apex:image value="{!estimate.logoUrl}"
+                    width="140"
+                    rendered="{!NOT(ISBLANK(estimate.logoUrl))}" />
+    </td>
+
+    <td style="width:50%; text-align:right; vertical-align:top;">
+        <h1 style="margin:0;">ESTIMATE</h1>
+
+        <div style="margin-top:4px;">
+            <strong>Date: </strong>
+            <apex:outputText value="{0,date,MM/dd/yyyy}">
+                <apex:param value="{!today}" />
+            </apex:outputText>
+        </div>
+
+        <div>
+            <strong>Expires: </strong>
+            <apex:outputText value="{0,date,MM/dd/yyyy}">
+                <apex:param value="{!expirationDate}" />
+            </apex:outputText>
+        </div>
+    </td>
+</tr>
+</table>
+
+<!-- ================= PREPARED FOR ================= -->
+<div style="margin-bottom:10px;">
+<strong>Prepared For</strong><br/>
+Business: {!estimate.businessName}<br/>
+Contact: {!estimate.contactName}<br/>
+Phone: {!estimate.contactPhone}<br/>
+Email: {!estimate.contactEmail}
+</div>
+
+<hr style="border:none; border-top:1px solid #ccc; margin:8px 0 14px 0;" />
+
+<!-- ================= PRODUCTS ================= -->
+<table width="100%"
+       cellpadding="6"
+       cellspacing="0"
+       style="border-collapse:collapse;">
+
+<thead>
+<tr style="background-color:#f3f3f3;">
+    <th style="border:1px solid #ccc; width:55%;">Product</th>
+    <th style="border:1px solid #ccc; width:15%; text-align:right;">Quantity</th>
+    <th style="border:1px solid #ccc; width:15%; text-align:right;">Mailings</th>
+    <th style="border:1px solid #ccc; width:15%; text-align:right;">Subtotal</th>
+</tr>
+</thead>
+
+<tbody>
+<apex:repeat value="{!estimate.items}" var="i">
+<tr style="{!IF(MOD(i.rownum,2)=1,'background-color:#f9f9f9;','')}">
+    <td style="border:1px solid #ccc;">{!i.prod.productname}</td>
+    <td style="border:1px solid #ccc; text-align:right;">{!i.quantity}</td>
+    <td style="border:1px solid #ccc; text-align:right;">{!i.mailings}</td>
+    <td style="border:1px solid #ccc; text-align:right;">
+        <apex:outputText value="${0,number,###,##0.00}">
+            <apex:param value="{!i.netTotal}" />
+        </apex:outputText>
+    </td>
+</tr>
+</apex:repeat>
+</tbody>
+</table>
+
+<!-- ================= TOTALS ================= -->
+<table width="40%"
+       align="right"
+       cellpadding="2"
+       cellspacing="0"
+       class="avoid-break"
+       style="margin-top:12px;">
+
+<tr>
+    <td>Subtotal</td>
+    <td align="right">
+        <apex:outputText value="${0,number,###,##0.00}">
+            <apex:param value="{!estimate.subtotal}" />
+        </apex:outputText>
+    </td>
+</tr>
+
+<tr>
+    <td>Processing &amp; Handling</td>
+    <td align="right">
+        <apex:outputText value="${0,number,###,##0.00}">
+            <apex:param value="{!estimate.processingHandling}" />
+        </apex:outputText>
+    </td>
+</tr>
+
+<tr>
+    <td>Surcharge</td>
+    <td align="right">
+        <apex:outputText value="${0,number,###,##0.00}">
+            <apex:param value="{!estimate.surcharge}" />
+        </apex:outputText>
+    </td>
+</tr>
+
+<tr>
+    <td>Tax</td>
+    <td align="right">TBD</td>
+</tr>
+
+<tr>
+    <td style="font-weight:bold; border-top:1px solid #000;">Total</td>
+    <td align="right" style="font-weight:bold; border-top:1px solid #000;">
+        <apex:outputText value="${0,number,###,##0.00}">
+            <apex:param value="{!estimate.grandTotal}" />
+        </apex:outputText>
+    </td>
+</tr>
+</table>
+
+<!-- CLEAR FLOAT FROM RIGHT-ALIGNED TOTALS -->
+<div style="clear: both; height: 100px;"></div>
+
+<!-- ================= TERMS & CONDITIONS ================= -->
+<div style="
+    border:1px solid #ccc;
+    background-color:#f7f7f7;
+    padding:10px;
+    font-size:11px;
+    line-height:1.4;
+    border-radius:4px;
+    page-break-inside: avoid;
+">
+
+  <strong>Terms &amp; Conditions</strong><br/>
+  <apex:outputText value="{!termsAndConditions}" escape="true" />
+</div>
+  <hr style="border:none; border-top:1px solid #ccc; margin:10px 0;" />
+
+    <div style="text-align:center;">
+        Contact <strong>{!estimate.salesRepName}</strong> at
+
+        <apex:outputPanel rendered="{!LEN(TRIM(estimate.salesRepPhone)) > 0}" layout="none">
+            <strong>{!estimate.salesRepPhone}</strong> or 
+        </apex:outputPanel>
+
+        <strong>{!estimate.salesRepEmail}</strong> 
+    </div>
+
+
+
+</body>
+</html>
+</apex:page>

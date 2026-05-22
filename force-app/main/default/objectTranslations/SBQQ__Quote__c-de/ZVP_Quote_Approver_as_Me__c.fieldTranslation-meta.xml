@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Quote Approver as Me(Current User) --></help>
+    <label><!-- Quote Approver as Me --></label>
+    <name>ZVP_Quote_Approver_as_Me__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Operator --></label>
+    <name>Dataplier__Operator__c</name>
+    <picklistValues>
+        <masterLabel>c</masterLabel>
+        <translation><!-- c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>e</masterLabel>
+        <translation><!-- e --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>g</masterLabel>
+        <translation><!-- g --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>h</masterLabel>
+        <translation><!-- h --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>i</masterLabel>
+        <translation><!-- i --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>j</masterLabel>
+        <translation><!-- j --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>k</masterLabel>
+        <translation><!-- k --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>l</masterLabel>
+        <translation><!-- l --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>m</masterLabel>
+        <translation><!-- m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>n</masterLabel>
+        <translation><!-- n --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>s</masterLabel>
+        <translation><!-- s --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>u</masterLabel>
+        <translation><!-- u --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>w</masterLabel>
+        <translation><!-- w --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>x</masterLabel>
+        <translation><!-- x --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

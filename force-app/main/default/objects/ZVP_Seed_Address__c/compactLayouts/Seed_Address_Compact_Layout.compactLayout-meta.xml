@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seed_Address_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>ZVP_First_Name__c</fields>
+    <fields>ZVP_Last_Name__c</fields>
+    <fields>ZVP_Seed_Address_City__c</fields>
+    <fields>ZVP_Seed_Address_State__c</fields>
+    <fields>ZVP_Seed_Address_Street_1__c</fields>
+    <fields>ZVP_Seed_Address_Zip__c</fields>
+    <label>Seed Address Compact Layout</label>
+</CompactLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Trigger Type --></label>
+    <name>RDNACadence__Trigger_Type__c</name>
+    <picklistValues>
+        <masterLabel>Days</masterLabel>
+        <translation><!-- Days --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hours</masterLabel>
+        <translation><!-- Hours --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Immediate</masterLabel>
+        <translation><!-- Immediate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Time Based</masterLabel>
+        <translation><!-- Time Based --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

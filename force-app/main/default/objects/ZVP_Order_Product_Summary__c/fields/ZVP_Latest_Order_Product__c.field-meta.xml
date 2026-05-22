@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Latest_Order_Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The Last Order Product Updated this Summary</description>
+    <inlineHelpText>The Last Order Product Updated this Summary</inlineHelpText>
+    <label>Latest Order Product</label>
+    <referenceTo>OrderItem</referenceTo>
+    <relationshipLabel>Order Product Summaries (Latest Order Product)</relationshipLabel>
+    <relationshipName>Order_Product_Summaries1</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Pessoa jurídica de receita</label>
+    <name>blng__RevenueLegalEntity__c</name>
+    <relationshipLabel>Tratamentos de reconhecimento de receita (pessoa jurídica de receita)</relationshipLabel>
+</CustomFieldTranslation>

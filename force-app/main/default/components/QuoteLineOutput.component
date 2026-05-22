@@ -1,0 +1,44 @@
+<apex:component controller="QuoteLineOutputController" access="global">
+    <apex:attribute name="quoteId" type="Id" assignTo="{!varquoteId}" description="Quote Id" />
+
+
+    <table>
+
+        <tr>
+
+            <th>Approval</th>
+
+            <th>Multiclient</th>
+
+            <apex:repeat value="{!$ObjectType.SBQQ__QuoteLine__c.FieldSets.Approval_Request}" var="f">
+                <th>
+                <apex:outputText value="{!f.Label}"/>&nbsp; &nbsp; &nbsp;
+                </th>
+            
+            </apex:repeat>
+
+
+        </tr>
+
+
+    <apex:repeat value="{!QuoteLines}" var="ql">
+        <tr>
+            
+            <td>
+                <apex:image value="{!$Label.Approval_Icon_URL}" rendered="{!ql.ZVP_Approval_Required__c }" width="20px" height="20px"/>
+            </td>
+            
+            <td>
+                <apex:image value="{!$Label.MultiClient_Icon_URL}" rendered="{!ql.ZVP_Multclient__c }" width="20px" height="20px"/>
+            </td>
+
+            <apex:repeat value="{!$ObjectType.SBQQ__QuoteLine__c.FieldSets.Approval_Request}" var="f">
+            <td>
+                <apex:outputField value="{!ql[f]}  "/>&nbsp; &nbsp; &nbsp;
+            </td>
+        </apex:repeat>
+        </tr>
+    </apex:repeat>
+
+    </table>
+</apex:component>

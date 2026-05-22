@@ -1,0 +1,96 @@
+<apex:page showHeader="false" controller="ZVP_QuoteLine_SalesAttributesController" standardStylesheets="false"  sidebar="false"> <!--lightningStyleSheets="true"-->
+ 
+<head>
+    <apex:slds /> 
+</head>
+    <!-- SLDS WRAPPER -->
+    <div class="slds-scope">
+        <apex:form >
+        <!--Messages can be added by controller-->
+        <apex:pagemessages ></apex:pagemessages> 
+
+        <div class="slds-p-around_small">
+                       
+            <!--heading-->
+            <div class="slds-page-header">
+                <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-title">
+                        <div class="slds-media">
+                            <div class="slds-media__figure">
+                                <span class="slds-icon_container slds-icon-custom-custom104" title="custom104">
+                                    <svg class="slds-icon slds-page-header__icon" aria-hidden="true">
+                                        <use xmlns:xlink="http://www.w3.org/1999/xlink" 
+                                            xlink:href="/apexpages/slds/latest/assets/icons/custom-sprite/svg/symbols.svg#custom104">
+                                        </use>
+                                    </svg>
+                                    <span class="slds-assistive-text">Sales Attributes</span>
+                                </span>
+                            </div>
+                            <div class="slds-media__body">
+                                <div class="slds-page-header__name">
+                                    <div class="slds-page-header__name-title">
+                                        <h1>
+                                            <span class="slds-page-header__title slds-truncate" title="Rohde Corp - 80,000 Widgets">{!titleText}</span>
+                                        </h1>
+                                    </div>
+                                </div>
+                                <p class="slds-page-header__name-meta">{!subTitleText}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--body-->
+        <div class="slds-p-around_small">
+
+            <!--No Quote Lines warning-->
+            <div class="{!If(bluePrnql == null,'','slds-hide')}">
+                <p>If Bundle Not Found, close this popup and press quick save.</p>
+            </div>
+
+            <!--fields-->
+            <div class="slds-form {!If(bluePrnql != null,'','slds-hide')}">
+                <div class="slds-form-element slds-form-element_stacked {!If(slsPromo.size>0,'','slds-hide')}">
+                    <label class="slds-form-element__label" for="combobox-id-02">Sales Promo</label>
+                    <div class="slds-form-element__control">
+                        <div class="slds-select_container"> 
+                            <apex:selectList id="combobox-id-02" size="1" value="{!selslsPromo}" multiselect="false" StyleClass="slds-select" > 
+                                <apex:selectOption itemValue="" itemLabel="None"/>    
+                                <apex:selectOptions value="{!SalesPromoOptions}"/>
+                            </apex:selectList>    
+                        </div>
+                    </div>
+                </div>
+                <!--hide variants if decommissioned-->
+                <div class="{!If(bluePrnql.SBQQ__Quantity__c>0,'','slds-hide')}">
+                    <div class="slds-form-element slds-form-element_readonly">
+                        <span class="slds-form-element__label">Expected Variant</span>
+                        <div class="slds-form-element__control">
+                        <div class="slds-form-element__static">{!expectedVariant}</div>
+                        </div>
+                    </div>
+                    <div class="slds-form-element slds-form-element_readonly {!If(vpoVariant != null,'','slds-hide')}">
+                        <span class="slds-form-element__label">VPO Variant</span>
+                        <div class="slds-form-element__control">
+                        <div class="slds-form-element__static">{!vpoVariant}</div>
+                        </div>
+                    </div>
+                    <div class="slds-form-element slds-form-element_stacked {!If(vpoVariant != null,'','slds-hide')}">
+                        <div class="slds-form-element__control">
+                            <apex:inputCheckbox id="overrideVarCheckbox" value="{!overrideVariant}"></apex:inputCheckbox>
+                            Override VPO Variant with Expected Variant (Updates between standard, mid volume, and high volume will automatically send regardless of checkbox)
+                        </div> 
+                    </div>
+                </div>
+            
+                <div class="slds-p-around_small {!If(showSaveButton,'','slds-hide')}">
+                    <apex:commandButton styleClass="slds-button slds-button--brand" action="{!save}" value="Quick Save"/>
+                </div>
+            </div>
+
+        </div>
+    </apex:form>
+    </div>
+</apex:page>

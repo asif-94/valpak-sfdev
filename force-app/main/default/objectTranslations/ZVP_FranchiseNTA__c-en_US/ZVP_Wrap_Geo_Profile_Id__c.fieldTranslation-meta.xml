@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Wrap Geo Profile Id is a Unique Number For Each Wrap Zone/NTA. Book Number could be the same but with a different Geo Profile Id --></help>
+    <label><!-- Wrap Geo Profile Id --></label>
+    <name>ZVP_Wrap_Geo_Profile_Id__c</name>
+</CustomFieldTranslation>

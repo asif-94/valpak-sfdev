@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- How the customer will be paying for all services with this Chargent Order including Credit Card, Check (ACH), Check(Paper), or Cash. --></help>
+    <label><!-- Payment Method --></label>
+    <name>ChargentOrders__Payment_Method__c</name>
+    <picklistValues>
+        <masterLabel>Bank Account</masterLabel>
+        <translation><!-- Bank Account --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cash</masterLabel>
+        <translation><!-- Cash --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Check</masterLabel>
+        <translation><!-- Check --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Check (Paper)</masterLabel>
+        <translation><!-- Check (Paper) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Credit Card</masterLabel>
+        <translation><!-- Credit Card --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Google Checkout</masterLabel>
+        <translation><!-- Google Checkout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Money Order</masterLabel>
+        <translation><!-- Money Order --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

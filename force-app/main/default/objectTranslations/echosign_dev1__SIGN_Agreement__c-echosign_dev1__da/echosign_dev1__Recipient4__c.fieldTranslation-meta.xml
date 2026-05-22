@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Ekstra modtager 3 (kontakt)</label>
+    <name>echosign_dev1__Recipient4__c</name>
+    <relationshipLabel>Relaterede aftaler (3)</relationshipLabel>
+</CustomFieldTranslation>

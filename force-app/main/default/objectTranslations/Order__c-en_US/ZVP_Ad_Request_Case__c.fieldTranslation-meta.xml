@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Ad Request Case --></help>
+    <label><!-- Ad Request Case --></label>
+    <name>ZVP_Ad_Request_Case__c</name>
+    <relationshipLabel><!-- VPO Orders --></relationshipLabel>
+</CustomFieldTranslation>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Calculated_List_Cost__c</fullName>
+    <description>If Order Quantity &lt; Min Qty, and you are not Ignoring Minimums, then use Min Cost, else Order Quantity * List CPM / 1000</description>
+    <formula>IF( ZVP_Order_Quantity__c &lt; ZVP_List_Min_Qty__c &amp;&amp;  NOT(ZVP_Ignore_Minimums__c), 
+
+ZVP_List_Min_Cost__c,
+
+ZVP_List_CPM_calcuated__c/1000 * ZVP_Order_Quantity__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>If Order Quantity &lt; Min Qty, and you are not Ignoring Minimums, then use Min Cost, else Order Quantity * List CPM / 1000</inlineHelpText>
+    <label>Calculated List Cost</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

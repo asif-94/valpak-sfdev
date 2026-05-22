@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When Guided Selling is installed, binds a Conversation to a Guided Selling Participant Action Id. --></help>
+    <label><!-- Participant Action Id --></label>
+    <name>ringdna__Participant_Action_Id__c</name>
+</CustomFieldTranslation>

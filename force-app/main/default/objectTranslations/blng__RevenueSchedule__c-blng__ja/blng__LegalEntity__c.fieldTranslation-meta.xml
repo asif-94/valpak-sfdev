@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Lookup to the Legal Entity where this Revenue will be recorded. --></help>
+    <label>収益の法人</label>
+    <name>blng__LegalEntity__c</name>
+    <relationshipLabel>収益スケジュール</relationshipLabel>
+</CustomFieldTranslation>

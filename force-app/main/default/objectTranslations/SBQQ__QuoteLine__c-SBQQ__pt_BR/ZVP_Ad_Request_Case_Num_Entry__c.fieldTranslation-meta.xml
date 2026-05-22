@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Ad Request Case Number Easy Entry on Grid, so Later Code will Look up Ad Request and Assign in Lookup Id, if Valid --></help>
+    <label><!-- Ad Request Case Num Entry --></label>
+    <name>ZVP_Ad_Request_Case_Num_Entry__c</name>
+</CustomFieldTranslation>

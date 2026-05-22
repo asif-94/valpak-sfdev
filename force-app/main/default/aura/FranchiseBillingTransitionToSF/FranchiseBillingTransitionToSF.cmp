@@ -1,0 +1,262 @@
+<aura:component controller="FranchiseBillingTransition"
+		implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    
+    <ltng:require scripts="{!$Resource.ExcelImport}"/>
+    
+	<!-- Standard Values -->
+	<aura:attribute name="recordId" type="Id"/>
+	<aura:attribute name="sObjectName" type="String" default="Account"/>
+    <aura:attribute name="spinner" type="boolean" default="false" />
+    <aura:attribute type="LIST" name="tabledatacontacts" description="Contacts Update Data" required="false"/>
+    <aura:attribute type="LIST" name="dataarbalance" description="Past AR Balance Data" required="false"/>
+    <aura:attribute type="LIST" name="datadefcommissions" description="Staff Def Commissions" required="false"/>
+   <!-- <aura:attribute type="LIST" name="datavpbillsch" description="VP Billing Sch Data" required="false"/>-->
+    <aura:attribute type="LIST" name="datafuturepay" description="Contacts Update Data" required="false"/>
+
+	<aura:attribute name="accounts" type="Account[]" />
+	<aura:attribute name="selectedFranId" type="String" access="PRIVATE" default= ""/>
+	<aura:attribute name="selectedTab" type="String" access="PRIVATE" default="ContactsUpdate"/>
+	<aura:attribute name="selectedItem" type="String" access="PRIVATE" default="AccountControlBillingFlag" />
+    <aura:attribute name="data" type="FranchiseBillingTransitionData"/>
+    <aura:attribute name="dateParam1" type="Date" access="PRIVATE"/>
+    <aura:attribute name="dateParam2" type="Date" access="PRIVATE"/>
+    <aura:attribute name="booleanParam" type="Boolean" access="PRIVATE"/>
+    
+
+	<!-- Handle -->
+	<aura:handler name="init" value="{! this}" action="{!c.doInit}"/>
+	<div class="slds-theme_default">
+
+	<lightning:card class="slds-text-heading_small slds-card_boundary">
+
+		<lightning:select class="slds-size--1-of-5" label="Select Franchise to Process Billing Steps" name="fran" aura:id="franid" required="true"
+                onchange="{!c.Franchisechange}" value="{!v.selectedFranId}">
+            <Option > Select Franchise...</Option>
+			<aura:iteration items="{!v.accounts}" var="account">
+                <option text="{!account.Name + ' [' + account.AccountNumber + ']'}" value="{!account.Id}" > </option>
+			</aura:iteration>
+		</lightning:select>
+
+	</lightning:card>
+
+
+    <aura:if isTrue="{! v.spinner }">
+        <p>Process in Progress....</p>
+            <lightning:spinner variant="brand" size="large" alternativeText="Processing" class="slds-m-top--xx-large slds-p-top--xx-large" />
+        </aura:if>
+
+    <aura:if isTrue="{!v.data != null}">
+
+    <lightning:tabset selectedTabId="{!v.selectedTab}" >
+        
+    <aura:if isTrue="{!v.data != null}">
+					<p> {!v.data.franAccount.AccountNumber}:{!v.data.franAccount.Name} </p>
+	</aura:if>
+
+            <lightning:tab label="Pre Steps" id="PreSteps">
+
+                <lightning:tabset  selectedTabId="{!v.selectedItem}" variant="vertical">
+
+                   <!-- <lightning:tab label="Load VP Billing Schedule" id="loadbillingschedule" >
+                        <p>This Step Will Upload Excel file and Create VP Billing Schedule.
+                            Provide Excel File with the following Fields in Column Format </p>
+                        <p> FRANCHISE_ID,START_DATE,END_DATE,INVOICE_BILLING_DATE,INVOICE_DUE_DATE,BILLING_PERIOD_DESCRIPTION</p>
+                        <c:ExcelImport key = "VPBILLSCH" label="Choose VP Billing Schedule File" accept = ".xls, .xlsx, .csv" onImport="{!c.loadtabledata}"/>
+                </lightning:tab>
+            -->
+                <lightning:tab label="Tax Treatments" id="loadTaxTreatments"> 
+                        <p>This step will create Clipper product tax treatment. Optional tax treatment for Valpak products need to be created manually and linked to legal entity.</p>
+                        <p>Check SOQL - Replace XXXX with franchise name.</p>
+                        <p>SELECT Name, blng__TaxIntegration__r.Name, blng__TaxRule__r.Name, blng__Active__c, blng__TaxGLRule__r.Name, blng__TaxLegalEntity__r.Name
+                            from blng__TaxTreatment__c 
+                            where blng__TaxLegalEntity__c IN (select ZVP_Legal_Entity__c from account where Name = 'XXXX')
+                            and blng__Active__c = true</p>
+                    </lightning:tab>    
+                <lightning:tab label="GL Treatments" id="loadGLTreatments"> 
+                    <p>This step will create GL treatments.</p>
+                    <p>Check SOQL - Replace XXXX with franchise name.</p>
+                    <p>select Id, Name, blng__GLRule__r.Name, blng__Active__c, blng__CreditGLAccount__r.blng__GLAccountNumber__c, blng__DebitGLAccount__r.blng__GLAccountNumber__c, blng__GLLegalEntity__r.name, CreatedDate
+                    from blng__GLTreatment__c  
+                    where blng__GLLegalEntity__c  IN (select ZVP_Legal_Entity__c from account where Name = 'XXXX') 
+                    and blng__Active__c = true</p>
+                </lightning:tab>
+                <lightning:tab label="Billing Treatments" id="loadBillingTreatments"> 
+                    <p>This step will create billing treatments.</p>
+                    <p>Check SOQL - Replace XXXX with franchise name.</p>
+                    <p>select id, blng__BillingLegalEntity__c, blng__BillingRule__c
+                        from blng__BillingTreatment__c 
+                        where blng__BillingLegalEntity__c IN (select ZVP_Legal_Entity__c from account where Name = 'XXXX') 
+                        and blng__Active__c = true</p>
+                </lightning:tab>
+                <lightning:tab label="Revenue Treatments" id="loadRevRecTreatments"> 
+                    <p>This step will create revenue recognition treatments.</p>
+                    <p>Check SOQL - Replace XXXX with franchise name.</p>
+                    <p>select id, blng__RevenueLegalEntity__c, blng__RevenueRecognitionRule__c, blng__RevenueGLRule__c
+                        from blng__RevenueRecognitionTreatment__c 
+                        where blng__RevenueLegalEntity__c IN (select ZVP_Legal_Entity__c from account where Name = 'XXXX') 
+                        and blng__Active__c = true</p>
+                </lightning:tab>
+                </lightning:tabset>
+            </lightning:tab>
+
+			<lightning:tab label="Contacts Update" id="ContactsUpdate">               
+
+                <lightning:tabset selectedTabId="{!v.selectedItem}"  variant="vertical">
+                    <lightning:tab label="Upsert Contacts" id="UpsertContacts" >
+                        <p>
+                        This Step Will Upload Excel file and Update ond/or Insert Contacts for Each Client Account based on Account Extrenal Id.
+                        </p>
+                        <p>
+                        Check email for upsert success or failure confirmations before continuing.
+                        </p>
+                        <p> Provide Excel File with the following Fields in Column Format.
+                        </p>
+                        <p>FRANCHISE_ID,CLIENT_ID,ACCT_EXT_ID,BUSINESS_NAME,SALUTATION,CON_FIRST_NAME, CON_LAST_NAME,BILLING_STREET,CITY,STATE_PROVINCE,POSTAL_CODE,COUNTRY,EMAIL_ADDRESS,PHONE,INVOICE_DELIVERY_METHOD</p>
+						<c:ExcelImport key = "CONTACTS"  label="Choose Contacts Data File" accept = ".xls, .xlsx, .csv" onImport="{!c.loadtabledata}"/>
+                    </lightning:tab>
+
+                    <lightning:tab label="Assign Account->billing Contact" id="AssignBillingContact" >
+                        This Step will Update Bill to Contact on Account with Latest Modified Billing Contact, if any.
+                        Check email for confirmations before continuing.  Will receive 1 email for each batch of up to 100 records processed.  E.g. 102 records would be 2 confirmation emails.
+                    </lightning:tab>
+
+                </lightning:tabset>
+                
+                
+			</lightning:tab>
+        
+			<lightning:tab label="Past AR Balance" id="PastARBalance">
+                <lightning:tabset selectedTabId="{!v.selectedItem}" variant="vertical">
+                <lightning:tab label="Account Control->Billing Flag"  id="AccountControlBillingFlag">
+                    Set Account Control->Billing Flag and Date. Verify the Commission Template was generated on the Account Control for Franchise Level.
+                </lightning:tab>
+                <lightning:tab label="Set User Commission Plan"  id="SetUserStaffCommissionPlan">
+                    Create Commission Plan for all users with active User Staff Record if one does not exist yet. Owned use template on Clipper of Home Office. Non owned uses franchise template.
+                    Wait until "Success" message before continuing.  Verify the Plan generated; go to User > Plans.
+                    STOP.  Check UserStaff commission plan Start Date is 1/1/2000 for new users.
+                </lightning:tab>
+                <lightning:tab label="User Staff Commission Overrides" id="LoadUserStaffDefCommission">
+                    
+                    <p>Load any optional User Staff level Commission override % for Flat Sale </p>
+                    <p>STAFF_ID,PLAN_GROUP,COMMISSION_PERCENTAGE</p>
+						<c:ExcelImport key = "DEFCOMMISSION" label="Choose Staff Level Commissions File" accept = ".xls, .xlsx, .csv" onImport="{!c.loadtabledata}"/>
+                    
+                </lightning:tab>
+                <lightning:tab label="Account Copy Invoice Details"  id="AccountCopyInvoiceFlags">
+                    <p>STOP. Set Franchise Account Control values for the following fields before running.</p>
+                    <p>Payment Term, Billing Document Lines Display, NTA Presentation Type, Invoice Delivery Method</p>
+                    <p>This Step will Copy Account Control Invoice Flags to Franchise Business Account(s) and Clear Account Balance Columns. </p>
+                    <p>After Batch Process Complete Sends an Email.</p>
+                </lightning:tab>
+                
+                <lightning:tab label="Create Quote" id="CreateQuote">
+                    
+                    <p>Create Balance Carry forward Quotes with Balance Amount. 
+                        Provide Excel File with the following Fields in Column Format </p>
+                        <p> FRANCHISE_ID, CLIENT_ID, ACCT_EXT_ID, DUE_DATE, BALANCE, INVOICE_NO, INVOICE_COMMENT, STAFF_ID, RESP_PCT, OVERRIDE_RATE, INVOICE_DATE, BUSINESS_NAME, STAFF_NAME, COMMISSION_DUE</p>
+						<c:ExcelImport key = "ARBALANCE" label="Choose Client AR Balance File" accept = ".xls, .xlsx, .csv" onImport="{!c.loadtabledata}"/>
+                    
+                </lightning:tab>
+                <lightning:tab label="Approve Quotes" id="ApproveQuotes">
+                        <p>STOP. Check All Quotes are created from Previous Step and there are No Calculate Pricing Error(s) before this step.</p>
+                        <p>This Step Approve 50 Quote at a Time, so Process this Step till No more Quotes left.</p>
+                    <p> Approve Balance Carry forward Quotes and Calculate Pricing. Check All Quotes Approved and Net Total Calculated after this step before go to Next step.</p>
+                </lightning:tab>
+                <lightning:tab label="Accept Quotes" id="AcceptQuotes">
+                    <p>STOP. Check All Quotes are Approved from previous step and No Calculate Pricing Error(s) before this step.</p>
+                    <p>Accept Balance Carry forward Quotes. This Process will take some time, so wait and check the Status of Each Quote Accepted.</p>
+                    <p> </p>
+                    <p>This is Batch Process and One at a time, so it takes time. Please wait for Complete Email. </p>
+                    <p>Verify the status of each Quote is accepted.</p>
+                </lightning:tab>
+                <lightning:tab label="Activate Orders" id="ActivateOrders">
+                    <p>This Step will Activate Orders If any of them in Draft Status. Wait until "Success" message before continuing.</p>
+                </lightning:tab>
+                <lightning:tab label="Create Invoices" id="CreateInvoices" >
+                    <p> Create Invoice in batch Process one at a tine in the background process. </p>
+                    <p> This Process takes some time, so wait and check the status of each Order Product.</p>
+
+
+                </lightning:tab>
+                <lightning:tab label="Update Invoice Info" id="UpdateInvoice">
+                    Update Invoice Due Date, Comments and Delivery Method. Wait until "Success" message before continuing.
+                    Invoices must be manually posted before continuing.
+                </lightning:tab>
+
+            
+                <lightning:tab label="Post Invoices" id="PostInvoice">
+                    <p> Post Invoice in batch Process one at a tine in the background process. </p>
+                    <p> This Process takes some time, so wait and check the status of each Invoice. If any failed you can start again to process remaining </p>
+
+                </lightning:tab>
+
+            </lightning:tabset>
+                
+			</lightning:tab>
+
+        <lightning:tab label="Payment Balance" id="PaymentBalance">
+            <lightning:tabset selectedTabId="{!v.selectedItem}" variant="vertical">
+                <lightning:tab label="Create Credit" id="CreatCredit">
+                    STOP.  Review VPO Future A/R Balance records and amounts with business before uploading.
+                    <p>Create Payment Amount as Credit Notes.
+                        Provide Excel File with the following Fields in Column Format </p>
+                    <p> FRANCHISE_ID, CLIENT_ID, ACCT_EXT_ID, ACCOUNT_NAME, INVOICE_NO, INVOICE_DATE, DUE_DATE, BALANCE, PAY_ADJ, INVOICE_COMMENT, STAFF_ID, STAFF_NAME, RESP_PCT, COMMISSION_DUE, OVERRIDE_RATE, ADJUSTMENT_COMMENT </p>
+                    <c:ExcelImport key = "FUTUREPAY" label="Choose Client Future Payment File" accept = ".xls, .xlsx, .csv" onImport="{!c.loadtabledata}"/>
+                    <p> This Step will Create Draft Credit Notes </p>
+                </lightning:tab>
+
+                <lightning:tab label="Post Credit " id="PostCredit">
+                    Post Credit Notes: Update all Carry forward Future Payment Credits From Draft -> Posted
+                </lightning:tab>
+
+            </lightning:tabset>
+
+        </lightning:tab>
+
+			<lightning:tab label="Final Steps" id="FinalSteps">
+                
+                <lightning:tabset  selectedTabId="{!v.selectedItem}" variant="vertical">
+                <lightning:tab label="Future Order Billable" id="FutureOrderBillable">
+                    Update All Future Order Products from Will Not Invoice => Pending Billing Status and assign missing Field values.
+                    Step will add the Billing Treatment, Billing GL Rule, Billing GL Treatment and Legal Entity to the Order Products.
+                    <div class="slds-size--1-of-5">
+                        <p><lightning:input type="date" name="dateParam1" label="Future Order Products Start Date (Date of Last Mailing in VPO)" value="{!v.dateParam1}"/>  </p>
+                        <p><lightning:input type="date" name="dateParam2" label="Cycle End Date of Cycle containing Last VPO Mail Date" value="{!v.dateParam2}"/>  </p>
+                    </div>    
+                </lightning:tab>
+                <lightning:tab label="Assign Staff to Quotes"  id="AssignStafftoQts">
+                    Create Sales Staff Header and assign to Quotes (If missing) with Quote Owner as Default Staff.
+                    This Step need to run to Calculate Commissions on all Old Quotes.
+                    Must manually update Staff Override Commission % with VPO blended rate for each Quote.
+                </lightning:tab>
+                
+
+
+            </lightning:tabset>
+                
+			</lightning:tab>
+        
+		</lightning:tabset>
+
+    <!--  Show Process Button after Franchise Selected -->
+
+        
+        <lightning:card>
+            <p> {!v.selectedTab} -> {!v.selectedItem} :
+                <aura:if isTrue="{! v.spinner }">
+                    <lightning:spinner alternativeText="Processing..." />
+            <aura:set attribute="else">
+                <lightning:button   variant="brand" label="Process Step" title="Process Current Step" 
+                onclick="{! c.handleClick }" />
+            </aura:set>
+        </aura:if>  
+	
+            </p>
+        </lightning:card>
+
+    </aura:if>
+
+
+  </div>
+
+</aura:component>

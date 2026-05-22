@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Belastungsanzeigeposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Belastungsanzeigeposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Belastungsanzeigeposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Belastungsanzeigeposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Belastungsanzeigepostens</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Belastungsanzeigeposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Belastungsanzeigeposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Belastungsanzeigeposten</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c Debit Note Line Layout - Admin</layout>
+        <sections>
+            <label><!-- Allocations --></label>
+            <section>Allocations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Details --></label>
+            <section>Details</section>
+        </sections>
+        <sections>
+            <label><!-- Rules and Treatments --></label>
+            <section>Rules and Treatments</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Debit Note Line Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Allocations --></label>
+            <section>Allocations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Details --></label>
+            <section>Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Debit Note Line Layout - Read Only</layout>
+        <sections>
+            <label><!-- Allocations --></label>
+            <section>Allocations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Details --></label>
+            <section>Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Debit Note Line Layout</layout>
+        <sections>
+            <label><!-- Allocations --></label>
+            <section>Allocations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Details --></label>
+            <section>Details</section>
+        </sections>
+        <sections>
+            <label><!-- Rules and Treatments --></label>
+            <section>Rules and Treatments</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Address --></label>
+            <section>Tax Address</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Postennummer</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Subtotal must not be changed. --></errorMessage>
+        <name>Subtotal</name>
+    </validationRules>
+</CustomObjectTranslation>

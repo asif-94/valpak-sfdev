@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Check this box when you want to authorize or charge an amount different than the amount due on the order. This will prevent the &quot;Charge Amount&quot; from being automatically calculated and updated. --></help>
+    <label><!-- Manual Charge --></label>
+    <name>ChargentOrders__Manual_Charge__c</name>
+</CustomFieldTranslation>

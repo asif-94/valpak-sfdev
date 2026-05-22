@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Parent Object Field, where you like to Save Roll-up Value into this Field. Comma Separated fields for multiple Fields. --></help>
+    <label><!-- Parent Object Field --></label>
+    <name>Parent_Object_Field__c</name>
+</CustomFieldTranslation>

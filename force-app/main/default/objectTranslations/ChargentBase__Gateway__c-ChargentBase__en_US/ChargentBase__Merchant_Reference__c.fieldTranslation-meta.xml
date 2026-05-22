@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Not used by Authorize.net
+&quot;Partner&quot; in PayflowPro (Paypal)
+&quot;Store ID&quot; in Moneris
+&quot;Client ID&quot; on Barclays ePDQ MDE
+&quot;Affiliation Name&quot; on ePDQ Extra
+&quot;Merchant Number&quot; on Orbital
+&quot;MerchantId&quot; on Litle
+&quot;Secret Key&quot; on Stripe (Live or Test) -->
+    </help>
+    <label><!-- Merchant Reference --></label>
+    <name>ChargentBase__Merchant_Reference__c</name>
+</CustomFieldTranslation>

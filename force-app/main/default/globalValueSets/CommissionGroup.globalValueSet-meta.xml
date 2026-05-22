@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Call Tracking</fullName>
+        <default>false</default>
+        <label>Call Tracking</label>
+    </customValue>
+    <customValue>
+        <fullName>Digital Agency</fullName>
+        <default>false</default>
+        <label>Digital Agency</label>
+    </customValue>
+    <customValue>
+        <fullName>Digital Products</fullName>
+        <default>false</default>
+        <label>Digital Products</label>
+    </customValue>
+    <customValue>
+        <fullName>Misc</fullName>
+        <default>false</default>
+        <label>Misc</label>
+    </customValue>
+    <customValue>
+        <fullName>PlusOne</fullName>
+        <default>false</default>
+        <label>PlusOne</label>
+    </customValue>
+    <customValue>
+        <fullName>Postage</fullName>
+        <default>false</default>
+        <label>Postage</label>
+    </customValue>
+    <customValue>
+        <fullName>Solo</fullName>
+        <default>false</default>
+        <label>Solo</label>
+    </customValue>
+    <customValue>
+        <fullName>Surcharge</fullName>
+        <default>false</default>
+        <label>Surcharge</label>
+    </customValue>
+    <customValue>
+        <fullName>Valpak Bulk</fullName>
+        <default>false</default>
+        <label>Valpak Bulk</label>
+    </customValue>
+    <customValue>
+        <fullName>Valpak Digital</fullName>
+        <default>false</default>
+        <label>Valpak Digital</label>
+    </customValue>
+    <customValue>
+        <fullName>Valpak Local</fullName>
+        <default>false</default>
+        <label>Valpak Local</label>
+    </customValue>
+    <customValue>
+        <fullName>Valpak Outbound</fullName>
+        <default>false</default>
+        <label>Valpak Outbound</label>
+    </customValue>
+    <customValue>
+        <fullName>Valpak Supplement</fullName>
+        <default>false</default>
+        <label>Valpak Supplement</label>
+    </customValue>
+    <customValue>
+        <fullName>Trade and Barter</fullName>
+        <default>false</default>
+        <label>Trade and Barter</label>
+    </customValue>
+    <customValue>
+        <fullName>Life Event</fullName>
+        <default>false</default>
+        <label>Life Event</label>
+    </customValue>
+    <customValue>
+        <fullName>Client Copies</fullName>
+        <default>false</default>
+        <label>Client Copies</label>
+    </customValue>
+    <customValue>
+        <fullName>Clipper Call Tracking</fullName>
+        <default>false</default>
+        <label>Clipper Call Tracking</label>
+    </customValue>
+    <customValue>
+        <fullName>Clipper Online Coupon</fullName>
+        <default>false</default>
+        <label>Clipper Online Coupon</label>
+    </customValue>
+    <customValue>
+        <fullName>Clipper Misc Charge</fullName>
+        <default>false</default>
+        <label>Clipper Misc Charge</label>
+    </customValue>
+    <customValue>
+        <fullName>Clipper Postage</fullName>
+        <default>false</default>
+        <label>Clipper Postage</label>
+    </customValue>
+    <customValue>
+        <fullName>Clipper CSI</fullName>
+        <default>false</default>
+        <label>Clipper CSI</label>
+    </customValue>
+    <customValue>
+        <fullName>Clipper Digital</fullName>
+        <default>false</default>
+        <label>Clipper Digital</label>
+    </customValue>
+    <customValue>
+        <fullName>Off Page Insert</fullName>
+        <default>false</default>
+        <label>Off Page Insert</label>
+    </customValue>
+    <customValue>
+        <fullName>On Page</fullName>
+        <default>false</default>
+        <label>On Page</label>
+    </customValue>
+    <customValue>
+        <fullName>On Page 1/3 Page</fullName>
+        <default>false</default>
+        <label>On Page 1/3 Page</label>
+    </customValue>
+    <customValue>
+        <fullName>On Page 2 Page Spread</fullName>
+        <default>false</default>
+        <label>On Page 2 Page Spread</label>
+    </customValue>
+    <customValue>
+        <fullName>Save Insert</fullName>
+        <default>false</default>
+        <label>Save Insert</label>
+    </customValue>
+    <customValue>
+        <fullName>LDP - C</fullName>
+        <default>false</default>
+        <label>LDP - C</label>
+    </customValue>
+    <customValue>
+        <fullName>LDP - D</fullName>
+        <default>false</default>
+        <label>LDP - D</label>
+    </customValue>
+    <customValue>
+        <fullName>LDP - V</fullName>
+        <default>false</default>
+        <label>LDP - V</label>
+    </customValue>
+    <customValue>
+        <fullName>Wrap</fullName>
+        <default>false</default>
+        <label>Wrap</label>
+    </customValue>
+    <description>Commission Groups for commissionable products that are used by Xactly</description>
+    <masterLabel>Commission Group</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

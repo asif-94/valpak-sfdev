@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commission_Percentage_Required_for_Flat</fullName>
+    <active>true</active>
+    <description>Require a commission percentage (can be zero) if the Plan Type is Flat Sale</description>
+    <errorConditionFormula>AND(ISBLANK(ZVP_Commission_Percentage__c),ISPICKVAL(ZVP_Plan_Type__c, &apos;Flat Sale&apos;))</errorConditionFormula>
+    <errorDisplayField>ZVP_Commission_Percentage__c</errorDisplayField>
+    <errorMessage>Commission % cannot be blank for a Plan Type of Flat Sale</errorMessage>
+</ValidationRule>

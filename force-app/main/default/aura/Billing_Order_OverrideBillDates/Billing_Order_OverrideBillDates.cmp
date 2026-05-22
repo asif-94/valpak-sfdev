@@ -1,0 +1,163 @@
+<!--
+ - Created by austinturner on 10/4/18.
+ -->
+
+<aura:component
+    description="Billing_Order_OverrideBillDates"
+    implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,flexipage:availableForAllPageTypes"
+    extends="c:DataService"
+>
+
+    <ltng:require scripts="{!join(',', $Resource.CPQ_Utils, $Resource.lodash, $Resource.momentjs)}" afterScriptsLoaded="{!c.doInit}" />
+
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="isClassicUi" type="boolean" default="false" />
+
+    <aura:attribute name="loading" type="boolean" default="true" />
+    <aura:attribute name="informationMessage" type="string" />
+    <aura:attribute name="errorMessage" type="string" />
+
+    <aura:attribute name="orderItems" type="List" />
+    <aura:attribute name="orderItemTree" type="List" />
+    <aura:attribute name="orderItemTreeAll" type="List" />
+    <aura:attribute name="OverRideBillingDatesAllowed" type="boolean" default="false" />
+    <aura:handler name="change" value="{!v.recordId}" action="{!c.handleRecordIdChange}"/>
+    <aura:handler name="Billing_Order_OverrideBillDatesChanged" event="c:Billing_Order_OverrideBillDatesChanged" action="{!c.onDateChange}"/>
+    <aura:attribute name="includeCompleted" type="Boolean" default="false"/>
+    <aura:handler name="change" value="{!v.includeCompleted}" action = "{!c.onCheck}"/>
+
+    <aura:if isTrue="{! v.loading }">
+        <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+    </aura:if>
+
+    <div>
+        <lightning:layout horizontalAlign="end">
+
+            <lightning:layoutItem padding="around-small">
+                <lightning:input  
+                    type="toggle" 
+                    label="Include Completed Bundles" 
+                    name="checkbox" 
+                    checked="{!v.includeCompleted}"
+                    messageToggleActive="" 
+                    messageToggleInactive=""
+                    />
+            </lightning:layoutItem>
+        </lightning:layout>
+
+        <aura:if isTrue="{!v.errorMessage}">
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_error w-100" role="status">
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small">{!v.errorMessage}</h2>
+                    </div>
+                </div>
+            </div>
+
+        </aura:if>
+
+        <aura:if isTrue="{!v.informationMessage}">
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_info w-100" role="alert">
+                    <span class="slds-assistive-text">info</span>
+                    <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top">
+                            <lightning:icon iconName="utility:info" size="small" alternativeText="status message" variant="bare" />
+                        </span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small">{!v.informationMessage}</h2>
+                    </div>
+                </div>
+            </div>
+
+        </aura:if>
+        <!-- Show Save and Undo , If Override Bill Dates Allowed -->
+        <aura:if isTrue="{!v.OverRideBillingDatesAllowed}">
+            <lightning:layout>
+                <lightning:layoutItem padding="around-small">
+                    <lightning:button label="Undo" variant="neutral" title="Undo" onclick="{!c.onUndo}" iconName="utility:undo" iconPosition="right" />
+                    <lightning:button label="Save" variant="brand" title="save" onclick="{!c.onSave}"    />
+                    <lightning:button label="Invoice Now" variant="neutral" title="Invoice Now" onclick="{!c.onInvoiceNow}"    />
+                </lightning:layoutItem>
+
+            </lightning:layout>
+
+        </aura:if>
+         
+
+        <table class="slds-table slds-no-row-hover">
+                <thead>
+                <tr class="slds-text-title_caps">
+                    <!--<th>Account</th>-->
+                    <th>
+                        Product
+                    </th>
+                    <th>
+                        Item
+                    </th>
+                    <th>
+                        Qty
+                    </th>
+                    <th>
+                        Total
+                        <lightning:helptext content="Includes Tax" />
+                    </th>
+                    <th>
+                        Next Inv
+                        <lightning:helptext content="Estimated Next Charge Amount" />
+                    </th> 
+                    <th>
+                        Start Date
+                    </th>
+                    <th>
+                        Charge Type
+                    </th>
+                    <th>
+                        Status
+                    </th> 
+                    <th>
+                        Billing Date
+                        <lightning:helptext content="Override date pending billing order products will invoice" />
+                    </th>
+                    
+                </tr>
+                </thead>
+                <tbody>
+                <aura:iteration items="{!v.orderItemTree}" var="item">
+                    <c:Billing_Order_OverrideBillDatesRow item="{!item}" showDatePicker="true" indent="0"/>
+
+                    <aura:if isTrue="{!item.hasChildren}">
+                        <aura:iteration items="{!item.children}" var="child1">
+                            <c:Billing_Order_OverrideBillDatesRow item="{!child1}" indent="1" />
+
+                            <aura:if isTrue="{!child1.hasChildren}">
+                                <aura:iteration items="{!child1.children}" var="child2">
+                                    <c:Billing_Order_OverrideBillDatesRow item="{!child2}" indent="2" />
+
+                                    <aura:if isTrue="{!child2.hasChildren}">
+                                        <aura:iteration items="{!child2.children}" var="child3">
+                                            <c:Billing_Order_OverrideBillDatesRow item="{!child3}" indent="3" />
+
+                                            <aura:if isTrue="{!child3.hasChildren}">
+                                                <aura:iteration items="{!child3.children}" var="child4">
+                                                    <c:Billing_Order_OverrideBillDatesRow item="{!child4}" indent="4" />
+                                                </aura:iteration>
+                                            </aura:if>
+
+                                        </aura:iteration>
+                                    </aura:if>
+
+                                </aura:iteration>
+                            </aura:if>
+
+                        </aura:iteration>
+                    </aura:if>
+
+                </aura:iteration>
+                </tbody>
+            </table>
+
+    </div>
+
+
+</aura:component>

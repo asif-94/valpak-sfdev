@@ -1,0 +1,173 @@
+<aura:component controller="VPMailingScheduleController"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+
+    <!-- Attributes of the Component -->
+    <aura:attribute name="userInfo" type="user"/>
+    
+
+    <aura:attribute name="heading" type="String" access="global" default="My Mailing Schedule"/> 
+    <aura:attribute name="recordId" type="Id" />
+	<aura:attribute name="marketFilter" type="string" />
+    <aura:attribute name="ZipStFilter" type="string" />
+    <aura:attribute name="mailFromFilter" type="string" />
+    <aura:attribute name="mailToFilter" type="string" />
+    <aura:attribute name="includeNTAs" type="Boolean" default="false"/>
+    <aura:attribute name="brandFilter" type="String" default="All"/>
+
+    <aura:attribute name="data" type="Object" />
+    <aura:attribute name="columns" type="List" />
+    <aura:attribute name="sortDirection" type="String" default="asc" />
+    <aura:attribute name="defaultSortDirection" type="String" default="asc" />
+    <aura:attribute name="sortedBy" type="String" />
+
+    <aura:attribute name="isLoading" type="Boolean" default="false"/>
+
+    <aura:attribute name="NTAcolumns" type="List" />
+
+    <!-- Handler of Component-->    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <!-- Output of Component -->
+    <div class="slds-box slds-theme_shade "> 
+	
+    <div class="slds-text-heading_large slds-text-align_center slds-text-color_success">{!v.heading} </div>
+  
+
+	<lightning:layout verticalAlign="end">
+        <lightning:layoutItem padding="around-small">
+            <lightning:select
+                label="Brand"
+                name="brandFilter"
+                value="{!v.brandFilter}"
+                onchange="{!c.onFilterChange}">
+
+                <option value="All">All</option>
+                <option value="Clipp">Clipp</option>
+                <option value="Valpak">Valpak</option>
+
+            </lightning:select>
+        </lightning:layoutItem>
+
+
+        <lightning:layoutItem padding="around-small" >
+            <lightning:input value="{!v.marketFilter}" 
+                type="text"
+                label= "Market"
+                name= "marketFilter"
+                placeholder="Market Id, Name, Job, NTA, Region, NTA Name, Book"
+                title="Search for Market Id, Name, Job, NTA, Region, NTA Name, Book"
+                onblur="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem> 
+        <lightning:layoutItem padding="around-small" >
+            <lightning:input value="{!v.ZipStFilter}" 
+                type="text"
+                label= "State or Zip"
+                name= "ZipStFilter"
+                placeholder="State or Zip"
+                title="Search for State(2 Char) or Zip"
+                onblur="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem> 
+        
+        <lightning:layoutItem padding="around-small">
+               
+         <!-- 
+                <ui:inputDate aura:id="mailFromFilter" label="mailFrom Filter" 
+                format="MM/dd/yyyy"
+                class="field" value="{!v.mailFromFilter}" displayDatePicker="true" />    
+            -->
+            <lightning:input value="{!v.mailFromFilter}"
+                type="date"
+                label="MailDate From"
+                name="mailFromFilter"
+                onchange="{!c.onFilterChange}"
+                /> 
+        </lightning:layoutItem>
+
+        <lightning:layoutItem padding="around-small">
+            <lightning:input value="{!v.mailToFilter}"
+                type="date"
+                label="MailDate To"
+                name="mailToFilter"
+                onchange="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem>
+ 
+        <lightning:layoutItem padding="around-small">
+            <lightning:input 
+                type="checkbox"
+                label="NTAs"
+                name="includeNTAs"
+                checked="{!v.includeNTAs}"
+                onchange="{!c.onFilterChange}"
+            />
+        </lightning:layoutItem>
+
+
+        <lightning:layoutItem padding="around-small"> 
+             <div class="slds-button-group" role="group">
+                <lightning:buttonIcon
+                    iconName="utility:preview"
+                    variant="success"
+                    alternativeText="View"
+                    title="View"
+                    onclick="{! c.onFilterChange }"
+                />
+                <!-- Copy Button (icon only) -->
+                <lightning:buttonIcon 
+                    iconName="utility:copy" 
+                    alternativeText="Copy Table" 
+                    title="Copy Table" 
+                    onclick="{! c.handleCopy}"
+                    class="slds-m-left_x-small"
+                />
+                </div>
+        </lightning:layoutItem>
+
+    </lightning:layout>
+
+    <aura:if isTrue="{!v.isLoading}">
+    <div class="slds-is-relative slds-m-vertical_medium">
+        <lightning:spinner
+            alternativeText="Loading"
+            size="medium"
+            variant="brand"/>
+    </div>
+    </aura:if>
+
+
+    <aura:if isTrue="{! and(!v.includeNTAs, v.data != null, v.data.length > 0) }">
+        <div style="height: 600px">
+        <lightning:datatable
+            keyField="id"
+            columns="{!v.columns }"
+            data="{!v.data}"
+            hideCheckboxColumn="true"
+            resizeStep="10"
+            defaultSortDirection="{!v.defaultSortDirection}"
+            sortedDirection="{!v.sortDirection}"
+            sortedBy="{!v.sortedBy}"
+            onsort="{!c.handleSort}">
+        </lightning:datatable>
+        </div>
+    </aura:if>
+    
+    <aura:if isTrue="{! and(v.includeNTAs, v.data != null, v.data.length > 0) }">
+        <div style="height: 600px">
+        <lightning:datatable
+            keyField="id"
+            columns="{!v.NTAcolumns }"
+            data="{!v.data}"
+            hideCheckboxColumn="true"
+            resizeStep="10"
+            defaultSortDirection="{!v.defaultSortDirection}"
+            sortedDirection="{!v.sortDirection}"
+            sortedBy="{!v.sortedBy}"
+            onsort="{!c.handleSort}">
+        </lightning:datatable>
+        </div>
+    </aura:if>
+
+    </div>  
+</aura:component>

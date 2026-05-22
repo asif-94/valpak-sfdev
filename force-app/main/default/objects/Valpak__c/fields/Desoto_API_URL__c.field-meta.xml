@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Desoto_API_URL__c</fullName>
+    <description>Desoto API URL</description>
+    <inlineHelpText>Desoto API URL</inlineHelpText>
+    <label>Desoto API URL</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

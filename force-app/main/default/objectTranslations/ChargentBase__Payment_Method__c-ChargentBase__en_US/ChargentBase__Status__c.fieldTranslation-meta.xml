@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Status --></label>
+    <name>ChargentBase__Status__c</name>
+    <picklistValues>
+        <masterLabel>Unverified+Registered</masterLabel>
+        <translation><!-- Unverified+Registered --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unverified+Unregistered</masterLabel>
+        <translation><!-- Unverified+Unregistered --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Verified+Registered</masterLabel>
+        <translation><!-- Verified+Registered --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Verified+Unregistered</masterLabel>
+        <translation><!-- Verified+Unregistered --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

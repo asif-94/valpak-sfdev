@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Impacted invoice for allocation records --></help>
+    <label><!-- Destination Invoice --></label>
+    <name>ZVP_Destination_Invoice__c</name>
+    <relationshipLabel><!-- Finance Transactions --></relationshipLabel>
+</CustomFieldTranslation>

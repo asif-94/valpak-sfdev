@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Valassis NC Print Vendor --></help>
+    <label><!-- is Valassis Printing --></label>
+    <name>ZVP_is_Valassis_Printing__c</name>
+</CustomFieldTranslation>

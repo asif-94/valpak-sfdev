@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- System Generated Key --></help>
+    <label><!-- Duplicate Check Key --></label>
+    <name>ChargentBase__Duplicate_Check_Key__c</name>
+</CustomFieldTranslation>

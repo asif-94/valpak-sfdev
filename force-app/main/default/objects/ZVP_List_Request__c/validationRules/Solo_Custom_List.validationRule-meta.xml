@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Solo_Custom_List</fullName>
+    <active>true</active>
+    <description>Restrict use of selection without permission set &apos;Solo_Custom_List&apos;</description>
+    <errorConditionFormula>AND( ISPICKVAL( ZVP_Program__c , &quot;Custom&quot;),
+$User.Profile_Name__c != &quot;0001a - Valpak System Administrator&quot;,
+$User.Profile_Name__c != &quot;0001a - Valpak Integration&quot; ,  
+!$Permission.Solo_Custom_List )</errorConditionFormula>
+    <errorDisplayField>ZVP_Program__c</errorDisplayField>
+    <errorMessage>The &quot;Custom&quot; program is only available to pre-approved Users.  Selection of this program will require special approval from Solo Coordinator.</errorMessage>
+</ValidationRule>

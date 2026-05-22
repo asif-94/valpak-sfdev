@@ -1,0 +1,35 @@
+<!--
+ - Created by aturner on 8/22/18.
+ - This is used to show the CPQ_NTAWrapper lightning component in classic (and on the QLE)
+ -->
+
+<apex:page id="CPQ_NTAWrapper" showHeader="false" sideBar="false">
+
+    <apex:includeLightning />
+
+    <div id="lightning" />
+
+
+    <script>
+
+
+        $Lightning.use("c:CPQ_NTAWrapperApp", function() {
+          $Lightning.createComponent(
+               "c:CPQ_NTAWrapperWithSalesHeader",
+               {
+                   quoteId: '{!JSENCODE($CurrentPage.parameters.quoteId)}',
+                   quoteLineId: '{!JSENCODE($CurrentPage.parameters.quoteLineId)}',
+                   sObjectName: '{!JSENCODE($CurrentPage.parameters.sObjectName)}',
+                   salesLineHeaderId: '{!JSENCODE($CurrentPage.parameters.salesLineHeaderId)}',
+                   sObjectName: '{!JSENCODE($CurrentPage.parameters.sObjectName)}',
+                   recordId: '{!JSENCODE($CurrentPage.parameters.recordId)}',
+                   selectionType: '{!JSENCODE($CurrentPage.parameters.selectionType)}',
+                   isClassicUi: '{!JSENCODE($CurrentPage.parameters.isClassicUi)}',
+               },
+               "lightning",
+               function(cmp) { }
+          );
+        });
+    </script>
+
+</apex:page>

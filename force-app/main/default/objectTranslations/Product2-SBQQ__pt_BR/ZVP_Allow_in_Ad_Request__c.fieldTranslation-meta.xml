@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- A number in this field means its allowed to be used in Ad Request Case as long as the Product Entry is in the specific Price Book, plus the number represents the sequence it will show on the picklist. --></help>
+    <label><!-- Allow in Ad Request --></label>
+    <name>ZVP_Allow_in_Ad_Request__c</name>
+</CustomFieldTranslation>

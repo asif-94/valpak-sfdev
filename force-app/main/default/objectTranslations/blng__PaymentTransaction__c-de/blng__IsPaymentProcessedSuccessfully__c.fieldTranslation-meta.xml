@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Bestimmt, ob bei der Transaktion eine Zahlung und Zahlungszuordnung erstellt wurde.
+Dies gilt nur für in Rechnung gestellte Transaktionen.</help>
+    <label><!-- Payment Created --></label>
+    <name>blng__IsPaymentProcessedSuccessfully__c</name>
+</CustomFieldTranslation>

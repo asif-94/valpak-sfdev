@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates if the specific promotion/product configuration requires a digital product. --></help>
+    <label><!-- Requires Digital Product --></label>
+    <name>ZVP_Requires_Digital_Product__c</name>
+</CustomFieldTranslation>

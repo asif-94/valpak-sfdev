@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sobject API Name for New Button, Show &apos;New&apos; Button and allow to Create Default Record Type for the Given sObject. There is No Record Type Selection. --></help>
+    <label><!-- S09:New Button Object --></label>
+    <name>New_Button_Object__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,566 @@
+<template>
+  <div class="page">
+    <!-- Header -->
+   <section class="header-card">
+  <div class="header-row">
+
+    <!-- LEFT -->
+    <div class="header-left">
+
+      <div class="icon-wrap">
+        <lightning-icon
+          icon-name="utility:description"
+          size="medium">
+        </lightning-icon>
+      </div>
+
+      <div class="text-wrap">
+        <h1 class="title">Prospect Finder</h1>
+        <p class="subtitle">
+          Search and discover potential business prospects
+        </p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="header-right">
+
+      <a href="javascript:void(0)"
+         class="help-link"
+         onclick={openHelp}>
+
+        Need Help?
+      </a>
+
+    </div>
+
+  </div>
+</section>
+<!-- HELP MODAL -->
+  <!-- HELP MODAL -->
+<template if:true={showHelp}>
+  <div class="pf-help-overlay" onclick={closeHelp}></div>
+
+  <section
+    class="pf-help-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Prospect Finder Help"
+  >
+    <header class="pf-help-header">
+      <h2 class="pf-help-title">Prospect Finder Help</h2>
+
+      <button class="pf-help-close" type="button" onclick={closeHelp} title="Close">
+        ✕
+      </button>
+    </header>
+
+    <div class="pf-help-body">
+      <h3>Find business prospects in real time at any location</h3>
+
+      <p>
+        Prospect Finder helps the Sales team find businesses around the current location or a given address.
+        This helps Valpak collect new prospects easily and drive more sales quickly.
+        If your user is attached to multiple franchises, select your desired franchise.
+        If your user account is not associated with any franchise, you are not allowed to create leads.
+      </p>
+
+      <h4>Search Filters</h4>
+      <ul>
+        <li><b>Category / Sub-Category:</b> Filter businesses by type.</li>
+        <li>
+          <b>Location Search:</b>
+          <ul>
+            <li><b>Current Location</b> – Uses your browser current location.</li>
+            <li><b>Address with Radius</b> – Enter an address and choose a radius (max 25 miles).</li>
+            <li><b>Zip Code</b> – Search by zip code.</li>
+          </ul>
+        </li>
+        <li><b>Show Only My Market Prospects:</b> Limits results to your market.</li>
+      </ul>
+
+      <h4>Address Examples</h4>
+      <ol>
+        <li>1234 Main Street, Largo, FL, 33773</li>
+        <li>Largo, FL</li>
+        <li>33773</li>
+      </ol>
+
+      <h4>Advanced Search Options</h4>
+      <p>
+        Expand <b>Advanced Search Options</b> to apply additional filters (Business Name/Keyword, Year Established,
+        Address Information, Advertising Budget, Annual Sales, Employee Count, Quick Filters).
+        Results return prospects matching your selections.
+      </p>
+
+      <h4>Search Prospects</h4>
+      <p>
+        Click <b>Search Prospects</b> to find businesses using the selected parameters.
+      </p>
+
+      <h4>Search Results & Creating Leads</h4>
+      <ul>
+        <li>Results appear in the <b>Search Results</b> section.</li>
+        <li>Use <b>Expand All</b> / <b>Collapse All</b> to view/hide contacts.</li>
+        <li>Select one or more prospects. The <b>Create Leads</b> button appears once you select items.</li>
+        <li>
+          If selected prospects match existing leads, they will show as duplicates and will not be created.
+          Non-duplicates will be saved as leads in your chosen franchise.
+        </li>
+      </ul>
+
+      <p class="pf-help-footer">
+        Contact the Valpak Support Center if you have any questions related to the Prospect Finder application.
+      </p>
+    </div>
+
+    <footer class="pf-help-actions">
+      <lightning-button variant="neutral" label="Close" onclick={closeHelp}></lightning-button>
+    </footer>
+  </section>
+</template>
+
+    <!-- ACCESS ERROR  -->
+    <template if:true={showAccessError}>
+  <section class="card page-section">
+
+    <!-- Warning banner -->
+    <div class="slds-notify slds-notify_alert slds-theme_warning" role="alert">
+      <span class="slds-assistive-text">warning</span>
+
+      <div class="slds-text-body_regular">
+        {accessMessage}
+      </div>
+    </div>
+
+    <!-- Continue button -->
+    <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+      <lightning-button
+        variant="brand"
+        label="Continue"
+        onclick={handleAccessContinue}
+      ></lightning-button>
+    </div>
+
+  </section>
+</template>
+    <!-- Franchise selection as CARD under header -->
+    <template if:true={showFranSelect}>
+      <section class="card page-section">
+        <div class="fran-title">Select franchise to use for inserted leads</div>
+
+        <!--<p class="subtitle slds-m-top_x-small">
+          Select franchise to use for inserted leads
+        </p>-->
+
+        <div class="slds-m-top_medium">
+          <lightning-combobox
+            label="Franchise"
+            value={selectedFranchiseId}
+            options={franchiseOptions}
+            onchange={handleFranchisePick}
+          ></lightning-combobox>
+        </div>
+
+        <div class="slds-m-top_medium slds-grid slds-grid_align-end">
+          <lightning-button
+            variant="brand"
+            label="Continue"
+            onclick={handleFranchiseContinue}
+            disabled={disableFranContinue}
+          ></lightning-button>
+        </div>
+      </section>
+    </template>
+
+    <!-- MAIN UI (only after init) -->
+    <template if:true={showMain}>
+      <template if:true={showGeoBanner}>
+  <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-m-bottom_small
+              slds-theme_info">
+    <span class="slds-assistive-text">Info</span>
+    <h2>{geoBannerText}</h2>
+  </div>
+</template>
+
+<template if:true={showVfBanner}>
+  <section class="card page-section">
+    <!-- SUCCESS banner -->
+  <!--  <template if:true={bannerSuccess}>
+      <div class="slds-notify slds-notify_alert slds-theme_success" role="alert">
+        <span class="slds-assistive-text">success</span>
+        <h2 class="slds-text-body_regular">
+          Total Number of Leads Successfully Added or Updated: {savedCount}
+          <a class="slds-m-left_small" href={leadsListUrl} target="_blank" rel="noopener">Go to Leads</a>
+        </h2>
+      </div>
+    </template>-->
+
+    <template if:true={bannerSuccess}>
+    <div class="slds-notify slds-notify_alert slds-theme_success" role="alert">
+        <span class="slds-assistive-text">success</span>
+        <h2 class="slds-text-body_regular">
+            Total Number of Leads Successfully Added or Updated: {savedCount}
+            <a class="slds-m-left_small" href="javascript:void(0);" onclick={handleGoToLeads}>
+                Go to Leads
+            </a>
+        </h2>
+    </div>
+</template>
+
+    <!-- DUPLICATE banner -->
+    <template if:true={bannerDuplicate}>
+      <div class="slds-notify slds-notify_alert slds-theme_error slds-m-top_small" role="alert">
+        <span class="slds-assistive-text">error</span>
+        <!--<h2 class="slds-text-body_regular">
+          Total Number of Duplicate Leads Found and Not Added: {duplicateCount}
+        </h2>-->
+        <h2 class="slds-text-body_regular">
+          Total Number of Duplicate Leads Found: {duplicateCount}
+        </h2>
+      </div>
+
+      <!-- Duplicate Records Found -->
+      <div class="slds-m-top_medium">
+        <div class="slds-text-title_bold slds-m-bottom_x-small">Duplicate Records Found</div>
+
+        <lightning-datatable
+          key-field="id"
+          data={duplicateLeadRows}
+          columns={duplicateColumns}
+          hide-checkbox-column
+        ></lightning-datatable>
+      </div>
+    </template>
+  </section>
+</template>
+
+      <!-- Search Form Card -->
+      <section class="card page-section">
+        <!-- Row 1: Category / Sub-Category -->
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl">Category</label>
+            <lightning-combobox
+              value={category}
+              options={categoryOptions}
+              onchange={handleCategoryChange}
+            ></lightning-combobox>
+          </div>
+
+          <div class="field">
+            <label class="lbl">Sub-Category</label>
+            <lightning-combobox
+              value={subCategory}
+              options={subCategoryOptions}
+              onchange={handleSubCategoryChange}
+            ></lightning-combobox>
+          </div>
+        </div>
+
+        <div class="divider mt-18"></div>
+
+        <!-- Location Search -->
+        <div class="field mt-14">
+          <div class="slds-form-element">
+            <label class="slds-form-element__label lbl pf-label">
+              Location Search
+            </label>
+          </div>
+        </div>
+
+        <!-- radios -->
+        <div class="radio-row-inline mt-6" id="locationType">
+          <template for:each={locationTypeOptionsUi} for:item="opt">
+            <span key={opt.value} class="slds-radio radio-item">
+              <input
+                type="radio"
+                id={opt.value}
+                name="locationType"
+                value={opt.value}
+                checked={opt.checked}
+                onchange={handleLocationTypeChange}
+              />
+              <label class="slds-radio__label" for={opt.value}>
+                <span class="slds-radio_faux"></span>
+                <span class="slds-form-element__label">{opt.label}</span>
+              </label>
+            </span>
+          </template>
+        </div>
+
+        <!-- Address + Radius OR Zip -->
+        <template if:true={isAddressMode}>
+          <div class="grid-address mt-10">
+            <div class="field">
+              <label class="lbl slds-assistive-text">Address</label>
+
+              <div class="slds-form-element">
+                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left address-input-wrap">
+                  <lightning-icon
+                    icon-name="utility:checkin"
+                    size="x-small"
+                    class="address-icon"
+                    alternative-text="Location"
+                  ></lightning-icon>
+
+                  <input
+                    class="slds-input address-input"
+                    type="text"
+                    placeholder="Enter address"
+                    value={address}
+                    oninput={handleAddressChange}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <lightning-input
+                type="number"
+                label=" "
+                value={radius}
+                min="1"
+                max="25"
+                onchange={handleRadiusChange}
+              ></lightning-input>
+              <div class="helper">Max 25 miles</div>
+            </div>
+          </div>
+        </template>
+
+        <template if:true={isZipMode}>
+          <div class="grid-zip mt-10">
+            <div class="field">
+              <lightning-input
+                label=" "
+                placeholder="Enter zip code"
+                value={zip}
+                onchange={handleZipChange}
+              ></lightning-input>
+            </div>
+          </div>
+        </template>
+ <div class="divider"></div>
+        <!-- Checkbox -->
+        <div class="mt-14">
+          <lightning-input
+            type="checkbox"
+            label="Show Only My Market Prospects"
+            checked={onlyMyMarket}
+            onchange={handleOnlyMyMarketChange}
+          ></lightning-input>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Advanced toggle -->
+        <button class="advanced-toggle" type="button" onclick={toggleAdvanced}>
+          <lightning-icon
+            icon-name={advancedIcon}
+            size="x-small"
+            class="chev"
+            alternative-text="Toggle Advanced"
+          ></lightning-icon>
+          <span>Advanced Search Options</span>
+        </button>
+
+        <!-- Advanced content -->
+        <template if:true={showAdvanced}>
+          <div class="advanced-panel">
+            <div class="advanced-header">
+              <div class="advanced-title">Additional Criteria</div>
+            </div>
+            <div class="advanced-divider"></div>
+
+            <div class="section-label">Basic Information</div>
+
+            <div class="grid-2 advanced-top">
+              <div class="ac-card ac-card--basic">
+                <div class="ac-card-title">Business Name/ Keyword</div>
+                <lightning-input
+                  variant="label-hidden"
+                  placeholder="Enter business name"
+                  value={businessKeyword}
+                  onchange={handleBusinessKeyword}
+                ></lightning-input>
+              </div>
+
+              <div class="ac-card ac-card--basic">
+                <div class="ac-card-title">Year Established</div>
+                <div class="year-grid">
+                  <lightning-combobox
+                    variant="label-hidden"
+                    placeholder="From Year"
+                    value={fromYear}
+                    options={yearOptions}
+                    onchange={handleFromYear}
+                  ></lightning-combobox>
+
+                  <lightning-combobox
+                    variant="label-hidden"
+                    placeholder="To Year"
+                    value={toYear}
+                    options={yearOptions}
+                    onchange={handleToYear}
+                  ></lightning-combobox>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-label mt-18">Company Details</div>
+
+            <div class="grid-4">
+              <div class="ac-card ac-card--list">
+                <div class="ac-card-title">Address Information</div>
+                <div class="scroll-list">
+                  <template for:each={addressInfoOptions} for:item="opt">
+                    <lightning-input
+                      key={opt.value}
+                      type="checkbox"
+                      label={opt.label}
+                      checked={opt.checked}
+                      data-group="address"
+                      data-value={opt.value}
+                      onchange={handleMultiSelect}
+                    ></lightning-input>
+                  </template>
+                </div>
+              </div>
+
+              <div class="ac-card ac-card--list">
+                <div class="ac-card-title">Advertising Budget</div>
+                <div class="scroll-list">
+                  <template for:each={adBudgetOptions} for:item="opt">
+                    <lightning-input
+                      key={opt.value}
+                      type="checkbox"
+                      label={opt.label}
+                      checked={opt.checked}
+                      data-group="budget"
+                      data-value={opt.value}
+                      onchange={handleMultiSelect}
+                    ></lightning-input>
+                  </template>
+                </div>
+              </div>
+
+              <div class="ac-card ac-card--list">
+                <div class="ac-card-title">Annual Sales</div>
+                <div class="scroll-list">
+                  <template for:each={annualSalesOptions} for:item="opt">
+                    <lightning-input
+                      key={opt.value}
+                      type="checkbox"
+                      label={opt.label}
+                      checked={opt.checked}
+                      data-group="sales"
+                      data-value={opt.value}
+                      onchange={handleMultiSelect}
+                    ></lightning-input>
+                  </template>
+                </div>
+              </div>
+
+              <div class="ac-card ac-card--list">
+                <div class="ac-card-title">Employee Count</div>
+                <div class="scroll-list">
+                  <template for:each={employeeCountOptions} for:item="opt">
+                    <lightning-input
+                      key={opt.value}
+                      type="checkbox"
+                      label={opt.label}
+                      checked={opt.checked}
+                      data-group="emp"
+                      data-value={opt.value}
+                      onchange={handleMultiSelect}
+                    ></lightning-input>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-label mt-18">Quick Filters</div>
+
+            <div class="quick-card">
+              <div class="quick-row">
+                <template for:each={quickFilterOptions} for:item="opt">
+                  <lightning-input
+                    key={opt.value}
+                    type="checkbox"
+                    label={opt.label}
+                    checked={opt.checked}
+                    data-group="quick"
+                    data-value={opt.value}
+                    onchange={handleMultiSelect}
+                    class="quick-item"
+                  ></lightning-input>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Actions -->
+        <div class="actions">
+          <lightning-button variant="neutral" label="Reset" onclick={handleReset}></lightning-button>
+          <lightning-button
+            variant="brand"
+            label="Search Prospects"
+            onclick={handleSearch}
+            class="search-btn"
+            disabled={isSearching}
+          ></lightning-button>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="results-wrap page-section">
+        <div class="results-card results-container">
+          <template if:false={hasResults}>
+          <div class="results-title">Search Results</div>
+          </template>
+          <!-- LOADING OVERLAY -->
+          <template if:true={isSearching}>
+            <div class="loading-overlay" role="status" aria-live="polite">
+              <div class="loading-card">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                <div class="loading-text">
+                  Loading Prospects, please wait<span class="dots"><span>.</span><span>.</span><span>.</span></span>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- EMPTY STATE -->
+          <template if:false={hasResults}>
+            <div class="empty">
+              <lightning-icon
+                icon-name="utility:search"
+                size="large"
+                alternative-text="Search"
+                class="empty-icon"
+              ></lightning-icon>
+
+              <div class="empty-text">
+                Enter your search criteria and click "Search Prospects" to find results
+              </div>
+            </div>
+          </template>
+
+          <!-- TABLE -->
+          <template if:true={hasResults}>
+            <c-lwc-prospect-finder-results-table
+            companies={companies}
+            is-creating={isCreating}
+            disable-create={disableCreateLeads}
+            onselectionchange={handleResultsSelection}
+            oncreateleads={handleCreateLeads}
+            ></c-lwc-prospect-finder-results-table>
+          </template>
+        </div>
+      </section>
+    </template>
+  </div>
+</template>

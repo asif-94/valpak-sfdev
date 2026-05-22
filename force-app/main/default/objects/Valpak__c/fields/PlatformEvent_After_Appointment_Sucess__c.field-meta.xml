@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PlatformEvent_After_Appointment_Sucess__c</fullName>
+    <description>Platform Event After Appointment Last Success Run Date Time</description>
+    <label>PlatformEvent_After_Appointment_Sucess</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Related Order charge amount. --></help>
+    <label><!-- Order Charge Amount --></label>
+    <name>ChargentOrders__Order_Charge_Amount__c</name>
+</CustomFieldTranslation>

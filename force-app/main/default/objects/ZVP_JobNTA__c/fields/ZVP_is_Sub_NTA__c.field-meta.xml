@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_is_Sub_NTA__c</fullName>
+    <description>is this Fran NTA is Sub-NTA [7]</description>
+    <formula>IF(  Text(ZVP_FranchiseNTA_Lookup__r.ZVP_Mailing_Type__c) = &apos;Sub-NTA [7]&apos; , true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>is this Fran NTA is Sub-NTA [7]</inlineHelpText>
+    <label>is Sub NTA</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

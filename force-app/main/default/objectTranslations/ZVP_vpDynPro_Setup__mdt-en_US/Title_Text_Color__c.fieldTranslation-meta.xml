@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Title Text Color from Slds Color ex. slds-text-color- - error --></help>
+    <label><!-- S02:Title Text Color --></label>
+    <name>Title_Text_Color__c</name>
+</CustomFieldTranslation>

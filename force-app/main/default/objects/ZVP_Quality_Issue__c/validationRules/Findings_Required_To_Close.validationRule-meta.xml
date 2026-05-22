@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Findings_Required_To_Close</fullName>
+    <active>true</active>
+    <description>To close a quality issue, findings must be populated.</description>
+    <errorConditionFormula>ISPICKVAL(ZVP_Status__c, &quot;Completed&quot;) &amp;&amp; (ISBLANK(ZVP_Findings__c))</errorConditionFormula>
+    <errorDisplayField>ZVP_Findings__c</errorDisplayField>
+    <errorMessage>Please update the request with your findings before updating the status to Completed.</errorMessage>
+</ValidationRule>

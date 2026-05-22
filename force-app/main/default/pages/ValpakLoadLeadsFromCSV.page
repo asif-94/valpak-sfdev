@@ -1,0 +1,135 @@
+<apex:page controller="ValpakLoadLeadsController" tabstyle="Lead">
+<apex:pagemessages />
+<!-- ---------------------------------------------------------------------------------------------- -->
+<script>
+  function confirmCancel() {
+      var isCancel = confirm("Are you sure you wish to cancel?");
+      if (isCancel) return true;
+
+     return false;
+  }
+</script>
+<!-- ---------------------------------------------------------------------------------------------- --> 
+    
+
+    <apex:form rendered="{!Step_number == 1}" >
+    <apex:sectionheader title="Load Leads From csv File: Input Parameters" subtitle="Step 1 of 3" />
+        <apex:pageblock mode="edit">
+            <!-- The pageBlockButtons tag defines the buttons that appear at the top
+                 and bottom of the pageBlock. Like a facet, it can appear anywhere in
+                 a pageBlock, but always defines the button areas.-->
+            <!-- The Next button contained in this pageBlockButtons area
+                 calls the step2 controller method, which returns a pageReference to
+                 the next step of the wizard. -->
+            <apex:pageblockbuttons >
+                <apex:commandbutton action="{!step2}" value="Load File" />
+                <apex:commandbutton action="{!cancel}" value="Cancel"
+                                    onclick="return confirmCancel()" immediate="true" />
+            </apex:pageblockbuttons>
+            <apex:pageblocksection >
+                <!-- Within a pageBlockSection, inputFields always display with their
+                     corresponding output label. -->
+                <b>a) What Franchise will these Leads belong to? </b>
+                <br> </br>
+                <b>   Choose the Franchise. </b>
+                <apex:inputfield id="Franchise"  value="{!inputLead.ZVP_Franchise__c}" required="true" />
+                
+            </apex:pageblocksection>
+            <apex:pageblocksection >
+            <br> </br>
+            <b>b) Who will own these Leads?</b>
+            <br> </br>
+                <b>   Choose one of the Radiobuttons. </b>
+                <apex:selectRadio layout="pageDirection" value="{!rdOwnerOptionVal}">
+                    <apex:selectOptions value="{!rdOwnerOptions}"/>
+                    <apex:actionsupport event="onchange" action="{!actionOwnerOptChange}" />
+                </apex:selectRadio>
+
+                
+                <apex:inputfield id="Queue_User" value="{!inputLead.OwnerId}" rendered="{!rdOwnerOptionVal == '3'}" />
+            </apex:pageblocksection>
+            
+            <apex:pageblocksection >
+            <br> </br>
+            <b>c) Have you prepared the Lead List File? </b>
+            <b>
+            <apex:outputLink > </apex:outputLink>
+            <apex:outputLink value="{!$Page.ValpakLoadLeadsFromCSVTemplate}" target="_blank" >Use this Template only.</apex:outputLink>
+            </b>  
+            </apex:pageblocksection>
+
+            <apex:pageblocksection >
+             <b>d) Is your Lead list Ready? </b>   
+               <apex:inputFile value="{!csvFileBody}"  filename="{!csvNameString}" title="CSV File"  />
+            </apex:pageblocksection>
+            
+            <apex:pageblocksection >
+            <b>d) Do you want to Update Lead Email Address Status? </b> 
+             <apex:inputCheckbox value="{!isUpdateLeads}" title="Check this box if you like to Update Leads Email Status for existing Leads." />
+            </apex:pageblocksection>
+
+        </apex:pageblock>
+    </apex:form>
+  
+<!-- ---------------------------------------------------------------------------------------------- --> 
+
+    <apex:form rendered="{!Step_number == 2}" >
+    <apex:sectionheader title="Load Leads From csv File: {!csvNameString} " subtitle="Step 2 of 3" />
+     <apex:pageblock mode="edit">
+        <apex:outputText ><b>Franchise:</b> {!Franchise.Name}  </apex:outputText>
+        &#160;&#160;&#160;
+        <apex:outputText ><b>Queue/user:</b>{!strQueueUser}  </apex:outputText>
+        &#160;&#160;&#160;
+        <apex:outputText ><b>Total Records:</b>{!Total_Records}  </apex:outputText>
+        &#160;&#160;&#160;
+        <apex:outputText ><b> Records with Errors:</b> {!Error_lines}  </apex:outputText>
+        <br> </br>
+                    
+            <apex:pageblocksection rendered="{!Error_lines > 0}" >
+            <b> Errors are detected in your Lead list file.  </b> 
+            <br> </br>
+            <b> Click cancel button and fix your data in file.  </b>            
+            </apex:pageblocksection>
+           
+       </apex:pageblock>             
+
+        <apex:pageblock title="Error Data Only(if any)"  mode="edit" rendered="{!Error_lines > 0}" >
+            <apex:pageblockbuttons >
+              
+                <apex:commandbutton action="{!cancel}" value="Cancel"
+                                    onclick="return confirmCancel()" immediate="true" />
+            </apex:pageblockbuttons>
+                <apex:pageblocktable value="{!Errleadlist}"  var="data"  rendered="{!Error_lines > 0}"  > 
+                
+                <apex:column value="{!data.line_index+1}" headerValue="Row #"  />
+                <apex:column value="{!data.CompanyName}" headerValue="Company"  />
+                <apex:column value="{!data.address}" headerValue="Address" />
+                <apex:column value="{!data.CityName}" headerValue="City" />
+                <apex:column value="{!data.StateCode }" headerValue="State" />
+                <apex:column value="{!data.ZipCode }" headerValue="Zip" />
+                <apex:column value="{!data.LastName}" headerValue="Last Name" />
+                <apex:column value="{!data.Phone}" headerValue="Phone" />
+                <apex:column value="{!data.Email}" headerValue="Email" />
+                <apex:column value="{!data.NAICCode}" headerValue="NAIC" />
+                <apex:column value="{!data.err_text}" headerValue="Validation" />
+                
+                </apex:pageblocktable>
+        </apex:pageblock>
+    </apex:form>
+    
+<!-- ---------------------------------------------------------------------------------------------- --> 
+    <apex:form rendered="{!Step_number == 3}">
+    <apex:sectionheader title="Load Leads From csv File: Completed" subtitle="Step 3 of 3" />
+    <apex:pageblock title="Load Leads Status"  >
+            <apex:pageblockbuttons >
+              
+                <apex:commandbutton action="{!cancel}" value="Done" />
+            </apex:pageblockbuttons>
+         <b>1.   Number of leads to load/Update :  {!Total_Records} </b>
+         <br> </br>  
+         <b>2.   You will receive an email notification when complete. </b>
+     </apex:pageblock>
+    </apex:form>
+<!-- ---------------------------------------------------------------------------------------------- --> 
+ 
+</apex:page>

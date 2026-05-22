@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Purchases decrease number of certificates available --></help>
+    <label><!-- Impact Quantity --></label>
+    <name>ZVP_Impact_Quantity__c</name>
+</CustomFieldTranslation>

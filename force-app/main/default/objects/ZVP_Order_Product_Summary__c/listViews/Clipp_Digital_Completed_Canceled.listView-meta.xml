@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Clipp_Digital_Completed_Canceled</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Contract__c</columns>
+    <columns>ZVP_Franchise_Name__c</columns>
+    <columns>ZVP_Product_Code__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_Quantity__c</columns>
+    <columns>ZVP_Balance_Due__c</columns>
+    <columns>ZVP_ATF_Status__c</columns>
+    <columns>ZVP_Internal_Notes__c</columns>
+    <columns>ZVP_Auto_Renew__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>contains</operation>
+        <value>CL-SMART,CL-CTV</value>
+    </filters>
+    <filters>
+        <field>ZVP_ATF_Status__c</field>
+        <operation>equals</operation>
+        <value>Approved,Canceled</value>
+    </filters>
+    <label>Clipp Digital - Completed/Canceled</label>
+    <sharedTo>
+        <group>Clipp_Digital_Coordinator</group>
+    </sharedTo>
+</ListView>

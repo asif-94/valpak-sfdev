@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Lookup to franchise that is associated to this legal entity --></help>
+    <label><!-- Franchise --></label>
+    <name>ZVP_Franchise__c</name>
+    <relationshipLabel><!-- Legal Entities --></relationshipLabel>
+</CustomFieldTranslation>

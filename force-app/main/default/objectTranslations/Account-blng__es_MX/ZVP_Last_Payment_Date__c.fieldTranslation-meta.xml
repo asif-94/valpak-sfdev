@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For SF Billing franchises, latest non-refunded payment date.  Otherwise Last Transaction Date including cash receipts, adjustments, and removed invoices passed from VPO. --></help>
+    <label><!-- Last Payment Date --></label>
+    <name>ZVP_Last_Payment_Date__c</name>
+</CustomFieldTranslation>

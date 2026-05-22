@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Category__c</fullName>
+    <description>New Values - CRM-63729</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Drives flow type options based on category selection</inlineHelpText>
+    <label>Category</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Operations</fullName>
+                <default>true</default>
+                <label>Operations</label>
+            </value>
+            <value>
+                <fullName>Billing</fullName>
+                <default>false</default>
+                <label>Billing</label>
+            </value>
+            <value>
+                <fullName>Artwork</fullName>
+                <default>false</default>
+                <label>Artwork</label>
+            </value>
+            <value>
+                <fullName>Exceptions</fullName>
+                <default>false</default>
+                <label>Exceptions</label>
+            </value>
+            <value>
+                <fullName>Data</fullName>
+                <default>false</default>
+                <label>Data</label>
+            </value>
+            <value>
+                <fullName>Sales Support</fullName>
+                <default>false</default>
+                <label>Sales Support</label>
+            </value>
+            <value>
+                <fullName>Clipp.com/ Valpak.com Support</fullName>
+                <default>false</default>
+                <label>Clipp.com/ Valpak.com Support</label>
+            </value>
+            <value>
+                <fullName>Agency Assist</fullName>
+                <default>false</default>
+                <label>Agency Assist</label>
+            </value>
+            <value>
+                <fullName>Call Tracking</fullName>
+                <default>false</default>
+                <label>Call Tracking</label>
+            </value>
+            <value>
+                <fullName>Solo/ Life Event</fullName>
+                <default>false</default>
+                <label>Solo/ Life Event</label>
+            </value>
+            <value>
+                <fullName>Digital Marketing</fullName>
+                <default>false</default>
+                <label>Digital Marketing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

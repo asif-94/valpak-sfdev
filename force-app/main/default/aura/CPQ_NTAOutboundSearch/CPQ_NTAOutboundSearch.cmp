@@ -1,0 +1,26 @@
+<!--
+ - Created by austinturner on 3/13/18.
+ -->
+
+<aura:component description="CPQ_NTAOutboundSearch" controller="CPQ_NTALightningController">
+
+    <aura:attribute name="type" type="string" default="outbound" />
+    <aura:attribute name="localFranchiseAcctId" type="String" />
+    <aura:attribute name="bundleQuoteLineId" type="String" />
+    
+    <aura:attribute name="items" type="List" default="[]" />
+    <aura:attribute name="comboLoading" type="boolean" default="false" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="CPQ_EV_ComboBox" event="c:CPQ_EV_ComboBox" action="{!c.handleComboEvent}"/>
+
+    <aura:registerEvent name="CPQ_EV_OutboundMarketSelected" type="c:CPQ_EV_OutboundMarketSelected" />
+
+
+    <c:CPQ_ComboBox items="{!v.items}"
+        label="Search For Market"
+        placeholder="Search for a market"
+        loading="{!v.comboLoading}"
+    />
+
+</aura:component>

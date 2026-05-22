@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Chargent transaction associated to this refund --></help>
+    <label><!-- Chargent Transaction --></label>
+    <name>ZVP_Chargent_Transaction__c</name>
+    <relationshipLabel><!-- Salesforce Refunds --></relationshipLabel>
+</CustomFieldTranslation>

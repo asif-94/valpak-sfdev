@@ -1,0 +1,320 @@
+<template>
+
+    <div class="distribution-selector">
+                
+        <div class="slds-grid slds-wrap slds-gutters selector-grid">
+
+            <template if:true={showMarkets}>
+                <!-- MARKETS -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 column">
+                    <div class="column-header">Markets</div>
+
+                    <lightning-input
+                        variant="label-hidden"
+                        type="search"
+                        placeholder="Search markets..." 
+                        value={marketSearchKey}
+                        onchange={handleMarketSearch}>
+                    </lightning-input>
+
+                    <div class="selector-scroll-panel">
+                        <template for:each={filteredMarkets} for:item="market">
+                            <div
+                                key={market.franchiseId}
+                                data-id={market.franchiseId}
+                                onclick={handleMarketChange}
+                                class={market.cssClass}
+                            >
+                                {market.name}
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- JOBS -->
+            <template if:true={showJobs}>
+                <div class={jobsContainerClass}>
+        
+                        <div class="column-header slds-grid slds-grid_align-spread">
+                            <span>Jobs</span>
+
+                            <template if:true={isMobile}>
+                                <lightning-button-icon
+                                    icon-name="utility:back"
+                                    variant="bare"
+                                    onclick={handleBackToMarkets}>
+                                </lightning-button-icon>
+                            </template>
+                        </div>
+
+                        <lightning-input
+                            placeholder="Search jobs..."
+                            type="search"
+                            variant="label-hidden"
+                            value={jobSearchKey}
+                            onchange={handleJobSearch}>
+                        </lightning-input>
+
+                        <template if:false={isMobile}>
+                            <div class="jobs-header">
+                                <div class="job-maildate">Mail Date</div>
+                                <div class="job-number">Job #</div>
+                                <div class="job-brand">Brand</div>
+                            </div>
+                        </template>
+
+                        <div class="selector-scroll-panel">
+                            
+                            <template for:each={jobs} for:item="job">
+                                <div
+                                    key={job.Id}
+                                    data-id={job.Id}
+                                    onclick={handleJobSelect}
+                                    class={job.rowClass}>
+
+                                  <!--  <div class="slds-grid slds-wrap slds-gutters_x-small"> -->
+
+                                        <!-- MAIL DATE class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12"-->
+                                        <div class="job-maildate">
+                                            <strong>{job.formattedMailDate}</strong>
+                                        </div>
+
+                                        <!-- JOB NAME class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12"-->
+                                        <div class="job-number">
+                                            {job.Name}
+                                        </div>
+
+                                        <!-- BRAND class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12"-->
+                                        <div class="job-brand">
+                                            {job.ZVP_Brand__c}
+                                        </div>
+
+                                   <!-- </div> -->
+                                </div>
+                            </template>
+                        </div>
+                
+                </div>
+            </template>
+
+                <!-- NTAS -->
+            <template if:true={showNTAs}>
+                <div class={ntasContainerClass}>
+
+                    <div class="column-header slds-grid slds-grid_align-spread">
+                        Market: {marketName} > Job: {jobName} > NTAs: {selectedNtaCount}
+                    </div>
+
+                    <template if:true={isMobile}>
+                        <lightning-button-icon
+                            icon-name="utility:back"
+                            variant="bare"
+                            onclick={handleBackToJobs}>
+                        </lightning-button-icon>
+                    </template>
+
+                        
+                    <div class="nta-panel">
+
+                        <!-- QUICK ADD Desktop only -->
+                        <template if:false={isMobile}>
+                            <div class="slds-grid slds-gutters_x-small">
+                                <div class="slds-col">
+                                    <lightning-input
+                                        variant="label-hidden"
+                                        placeholder="Quick Select: Enter comma or space separated NTAs then Tab to Apply"
+                                        value={bulkNTAInput}
+                                        onchange={handleBulkInput}
+                                        onblur={handleBulkAdd}>
+                                    </lightning-input>
+                                </div>
+                                <!--
+                                <div class="slds-col">
+                                    <lightning-button
+                                        label="Add"
+                                        onclick={handleBulkAdd}>
+                                    </lightning-button>
+                                </div>-->
+                            </div>
+                        </template>
+
+                        
+                        <div class="slds-grid slds-gutters_x-small">
+                            <!-- SEARCH  -->
+                            <div class="slds-col">
+                                <lightning-input
+                                    placeholder="Search NTAs..."
+                                    variant="label-hidden"
+                                    type="search"
+                                    value={ntaSearchKey}
+                                    onchange={handleNTASearch}>
+                                </lightning-input>
+                            </div>                          
+                        </div>
+
+                        <!-- NTA LIST -->
+                        <div class="selector-scroll-panel nta-table">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <lightning-input
+                                                type="checkbox"
+                                                variant="label-hidden"
+                                                checked={allSelected}
+                                                onchange={handleToggleAll}>
+                                            </lightning-input>
+                                        </th>
+                                        <th>Name</th>
+                                        <template if:false={isMobile}>
+                                            <th>Description</th>
+                                            <th>Issue</th>
+                                            <th>Zip</th>
+                                        </template>
+                                        <th>Qty</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <template for:each={filteredNTAs} for:item="nta">
+
+                                        <tr key={nta.id}
+                                            data-id={nta.id}
+                                            data-name={nta.ntaName}
+                                            data-desc={nta.ntaDesc}
+                                            data-qty={nta.qty}
+                                            class={nta.cssClass}>
+
+                                            <td >
+                                                <lightning-input
+                                                    type="checkbox"
+                                                    data-id={nta.id}
+                                                    checked={nta.isSelected}
+                                                    onchange={handleNTAToggle}>
+                                                </lightning-input>
+                                            </td>
+
+                                            <td>{nta.ntaName}</td>
+                                            <!-- Desktop-only columns -->
+                                            <template if:false={isMobile}>
+                                                <td>{nta.ntaDesc}</td>
+                                                <td>{nta.issue}</td>
+                                                <td>{nta.zip}</td>
+                                            </template>
+                                            <td>{nta.qtyDisplay}</td>
+
+                                        </tr>
+
+                                    </template>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+                    
+
+                        <!-- SAVE BUTTON -->
+                        <div class="action-button-wrapper"> 
+                            <lightning-button 
+                                variant="success" 
+                                label={saveButtonLabel} 
+                                class="action-button-green" 
+                                stretch 
+                                onclick={handleSaveDistribution} 
+                                disabled={isSubmitDisabled}> 
+                            </lightning-button>
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+
+        </div>
+
+        <!-- EXISTING DISTRIBUTIONS -->
+        <template if:true={hasDistributions}>
+
+            <div class="slds-border_top slds-m-top_large slds-p-top_medium">
+
+                <h3 class="slds-text-heading_small slds-m-bottom_small">
+                    Markets ({distributionCount})
+                </h3>
+
+                <template for:each={distributions} for:item="dist" for:index="index">
+
+                    <div key={dist.id} class="distribution-card">
+
+                        <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+
+                            <!-- MARKET + JOB -->
+                            <div class="slds-col slds-size_3-of-12">
+
+                                <div class="dist-title">
+                                    {dist.market}
+                                </div>
+
+                                <div class="dist-subtitle">
+                                    {dist.jobNumber} • {dist.mailDate}
+                                </div>
+
+                            </div>
+
+                            <!-- NTAs -->
+                            <div class="slds-col slds-size_6-of-12">
+
+                                <div class="nta-list">
+                                    {dist.ntaList}
+                                </div>
+
+                            </div>
+
+                            <!-- SUMMARY -->
+                            <div class="slds-col slds-size_2-of-12 slds-text-align_right">
+
+                                <div class="dist-summary">
+
+                                    <div>{dist.ntaCount} NTAs</div>
+
+                                    <div class="dist-qty">
+                                        {dist.totalQty}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- ACTIONS -->
+                            <div class="slds-col slds-size_1-of-12 slds-text-align_right">
+
+                                <lightning-button-icon
+                                    icon-name="utility:edit"
+                                    variant="bare"
+                                    data-index={index}
+                                    onclick={handleEditDistribution}>
+                                </lightning-button-icon>
+
+                                <lightning-button-icon
+                                    icon-name="utility:close"
+                                    variant="bare"
+                                    data-index={index}
+                                    onclick={handleDeleteDistribution}>
+                                </lightning-button-icon>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </template>
+
+            </div>
+
+        </template>
+
+    </div>
+
+</template>

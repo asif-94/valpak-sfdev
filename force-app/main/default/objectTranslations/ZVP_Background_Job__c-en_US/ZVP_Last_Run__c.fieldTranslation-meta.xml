@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Last Run Date Time. Set Last Week, Day , Hour According to your Frequency, so it will run next time  based on this Date Time --></help>
+    <label><!-- Last Run --></label>
+    <name>ZVP_Last_Run__c</name>
+</CustomFieldTranslation>

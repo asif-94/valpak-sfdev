@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Franchise_Status__c</fullName>
+    <description>Franchise Status</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Franchise Status , Same Values from Franchise Master, if this is Related to User Staff at Franchise Status Level</inlineHelpText>
+    <label>Franchise Status</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Transition Markets</fullName>
+                <default>true</default>
+                <label>Transition Markets</label>
+            </value>
+            <value>
+                <fullName>Dormant</fullName>
+                <default>false</default>
+                <label>Dormant</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Owned &amp; Operated</fullName>
+                <default>false</default>
+                <label>Owned &amp; Operated</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

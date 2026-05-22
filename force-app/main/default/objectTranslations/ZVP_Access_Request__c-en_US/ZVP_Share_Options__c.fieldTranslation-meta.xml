@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- If this request is for anyone other than the franchise Owner, will these be shared with anyone other than the Mgr and/or Owner? If so, with who &amp; with which of following?
+A) Read only access to another user
+OR  
+B) Read and Write access to another user -->
+    </help>
+    <label><!-- Share Options --></label>
+    <name>ZVP_Share_Options__c</name>
+</CustomFieldTranslation>

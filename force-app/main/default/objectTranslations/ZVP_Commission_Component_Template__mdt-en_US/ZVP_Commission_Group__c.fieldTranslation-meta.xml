@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Commission Group --></help>
+    <label><!-- Commission Group --></label>
+    <name>ZVP_Commission_Group__c</name>
+    <picklistValues>
+        <masterLabel>Call Tracking</masterLabel>
+        <translation><!-- Call Tracking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Copies</masterLabel>
+        <translation><!-- Client Copies --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipper CSI</masterLabel>
+        <translation><!-- Clipper CSI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipper Call Tracking</masterLabel>
+        <translation><!-- Clipper Call Tracking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipper Digital</masterLabel>
+        <translation><!-- Clipper Digital --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipper Misc Charge</masterLabel>
+        <translation><!-- Clipper Misc Charge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipper Online Coupon</masterLabel>
+        <translation><!-- Clipper Online Coupon --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipper Postage</masterLabel>
+        <translation><!-- Clipper Postage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital Agency</masterLabel>
+        <translation><!-- Digital Agency --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital Products</masterLabel>
+        <translation><!-- Digital Products --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LDP - C</masterLabel>
+        <translation><!-- LDP - C --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LDP - D</masterLabel>
+        <translation><!-- LDP - D --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LDP - V</masterLabel>
+        <translation><!-- LDP - V --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Life Event</masterLabel>
+        <translation><!-- Life Event --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Misc</masterLabel>
+        <translation><!-- Misc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Off Page Insert</masterLabel>
+        <translation><!-- Off Page Insert --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On Page</masterLabel>
+        <translation><!-- On Page --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On Page 1/3 Page</masterLabel>
+        <translation><!-- On Page 1/3 Page --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On Page 2 Page Spread</masterLabel>
+        <translation><!-- On Page 2 Page Spread --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne</masterLabel>
+        <translation><!-- PlusOne --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Postage</masterLabel>
+        <translation><!-- Postage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Save Insert</masterLabel>
+        <translation><!-- Save Insert --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo</masterLabel>
+        <translation><!-- Solo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Surcharge</masterLabel>
+        <translation><!-- Surcharge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Trade and Barter</masterLabel>
+        <translation><!-- Trade and Barter --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Bulk</masterLabel>
+        <translation><!-- Valpak Bulk --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Digital</masterLabel>
+        <translation><!-- Valpak Digital --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Local</masterLabel>
+        <translation><!-- Valpak Local --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Outbound</masterLabel>
+        <translation><!-- Valpak Outbound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Supplement</masterLabel>
+        <translation><!-- Valpak Supplement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wrap</masterLabel>
+        <translation><!-- Wrap --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Order of Execution of Each Bkg Class --></help>
+    <label><!-- Execution Order --></label>
+    <name>ZVP_Execution_Order__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,478 @@
+/**********************************************************************************************************
+ * Create SFB treatments
+ * Elle Baird 4/24/24
+ * 
+ * Can limit legal entities pulled into initial list
+ **********************************************************************************************************/
+
+
+/**********************************************************************************************************
+ * INSERT GL TREATMENTS
+ **********************************************************************************************************/
+//O&O legal entities
+list<blng__LegalEntity__c> legEntLst = new list<blng__LegalEntity__c>([SELECT Id, Name, ZVP_Franchise__r.ZVP_Franchise_Display_Name__c
+                                                                        FROM blng__LegalEntity__c
+                                                                        WHERE ZVP_Franchise__r.ZVP_Franchise_Status__c = 'Owned & Operated' ]);
+
+//rules expect treatments         
+//skip internal tax as only set up for subset of franchises                                                               
+list<blng__GLRule__c> RuleList = new list<blng__GLRule__c>([
+    select Id, Name
+    from blng__GLRule__c
+    where blng__Active__c = true
+    and (not name like 'Tax GL Rule%') 
+]);
+
+//existing treatments
+list<blng__GLTreatment__c> existTreatList = new list<blng__GLTreatment__c>([
+select id, blng__GLLegalEntity__c, blng__GLRule__c
+from blng__GLTreatment__c 
+where blng__Active__c = true
+]);
+
+//master treatments for O&O credit and debit account lookups
+list<blng__GLTreatment__c> sourceTreat = new list<blng__GLTreatment__c>([
+    select id, blng__GLRule__c, blng__GLRule__r.Name, blng__CreditGLAccount__c, blng__DebitGLAccount__c
+    from blng__GLTreatment__c 
+    where blng__Active__c = true
+    and blng__GLLegalEntity__r.ZVP_Franchise__r.Name = 'Valpak of Acadiana'
+]);
+//map of master treatments
+map<Id, blng__GLTreatment__c> mapSourceTreat = new map<Id, blng__GLTreatment__c>();
+for(blng__GLTreatment__c sgl : sourceTreat){
+    mapSourceTreat.put(sgl.blng__GLRule__c, sgl);
+}
+
+//create map of leg ent to rule list
+map<Id, list<Id>> mapLegRule = new map<Id, list<Id>>();
+for(blng__GLTreatment__c gl : existTreatList){
+    list<Id> tempList = new list<Id>();
+    Id tLegEntId = gl.blng__GLLegalEntity__c;
+    if(mapLegRule.containsKey(tLegEntId)) tempList = mapLegRule.get(tLegEntId);
+    tempList.add(gl.blng__GLRule__c);
+    mapLegRule.put(tLegEntId, tempList);
+}
+
+list<blng__GLTreatment__c> insertTreat = new list<blng__GLTreatment__c>();
+
+//loop legal entities
+for(blng__LegalEntity__c le : legEntLst){
+    list<Id> rulesWithTreatList = new list<Id>();
+    Id legEntId = le.Id;
+    if(mapLegRule.containsKey(legEntId)) rulesWithTreatList = mapLegRule.get(legEntId);
+
+    //loop rules
+    for(blng__GLRule__c rule : ruleList){
+        if(rulesWithTreatList.contains(rule.Id)){
+            system.debug('treatment already exists for ' + legEntId + ' ' + rule.Id);
+            continue;
+        } else if(!mapSourceTreat.containsKey(rule.Id)){
+            system.debug('no source treatment for ' + rule.Id);
+            continue;
+        }
+
+        //if no treatment, create record
+        blng__GLTreatment__c sourceTreatment = mapSourceTreat.get(rule.Id);
+        blng__GLTreatment__c newTreat = new blng__GLTreatment__c();
+        newTreat.blng__GLRule__c = rule.Id;
+        newTreat.blng__Active__c = true;
+        newTreat.blng__CreditGLAccount__c = sourceTreatment.blng__CreditGLAccount__c; 
+        newTreat.blng__DebitGLAccount__c = sourceTreatment.blng__DebitGLAccount__c; 
+        newTreat.blng__GLLegalEntity__c = legEntId;
+        newTreat.Name = rule.Name.substringBefore(' Rule') + ' Treatment';
+        if(rule.Name.contains('-CN')) newTreat.Name = NewTreat.Name + '-CN';
+        insertTreat.add(newTreat);
+    }
+}
+
+//insert treatments        
+system.debug('treatments inserted count: ' + insertTreat.size());
+if(insertTreat.size()>0) insert insertTreat;
+
+
+/**********************************************************************************************************
+ * INSERT BILLING TREATMENTS
+ **********************************************************************************************************/
+//O&O legal entities
+list<blng__LegalEntity__c> legEntLst = new list<blng__LegalEntity__c>([SELECT Id, Name, ZVP_Franchise__r.ZVP_Franchise_Display_Name__c, ZVP_Franchise__r.Name
+                                                                        FROM blng__LegalEntity__c
+                                                                        WHERE ZVP_Franchise__r.ZVP_Franchise_Status__c = 'Owned & Operated' ]);
+
+//rules expect treatments                                                                        
+list<blng__BillingRule__c> RuleList = new list<blng__BillingRule__c>([
+    select Id, Name
+    from blng__BillingRule__c 
+    where blng__Active__c = true
+]);
+
+//existing treatments
+list<blng__BillingTreatment__c> existTreatList = new list<blng__BillingTreatment__c>([
+    select id, blng__BillingLegalEntity__c, blng__BillingRule__c
+    from blng__BillingTreatment__c 
+    where blng__Active__c = true
+]);
+//create map of leg ent to rule list
+map<Id, list<Id>> mapLegRule = new map<Id, list<Id>>();
+for(blng__BillingTreatment__c gl : existTreatList){
+    list<Id> tempList = new list<Id>();
+    Id tLegEntId = gl.blng__BillingLegalEntity__c;
+    if(mapLegRule.containsKey(tLegEntId)) tempList = mapLegRule.get(tLegEntId);
+    tempList.add(gl.blng__BillingRule__c);
+    mapLegRule.put(tLegEntId, tempList);
+}
+
+//accounting finance books
+list<blng__FinanceBook__c> finBooks = new list<blng__FinanceBook__c>([ 
+    select Name, blng__PeriodType__c 
+    from blng__FinanceBook__c  
+    where blng__Active__c = true 
+    and blng__PeriodType__c ='Accounting'  
+    order by Name, blng__PeriodType__c 
+]); 
+//create map of franchise name to finance book
+map<string, Id> mapFranFinBook = new map<string, Id>();
+for(blng__FinanceBook__c fb : finBooks){
+    string franName = fb.Name.substringBefore(' Accounting');
+    mapFranFinBook.put(franName, fb.Id);
+}
+
+//GL rules used to create treatments
+list<blng__GLRule__c> glRuleList = new list<blng__GLRule__c>([
+    select Id, Name
+    from blng__GLRule__c
+    where blng__Active__c = true
+]);
+//map of name to id
+map<string, Id> mapGlNameID = new map<string, Id>();
+for(blng__GLRule__c glr : glRuleList){
+    mapGlNameID.put(glr.Name, glr.Id);
+}
+
+
+list<blng__BillingTreatment__c> insertTreat = new list<blng__BillingTreatment__c>();
+//loop legal entities
+for(blng__LegalEntity__c le : legEntLst){
+    list<Id> rulesWithTreatList = new list<Id>();
+    Id legEntId = le.Id;
+    if(mapLegRule.containsKey(legEntId)) rulesWithTreatList = mapLegRule.get(legEntId);
+
+    //skip if no finance book
+    string franName = le.ZVP_Franchise__r.Name;
+    if(le.Name == '3071'){ 
+        franName = 'Clipp';
+    } else if(le.Name == '3072'){
+        franName = 'Clipp of National Sales';
+    }else if(le.Name=='3073'){
+        franName = 'CCO AR';
+    }
+    if(!mapFranFinBook.containsKey(franName)){
+        system.debug('Missing finance book for ' + legEntId);
+        continue;
+    }
+
+    //loop rules
+    for(blng__BillingRule__c rule : ruleList){
+        if(rulesWithTreatList.contains(rule.Id)){
+            system.debug('treatment already exists for ' + legEntId + ' ' + rule.Id);
+            continue;
+        } else if(!mapGlNameID.containsKey(rule.Name)){
+            system.debug('missing GL rule for ' + rule.Id);
+            continue;
+        }
+        
+        //if no treatment, create record
+        blng__BillingTreatment__c newTreat = new blng__BillingTreatment__c();
+        newTreat.blng__BillingRule__c  = rule.Id;
+        newTreat.blng__Active__c = true;
+        newTreat.blng__BillingLegalEntity__c  = legEntId;
+        newTreat.Name = rule.Name.substringBefore(' Rule') + ' Treatment';
+        newTreat.blng__BillingFinanceBook__c = mapFranFinBook.get(franName);
+        newTreat.blng__BillingGLRule__c = mapGlNameID.get(rule.Name);
+        newTreat.blng__CancellationRule__c = 'LIFO based on Termination Date';
+        insertTreat.add(newTreat);
+    }
+}
+
+//insert treatments        
+system.debug('treatments inserted count: ' + insertTreat.size());
+if(insertTreat.size()>0) insert insertTreat;
+
+
+/**********************************************************************************************************
+ * INSERT REV REC TREATMENTS
+ //trade and barter ADJ is used for both invoice and credit note adjustment
+ //not used for debit note so treat like inv + cn
+ **********************************************************************************************************/
+//hard code list of rev rec rules that are CN + DN instead of INV + CN
+//T&B credit is CN only so no source DN treatment
+list<string> adjRevRecRules = new list<string>();
+adjRevRecRules.add('Accrued Intermarket Fees Payable - PC Required');
+adjRevRecRules.add('Allow for Doubtful Accounts PC Req Revenue');
+adjRevRecRules.add('A/R Clearing Revenue');
+adjRevRecRules.add('Clearing Account Other Revenue');
+adjRevRecRules.add('Collection Fees Revenue');
+adjRevRecRules.add('Discounts, Returns, & Allowances Revenue');
+adjRevRecRules.add('LF Site Discount Revenue');
+adjRevRecRules.add('Sales Tax');
+adjRevRecRules.add('Trade and Barter Credit'); 
+
+//O&O legal entities
+list<blng__LegalEntity__c> legEntLst = new list<blng__LegalEntity__c>([SELECT Id, Name, ZVP_Franchise__r.ZVP_Franchise_Display_Name__c, ZVP_Franchise__r.Name
+                                                                        FROM blng__LegalEntity__c
+                                                                        WHERE ZVP_Franchise__r.ZVP_Franchise_Status__c = 'Owned & Operated' ]);
+
+//rules expect treatments  
+//T&B expense is additional manual posting that creates schedule/ rev trans via flow   
+list<blng__RevenueRecognitionRule__c> RuleList = new list<blng__RevenueRecognitionRule__c>([
+    select id, name
+    from blng__RevenueRecognitionRule__c 
+    where blng__Active__c = true
+    and (blng__CreateRevenueSchedule__c = 'Yes'
+    or name = 'Trade and Barter-Expense')
+]);
+
+
+//GL rules used to create treatments
+list<blng__GLRule__c> glRuleList = new list<blng__GLRule__c>([
+    select Id, Name
+    from blng__GLRule__c
+    where blng__Active__c = true
+]);
+//map of name to id
+map<string, Id> mapGlNameID = new map<string, Id>();
+for(blng__GLRule__c glr : glRuleList){
+    mapGlNameID.put(glr.Name, glr.Id);
+}
+
+
+//rev finance books
+list<blng__FinanceBook__c> finBooks = new list<blng__FinanceBook__c>([ 
+    select Name, blng__PeriodType__c 
+    from blng__FinanceBook__c  
+    where blng__Active__c = true 
+    and blng__PeriodType__c ='Revenue'  
+    order by Name, blng__PeriodType__c 
+]); 
+//create map of franchise name to finance book
+map<string, Id> mapFranFinBook = new map<string, Id>();
+for(blng__FinanceBook__c fb : finBooks){
+    string franName = fb.Name.substringBefore(' Revenue');
+    mapFranFinBook.put(franName, fb.Id);
+}
+
+//rev dist methods
+list<blng__RevenueDistributionMethod__c> revDisList = new list<blng__RevenueDistributionMethod__c>([
+    select id, name, blng__Active__c
+    from blng__RevenueDistributionMethod__c 
+    where name in ('From Invoice.Full Recognition', 'Credit Note Distribution Method', 'Debit Note Distribution Method')
+    and blng__Active__c = true
+]);
+//save Ids
+Id invRDM;
+Id cnRDM;
+Id dnRDM;
+for(blng__RevenueDistributionMethod__c rdm : revDisList){
+    if(rdm.Name == 'From Invoice.Full Recognition'){ 
+        invRDM = rdm.Id;
+    } else if(rdm.Name == 'Credit Note Distribution Method'){
+        cnRDM = rdm.Id;
+    } else{
+        dnRDM = rdm.Id;
+    }
+}
+
+if(invRDM <> null && cnRDM <> null && dnRDM <> null){
+
+    //existing treatments
+    list<blng__RevenueRecognitionTreatment__c> existTreatList = new list<blng__RevenueRecognitionTreatment__c>([
+        select id, blng__RevenueLegalEntity__c, blng__RevenueRecognitionRule__c, blng__RevenueGLRule__c
+        from blng__RevenueRecognitionTreatment__c 
+        where blng__Active__c = true
+    ]);
+
+    //list of legalentity+RRR+GLR
+    list<string> existRRTKeys = new list<string>();
+    for(blng__RevenueRecognitionTreatment__c rrt : existTreatList){
+        string keyVal = rrt.blng__RevenueLegalEntity__c + '-' + rrt.blng__RevenueRecognitionRule__c + '-' + rrt.blng__RevenueGLRule__c;
+        existRRTKeys.add(keyVal);
+    }
+
+    list<blng__RevenueRecognitionTreatment__c> insertTreat = new list<blng__RevenueRecognitionTreatment__c>();
+
+    //loop legal entities
+    for(blng__LegalEntity__c le : legEntLst){
+
+        Id legEntId = le.Id;
+
+        //skip if no finance book
+        string franName = le.ZVP_Franchise__r.Name;
+        if(le.Name == '3071'){ 
+            franName = 'Clipp';
+        } else if(le.Name == '3072'){
+            franName = 'Clipp of National Sales';
+        }else if(le.Name=='3073'){
+            franName = 'CCO AR';
+        }
+        if(!mapFranFinBook.containsKey(franName)){
+            system.debug('Missing finance book for ' + legEntId);
+            continue;
+        }
+    
+        //loop rules
+        for(blng__RevenueRecognitionRule__c rule : ruleList){
+            string cancelRuleName = rule.Name + '-CN';
+            string dnRuleName = rule.Name.replace(' Revenue', '') + ' Debit Note Rule'; 
+            string cnRuleName = rule.Name.replace(' Revenue', '') + ' Credit Note Rule';
+            //legacy data
+            if(rule.Name == 'Sales Tax') {
+                dnRuleName = 'Sales Tax Increase';
+                cnRuleName = 'Sales Tax Decrease';
+            } else if(rule.Name == 'Trade and Barter Credit'){
+                cnRuleName = 'Trade and Barter Credit Note Rule';
+                dnRuleName = 'SKIP';
+            }
+
+
+            if(adjRevRecRules.contains(rule.Name)){
+               
+                if(!mapGlNameID.containsKey(cnRuleName)){
+                    system.debug('Missing adj credit GL rule for ' + rule.Id + ' rule name: ' + rule.Name + ' cnrulename: ' + cnRuleName);
+                    continue;
+                } else if(existRRTKeys.contains(legEntId+ '-' +rule.Id+ '-' + mapGlNameID.get(cnRuleName))){
+                    system.debug('Skip: adj CN treatment already exists for ' + legEntId + ' ' + rule.Id);
+                } else{
+                    //create record for CN post
+                    blng__RevenueRecognitionTreatment__c cnNewTreat = new blng__RevenueRecognitionTreatment__c();
+                    cnNewTreat.blng__RevenueRecognitionRule__c  = rule.Id;
+                    cnNewTreat.blng__Active__c = true;
+                    cnNewTreat.blng__Percentage__c = 100;
+                    cnNewTreat.blng__ProcessingOrder__c = 1;
+                    cnNewTreat.blng__RevenueFinanceBook__c = mapFranFinBook.get(franName);
+                    cnNewTreat.blng__RevenueLegalEntity__c  = legEntId;
+                    cnNewTreat.blng__Type__c = 'Percentage';
+                    cnNewTreat.blng__RevenueAgreementAssociation__c = 'Not Applicable';
+                    cnNewTreat.blng__RevenueScheduleAmount__c = 'Transaction Amount';
+                    cnNewTreat.Name = cnRuleName.substringBefore(' Rule') + ' Treatment';
+                    cnNewTreat.blng__RevenueGLRule__c  = mapGlNameID.get(cnRuleName);
+                    cnNewTreat.blng__RevenueScheduleCreationAction__c = 'Credit Note Posting';
+                    cnNewTreat.blng__RevenueDistributionMethod__c = cnRDM; //id for “Credit Note Distribution Method”
+                    insertTreat.add(cnNewTreat);
+                }
+
+                if(dnRuleName == 'SKIP'){
+                    system.debug('Skip. Do not want DN treatment for ' + rule.Id);
+                    continue;
+                }
+                else if(!mapGlNameID.containsKey(dnRuleName)){
+                    system.debug('Missing adj debit GL rule for ' + rule.Id);
+                    continue;
+                } else if(existRRTKeys.contains(legEntId+ '-' +rule.Id+ '-' + mapGlNameID.get(dnRuleName))){
+                    system.debug('Skip: adj DN treatment already exists for ' + legEntId + ' ' + rule.Id);
+                } else{
+                    //create for debit note
+                    blng__RevenueRecognitionTreatment__c dnNewTreat = new blng__RevenueRecognitionTreatment__c();
+                    dnNewTreat.blng__RevenueRecognitionRule__c  = rule.Id;
+                    dnNewTreat.blng__Active__c = true;
+                    dnNewTreat.blng__Percentage__c = 100;
+                    dnNewTreat.blng__ProcessingOrder__c = 1;
+                    dnNewTreat.blng__RevenueFinanceBook__c = mapFranFinBook.get(franName);
+                    dnNewTreat.blng__RevenueLegalEntity__c  = legEntId;
+                    dnNewTreat.blng__Type__c = 'Percentage';
+                    dnNewTreat.blng__RevenueAgreementAssociation__c = 'Not Applicable';
+                    dnNewTreat.blng__RevenueScheduleAmount__c = 'Transaction Amount';
+                    dnNewTreat.Name = dnRuleName.substringBefore(' Rule') + ' Treatment';
+                    dnNewTreat.blng__RevenueGLRule__c  = mapGlNameID.get(dnRuleName);
+                    dnNewTreat.blng__RevenueScheduleCreationAction__c = 'Debit Note Posting';
+                    dnNewTreat.blng__RevenueDistributionMethod__c = dnRDM; 
+                    insertTreat.add(dnNewTreat);
+                }
+                
+
+            } else {
+                if(!mapGlNameID.containsKey(rule.Name)){
+                    system.debug('Missing inv GL rule for ' + rule.Id);
+                    continue;
+                } else if(existRRTKeys.contains(legEntId+ '-' +rule.Id+ '-' + mapGlNameID.get(rule.Name))){
+                    system.debug('Skip: Invoice treatment already exists for ' + legEntId + ' ' + rule.Id);
+                } else{
+                    //if no treatment, create record for invoice post
+                    blng__RevenueRecognitionTreatment__c newTreat = new blng__RevenueRecognitionTreatment__c();
+                    newTreat.blng__RevenueRecognitionRule__c  = rule.Id;
+                    newTreat.blng__Active__c = true;
+                    newTreat.blng__Percentage__c = 100;
+                    newTreat.blng__ProcessingOrder__c = 1;
+                    newTreat.blng__RevenueFinanceBook__c = mapFranFinBook.get(franName);
+                    newTreat.blng__RevenueLegalEntity__c  = legEntId;
+                    newTreat.blng__Type__c = 'Percentage';
+                    newTreat.blng__RevenueAgreementAssociation__c = 'Not Applicable';
+                    newTreat.blng__RevenueScheduleAmount__c = 'Transaction Amount';
+                    newTreat.Name = rule.Name.substringBefore(' Rule') + ' Treatment';
+                    newTreat.blng__RevenueGLRule__c  = mapGlNameID.get(rule.Name);
+                    newTreat.blng__RevenueScheduleCreationAction__c = 'Invoice Posting';
+                    newTreat.blng__RevenueDistributionMethod__c = invRDM; //id for “From Invoice.Full Recognition”
+                    insertTreat.add(newTreat);
+                }
+
+                if(!mapGlNameID.containsKey(cancelRuleName)){
+                    system.debug('Missing cancel GL rule for ' + rule.Id);
+                    continue;
+                } else if(existRRTKeys.contains(legEntId+ '-' +rule.Id+ '-' + mapGlNameID.get(cancelRuleName))){
+                    system.debug('Skip: Cancel treatment already exists for ' + legEntId + ' ' + rule.Id);
+                } else{
+                    //if no treatment, create record for CN post
+                    blng__RevenueRecognitionTreatment__c cnNewTreat = new blng__RevenueRecognitionTreatment__c();
+                    cnNewTreat.blng__RevenueRecognitionRule__c  = rule.Id;
+                    cnNewTreat.blng__Active__c = true;
+                    cnNewTreat.blng__Percentage__c = 100;
+                    cnNewTreat.blng__ProcessingOrder__c = 1;
+                    cnNewTreat.blng__RevenueFinanceBook__c = mapFranFinBook.get(franName);
+                    cnNewTreat.blng__RevenueLegalEntity__c  = legEntId;
+                    cnNewTreat.blng__Type__c = 'Percentage';
+                    cnNewTreat.blng__RevenueAgreementAssociation__c = 'Not Applicable';
+                    cnNewTreat.blng__RevenueScheduleAmount__c = 'Transaction Amount';
+                    cnNewTreat.Name = rule.Name.substringBefore(' Rule') + ' Treatment-CN';
+                    cnNewTreat.blng__RevenueGLRule__c  = mapGlNameID.get(cancelRuleName);
+                    cnNewTreat.blng__RevenueScheduleCreationAction__c = 'Credit Note Posting';
+                    cnNewTreat.blng__RevenueDistributionMethod__c = cnRDM; //id for “Credit Note Distribution Method”
+                    insertTreat.add(cnNewTreat);
+                }
+            }
+
+        }
+    }
+
+    //insert treatments   
+    system.debug('treatments inserted count: ' + insertTreat.size());     
+    if(insertTreat.size()>0) insert insertTreat;
+} else{
+    system.debug('Cannot run.  Need revenue distribution methods');
+}
+
+/*
+if get error in Execute Anonymous, then run from text file
+Line: undefined, Column: undefined
+Response to EXEC was : Bad Message 431
+reason: Request Header Fields Too Large
+. HTTP CODE[431]
+
+1. Copy code from above
+2. Save to local as .apex file
+3. Temporarily set VS Code default ord to whatever org you want to run code in (make sure to switch back if PROD!)
+4. Run command in Terminal - fix to saved location and file name
+    sfdx force:apex:execute -f "C:\Users\ebaird\OneDrive - Valpak Direct Marketing Inc\my documents\SF Billing\InsertRevRecTreat.apex" > result.log 
+5. Log text file will be in VSCode current project folder (can search for result.log)
+6. Set default org back
+*/
+
+
+
+//double check count of active rev rec treatments is 2 for every rev rec rule + LE combo
+/*
+select blng__RevenueLegalEntity__r.Name, blng__RevenueRecognitionRule__r.Name, Id 
+from blng__RevenueRecognitionTreatment__c 
+where blng__Active__c = true
+and blng__RevenueRecognitionRule__r.blng__Active__c = true
+and blng__RevenueRecognitionRule__r.Name <> 'No Revenue Schedule'
+
+Pivot table in excel as too many for SOQL to aggregate
+*/

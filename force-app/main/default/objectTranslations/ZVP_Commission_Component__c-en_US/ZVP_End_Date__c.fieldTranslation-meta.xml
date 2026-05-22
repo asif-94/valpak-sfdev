@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Change the End Date to after the Start Date. Cannot have overlapping dates for the same commission group. Leave blank for open-ended commission plan. --></help>
+    <label><!-- End Date --></label>
+    <name>ZVP_End_Date__c</name>
+</CustomFieldTranslation>

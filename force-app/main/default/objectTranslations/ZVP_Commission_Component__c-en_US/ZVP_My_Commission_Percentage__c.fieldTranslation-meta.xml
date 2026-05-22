@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Commission Percentage for Flat Commission Rates.  This will be blank for Mark Up/Down and Aging modifiers. --></help>
+    <label><!-- My Commission % --></label>
+    <name>ZVP_My_Commission_Percentage__c</name>
+</CustomFieldTranslation>

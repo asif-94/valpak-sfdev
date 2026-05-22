@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Job</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Jobs</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Job Layout - Admin</layout>
+        <sections>
+            <label><!-- ATP/Magazine On-Page Order Approval Deadlines --></label>
+            <section>ATP/Magazine On-Page Order Approval Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- ATP/Off-Page,LDP Order Approval --></label>
+            <section>ATP/Off-Page,LDP Order Approval</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- LOF/Magazine On-Page Order Due Deadlines --></label>
+            <section>LOF/Magazine On-Page Order Due Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- LOF/Off-Page,LDP Order Due Deadlines --></label>
+            <section>LOF/Off-Page,LDP Order Due Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- Magazine Print Deadline --></label>
+            <section>Magazine Print Deadline</section>
+        </sections>
+        <sections>
+            <label><!-- On-Pak Deadlines --></label>
+            <section>On-Pak Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- Other Deadlines --></label>
+            <section>Other Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- Proof Approval Deadlines --></label>
+            <section>Proof Approval Deadlines</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Job Layout - Read Only</layout>
+        <sections>
+            <label><!-- ATP/Magazine On-Page Order Approval Deadlines --></label>
+            <section>ATP/Magazine On-Page Order Approval Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- ATP/Off-Page,LDP Order Approval --></label>
+            <section>ATP/Off-Page,LDP Order Approval</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Deadlines --></label>
+            <section>Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- LOF/Magazine On-Page Order Due Deadlines --></label>
+            <section>LOF/Magazine On-Page Order Due Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- LOF/Off-Page,LDP Order Due Deadlines --></label>
+            <section>LOF/Off-Page,LDP Order Due Deadlines</section>
+        </sections>
+        <sections>
+            <label><!-- On-Pak Deadlines --></label>
+            <section>On-Pak Deadlines</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Job Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

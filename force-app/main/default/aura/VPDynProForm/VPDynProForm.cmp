@@ -1,0 +1,555 @@
+<aura:component controller="vpDynProFormController"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,lightning:availableForFlowScreens,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global" >
+
+    <aura:attribute name="isLicenseValid" type="Boolean" default="true"/>
+
+    <!-- Component Input -->
+
+
+    <aura:attribute name="errors" type="Object" default="[]"/>
+
+    <aura:attribute name="draftValues" type="LIST" default="[]"/>
+    <aura:attribute name="locdraftValues" type="LIST" default="[]"/>
+    <aura:attribute name="gridcellsedited" type="Boolean" default="false"/>
+
+
+    <!--
+<aura:attribute name="saveDraftValues" type="Object"/>
+-->
+    <!-- attributes -->
+
+    <aura:attribute name="currrecordId" type="String" access="global"/>
+
+    <aura:attribute name="setup" type="ZVP_vpDynPro_Setup__mdt"/>
+    <aura:attribute name="subCompsSetup" type="ZVP_vpDynPro_Setup__mdt[]"/>
+    <aura:attribute name="tabData" type="vpDynProGridTab[]"/>
+    <aura:attribute name="columns" type="List" default="[]"/>
+    <aura:attribute name="data" type="List" default="[]"/>
+    <aura:attribute name="keyField" type="String" default="Id"/>
+    <aura:attribute name="hideCheckboxColumn" type="Boolean" default="false"/>
+    <aura:attribute name="selectedRowsCount" type="Integer" default="0"/>
+    <aura:attribute name="selectedRows" type="LIST" default="[]"/>
+
+    <aura:attribute name="resizeColumnDisabled" type="Boolean" default="false"/>
+    <aura:attribute name="minColumnWidth" type="Integer"/>
+    <aura:attribute name="gridHeight" type="Integer" default="200"/>
+    <aura:attribute name="maxColumnWidth" type="Integer"/>
+    <aura:attribute name="sortedBy" type="String"/>
+    <aura:attribute name="sortedDirection" type="String"/>
+    <aura:attribute name="defaultSortDirection" type="String"/>
+    <aura:attribute name="showRowNumberColumn" type="Boolean" default="true"/>
+    <aura:attribute name="rowNumberOffset" type="Integer" default="0"/>
+    <aura:attribute name="initialRows" type="Integer" default="10"/>
+    <aura:attribute name="rowsToAdd" type="Integer" default="10"/>
+    <aura:attribute name="enableInfiniteLoading" type="Boolean" default="true"/>
+    <aura:attribute name="loadMoreStatus" type="String" default=""/>
+
+    <!-- Map attributes -->
+    <aura:attribute name="mapMarkers" type="Object"/>
+    <aura:attribute name="center" type="Object"/>
+    <aura:attribute name="zoomLevel" type="Integer" default="10"/>
+    <aura:attribute name="markersTitle" type="String" default="Google Maps"/>
+    <aura:attribute name="showFooter" type="Boolean" default="true"/>
+
+    <!-- Component Input -->
+    <aura:attribute name="title" type="String" access="global" default="my Data Title"/>
+    <aura:attribute name="icon" type="String" access="global" default="custom:custom43"/>
+    <aura:attribute name="numberOfColumns" access="global" type="String" default="2"/>
+    <aura:attribute name="mode" access="global" type="String"/>
+    <aura:attribute name="lookupField" access="global" type="String" default="Id"/>
+    <aura:attribute name="ChildRelationshipName" access="global" type="String"/>
+    <aura:attribute name="fieldsToDisplay" access="global" type="String" default="Id,Name"/>
+    <aura:attribute name="ChildRecordTitleField" access="global" type="String" default="Name"/>
+    <aura:attribute name="ChildRecordFilter" access="global" type="String"/>
+    <aura:attribute name="ChildRecordsOrderBy" access="global" type="String"/>
+    <aura:attribute name="Style" access="global" type="String" default="Tab"/>
+    <aura:attribute name="compDescription" access="global" type="String"/>
+    <aura:attribute name="paramrecordId" access="global" type="String"/>
+    <aura:attribute name="newRecordObject" access="global" type="String"/>
+    <!-- Component Private Variable -->
+    <aura:attribute name="formRecordId" type="Id"/>
+    <aura:attribute name="fieldsArray" type="String[]" default=""/>
+
+    <aura:attribute name="retData" type="vpDynProGridData"/>
+    <aura:attribute name="error" access="global" type="String" default=""/>
+    <aura:attribute name="licenceerror" access="global" type="String" default=""/>
+
+    <aura:attribute name="pageNo" type="Integer" default="1"/>
+    <aura:attribute name="dispSize" type="Integer" default="0"/>
+    <aura:attribute name="listSize" type="Integer"/>
+    <aura:attribute name="tableName" type="String" default="Timer-Table"/>
+
+    <aura:attribute name="dispList" type="vpDynProGridTab[]"/>
+    <aura:attribute name="dispmapMarkers" type="Object"/>
+    <aura:attribute name="dispdata" type="List" default="[]"/>
+    <aura:attribute name="jsTimeOutVar" type="Integer"/>
+    <aura:attribute name="recordFormSaved" type="Boolean" default="false"/>
+
+    <aura:attribute name="url" type="String" />
+    <aura:attribute name="PdfFlag" type="Boolean" default="false"/>
+
+    <aura:attribute name="searchPhrase" type="String" />
+    <aura:attribute name="isShowPopupMessage" type="boolean" default="false"/>
+    <!-- Handle Pagination Event and Init-->
+    <aura:handler name="vpDynProPaginationEvent" event="c:vpDynProPaginationEvent" action="{!c.changePage}"/>
+    <aura:handler name="init" value="{! this}" action="{!c.doInit}"/>
+    <!-- Handle Destroy and Location Change to handle To setoff Timer -->
+    <aura:handler name="destroy" value="{!this}" action="{!c.handleDestroy}"/>
+
+    <aura:handler event="aura:locationChange" value="{!this}" action="{!c.handleLocationChange}"/>
+
+
+    <!-- Spinner will help data Loading Process -
+
+        <lightning:spinner aura:id="mySpinner" alternativeText="Processing.." title="Processing.."
+            variant="brand" size="large" class=""/>
+        <aura:attribute name="isLoading" type="Boolean" default="false"/>
+        <aura:if isTrue="{! v.isLoading }">
+            <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+        </aura:if>
+    -->
+
+    <lightning:spinner aura:id="busyIndicator" alternativeText="Loading"
+            variant="brand" size="large" class="slds-hide"/>
+
+
+    <!-- Show Error Messages , If any -->
+    <aura:if isTrue="{!not(empty(v.licenceerror))}">
+
+        <p><lightning:formattedText value="{!v.licenceerror}" /></p>
+
+    </aura:if>  <!-- License Error End	      -->
+
+    <!-- Show Error Messages , If any -->
+    <aura:if isTrue="{!not(empty(v.error))}">
+        <div class="slds-text-align_center  slds-box slds-theme_default">
+            <p>
+                <lightning:formattedText value="{!v.error}" />
+            </p>
+        </div>
+    </aura:if>          <!-- Error End	      -->
+
+    <!-- If No Errors Display Data in Style Requested -->
+    <aura:if isTrue="{! ! v.setup.Deactivate__c }">
+
+
+    <!--  Show Modal Popup Message for Data when Setup Flag is On-->
+    <aura:if  isTrue="{! and(empty(v.error), v.isShowPopupMessage )}" >
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" 
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box Header Starts here-->
+            <div class="{!v.setup.Title_Text_Color__c}"> 
+            <header class="slds-modal__header">
+                <lightning:buttonIcon iconName="utility:close"
+                onclick="{! c.closeModel }"
+                alternativeText="close"
+                iconClass="dark"
+                variant="bare-inverse"
+                class="slds-modal__close"/>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                    {! v.title + '(' + v.listSize + ')' }
+                </h2>
+            </header>
+            </div>
+            <!--Modal/Popup Box Body Starts here-->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <lightning:formattedRichText  aura:id="popuptextId" value="{!v.setup.Popup_Message_Text__c}">
+                </lightning:formattedRichText>
+
+            </div>
+            <!--Modal/Popup Box Footer Starts here-->
+            <footer class="slds-modal__footer">
+                <p><b> Number of {!v.title} records found: {!v.listSize} </b>
+                <lightning:button variant="neutral"
+                label="Close"
+                title="Close"
+                onclick="{! c.closeModel }"/>
+            </p>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>      <!-- Modal End	      -->
+
+
+    <aura:if isTrue="{! !v.setup.Hide_Component_View__c}">
+    <aura:if isTrue="{! and(empty(v.error), v.listSize >= 0 )}">
+
+        <lightning:card iconName="{! v.icon}" class="{!v.setup.Title_Text_Color__c}">
+            <aura:set attribute="title" >
+                <aura:renderIf isTrue="{!v.setup.URL_to_Child_Relation__c != null}">
+                    <a href ="{! '/lightning/r/' + v.currrecordId + '/related/' + v.setup.URL_to_Child_Relation__c + '/view' }">{! v.title + '(' + v.listSize + ')' }</a>
+                    <aura:set attribute="else">
+                        {! v.title + '(' + v.listSize + ')' }
+                    </aura:set>
+                    </aura:renderIf>
+            </aura:set>
+
+            <aura:set attribute="actions">
+                <aura:renderIf isTrue="{!v.setup.New_Button_Object__c != null}">
+                        <lightning:button iconName="utility:new"  title="New Record"
+                                                            class="slds-float_left"
+                                                            onclick="{! c.newRecord }"/>
+                </aura:renderIf>
+
+            <aura:renderIf isTrue="{! v.listSize > 0}">
+
+            <aura:renderIf isTrue="{!!v.setup.Hide_Copy_to_Clipboard__c}">
+                <lightning:button   iconName="utility:copy"  title="Export to Clipboard"
+                                                    class="slds-float_left"
+                                                    onclick="{! c.exportToClipboard }"/>
+            </aura:renderIf>
+
+
+            <aura:renderIf isTrue="{!v.setup.Show_Pdf_Button__c}">
+                <lightning:buttonMenu aura:id="menu" alternativeText="Pdf Menu" variant="border-filled" iconName="doctype:pdf" onselect="{! c.handleSelectPdf }">
+                    <lightning:menuSubheader label="Show/Hide Options" />
+                    <lightning:menuItem aura:id="menuItems" label="Show Pdf" value="showpdf" checked="false" iconName="doctype:pdf"/>
+                    <lightning:menuItem aura:id="menuItems" label="Hide Pdf" value="hidepdf" checked="false" iconName="utility:datadotcom"/>
+                    <lightning:menuSubheader label="Download PDF Options" />
+                    <lightning:menuItem aura:id="menuItems" label="Local File" value="localfile" checked="false" iconName="utility:download"/>
+                </lightning:buttonMenu>
+            </aura:renderIf>
+
+
+            <lightning:button   iconName="action:refresh"  title="Refresh"
+                                    onclick="{! c.doInit }"/>
+
+
+            <aura:renderIf isTrue="{!v.setup.Lazy_View__c}">
+                <lightning:button   iconName="utility:expand_alt"  title="Show Data View"
+                                    class="slds-float_right"
+                                    onclick="{! c.showData }"/>
+            </aura:renderIf>
+
+            <aura:renderIf isTrue="{! !v.setup.Lazy_View__c}">
+                <lightning:button   iconName="utility:high_velocity_sales"  title="Hide Data View"
+                                        class="slds-float_right"
+                                        onclick="{! c.hideData }"/>
+            </aura:renderIf>
+
+            </aura:renderIf>    <!-- End of Show Buttons -->
+
+            </aura:set> <!-- Component Button Attributes-->
+
+            <!-- Show the Search Filter Input based on Setup Flag-->
+            <aura:renderIf isTrue="{!v.setup.Show_Search_Option__c}">     
+                            <lightning:input
+                                    variant="label-hidden"
+                                    placeholder="Search Phrase"
+                                    title="Search phrase will do text comparison. Use true/false to find checked or unchecked records. Use Date time in UTC format yyyy-mm-ddThh:mm:ssZ."
+                                    type="search"
+                                    value="{! v.searchPhrase }"
+                                    oncommit="{! c.onChangeSearchPhrase }" />
+            </aura:renderIf>
+
+            <!-- Show No Data Message as Per Setup Flag-->
+            <aura:if isTrue="{! and (v.listSize == 0, v.setup.No_Records_Message__c != null)}">
+                <div class="slds-box">
+                    <p>{!v.setup.No_Records_Message__c}</p>
+                </div>
+            </aura:if>
+
+    <!--  Show Data Views when Lazy View Off or Show Clicked -->
+        <aura:renderIf isTrue="{! !v.setup.Lazy_View__c}">
+
+        <!--  Display Data in PDF -->
+        <aura:if isTrue="{! or ( v.Style == 'Pdf', v.PdfFlag )}">
+            <iframe src="{!v.url}" width="100%" height="{!v.gridHeight+'px'}"/>
+        </aura:if>
+
+        <aura:if isTrue="{! !v.PdfFlag}">
+
+
+        <!--  Display Data in Map -->
+        <aura:if isTrue="{!v.Style == 'Map'}">
+            <aura:if isTrue="{!v.dispmapMarkers.length > 0}">
+
+                <lightning:map
+                        mapMarkers="{!v.dispmapMarkers}"
+                        center="{! v.center }"
+                        zoomLevel="{! v.zoomLevel }"
+                        markersTitle="{! v.markersTitle }"
+                        showFooter="{ !v.showFooter }"
+                        listView="{!v.setup.Map_List_View__c}">
+                </lightning:map>
+                <aura:if isTrue="{! and (v.listSize > v.dispSize, v.dispSize > 0)}">
+                    <c:vpDynProPagination currentPageNumber="{!v.pageNo}"
+                            listSize="{!v.listSize}"
+                            dispSize="{!v.dispSize}"
+                            tableName="MapData-Table"/>
+                </aura:if>
+            </aura:if>
+
+        </aura:if>      <!-- Map View End	      -->
+
+        <!--  Display Data in Grid -->
+        <aura:renderIf isTrue="{!and(v.dispdata.length > 0 , v.Style == 'Grid' )}">
+
+        <div class="slds-col slds-p-horizontal--medium slds-text-color_default" style="{! 'height:'+v.gridHeight+'px;'}">
+            <lightning:datatable
+                    aura:id="gridDataTable"
+                    columns="{! v.columns }"
+                    data="{! v.dispdata }"
+                    keyField="{! v.keyField }"
+                    wrapTextMaxLines="{! v.setup.Wrap_Text_Max_Lines__c}"
+                    hideCheckboxColumn="{! v.hideCheckboxColumn }"
+                    resizeColumnDisabled="{! v.resizeColumnDisabled }"
+                    initialWidth = "50px"
+                    minColumnWidth="{! v.minColumnWidth }"
+                    maxColumnWidth="{! v.maxColumnWidth }"
+                    resizeStep="10"
+                    sortedBy="{! v.sortedBy }"
+                    sortedDirection="{! v.sortedDirection }"
+                    defaultSortDirection="{! v.defaultSortDirection }"
+                    showRowNumberColumn="{! v.showRowNumberColumn }"
+                    rowNumberOffset="{! v.rowNumberOffset }"
+                    onrowselection="{! c.updateSelectedText }"
+                    oncellchange="{! c.handlecellchange}"
+                    onrowaction="{! c.handleRowAction }"
+                    onresize="{! c.storeColumnWidths }"
+                    onsave="{!c.handleSaveEdition}"
+                    oncancel="{!c.handleCancel}"
+                    onsort="{! c.updateColumnSorting }"
+                    onheaderaction="{! c.handleHeaderAction }"
+                    enableInfiniteLoading="{! v.enableInfiniteLoading}"
+                    onloadmore="{! c.loadMoreData }"
+                    draftValues="{! v.draftValues }"
+                    errors="{! v.errors }"
+            />
+            <!-- 	      -->
+        </div>
+
+        <!-- Show Data Load Status at the End 	      -->
+        {! v.loadMoreStatus }
+
+        </aura:renderIf>        <!-- Grid Style End	      -->
+
+        <!-- Display Data in Tabs Lightinig Card	      -->
+        <aura:renderIf isTrue="{!and(v.dispList.length > 0 , v.Style == 'Tab')}">
+
+            <lightning:tabset variant="scoped"  >
+
+            <aura:iteration items="{!v.dispList}" var="d" indexVar="index">
+            <lightning:tab id="{!index}" label="{!d.name}">
+
+                <lightning:card >
+
+                <aura:set attribute="actions">
+
+                    <aura:renderIf isTrue="{!v.setup.Hide_View_Button__c != true}">
+                                    <lightning:button iconName="utility:preview"  title="View"
+                                        name="{!d.fid}"
+                                        onclick="{! c.viewRecord }"/>
+                    </aura:renderIf>
+
+                </aura:set>
+
+                <div class="slds-p-left_large slds-p-right_medium  slds-text-color_default">
+                <lightning:recordForm aura:id="recordForm"
+                                    recordId="{!d.fid}"
+                                    objectApiName="{!d.tObjName}"
+                                    fields="{!v.fieldsArray}"
+                                    columns="{!v.numberOfColumns}"
+                                    mode="{!v.mode}"
+                                    onsuccess="{!c.recordFormSuccess}"/>
+
+                <!-- Display Sub Component , if any	      -->
+
+                    <aura:iteration items="{!v.subCompsSetup}" var="subc" indexVar="indexsubc">
+
+                    <div class="slds-box">
+                        <c:VPDynProForm
+                            recordId="{!d.fid}"
+                            title="{!subc.Label}"
+                            icon="{!subc.SP02_SubComp_IconName__c}"
+                            numberOfColumns="{!subc.SP03_SubComp_Columns__c}"
+                            mode="{!subc.SP04_SubComp_Mode__c}"
+                            lookupField="{!subc.SP05_SubComp_Lookup_Field_Name__c}"
+                            ChildRelationshipName="{!subc.SP06_SubComp_Child_Relationship_Names__c}"
+                            fieldsToDisplay="{!subc.SP07_SubComp_Field_Names__c}"
+                            ChildRecordTitleField="{!subc.SP08_Sub_Comp_Child_Record_field_Name__c}"
+                            ChildRecordFilter="{!subc.SP09_SubComp_Filter_criteria__c}"
+                            ChildRecordsOrderBy="{!subc.SP10_SubComp_Sort_Order__c}"
+                            Style="{!subc.SP11_Sub_Comp_Style__c}" />
+                    </div>
+
+                </aura:iteration>
+
+                </div>
+                </lightning:card>
+
+                </lightning:tab>
+            </aura:iteration>
+
+            </lightning:tabset>
+
+            <aura:if isTrue="{! and (v.listSize > v.dispSize, v.dispSize > 0)}">
+                <c:vpDynProPagination currentPageNumber="{!v.pageNo}"
+                                    listSize="{!v.listSize}"
+                                    dispSize="{!v.dispSize}"
+                                    tableName="TabData-Table"/>
+            </aura:if>
+
+        </aura:renderIf> <!-- Tab Style End	      -->
+
+        <!-- Display Data in Stacking Lightinig Card	         -->
+        <aura:renderIf isTrue="{!and(v.dispList.length > 0 , v.Style == 'Stack')}">
+
+
+            <aura:iteration items="{!v.dispList}" var="d">
+
+                <lightning:card iconName="{! v.icon}" title="{! d.name}"
+                                class="{!v.setup.Title_Text_Color__c}">
+                    <aura:set attribute="actions">
+                        <aura:renderIf isTrue="{!v.setup.Hide_View_Button__c != true}">
+                            <lightning:button iconName="utility:preview" title="View"
+                                            name="{!d.fid}"
+                                            onclick="{! c.viewRecord }"/>
+                        </aura:renderIf>
+
+                    </aura:set>
+
+                    <div class="slds-p-left_large slds-p-right_medium slds-text-color_default">
+                        <lightning:recordForm aura:id="recordForm"
+                                            recordId="{!d.fid}"
+                                            objectApiName="{!d.tObjName}"
+                                            fields="{!v.fieldsArray}"
+                                            columns="{!v.numberOfColumns}"
+                                            mode="{!v.mode}"
+                                            onsuccess="{!c.recordFormSuccess}"/>
+
+                    <!-- Display Sub Component , if any	      -->
+
+                    <aura:iteration items="{!v.subCompsSetup}" var="subc" indexVar="indexsubc">
+
+                    <div class="slds-box">
+                        <c:VPDynProForm
+                            recordId="{!d.fid}"
+                            title="{!subc.Label}"
+                            icon="{!subc.SP02_SubComp_IconName__c}"
+                            numberOfColumns="{!subc.SP03_SubComp_Columns__c}"
+                            mode="{!subc.SP04_SubComp_Mode__c}"
+                            lookupField="{!subc.SP05_SubComp_Lookup_Field_Name__c}"
+                            ChildRelationshipName="{!subc.SP06_SubComp_Child_Relationship_Names__c}"
+                            fieldsToDisplay="{!subc.SP07_SubComp_Field_Names__c}"
+                            ChildRecordTitleField="{!subc.SP08_Sub_Comp_Child_Record_field_Name__c}"
+                            ChildRecordFilter="{!subc.SP09_SubComp_Filter_criteria__c}"
+                            ChildRecordsOrderBy="{!subc.SP10_SubComp_Sort_Order__c}"
+                            Style="{!subc.SP11_Sub_Comp_Style__c}" />
+                    </div>
+
+                    </aura:iteration>
+
+                    </div>
+
+                </lightning:card>
+
+            </aura:iteration>
+            <aura:if isTrue="{! and (v.listSize > v.dispSize, v.dispSize > 0)}">
+                <c:vpDynProPagination currentPageNumber="{!v.pageNo}"
+                                listSize="{!v.listSize}"
+                                dispSize="{!v.dispSize}"
+                                tableName="TabData-Table"/>
+            </aura:if>
+        </aura:renderIf>  <!-- Stack End	      -->
+
+        <!-- Display Data in Accordion Lightinig Card	         -->
+        <aura:renderIf isTrue="{!and(v.dispList.length > 0 , v.Style == 'Accordion')}">
+            <lightning:accordion aura:id="accordion" title="{!v.title}" allowMultipleSectionsOpen="true">
+                <aura:iteration items="{!v.dispList}" var="d">
+                    <lightning:accordionSection name="{!d.name}" label="{!d.name}" class="slds-text-color_default">
+                    <aura:set attribute="actions">
+                        <aura:renderIf isTrue="{!v.setup.Hide_View_Button__c != true}">
+                            <lightning:button iconName="utility:preview" title="View"
+                                        name="{!d.fid}"
+                                        onclick="{! c.viewRecord }"/>
+                        </aura:renderIf>
+                    </aura:set>
+                    <div class="slds-p-left_large slds-p-right_medium  slds-text-color_default">
+                    <lightning:recordForm aura:id="recordForm"
+                                        recordId="{!d.fid}"
+                                        objectApiName="{!d.tObjName}"
+                                        fields="{!v.fieldsArray}"
+                                        columns="{!v.numberOfColumns}"
+                                        mode="{!v.mode}"
+                                        onsuccess="{!c.recordFormSuccess}"/>
+
+                <!-- Display Sub Component , if any	      -->
+
+                <aura:iteration items="{!v.subCompsSetup}" var="subc" indexVar="indexsubc">
+
+                <div class="slds-box">
+                    <c:VPDynProForm
+                            recordId="{!d.fid}"
+                            title="{!subc.Label}"
+                            icon="{!subc.SP02_SubComp_IconName__c}"
+                            numberOfColumns="{!subc.SP03_SubComp_Columns__c}"
+                            mode="{!subc.SP04_SubComp_Mode__c}"
+                            lookupField="{!subc.SP05_SubComp_Lookup_Field_Name__c}"
+                            ChildRelationshipName="{!subc.SP06_SubComp_Child_Relationship_Names__c}"
+                            fieldsToDisplay="{!subc.SP07_SubComp_Field_Names__c}"
+                            ChildRecordTitleField="{!subc.SP08_Sub_Comp_Child_Record_field_Name__c}"
+                            ChildRecordFilter="{!subc.SP09_SubComp_Filter_criteria__c}"
+                            ChildRecordsOrderBy="{!subc.SP10_SubComp_Sort_Order__c}"
+                            Style="{!subc.SP11_Sub_Comp_Style__c}" />
+                </div>
+
+                </aura:iteration>
+
+            </div>
+            </lightning:accordionSection>
+
+            </aura:iteration>
+            </lightning:accordion>
+
+            <aura:if isTrue="{! and (v.listSize > v.dispSize, v.dispSize > 0)}">
+                <c:vpDynProPagination currentPageNumber="{!v.pageNo}"
+                                    listSize="{!v.listSize}"
+                                    dispSize="{!v.dispSize}"
+                                    tableName="TabData-Table"/>
+            </aura:if>
+        </aura:renderIf>  <!-- Accordion End	      -->
+
+        <!--
+        <aura:renderIf isTrue="{!v.newRecordObject != null}">
+            <lightning:buttonGroup >
+                <lightning:button label="New" title="New Record"
+                        class="slds-float_right"
+                        onclick="{! c.newRecord }"/>
+            </lightning:buttonGroup>
+        </aura:renderIf>
+    -->
+
+        <!-- Display Data in Carousel Format	      -->
+        <aura:renderIf isTrue="{!and(v.dispdata.length > 0 , v.Style == 'Carousel')}">
+
+            <lightning:carousel disableAutoRefresh="false" disableAutoScroll="false" title="{!v.title}">
+
+                <aura:iteration items="{!v.dispdata}" var="d">
+                    <c:vpDynProCarouselImage dataline="{!d}"
+                            fieldsArray="{!v.fieldsArray}"/>
+                </aura:iteration>
+
+            </lightning:carousel>
+
+            <aura:if isTrue="{! and (v.listSize > v.dispSize, v.dispSize > 0)}">
+                <c:vpDynProPagination currentPageNumber="{!v.pageNo}"
+                            listSize="{!v.listSize}"
+                            dispSize="{!v.dispSize}"
+                            tableName="GridData-Table"/>
+            </aura:if>
+
+        </aura:renderIf> <!-- Carousel End	      -->
+
+        </aura:if>      <!-- Show PDF Flag Flase End	      -->
+        </aura:renderIf>    <!-- Show Data View End	      -->
+
+    </lightning:card>       <!-- Main Card	      -->
+
+    </aura:if>  <!-- No Errors End	      -->
+    </aura:if>  <!-- Hide Option-->
+    </aura:if>  <!-- Active	      -->
+</aura:component>

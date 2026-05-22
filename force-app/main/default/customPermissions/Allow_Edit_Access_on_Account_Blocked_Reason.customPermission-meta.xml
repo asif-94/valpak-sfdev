@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Give user access to Edit Blocked Reason and access to Custom Permission to bypass Validation rule.  See Permission Set - Allow Edit Access on Account Blocked Reason</description>
+    <isLicensed>false</isLicensed>
+    <label>Allow Edit Access on Account Blocked Reason</label>
+</CustomPermission>

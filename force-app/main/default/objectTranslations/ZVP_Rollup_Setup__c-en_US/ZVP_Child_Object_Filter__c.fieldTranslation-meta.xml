@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Child Object Filter . This is SOQL Filter Condition to Apply for Child Record to Roll-up --></help>
+    <label><!-- Child Object Filter --></label>
+    <name>ZVP_Child_Object_Filter__c</name>
+</CustomFieldTranslation>

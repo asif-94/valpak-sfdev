@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Tax_Exempt__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Override product being taxable for this NTA</inlineHelpText>
+    <label>Tax Exempt</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

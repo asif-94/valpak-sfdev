@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UiFormatSpecificationSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <field>ZVP_List_Request__c.ZVP_Smartsheet_Job_Id__c</field>
+    <formatType>ICON</formatType>
+    <masterLabel>Highlight</masterLabel>
+    <sobjectType>ZVP_List_Request__c</sobjectType>
+    <uiFormatSpecifications>
+        <formatProperties>{&quot;icon&quot;:&quot;warning_triangle&quot;,&quot;iconColor&quot;:&quot;red&quot;}</formatProperties>
+        <formatType>ICON</formatType>
+        <order>1</order>
+        <visibilityRule>
+            <criteria>
+                <leftValue>{!Record.ZVP_Smartsheet_Job_Id__c}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>Manual</rightValue>
+            </criteria>
+        </visibilityRule>
+    </uiFormatSpecifications>
+</UiFormatSpecificationSet>

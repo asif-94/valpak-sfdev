@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>ZVP_Sales_Line_Header__c</baseObject>
+    <category>busop</category>
+    <deployed>true</deployed>
+    <description>SLH with VPO Orders</description>
+    <join>
+        <outerJoin>false</outerJoin>
+        <relationship>VPO_Orders__r</relationship>
+    </join>
+    <label>SLH with VPO Orders</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Sales Line Header ID</displayNameOverride>
+            <field>Id</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Owner</displayNameOverride>
+            <field>Owner</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Name</displayNameOverride>
+            <field>Name</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Record Type</displayNameOverride>
+            <field>RecordType</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Multi Client Flag</displayNameOverride>
+            <field>ZVP_Multi_Client_Flag__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Renewed SL Header</displayNameOverride>
+            <field>ZVP_Renewed_SL_Header__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Short Name</displayNameOverride>
+            <field>ZVP_Short_Name__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise</displayNameOverride>
+            <field>ZVP_Franchise__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Header Clone Id</displayNameOverride>
+            <field>ZVP_HeaderCloneId__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Latest Dist End Date</displayNameOverride>
+            <field>ZVP_Dist_End_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Earliest Dist Start Date</displayNameOverride>
+            <field>ZVP_Dist_Start_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Distribution Qty</displayNameOverride>
+            <field>ZVP_Distribution_Qty__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Local Dist End Date</displayNameOverride>
+            <field>ZVP_Local_Dist_End_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Local Dist Start Date</displayNameOverride>
+            <field>ZVP_Local_Dist_Start_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Local Distribution Qty</displayNameOverride>
+            <field>ZVP_Local_Distribution_Qty__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Outbound Dist End Date</displayNameOverride>
+            <field>ZVP_Outbound_Dist_End_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Outbound Dist Start Date</displayNameOverride>
+            <field>ZVP_Outbound_Dist_Start_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Outbound Distribution Qty</displayNameOverride>
+            <field>ZVP_Outbound_Distribution_Qty__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>is Past Distribution</displayNameOverride>
+            <field>ZVP_is_Past_Distribution__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Type</displayNameOverride>
+            <field>ZVP_Type__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Franchise__c.Name</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Earliest_Order_Deadline__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Earliest_Approved_Prf_Deadline__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Issue_Code__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Insert_Code__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Desoto_Scenario__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Earliest_Exp_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c</table>
+        </columns>
+        <masterLabel>Sales Line Header</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Order ID</displayNameOverride>
+            <field>Id</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Owner</displayNameOverride>
+            <field>Owner</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Order Number</displayNameOverride>
+            <field>Name</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Record Type</displayNameOverride>
+            <field>RecordType</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Activity Date</displayNameOverride>
+            <field>LastActivityDate</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account</displayNameOverride>
+            <field>ZVP_Account__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>18 Order ID</displayNameOverride>
+            <field>ZVP_18_Order_ID__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Barter</displayNameOverride>
+            <field>ZVP_Barter__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bill Date</displayNameOverride>
+            <field>ZVP_Bill_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bill Job</displayNameOverride>
+            <field>ZVP_Bill_Job__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bulk Qty</displayNameOverride>
+            <field>ZVP_Bulk_Qty__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Cash</displayNameOverride>
+            <field>ZVP_Cash__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Client Percent</displayNameOverride>
+            <field>ZVP_Client_Percent__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Current Month Order</displayNameOverride>
+            <field>ZVP_Current_Month_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Description</displayNameOverride>
+            <field>ZVP_Description__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Discount</displayNameOverride>
+            <field>ZVP_Discount__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Distribution Qty</displayNameOverride>
+            <field>ZVP_Distribution_Qty__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Earliest Delivery Date</displayNameOverride>
+            <field>ZVP_Earliest_Delivery_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>External Order ID</displayNameOverride>
+            <field>ZVP_External_Order_ID__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Graphic Status</displayNameOverride>
+            <field>ZVP_Graphic_Status__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last 30 Days Order</displayNameOverride>
+            <field>ZVP_Last_30_Days_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Week Order</displayNameOverride>
+            <field>ZVP_Last_Week_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Mailing Program</displayNameOverride>
+            <field>ZVP_Mailing_Program__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Misc Amount</displayNameOverride>
+            <field>ZVP_Misc_Amount__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Next 30 Days Order</displayNameOverride>
+            <field>ZVP_Next_30_Days_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Next Month Order</displayNameOverride>
+            <field>ZVP_Next_Month_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Next Week Order</displayNameOverride>
+            <field>ZVP_Next_Week_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Opportunity</displayNameOverride>
+            <field>ZVP_Opportunity__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Count</displayNameOverride>
+            <field>ZVP_Order_Count__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Qty</displayNameOverride>
+            <field>ZVP_Order_Qty__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Status</displayNameOverride>
+            <field>ZVP_Order_Status__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Order</displayNameOverride>
+            <field>ZVP_Parent_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Month Order</displayNameOverride>
+            <field>ZVP_Last_Month_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Print And Hold Flag</displayNameOverride>
+            <field>ZVP_Print_And_Hold_Flag__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product</displayNameOverride>
+            <field>ZVP_Product__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Proof URL</displayNameOverride>
+            <field>ZVP_Proof_URL__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Class</displayNameOverride>
+            <field>ZVP_Order_Class__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Amount</displayNameOverride>
+            <field>ZVP_Total_Amount__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Multi Client Order</displayNameOverride>
+            <field>ZVP_Multi_Client_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Staff ID as Me</displayNameOverride>
+            <field>ZVP_Staff_ID_as_Me__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Campaign Name</displayNameOverride>
+            <field>ZVP_Campaign_Name__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Amount</displayNameOverride>
+            <field>ZVP_Charge_Amount__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Category</displayNameOverride>
+            <field>ZVP_Charge_Category__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Description</displayNameOverride>
+            <field>ZVP_Charge_Description__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge End Date</displayNameOverride>
+            <field>ZVP_Charge_End_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge ID</displayNameOverride>
+            <field>ZVP_Charge_ID__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Start Date</displayNameOverride>
+            <field>ZVP_Charge_Start_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Digital Account</displayNameOverride>
+            <field>ZVP_Digital_Account__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order End Date</displayNameOverride>
+            <field>ZVP_Order_End_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Start Date</displayNameOverride>
+            <field>ZVP_Order_Start_Date__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Print Account</displayNameOverride>
+            <field>ZVP_Print_Account__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Type</displayNameOverride>
+            <field>ZVP_Rate_Type__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Retail Order ID</displayNameOverride>
+            <field>ZVP_Retail_Order_ID__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Wholesale Product ID</displayNameOverride>
+            <field>ZVP_Wholesale_Product_ID__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Source</displayNameOverride>
+            <field>ZVP_Account_Source__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise&apos;s Status</displayNameOverride>
+            <field>ZVP_Franchise_s_Status__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Version Description</displayNameOverride>
+            <field>ZVP_Version_Description__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bill Date 2</displayNameOverride>
+            <field>ZVP_Bill_Date_2__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bill Date Month</displayNameOverride>
+            <field>ZVP_Bill_Date_Month__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Time Mailed</displayNameOverride>
+            <field>ZVP_Last_Time_Mailed__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>CPM</displayNameOverride>
+            <field>ZVP_CPM__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Exception Case Allowed</displayNameOverride>
+            <field>ZVP_Exception_Case_Allowed__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>is Parent Owner Same</displayNameOverride>
+            <field>ZVP_is_Parent_Owner_Same__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Owner Full Name</displayNameOverride>
+            <field>ZVP_Owner_Full_Name__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Order Details</displayNameOverride>
+            <field>ZVP_VPO_Order_Details__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Ad Request Case</displayNameOverride>
+            <field>ZVP_Ad_Request_Case__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Client Sequence</displayNameOverride>
+            <field>ZVP_Client_Sequence__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Graphic Order</displayNameOverride>
+            <field>ZVP_Graphic_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Graphic Reference Number</displayNameOverride>
+            <field>ZVP_Graphic_Reference_Number__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Reference Order</displayNameOverride>
+            <field>ZVP_Reference_Order__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Distribution Version</displayNameOverride>
+            <field>ZVP_Distribution_Version__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Marketing Event</displayNameOverride>
+            <field>ZVP_Marketing_Event__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>NAIC</displayNameOverride>
+            <field>ZVP_NAIC__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Franchise_ID__c</field>
+            <table>ZVP_Sales_Line_Header__c.VPO_Orders__r</table>
+        </columns>
+        <masterLabel>VPO Orders</masterLabel>
+    </sections>
+</ReportType>

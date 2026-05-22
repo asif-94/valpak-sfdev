@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Setup Parameter Key --></help>
+    <label><!-- Setup Key --></label>
+    <name>ZVP_Setup_Key__c</name>
+    <picklistValues>
+        <masterLabel>Valassis Insertion 803 Agreement</masterLabel>
+        <translation><!-- Valassis Insertion 803 Agreement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valassis Insertion Agreement</masterLabel>
+        <translation><!-- Valassis Insertion Agreement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valassis Save Wrap Agreement</masterLabel>
+        <translation><!-- Valassis Save Wrap Agreement --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

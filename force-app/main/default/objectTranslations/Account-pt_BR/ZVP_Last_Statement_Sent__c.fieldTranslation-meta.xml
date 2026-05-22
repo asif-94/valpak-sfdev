@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field that will have a date stamped when the Statement Process Runs --></help>
+    <label><!-- Last Stmt Sent --></label>
+    <name>ZVP_Last_Statement_Sent__c</name>
+</CustomFieldTranslation>

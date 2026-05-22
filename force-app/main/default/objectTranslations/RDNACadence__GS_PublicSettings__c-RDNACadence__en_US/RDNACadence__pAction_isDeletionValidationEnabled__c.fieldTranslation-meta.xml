@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enable validation of participant action deletion in the Guided Selling application. --></help>
+    <label><!-- &lt;PAction&gt; Enable deletion validation --></label>
+    <name>RDNACadence__pAction_isDeletionValidationEnabled__c</name>
+</CustomFieldTranslation>

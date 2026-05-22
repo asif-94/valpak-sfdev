@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>« Utilisé pour classer les livres de finance. Cela peut être :
+Revenus
+Comptabilité »</help>
+    <label><!-- Period Type --></label>
+    <name>blng__PeriodType__c</name>
+</CustomFieldTranslation>

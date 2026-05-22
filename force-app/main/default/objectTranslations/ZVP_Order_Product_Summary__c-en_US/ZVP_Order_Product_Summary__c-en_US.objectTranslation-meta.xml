@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Order Product Summary</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Order Product Summaries</value>
+    </caseValues>
+    <layouts>
+        <layout>Order Product Summary Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Statuses --></label>
+            <section>Statuses</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Approval Requirements: Qty not 0 --></errorMessage>
+        <name>CCO_ATF_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Approval Requirements: Linked Call Tracking Request in Status of Completed --></errorMessage>
+        <name>Call_Tracking_ATF_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Record Product Code does not match linked Data Request Record Type. --></errorMessage>
+        <name>Data_Request_Valid_Type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invoice Status Edit Not Allowed --></errorMessage>
+        <name>Invoice_Status_Edit_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Contract Length is required on List Request --></errorMessage>
+        <name>Life_Event_LR_Required_Contract_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- ATF Status Requirements: Values cannot be blank, Pre Payment, List Request, Ad Request (with External Graphic ID and Solo material), Account&apos;s Valpak Enabled Id, Account&apos;s Ext ID.  And Product Qty Cannot be Zero and LE List Qty must match LE Postcard Qty. --></errorMessage>
+        <name>Solo_ATF_Allowed_Checks</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Approved to Fulfill Status cannot be changed to Canceled if the Quantity is not 0. Please decommission the Contract first. --></errorMessage>
+        <name>Solo_ATF_Cancelation_Checks</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Enter Number of Bundles Canceled --></errorMessage>
+        <name>Solo_Cancel_Validation</name>
+    </validationRules>
+</CustomObjectTranslation>

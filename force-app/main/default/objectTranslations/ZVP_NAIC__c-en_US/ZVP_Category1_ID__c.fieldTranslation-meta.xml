@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Category 1 ID --></help>
+    <label><!-- Category1_ID --></label>
+    <name>ZVP_Category1_ID__c</name>
+</CustomFieldTranslation>

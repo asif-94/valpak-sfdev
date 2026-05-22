@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Termination_Reason__c</fullName>
+    <label>Termination Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Absence Without Notice</fullName>
+                <default>false</default>
+                <label>Absence Without Notice</label>
+            </value>
+            <value>
+                <fullName>Advancement Opportunity</fullName>
+                <default>false</default>
+                <label>Advancement Opportunity</label>
+            </value>
+            <value>
+                <fullName>Can&apos;t Work Scheduled Hours</fullName>
+                <default>false</default>
+                <label>Can&apos;t Work Scheduled Hours</label>
+            </value>
+            <value>
+                <fullName>Did Not Return From LOA</fullName>
+                <default>false</default>
+                <label>Did Not Return From LOA</label>
+            </value>
+            <value>
+                <fullName>Dissatisfied With Type of Work</fullName>
+                <default>false</default>
+                <label>Dissatisfied With Type of Work</label>
+            </value>
+            <value>
+                <fullName>End of Temporary Employment</fullName>
+                <default>false</default>
+                <label>End of Temporary Employment</label>
+            </value>
+            <value>
+                <fullName>Excessive Absebces/Tardiness</fullName>
+                <default>false</default>
+                <label>Excessive Absebces/Tardiness</label>
+            </value>
+            <value>
+                <fullName>Failure to Pass Initial Employment Period</fullName>
+                <default>false</default>
+                <label>Failure to Pass Initial Employment Period</label>
+            </value>
+            <value>
+                <fullName>Falsification of Records</fullName>
+                <default>false</default>
+                <label>Falsification of Records</label>
+            </value>
+            <value>
+                <fullName>Harassment</fullName>
+                <default>false</default>
+                <label>Harassment</label>
+            </value>
+            <value>
+                <fullName>Health Reasons</fullName>
+                <default>false</default>
+                <label>Health Reasons</label>
+            </value>
+            <value>
+                <fullName>Home Responsibility</fullName>
+                <default>false</default>
+                <label>Home Responsibility</label>
+            </value>
+            <value>
+                <fullName>Inadequate Transportation</fullName>
+                <default>false</default>
+                <label>Inadequate Transportation</label>
+            </value>
+            <value>
+                <fullName>Infraction of Policy</fullName>
+                <default>false</default>
+                <label>Infraction of Policy</label>
+            </value>
+            <value>
+                <fullName>Insubordination</fullName>
+                <default>false</default>
+                <label>Insubordination</label>
+            </value>
+            <value>
+                <fullName>Job Abandonment</fullName>
+                <default>false</default>
+                <label>Job Abandonment</label>
+            </value>
+            <value>
+                <fullName>Job Phase Out</fullName>
+                <default>false</default>
+                <label>Job Phase Out</label>
+            </value>
+            <value>
+                <fullName>Military Service</fullName>
+                <default>false</default>
+                <label>Military Service</label>
+            </value>
+            <value>
+                <fullName>Other-Eligible for Rehire</fullName>
+                <default>false</default>
+                <label>Other-Eligible for Rehire</label>
+            </value>
+            <value>
+                <fullName>Other-Not Eligible for Rehire</fullName>
+                <default>false</default>
+                <label>Other-Not Eligible for Rehire</label>
+            </value>
+            <value>
+                <fullName>Peer Relations</fullName>
+                <default>false</default>
+                <label>Peer Relations</label>
+            </value>
+            <value>
+                <fullName>Proven Drug/Alcohol Use</fullName>
+                <default>false</default>
+                <label>Proven Drug/Alcohol Use</label>
+            </value>
+            <value>
+                <fullName>Reduction of Workforce</fullName>
+                <default>false</default>
+                <label>Reduction of Workforce</label>
+            </value>
+            <value>
+                <fullName>Relocation</fullName>
+                <default>false</default>
+                <label>Relocation</label>
+            </value>
+            <value>
+                <fullName>Retiring</fullName>
+                <default>false</default>
+                <label>Retiring</label>
+            </value>
+            <value>
+                <fullName>Returning to School</fullName>
+                <default>false</default>
+                <label>Returning to School</label>
+            </value>
+            <value>
+                <fullName>Salary Inadequate</fullName>
+                <default>false</default>
+                <label>Salary Inadequate</label>
+            </value>
+            <value>
+                <fullName>Supervisor/Subordinate Relations</fullName>
+                <default>false</default>
+                <label>Supervisor/Subordinate Relations</label>
+            </value>
+            <value>
+                <fullName>Unable to Work Overtime</fullName>
+                <default>false</default>
+                <label>Unable to Work Overtime</label>
+            </value>
+            <value>
+                <fullName>Unadjusted Complaint</fullName>
+                <default>false</default>
+                <label>Unadjusted Complaint</label>
+            </value>
+            <value>
+                <fullName>Unauthorized Activity</fullName>
+                <default>false</default>
+                <label>Unauthorized Activity</label>
+            </value>
+            <value>
+                <fullName>Unsatisfactory Performance</fullName>
+                <default>false</default>
+                <label>Unsatisfactory Performance</label>
+            </value>
+            <value>
+                <fullName>Work Behavior</fullName>
+                <default>false</default>
+                <label>Work Behavior</label>
+            </value>
+            <value>
+                <fullName>Working Conditions</fullName>
+                <default>false</default>
+                <label>Working Conditions</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

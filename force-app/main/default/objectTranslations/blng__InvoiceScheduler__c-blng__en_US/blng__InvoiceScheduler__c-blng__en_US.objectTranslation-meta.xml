@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Invoice Scheduler</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Invoice Schedulers</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Invoice Scheduler Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Month Configuration --></label>
+            <section>Month Configuration</section>
+        </sections>
+        <sections>
+            <label><!-- Weekly Configuration --></label>
+            <section>Weekly Configuration</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Invoice Scheduler Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Month Configuration --></label>
+            <section>Month Configuration</section>
+        </sections>
+        <sections>
+            <label><!-- Weekly Configuration --></label>
+            <section>Weekly Configuration</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Invoice Scheduler Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Month Configuration --></label>
+            <section>Month Configuration</section>
+        </sections>
+        <sections>
+            <label><!-- Weekly Configuration --></label>
+            <section>Weekly Configuration</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

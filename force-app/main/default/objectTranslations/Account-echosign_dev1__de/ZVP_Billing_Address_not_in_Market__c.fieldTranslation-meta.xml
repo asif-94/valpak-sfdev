@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Billing zip code not affiliated with account&apos;s market --></help>
+    <label><!-- Billing Address not in Market --></label>
+    <name>ZVP_Billing_Address_not_in_Market__c</name>
+</CustomFieldTranslation>

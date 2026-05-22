@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If checked, Chargent Orders on recurring automation will switch payment status to Stopped instead of charging card if recurring verification is not checked.  If this is unchecked, will run charge regardless of verification checkbox. --></help>
+    <label><!-- Recurring Verification Required --></label>
+    <name>ZVP_Recurring_Verification_Required__c</name>
+</CustomFieldTranslation>

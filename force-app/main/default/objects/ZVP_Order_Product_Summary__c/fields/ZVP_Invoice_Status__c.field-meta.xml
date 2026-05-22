@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Invoice_Status__c</fullName>
+    <inlineHelpText>Track retail VPO invoicing</inlineHelpText>
+    <label>Invoice Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Invoice Needed</fullName>
+                <default>false</default>
+                <label>VPO Invoice Needed</label>
+            </value>
+            <value>
+                <fullName>Updated Invoice Needed</fullName>
+                <default>false</default>
+                <label>VPO Updated Invoice Needed</label>
+            </value>
+            <value>
+                <fullName>Completed Invoice</fullName>
+                <default>false</default>
+                <label>VPO Completed Invoice</label>
+            </value>
+            <value>
+                <fullName>SF Billing Eligible</fullName>
+                <default>false</default>
+                <label>SF Billing Eligible</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Calculates number of printed pieces for Valpak Products --></help>
+    <label><!-- Volume --></label>
+    <name>ZVP_Print_Quantity__c</name>
+</CustomFieldTranslation>

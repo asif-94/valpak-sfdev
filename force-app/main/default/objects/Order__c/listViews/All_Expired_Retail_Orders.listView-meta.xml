@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Expired_Retail_Orders</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Retail_Order_ID__c</columns>
+    <columns>ZVP_Product__c</columns>
+    <columns>ZVP_Charge_Description__c</columns>
+    <columns>ZVP_Charge_Category__c</columns>
+    <columns>ZVP_Rate_Type__c</columns>
+    <columns>ZVP_Charge_Start_Date__c</columns>
+    <columns>ZVP_Charge_End_Date__c</columns>
+    <columns>ZVP_Total_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Order_End_Date__c</field>
+        <operation>lessThan</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>All Expired Retail Orders</label>
+    <sharedTo>
+        <group>All_Owners_and_Managers</group>
+    </sharedTo>
+</ListView>

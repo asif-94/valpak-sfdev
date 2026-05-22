@@ -1,0 +1,67 @@
+<!--
+ - Created by austinturner on 10/4/18.
+ -->
+
+<aura:component description="Billing_Order_OverrideBillDatesRow">
+
+    <aura:attribute name="item" type="Object" />
+    <aura:attribute name="showDatePicker" type="boolean" default="false" />
+    <aura:attribute name="indent" type="string" default="0" />
+
+    <aura:registerEvent name="Billing_Order_OverrideBillDatesChanged" type="c:Billing_Order_OverrideBillDatesChanged" />
+
+    <tr class="{! v.showDatePicker ? 'topborder' : ''}">
+        <th scope="row" class="{!'indent-' + v.indent}">
+            <span>
+                <aura:if isTrue="{!v.item.hasChildren}">
+                    <lightning:icon iconName="utility:chevrondown" size="xx-small" class="slds-m-right--xx-small" />
+                </aura:if>
+                <span class="{! v.item.hasChildren ? '' : 'no-icon'}">{!v.item.label}</span>
+                <aura:if isTrue="{!v.item.hasRevisions}">
+                    <lightning:helptext iconName="utility:standard_objects" content="Indicates original order product has been amended" />
+                </aura:if>
+ 
+            </span>
+        </th>
+        <td>
+            <a href="{!'/one/one.app?#/sObject/'+ v.item.id + '/view'}" target="_blank">{!v.item.OrderItemNumber}</a>
+         <!--   <span><ui:outputText value="{!v.item.OrderItemNumber}" ></ui:outputText></span>-->
+        </td>
+        <td>
+            <span><ui:outputNumber value="{!v.item.totalQuantity}" ></ui:outputNumber></span>
+        </td>
+        <td>
+            <span><ui:outputCurrency value="{!v.item.totalAmount}" ></ui:outputCurrency></span>
+        </td>
+        <td>
+            <span><ui:outputCurrency value="{!v.item.estNextCharge}" ></ui:outputCurrency></span>
+        </td>
+        
+      <!--  <td>
+            <span><ui:outputCurrency value="{!v.item.bundleTotal}" ></ui:outputCurrency></span>
+        </td>-->
+        <td>
+            <span><ui:outputDate value="{!v.item.ServiceDate}" ></ui:outputDate></span>
+        </td>
+        <td>
+            <span><ui:outputText value="{!v.item.chargeType}" ></ui:outputText></span>
+        </td>
+        <td>
+            <span><ui:outputText value="{!v.item.InvRunStatus}" ></ui:outputText></span>
+        </td>
+        <!--<td>
+            <span><ui:outputCheckbox value="{!v.item.isCompletedBundle}" ></ui:outputCheckbox></span>
+        </td> -->
+        <td>
+            <span>
+                <aura:if isTrue="{!v.showDatePicker}">
+                    <lightning:input type="date" label="Override Date" value="{!v.item.userOverrideDate}" variant="label-hidden" onchange="{!c.onDateChange}" />
+                    <aura:set attribute="else">
+                        <ui:outputDate value="{!v.item.userOverrideDate}" class="{!v.item.isDirty ? 'dirty' : ''}" ></ui:outputDate>
+                    </aura:set>
+                </aura:if>
+            </span>
+        </td>
+    </tr>
+
+</aura:component>

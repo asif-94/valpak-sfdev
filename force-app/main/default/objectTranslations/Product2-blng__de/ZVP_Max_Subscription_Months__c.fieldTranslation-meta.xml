@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Maximum number of subscription months for given product.  Limits max allowed End Date on QLE. --></help>
+    <label><!-- Max Subscription Months --></label>
+    <name>ZVP_Max_Subscription_Months__c</name>
+</CustomFieldTranslation>

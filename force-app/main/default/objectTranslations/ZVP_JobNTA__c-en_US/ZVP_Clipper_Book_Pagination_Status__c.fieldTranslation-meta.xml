@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Clipper Book Pagination Status --></help>
+    <label><!-- Clipper Book Pagination Status --></label>
+    <name>ZVP_Clipper_Book_Pagination_Status__c</name>
+    <picklistValues>
+        <masterLabel>Send to Proof</masterLabel>
+        <translation><!-- Send to Proof --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Started</masterLabel>
+        <translation><!-- Started --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

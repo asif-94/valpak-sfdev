@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- What is the budget? --></label>
+    <name>ZVP_What_is_the_budget__c</name>
+</CustomFieldTranslation>

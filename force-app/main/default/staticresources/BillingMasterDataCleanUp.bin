@@ -1,0 +1,204 @@
+/*******************************************************************************************************
+ * clean up rules and treatments 
+ * Elle Baird 4/24/2024
+ * 
+ * RUN IN ORDER in separate execute anon calls
+ * Will need to be updated once non-owned on SFB so valid treatments are not deleted
+ * 
+ *******************************************************************************************************/
+
+//billing rules (cascade deletes treatments) to DELETE
+//not on a product or order product
+list<blng__BillingRule__c> brList = new list<blng__BillingRule__c>([
+    select id, name, blng__Active__c
+    from blng__BillingRule__c 
+    where id not in (select blng__BillingRule__c from product2 where blng__BillingRule__c <> null)
+    and id not in (select blng__BillingRule__c from orderitem)
+]);
+system.debug('list size: ' + brList.size());
+if(brList.size()>0)  delete brList;
+
+
+//billing rules to deactivate and add INACTIVE to name - might by 0 records
+//not on active product
+list<blng__BillingRule__c> brList2 = new list<blng__BillingRule__c>([
+    select id, name, blng__Active__c
+    from blng__BillingRule__c 
+    where id not in (select blng__BillingRule__c from product2 where blng__BillingRule__c <> null and IsActive = true)
+    and blng__Active__c = true
+]);
+for(blng__BillingRule__c br : brList2){
+    br.Name = 'INACTIVE ' + br.Name;
+    br.blng__Active__c = false;
+}
+system.debug('list size: ' + brList2.size());
+if(brList2.size()>0)  update brList2;
+
+//rev rec rules (cascade deletes treatments) to DELETE
+//not on a product or rev sched - need bc trade and barter
+list<blng__RevenueRecognitionRule__c> brList3 = new list<blng__RevenueRecognitionRule__c>([
+    select id, name, blng__Active__c, blng__Notes__c
+    from blng__RevenueRecognitionRule__c 
+    where id not in (select blng__RevenueRecognitionRule__c from product2 where blng__RevenueRecognitionRule__c <> null)
+    and id not in (select blng__RevenueRecognitionRule__c from blng__RevenueSchedule__c )
+    and name <> 'Trade and Barter-Expense'
+]);
+system.debug('list size: ' + brList3.size());
+if(brList3.size()>0)  delete brList3;
+
+//rev rec rules to deactivate and add INACTIVE to name - might be 0 records
+//no on active product or rev sched - need bc trade and barter 
+list<blng__RevenueRecognitionRule__c> brList4 = new list<blng__RevenueRecognitionRule__c>([
+    select id, name, blng__Active__c
+    from blng__RevenueRecognitionRule__c 
+    where id not in (select blng__RevenueRecognitionRule__c from product2 where blng__RevenueRecognitionRule__c <> null and IsActive = true)
+    and id not in (select blng__RevenueRecognitionRule__c from blng__RevenueSchedule__c )
+    and name <> 'Trade and Barter-Expense'
+    and blng__Active__c = true
+]);
+for(blng__RevenueRecognitionRule__c br : brList4){
+    br.Name = 'INACTIVE ' + br.Name;
+    br.blng__Active__c = false;
+}
+system.debug('list size: ' + brList4.size());
+if(brList4.size()>0)  update brList4;
+
+//rev rec treatments for not O&O to delete
+//never used for rev sched
+list<blng__RevenueRecognitionTreatment__c> treatList = new list<blng__RevenueRecognitionTreatment__c>([
+    select id, Name, blng__RevenueRecognitionRule__r.Name, blng__Active__c, blng__RevenueRecognitionRule__r.blng__Active__c, blng__RevenueLegalEntity__r.ZVP_Franchise__r.Name, blng__RevenueLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c
+    from blng__RevenueRecognitionTreatment__c 
+    where blng__RevenueLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c <> 'Owned & Operated'
+    and id not in (select blng__RevenueRecognitionTreatment__c from blng__RevenueSchedule__c )
+]);
+system.debug('list size: ' + treatList.size());
+if(treatList.size()>0) delete treatList;
+
+//rev rec treatments to deactivate (rule inactive) and add INACTIVE to name - may be 0 records
+list<blng__RevenueRecognitionTreatment__c> treatList2 = new list<blng__RevenueRecognitionTreatment__c>([
+    select id, Name, blng__RevenueRecognitionRule__r.Name, blng__Active__c, blng__RevenueRecognitionRule__r.blng__Active__c, blng__RevenueLegalEntity__r.ZVP_Franchise__r.Name, blng__RevenueLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c
+    from blng__RevenueRecognitionTreatment__c 
+    where blng__Active__c = true
+    and blng__RevenueRecognitionRule__r.blng__Active__c = false
+]);
+for(blng__RevenueRecognitionTreatment__c br : treatList2){
+    br.Name = 'INACTIVE ' + br.Name;
+    br.blng__Active__c = false;
+}
+system.debug('list size: ' + treatList2.size());
+if(treatList2.size()>0)  update treatList2;
+
+//billing treatments to delete - franchise status is non O&O
+//not on order items
+list<blng__BillingTreatment__c> treatList3 = new list<blng__BillingTreatment__c>([
+select id, Name, blng__BillingRule__r.Name, blng__Active__c, blng__BillingLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c
+from blng__BillingTreatment__c 
+where blng__BillingLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c <> 'Owned & Operated' 
+and id not in (select blng__BillingTreatment__c from OrderItem )
+]);
+system.debug('list size: ' + treatList3.size());
+if(treatList3.size()>0) delete treatList3;
+
+//billing treatments to deactivate (rule inactive or franchise status is not O&O) and add INACTIVE to name - need to insert non-owned billing treatments that don't have corp gl. need to do now? no. will handle at sfb conversion
+//require active billing rule
+list<blng__BillingRule__c> brTempActive = new list<blng__BillingRule__c>([
+    select id, name, blng__Active__c
+    from blng__BillingRule__c 
+    where name like 'INACTIVE%' 
+]);
+for(blng__BillingRule__c br : brTempActive){
+    br.blng__Active__c = true;
+}
+if(brTempActive.size()> 0) update brTempActive;
+
+list<blng__BillingTreatment__c> treatList4 = new list<blng__BillingTreatment__c>([
+    select id, Name, blng__BillingRule__r.Name, blng__Active__c, blng__BillingLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c
+    from blng__BillingTreatment__c 
+    where blng__Active__c = true
+    and (blng__BillingRule__r.name like 'INACTIVE%' or blng__BillingLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c <> 'Owned & Operated')
+ 
+]);
+for(blng__BillingTreatment__c br : treatList4){
+    br.Name = 'INACTIVE ' + br.Name;
+    br.blng__Active__c = false;
+}
+system.debug('list size: ' + treatList4.size());
+if(treatList4.size()>0)  update treatList4;
+
+for(blng__BillingRule__c br : brTempActive){
+    br.blng__Active__c = false;
+}
+if(brTempActive.size()> 0) update brTempActive;
+
+
+//gl rules to delete
+//no billing treatments, no rev rec treatments, no gl treatments, no tax treatments
+map<Id, blng__GLRule__c> glRuleMap1 = new map<Id, blng__GLRule__c>([
+    select Id, Name, blng__Active__c, blng__Notes__c
+    from blng__GLRule__c 
+    where id not in (select blng__BillingGLRule__c from blng__BillingTreatment__c )
+    and id not in (select blng__GLRule__c from blng__GLTreatment__c )
+]);
+
+map<Id, blng__GLRule__c> glRuleMap2 = new map<Id, blng__GLRule__c>([
+    select Id, Name, blng__Active__c, blng__Notes__c
+    from blng__GLRule__c 
+    where id not in (select blng__RevenueGLRule__c from blng__RevenueRecognitionTreatment__c )
+    and id not in (select blng__TaxGLRule__c from blng__TaxTreatment__c )
+]);
+
+list<blng__GLRule__c> glList = new list<blng__GLRule__c>();
+for(Id glId : glRuleMap1.keyset()){
+    if(glRuleMap2.containsKey(glId)){
+        glList.add(glRuleMap1.get(glId));
+    }
+}
+system.debug('list size: ' + glList.size());
+if(glList.size()>0) delete glList;
+
+//gl treatments to delete for non-owned
+list<blng__GLTreatment__c> treatList5 = new list<blng__GLTreatment__c>([
+    select id, blng__GLRule__r.Name, blng__GLLegalEntity__r.ZVP_Franchise__r.Name
+    from blng__GLTreatment__c 
+    where blng__GLLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c <> 'Owned & Operated' 
+    and id not in (select blng__BillingGLTreatment__c from orderitem)
+    and id not in (select blng__TaxGLTreatment__c from orderitem)
+]);
+system.debug('list size: ' + treatList5.size());
+if(treatList5.size()>0) delete treatList5;
+
+
+//gl treatments to deactivate - REQUIRE ACTIVE GL RULE TO EDIT NAME BC VALIDATION ON ACTIVE GL RULE
+list<blng__GLRule__c> glTempActive = new list<blng__GLRule__c>([
+    select id, name, blng__Active__c
+    from blng__GLRule__c 
+    where name like 'INACTIVE%' 
+]);
+for(blng__GLRule__c glr : glTempActive){
+    glr.blng__Active__c = true;
+}
+if(glTempActive.size()> 0) update glTempActive;
+
+list<blng__GLTreatment__c> treatList6 = new list<blng__GLTreatment__c>([
+    select id, blng__GLRule__r.Name, blng__GLLegalEntity__r.ZVP_Franchise__r.Name, blng__Active__c, Name
+    from blng__GLTreatment__c 
+    where (blng__GLRule__r.name like 'INACTIVE%' OR blng__GLLegalEntity__r.ZVP_Franchise__r.ZVP_Franchise_Status__c <> 'Owned & Operated' )
+    and blng__Active__c = true
+]);
+
+for(blng__GLTreatment__c br : treatList6){
+    br.Name = 'INACTIVE ' + br.Name;
+    br.blng__Active__c = false;
+}
+system.debug('list size: ' + treatList6.size());
+if(treatList6.size()>0) update treatList6;
+
+for(blng__GLRule__c glr : glTempActive){
+    glr.blng__Active__c = false;
+}
+if(glTempActive.size()> 0) update glTempActive;
+
+
+
+
+

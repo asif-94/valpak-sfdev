@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Created to access Chargent - Recurring Transactions User permission set from validation rule to lock down Recurring option to only users with it before generally available.</description>
+    <isLicensed>false</isLicensed>
+    <label>Chargent - Recurring Transactions User</label>
+</CustomPermission>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>AD_Request_Cases_to_Kelly_Metz</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share all Case types of AD Request to Kelly Metz</description>
+        <label>AD Request Cases to Kelly Metz</label>
+        <sharedTo>
+            <group>Clipp_Mgr_Operations</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>AD Request</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>notEqual</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Agency_Assist_Share_to_The_Agency_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share case type Agency Assist to public group The Agency</description>
+        <label>Agency Assist Share to The Agency Group</label>
+        <sharedTo>
+            <group>The_Agency</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Type</field>
+            <operation>equals</operation>
+            <value>Agency Assist</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>notEqual</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Case_Share_From_Franchise_Ops_Group_to_Franchise_Ops_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>R/W Sharing all Cases w/ Rec Type &quot;Credit Requests&quot; with Franchise Ops Public Group</description>
+        <label>Case Share From Franchise Ops Group to Franchise Ops Group</label>
+        <sharedTo>
+            <group>Franchise_Credits</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Credit Request</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Clipp_NS</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Clipp NS</label>
+        <sharedTo>
+            <role>Clipper_of_National_Sales</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>AD Request Parent,AD Request,Franchise Exception Request,Franchise Operations,Franchise Retail Billing</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>notEqual</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Franchise_Support_and_Operations</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share cases to franchise support &amp; operations public group which includes multiple corp support groups</description>
+        <label>Franchise Support and Operations</label>
+        <sharedTo>
+            <group>Franchise_Support_Operations</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>AD Request Parent,Client Support,AD Request,Franchise Exception Request,Franchise Operations,Franchise Retail Billing</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>notEqual</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Non_Owned_Support</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Non Owned Support</label>
+        <sharedTo>
+            <group>Franchise_Support_NonOwned</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>equals</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Premium_Ad_Req_to_Art_Concierge_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share ad request cases with premium support to art concierge group</description>
+        <label>Premium Ad Req to Art Concierge Group</label>
+        <sharedTo>
+            <group>Art_Concierge</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>ZVP_Support_Level__c</field>
+            <operation>equals</operation>
+            <value>Premium</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>notEqual</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_CCO_Cases_to_CCO_Coordinators</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Give CCO Coordinators edit access to CCO cases</description>
+        <label>Share CCO Cases to CCO Coordinators</label>
+        <sharedTo>
+            <group>CCO_Coordinator</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Type</field>
+            <operation>equals</operation>
+            <value>CCO Support</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>notEqual</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_Credit_Cases_with_VMC_QA</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Share Credit Cases with VMC QA</label>
+        <sharedTo>
+            <group>VMC_QA</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Credit Request</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_Credit_Requests_with_Content_Design</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Share Credit Requests with Content &amp; Design</label>
+        <sharedTo>
+            <group>Content_Design</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Credit Request</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Solo_Coordinators</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Share Read Access to Ad Request Cases</description>
+        <label>Solo Coordinators</label>
+        <sharedTo>
+            <group>Solo_Coordinator</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>AD Request</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_Status_Text__c</field>
+            <operation>notEqual</operation>
+            <value>Others</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Clipp_NS_to_Clipp_NS</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Clipp NS to Clipp NS</label>
+        <sharedTo>
+            <group>X3072_Programmatic_Share</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3072_Programmatic_Share</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3072_NS_to_Art_Production_Team</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>3072 NS to Art Production Team</label>
+        <sharedTo>
+            <group>Clipp_Art_Production_Operation</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3072_Programmatic_Share</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

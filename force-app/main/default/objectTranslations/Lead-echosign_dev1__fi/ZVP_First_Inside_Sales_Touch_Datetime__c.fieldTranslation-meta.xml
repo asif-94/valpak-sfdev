@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- First Inside Sales Touch Datetime --></label>
+    <name>ZVP_First_Inside_Sales_Touch_Datetime__c</name>
+</CustomFieldTranslation>

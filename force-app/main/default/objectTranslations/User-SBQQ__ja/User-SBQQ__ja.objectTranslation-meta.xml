@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layouts>
+        <layout>Community Member Layout</layout>
+        <layoutType>CommunityMemberLayout</layoutType>
+        <sections>
+            <label><!-- Basic Information --></label>
+            <section>Basic Information</section>
+        </sections>
+        <sections>
+            <label><!-- Chatter Settings --></label>
+            <section>Chatter Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Language And Locale Settings --></label>
+            <section>Language And Locale Settings</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>User Layout - Valpak</layout>
+        <sections>
+            <label><!-- License Fees --></label>
+            <section>License Fees</section>
+        </sections>
+        <sections>
+            <label><!-- User Tracking Field History --></label>
+            <section>User Tracking Field History</section>
+        </sections>
+        <sections>
+            <label><!-- VPO Staff ID --></label>
+            <section>VPO Staff ID</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>User Profile Layout</layout>
+        <layoutType>UserAlt</layoutType>
+        <sections>
+            <label><!-- About --></label>
+            <section>About</section>
+        </sections>
+        <sections>
+            <label><!-- Contact --></label>
+            <section>Contact</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <validationRules>
+        <errorMessage><!-- If Commission Plan Assignment or Effective Date fields are changed, they must both be set and effective date must be after prior value. --></errorMessage>
+        <name>Commission_Plan_Valid_Values</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- User Records Save Not Allowed. Check with System Admin. --></errorMessage>
+        <name>FAST_Team_Save_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- User Name, Email ,Federated Id, Division or Department Change is Not allowed except by the System Admin --></errorMessage>
+        <name>UserName_ChangeNotAllow_NonAdmin</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Clone_this_user --></label>
+        <name>Clone_this_user</name>
+    </webLinks>
+    <webLinks>
+        <label>テーマを選択</label>
+        <name>SBQQ__Select_Theme</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Sync_EchoSign_User --></label>
+        <name>echosign_dev1__Sync_EchoSign_User</name>
+    </webLinks>
+</CustomObjectTranslation>

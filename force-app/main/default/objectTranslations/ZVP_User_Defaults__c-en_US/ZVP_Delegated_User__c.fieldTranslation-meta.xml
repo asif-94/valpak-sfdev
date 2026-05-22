@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Delegated User --></help>
+    <label><!-- Delegated User --></label>
+    <name>ZVP_Delegated_User__c</name>
+    <relationshipLabel><!-- User Defaults (Delegated User) --></relationshipLabel>
+</CustomFieldTranslation>

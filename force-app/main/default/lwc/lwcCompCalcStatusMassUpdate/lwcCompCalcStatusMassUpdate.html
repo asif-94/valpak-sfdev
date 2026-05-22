@@ -1,0 +1,342 @@
+<template>
+    <div class="slds-theme_default">
+    <lightning-tabset variant="default">
+
+<!-- NEEDS ACTION TAB -->       
+        <lightning-tab id="calculationsTab" label="Commissions" icon-name="utility:moneybag">
+        <!--Filters-->
+        <div class="slds-align_absolute-center">
+            <lightning-layout  vertical-align="end" >
+                <!--Regions-->
+                <template if:true={showRegion}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-combobox label="Operating Region" options={RegionOptions} placeholder="Select a Region" dropdown-alignment="left" value={selectedRegion} onchange={handleRegionChange}></lightning-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--Franchises-->
+                <template if:true={showFranchise}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleFranchiseChange} options={FranchiseOptions} selected-values={selectedFranchises}  label="Franchise"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--User Staff Position-->
+                <template if:true={showPosition}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handlePositionChange} options={PositionOptions}  label="User Staff Position" ></c-lwc-multi-select-combobox>
+                    </lightning-layout-item> 
+                </template>
+                <!--Users-->
+                <template if:true={showUser}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleUserChange} options={UserOptions}  label="User/GM/SVP"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template>
+                <!--Record Type-->
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-combobox label="Record Type" options={recordTypeOptions} required placeholder="Select Type" dropdown-alignment="left" value={selectedRecordType} onchange={handlerecordtypechange}></lightning-combobox>
+                </lightning-layout-item>
+                <!--Status-->
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-combobox label="Status" options={statusOptions} placeholder="Select a Status" required dropdown-alignment="left" value={selectedStatus} onchange={handlestatuschange}></lightning-combobox>
+                </lightning-layout-item>
+                <!--To Date-->
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-input type="date" name="toDate" label="To Date" onchange={handleToDateChange}  autocomplete=false value={toDate} title="Invoice Paid Date Or Manual Comp Date Up To and Including this Date"></lightning-input>
+                </lightning-layout-item>
+                <!--View button
+                title=""
+                icon-name="utility:approval" 
+                -->
+                <template if:true={showView}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-button 
+                                variant="brand" 
+                                label="Refresh"
+                                icon-name="utility:refresh" 
+                                onclick={handleViewButtonClick}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                </template>
+                <!--Search-->
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-input type="search" label="Search" onchange={handleSearch} title="Search Account, Quote, Invoice, Product" value={searchKey}></lightning-input>
+                </lightning-layout-item>
+                <!--Report link-->
+                <template if:false={showReject}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <div>
+                            <a href={InprogressreportUrl} onclick={handleReport1Click}>In Progress Report</a>
+                        </div>
+                    </lightning-layout-item>
+                </template>
+        </lightning-layout>
+		</div>
+
+		<div class="slds-p-horizontal_small"></div>
+            <lightning-layout multiple-rows="true" vertical-align="end">
+                <lightning-layout-item size="12" padding="around-small">
+                    <div if:true={loaded}>
+                        <lightning-datatable data={currentPage} 
+                                            columns={displayColumns} 
+                                            key-field="Name"
+                                            sorted-by={sortBy}
+                                            sorted-direction={sortDirection}
+                                            onsort={handleSortdata}
+                                            selected-rows={selectedCalcs}
+                                            onrowselection={rowSelection}
+                                            ></lightning-datatable> 
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <template if:true={loaded}>
+                <div class="slds-align_absolute-center">
+                        <lightning-button-group>
+                            <lightning-button label="First" onclick={firstPage} disabled={bDisableFirst}>
+                            </lightning-button>
+                            <lightning-button label="Previous" onclick={previousPage} disabled={bDisableFirst}>
+                            </lightning-button>
+                            <div class="slds-m-horizontal_medium slds-align_absolute-center">
+                                {pageNumber} of {maxPageNumber}
+                            </div>
+                            <lightning-button label="Next" onclick={nextPage} disabled={bDisableLast}>
+                            </lightning-button>
+                            <lightning-button label="Last" onclick={lastPage} disabled={bDisableLast}>
+                            </lightning-button>
+                        </lightning-button-group>
+                    </div>
+            </template>
+
+            <!--Selected Records table-->
+            <div class="slds-p-horizontal_small"></div>
+          
+            <lightning-layout vertical-align="end" >
+                <template if:false={showReject}>
+                    <lightning-layout-item flexibility="auto" padding="around-small" class="slds-text-align_right">
+                        <lightning-button-group>
+                        <!--Update button-->
+                        <lightning-button 
+                            icon-name="utility:approval" 
+                            variant="brand-outline" 
+                            label="Update" 
+                            title="Eligible for Approval -> Ready for Submission -> Submitted"
+                            onclick={handleAdvanceButtonClick}></lightning-button>
+                        <!--Reject button-->
+                        <lightning-button 
+                            variant="brand-outline" 
+                            label="Reject"  
+                            icon-name="utility:cancel_transfer" 
+                            onclick={openRejectModal}></lightning-button>
+                        <!--New button-->
+                        <lightning-button 
+                            icon-name="utility:new" 
+                            variant="brand-outline" 
+                            label="New" 
+                            title="Create new manual compensation record"
+                            onclick={handleNewButtonClick}></lightning-button>
+                        <!--Export button-->
+                        <lightning-button 
+                            icon-name="utility:download" 
+                            variant="brand-outline" 
+                            label="Payroll" 
+                            title="Export submitted records for payroll"
+                            onclick={handleExportButtonClick}></lightning-button>
+                        </lightning-button-group>
+                    </lightning-layout-item>
+                </template>
+                <!--Unreject-->
+                <template if:true={showReject}>
+                    <lightning-layout-item flexibility="auto" padding="around-small" class="slds-text-align_right">
+                        <lightning-button 
+                            icon-name="utility:undo" 
+                            variant="brand-outline" 
+                            label="Unreject" 
+                            title="Rejected -> Eligible for Approval"
+                            onclick={handleUnrejectButtonClick}></lightning-button>
+                        </lightning-layout-item>
+                </template>
+            </lightning-layout>                
+            
+            <lightning-layout multiple-rows="true" vertical-align="end">
+                <lightning-layout-item size="12" padding="around-small">
+                    <div if:true={showFinalTable}>
+                    <!--    <div class="slds-text-heading_small">Selected Compensations</div> -->
+                        <lightning-datatable data={selectedRecords} 
+                                            columns={displayColumns} 
+                                            key-field="Name"
+                                            selected-rows={selectedCalcs} 
+                                            onrowselection={rowSelectionFinal}
+                                            show-row-number-column="true"
+                                            ></lightning-datatable> 
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+                
+        </lightning-tab>
+        
+    <!--MANUAL UPLOAD TAB-->    
+        <lightning-tab id="uploadTab" label="Manual Upload" icon-name="utility:upload">
+        <p>Upload Excel file for Manual Compensation.</p>
+        <p>STAFF_NUM,COMP_AMT,COMP_DATE,COMP_TYPE,COMP_NOTES</p>
+        
+        <c-excel-reader
+            onfileloaded={handlefileloaded}
+        ></c-excel-reader>
+
+
+        </lightning-tab>
+    </lightning-tabset>
+
+    <!-- SPINNER -->
+    <template if:false={loaded}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <!-- FAILED UPDATE MODAL -->
+   <template if:true={bShowModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-modal_medium slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Following Records Failed Status Change</h2>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <!-- DATA GRID -->
+                    <template if:true={bShowModal}>
+                        <div style="height: 300px;">
+                            <lightning-datatable
+                                key-field="Id"    
+                                data={updateReturn}
+                                hide-checkbox-column
+                                columns={columnsErr}
+                            >
+                            </lightning-datatable>
+                        </div>
+                    </template>
+
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Close</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!--Reject modal-->
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box LWC starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeRejectModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Reject Compensation</h2>
+                </header>
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <lightning-layout>
+                        <lightning-layout-item flexibility="auto" padding="around-small">
+                            Rejection Reason
+                            <select class="slds-select" id="select-01" onchange={handlerejectreasonchange}>
+                                <option value="">---None---</option>
+                                <!--iterate all picklist values from wrapper list using for:each loop-->
+                                <template for:each={rejectOptions.data} for:item="picklistItem">
+                                    <option key={picklistItem.svalue} value={picklistItem.svalue}>
+                                        {picklistItem.slabel}
+                                    </option>
+                                </template>
+                            </select>
+                        </lightning-layout-item> 
+                    </lightning-layout>
+                </div>
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeRejectModal} title="Cancel">Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={submitReject} title="Save">Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+<!--New modal-->
+<template if:true={isNewModalOpen}>
+    <!-- Modal/Popup Box LWC starts here -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">New Compensation Record</h2>
+            </header>
+            <!-- Modal/Popup Box LWC body starts here -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+                <lightning-record-form
+                    object-api-name="ZVP_Compensation_Calculations__c"
+                    fields={newFields}
+                    oncancel={closeNewModal}
+                    onsuccess={handleNewSuccess}
+                >
+                </lightning-record-form>
+            </div>
+            <!-- Modal/Popup Box LWC footer starts here -->
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+<!--Export modal-->
+<template if:true={disableExecuteBatch}>
+    <!-- Modal/Popup Box LWC starts here -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">Payroll Export Status</h2>
+            </header>
+            <!-- Modal/Popup Box LWC body starts here -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+                <lightning-layout>
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
+                        padding="around-small">
+                        <div class="slds-p-top_large">
+                            Batch Percentage Executed: <b>{executedPercentage}%</b>
+                        </div>
+                        <div class="slds-p-top_large">
+                            <lightning-progress-bar value={executedIndicator} size="large"></lightning-progress-bar>
+                        </div>
+                        <div class="slds-p-top_large">
+                            Batch Executed <b>{executedBatch}</b> of <b>{totalBatch}</b>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            <!-- Modal/Popup Box LWC footer starts here -->
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+
+</template>
+
+
+
+
+
+</div>
+</template>

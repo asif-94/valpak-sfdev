@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number Lines That has List Price &lt; Previous Price --></help>
+    <label><!-- Lines with Prev Price Reduction --></label>
+    <name>ZVP_Lines_with_Prev_Price_Reduction__c</name>
+</CustomFieldTranslation>

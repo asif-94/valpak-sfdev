@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Minimum Rate From Rate Card --></help>
+    <label><!-- Minimum Rate --></label>
+    <name>ZVP_Minimum_Rate__c</name>
+</CustomFieldTranslation>

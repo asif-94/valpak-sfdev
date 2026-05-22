@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_List_Type_Ordered__c</fullName>
+    <description>277.20 5/2023 - Research Request values added.  227.17  Additional values added to Picklist</description>
+    <label>Type Ordered</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Automotive Targeted</fullName>
+                <default>false</default>
+                <label>Automotive Targeted</label>
+            </value>
+            <value>
+                <fullName>Business Targeted</fullName>
+                <default>false</default>
+                <label>Business Targeted</label>
+            </value>
+            <value>
+                <fullName>Business Targeted (Multi Use)</fullName>
+                <default>false</default>
+                <label>Business Targeted (Multi Use)</label>
+            </value>
+            <value>
+                <fullName>Consumer Targeted</fullName>
+                <default>false</default>
+                <label>Consumer Targeted</label>
+            </value>
+            <value>
+                <fullName>Consumer Targeted (Multi Use)</fullName>
+                <default>false</default>
+                <label>Consumer Targeted (Multi Use)</label>
+            </value>
+            <value>
+                <fullName>Customer Supplied List</fullName>
+                <default>false</default>
+                <label>Customer Supplied List</label>
+            </value>
+            <value>
+                <fullName>New Business Listings</fullName>
+                <default>false</default>
+                <label>New Business Listings</label>
+            </value>
+            <value>
+                <fullName>New Construction</fullName>
+                <default>false</default>
+                <label>New Construction</label>
+            </value>
+            <value>
+                <fullName>New Homeowner Targeted</fullName>
+                <default>false</default>
+                <label>New Homeowner Targeted</label>
+            </value>
+            <value>
+                <fullName>New Mover Targeted</fullName>
+                <default>false</default>
+                <label>New Mover Targeted</label>
+            </value>
+            <value>
+                <fullName>New Sales Listings</fullName>
+                <default>false</default>
+                <label>New Sales Listings</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Pre Mover Targeted</fullName>
+                <default>false</default>
+                <label>Pre Mover Targeted</label>
+            </value>
+            <value>
+                <fullName>Reverse Appends of Consumer Data</fullName>
+                <default>false</default>
+                <label>Reverse Appends of Consumer Data</label>
+            </value>
+            <value>
+                <fullName>Saturated</fullName>
+                <default>false</default>
+                <label>Saturated</label>
+            </value>
+            <value>
+                <fullName>Saturated with Names</fullName>
+                <default>false</default>
+                <label>Saturated with Names</label>
+            </value>
+            <value>
+                <fullName>Valpak Address Files</fullName>
+                <default>false</default>
+                <label>Valpak Address Files</label>
+            </value>
+            <value>
+                <fullName>Valpak Market Analysis</fullName>
+                <default>false</default>
+                <label>Valpak Market Analysis</label>
+            </value>
+            <value>
+                <fullName>Valpak ZIP Match</fullName>
+                <default>false</default>
+                <label>Valpak ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Valpak Branch ZIP Match</fullName>
+                <default>false</default>
+                <label>Valpak Branch ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Valpak Site Analysis</fullName>
+                <default>false</default>
+                <label>Valpak Site Analysis</label>
+            </value>
+            <value>
+                <fullName>Valpak Audience Overview</fullName>
+                <default>false</default>
+                <label>Valpak Audience Overview</label>
+            </value>
+            <value>
+                <fullName>Valpak with Solo Fill Site Analysis</fullName>
+                <default>false</default>
+                <label>Valpak with Solo Fill Site Analysis</label>
+            </value>
+            <value>
+                <fullName>Solo Market Analysis</fullName>
+                <default>false</default>
+                <label>Solo Market Analysis</label>
+            </value>
+            <value>
+                <fullName>Solo ZIP Match</fullName>
+                <default>false</default>
+                <label>Solo ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Solo Branch ZIP Match</fullName>
+                <default>false</default>
+                <label>Solo Branch ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Solo Site Analysis</fullName>
+                <default>false</default>
+                <label>Solo Site Analysis</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

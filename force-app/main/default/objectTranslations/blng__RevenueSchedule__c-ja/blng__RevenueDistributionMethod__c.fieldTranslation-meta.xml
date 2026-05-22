@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>期間をまたがって収益を分散させるために使用する償却。割り当てられた収益ルールで定義します</help>
+    <label><!-- Revenue Distribution Method --></label>
+    <name>blng__RevenueDistributionMethod__c</name>
+    <relationshipLabel><!-- Revenue Schedules --></relationshipLabel>
+</CustomFieldTranslation>

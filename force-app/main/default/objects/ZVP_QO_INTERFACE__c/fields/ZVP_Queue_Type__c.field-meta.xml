@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Queue_Type__c</fullName>
+    <inlineHelpText>Type of record in the queue</inlineHelpText>
+    <label>Queue Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Chargent Transaction</fullName>
+                <default>false</default>
+                <label>Chargent Transaction</label>
+            </value>
+            <value>
+                <fullName>Contract</fullName>
+                <default>true</default>
+                <label>Contract</label>
+            </value>
+            <value>
+                <fullName>Statement</fullName>
+                <default>false</default>
+                <label>Statement</label>
+            </value>
+            <value>
+                <fullName>Dunning</fullName>
+                <default>false</default>
+                <label>Dunning</label>
+            </value>
+            <value>
+                <fullName>Invoice</fullName>
+                <default>false</default>
+                <label>Invoice</label>
+            </value>
+            <value>
+                <fullName>AD Request</fullName>
+                <default>false</default>
+                <label>AD Request</label>
+            </value>
+            <value>
+                <fullName>Order Product Summ</fullName>
+                <default>false</default>
+                <label>Order Product Summ</label>
+            </value>
+            <value>
+                <fullName>Contract Auto</fullName>
+                <default>false</default>
+                <label>Contract Auto</label>
+            </value>
+            <value>
+                <fullName>LocalFlavor</fullName>
+                <default>false</default>
+                <label>LocalFlavor</label>
+            </value>
+            <value>
+                <fullName>ClippAccount</fullName>
+                <default>false</default>
+                <label>ClippAccount</label>
+            </value>
+            <value>
+                <fullName>AccountLocation</fullName>
+                <default>false</default>
+                <label>AccountLocation</label>
+            </value>
+            <value>
+                <fullName>ESPOrder</fullName>
+                <default>false</default>
+                <label>ESPOrder</label>
+            </value>
+            <value>
+                <fullName>Clipp.com</fullName>
+                <default>false</default>
+                <label>Clipp.com</label>
+            </value>
+            <value>
+                <fullName>Call Tracking</fullName>
+                <default>false</default>
+                <label>Call Tracking</label>
+            </value>
+            <value>
+                <fullName>Advisor</fullName>
+                <default>false</default>
+                <label>Advisor</label>
+            </value>
+            <value>
+                <fullName>Clipp Distribution</fullName>
+                <default>false</default>
+                <label>Clipp Distribution</label>
+            </value>
+            <value>
+                <fullName>Clipp Order</fullName>
+                <default>false</default>
+                <label>Clipp Order</label>
+            </value>
+            <value>
+                <fullName>Save Wrap</fullName>
+                <default>false</default>
+                <label>Save Wrap</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

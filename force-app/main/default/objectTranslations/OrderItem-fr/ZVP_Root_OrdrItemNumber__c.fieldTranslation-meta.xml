@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Root/Originated Order Product Number to Keep same Number for all OPs in a Bundle --></help>
+    <label><!-- Root_OrderItemNumber --></label>
+    <name>ZVP_Root_OrdrItemNumber__c</name>
+</CustomFieldTranslation>

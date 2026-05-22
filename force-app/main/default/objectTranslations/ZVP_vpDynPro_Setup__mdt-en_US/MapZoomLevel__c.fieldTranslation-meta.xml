@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Map Zoom Level 0 - 16 --></help>
+    <label><!-- S11:MapZoomLevel --></label>
+    <name>MapZoomLevel__c</name>
+</CustomFieldTranslation>

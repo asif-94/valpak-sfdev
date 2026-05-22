@@ -1,0 +1,97 @@
+:host {
+    display: block;
+}
+
+.rate-card-grid {
+    height: calc(100vh - 220px);
+    min-height: 400px;
+    overflow: auto;
+}
+
+lightning-datatable {
+    --sds-c-table-row-cell-spacing-block: 0.25rem;
+}
+
+lightning-layout-item lightning-input,
+lightning-layout-item lightning-combobox,
+lightning-layout-item lightning-record-picker {
+    min-width: 0;
+}
+
+.pivot-overlay {
+    background: #fff;
+    border: 1px solid #d8dde6;
+    margin: 0.5rem;
+}
+
+.pivot-toolbar {
+    border-bottom: 1px solid #e5e5e5;
+    background: #f3f3f3;
+}
+
+.pivot-subtitle {
+    padding-bottom: 0.5rem;
+}
+
+.pivot-product {
+    margin-bottom: 1.25rem;
+}
+
+.pivot-product-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-bottom: 2px solid #444;
+    padding-bottom: 2px;
+    margin: 0.25rem 0;
+}
+
+.pivot-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.8rem;
+}
+
+.pivot-table th,
+.pivot-table td {
+    border: 1px solid #999;
+    padding: 4px 8px;
+    text-align: right;
+}
+
+.pivot-table th {
+    background: #eee;
+    text-align: center;
+    font-weight: bold;
+}
+
+.pivot-table .pivot-corner {
+    background: #ddd;
+    text-align: left;
+}
+
+.pivot-table .pivot-label {
+    background: #f6f6f6;
+    font-weight: bold;
+    text-align: left;
+}
+
+@media print {
+    :host { display: block; background: #fff; }
+
+    /* Hide everything outside the pivot body */
+    .filter-section,
+    .grid-section,
+    .pivot-toolbar,
+    .slds-tabs_default__nav,
+    lightning-spinner {
+        display: none !important;
+    }
+
+    /* Strip lightning-card chrome */
+    lightning-card { box-shadow: none !important; border: none !important; }
+
+    /* Page-break hints for clean multi-product output */
+    .pivot-product { page-break-inside: avoid; }
+    .pivot-product-title { page-break-after: avoid; }
+    .pivot-table { page-break-inside: avoid; }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Plusone, Magazine Off-Page, LDP Proof Approval Deadline Time --></help>
+    <label><!-- Final Art Approval Due --></label>
+    <name>ZVP_PLUSONE_APPR_PRFDT__c</name>
+</CustomFieldTranslation>

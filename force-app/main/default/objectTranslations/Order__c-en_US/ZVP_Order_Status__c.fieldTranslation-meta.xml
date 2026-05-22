@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Order Status --></label>
+    <name>ZVP_Order_Status__c</name>
+    <picklistValues>
+        <masterLabel>Active [A]</masterLabel>
+        <translation><!-- Active [A] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Approved to Print [AP]</masterLabel>
+        <translation><!-- Approved to Print [AP] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Canceled [C]</masterLabel>
+        <translation><!-- Canceled [C] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending [P]</masterLabel>
+        <translation><!-- Pending [P] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

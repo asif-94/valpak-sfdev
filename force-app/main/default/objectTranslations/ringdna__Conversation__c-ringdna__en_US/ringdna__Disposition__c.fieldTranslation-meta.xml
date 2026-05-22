@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Disposition --></label>
+    <name>ringdna__Disposition__c</name>
+    <picklistValues>
+        <masterLabel>CC - Contacted</masterLabel>
+        <translation><!-- CC - Contacted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CC - DMNA</masterLabel>
+        <translation><!-- CC - DMNA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CC - DNC</masterLabel>
+        <translation><!-- CC - DNC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CC - LVM</masterLabel>
+        <translation><!-- CC - LVM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clients - LVM</masterLabel>
+        <translation><!-- Clients - LVM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clients - Maintenance</masterLabel>
+        <translation><!-- Clients - Maintenance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clients - Upsell</masterLabel>
+        <translation><!-- Clients - Upsell --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inbound - Customer</masterLabel>
+        <translation><!-- Inbound - Customer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inbound - Lead</masterLabel>
+        <translation><!-- Inbound - Lead --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inbound - Live Pass</masterLabel>
+        <translation><!-- Inbound - Live Pass --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inbound - Missed</masterLabel>
+        <translation><!-- Inbound - Missed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inbound - VM Personal</masterLabel>
+        <translation><!-- Inbound - VM Personal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invalid - Client</masterLabel>
+        <translation><!-- Invalid - Client --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invalid - Consumer</masterLabel>
+        <translation><!-- Invalid - Consumer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invalid - Contact</masterLabel>
+        <translation><!-- Invalid - Contact --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invalid - Spam</masterLabel>
+        <translation><!-- Invalid - Spam --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead - Contacted</masterLabel>
+        <translation><!-- Lead - Contacted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead - DM NA</masterLabel>
+        <translation><!-- Lead - DM NA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead - DNC</masterLabel>
+        <translation><!-- Lead - DNC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead - HU</masterLabel>
+        <translation><!-- Lead - HU --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead - LVM</masterLabel>
+        <translation><!-- Lead - LVM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead - Wrong #</masterLabel>
+        <translation><!-- Lead - Wrong # --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Called LNVM</masterLabel>
+        <translation><!-- SDR - Called LNVM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Called LVM</masterLabel>
+        <translation><!-- SDR - Called LVM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Connection Error</masterLabel>
+        <translation><!-- SDR - Connection Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Existing Client</masterLabel>
+        <translation><!-- SDR - Existing Client --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Existing Lead</masterLabel>
+        <translation><!-- SDR - Existing Lead --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Invalid Consumer</masterLabel>
+        <translation><!-- SDR - Invalid Consumer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Invalid Misc.</masterLabel>
+        <translation><!-- SDR - Invalid Misc. --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Lead Qualified</masterLabel>
+        <translation><!-- SDR - Lead Qualified --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Lead not interested</masterLabel>
+        <translation><!-- SDR - Lead not interested --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Missed Call</masterLabel>
+        <translation><!-- SDR - Missed Call --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - SPAM</masterLabel>
+        <translation><!-- SDR - SPAM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - SSR not available</masterLabel>
+        <translation><!-- SDR - SSR not available --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Transferred to SSR</masterLabel>
+        <translation><!-- SDR - Transferred to SSR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SDR - Wrong #</masterLabel>
+        <translation><!-- SDR - Wrong # --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 1-30 Days aging of aggregate invoices, payments, credits, and debits --></help>
+    <label><!-- 1-30 Days Balance --></label>
+    <name>ZVP_1_30_Days_Balance__c</name>
+</CustomFieldTranslation>

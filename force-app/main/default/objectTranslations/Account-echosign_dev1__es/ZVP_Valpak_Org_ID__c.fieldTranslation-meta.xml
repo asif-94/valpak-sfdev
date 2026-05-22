@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indication that the account has connections to other Valpak systems --></help>
+    <label><!-- Valpak Enabled ID --></label>
+    <name>ZVP_Valpak_Org_ID__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,28 @@
+{
+  "required" : [ "Input:RecordId", "Input:Time", "Input:Date" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:RecordId" : {
+      "title" : "RecordId",
+      "description" : "The record ID of the lead or contact.\n",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:Time" : {
+      "title" : "Time",
+      "description" : "The time of the event in 00:00 AM or PM OR 13:00 format if no AM or PM is denoted.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:Date" : {
+      "title" : "Date",
+      "description" : "The due date of the event in the format \"YYYY-MM-DD\"\n",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

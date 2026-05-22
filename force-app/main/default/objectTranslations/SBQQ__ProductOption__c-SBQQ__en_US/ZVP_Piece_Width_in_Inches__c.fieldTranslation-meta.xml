@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- How Wide is the Piece in Inches --></help>
+    <label><!-- Piece Width in Inches --></label>
+    <name>ZVP_Piece_Width_in_Inches__c</name>
+</CustomFieldTranslation>

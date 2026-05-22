@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Default Sales Rep -&gt; Client&apos;s Record Owner --></help>
+    <label><!-- DefaultSalesRepId --></label>
+    <name>DefaultSalesRepId__c</name>
+</CustomFieldTranslation>

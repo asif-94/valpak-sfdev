@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Debit Note Allocation (Invoice Line) on CREATE before save actions
+07.20.2024 Allocation Date fix
+03.28.2023 Allocation Date</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Considered duplicate if created in last 60 seconds</description>
+        <name>dupeDateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW() - (60/(24*60*60))</expression>
+    </formulas>
+    <formulas>
+        <name>fAllocDate</name>
+        <dataType>DateTime</dataType>
+        <expression>IF({!$Record.blng__DebitNoteLine__r.blng__DebitNote__r.ZVP_Source_Inbound_Queue__c} &lt;&gt; NULL, NOW(),
+IF( AND(
+    ISPICKVAL({!$Record.blng__DebitNoteLine__r.blng__DebitNote__r.blng__BillingFinancePeriod__r.blng__PeriodStatus__c}, &quot;Open&quot;), 
+    {!$Record.blng__InvoiceLine__r.blng__Invoice__r.blng__InvoicePostedDate__c} &lt;= {!$Record.blng__DebitNoteLine__r.blng__DebitNote__r.blng__DebitNoteDate__c},
+    {!$Record.blng__DebitNoteLine__r.blng__DebitNote__r.blng__DebitNoteDate__c} &lt; DATEVALUE({!$Record.blng__DebitNoteLine__r.blng__DebitNote__r.CreatedDate})
+	), 
+DATETIMEVALUE({!$Record.blng__DebitNoteLine__r.blng__DebitNote__r.blng__DebitNoteDate__c}) + 0.5, NOW()))</expression>
+    </formulas>
+    <interviewLabel>RTBS: Debit Note Allocation (Invoice Line) Follow-Up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS: Debit Note Allocation (Invoice Line) Follow-Up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>If finance period open (backdate) then use that otherwise use current datetime</description>
+        <name>Set_Allocation_Date</name>
+        <label>Set Allocation Date</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>ZVP_Allocation_Date__c</field>
+            <value>
+                <elementReference>fAllocDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Impacts_Commission</name>
+        <label>Set Impacts Commission</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <connector>
+            <targetReference>Set_Allocation_Date</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_Impacts_Commissions__c</field>
+            <value>
+                <elementReference>$Record.blng__DebitNoteLine__r.blng__DebitNote__r.ZVP_Impacts_Commissions__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Impacts_Commission</targetReference>
+        </connector>
+        <object>blng__DebitNoteAllocation__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Digital_Exceptions</name>
+    </customPermissions>
+    <description>Allow Operations or Digital Manager the ability to check the “VDA Exception Quote” checkbox on the quote screen. CRM-47785</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SBQQ__Quote__c.ZVP_VDA_Exception_Quote__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Digital Exceptions</label>
+</PermissionSet>

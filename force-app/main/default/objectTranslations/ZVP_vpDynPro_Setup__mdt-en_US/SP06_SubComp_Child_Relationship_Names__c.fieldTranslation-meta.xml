@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sub Component Child Relationship Name(s), if Child Records of Target Object wants to display. Use Semicolon(;) sepetrated for multi-level. Ex. ChildAccounts;Contacts;Cases. For Custom Relations add __r. Ex. NameSpace__ChildRelation__r. Enter * or Partial --></help>
+    <label><!-- SP06. SubComp Child Relationship Name(s) --></label>
+    <name>SP06_SubComp_Child_Relationship_Names__c</name>
+</CustomFieldTranslation>

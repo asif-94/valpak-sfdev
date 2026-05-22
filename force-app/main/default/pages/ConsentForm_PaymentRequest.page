@@ -1,0 +1,214 @@
+<apex:page id="ConsentForm_PaymentRequest" showHeader="false" controller="ConsentFormController" standardStylesheets="false" sidebar="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0" > 
+    <apex:includeLightning />
+   
+
+  <html xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="en">
+    
+      <head>
+      <title>Consent Form</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta property="og:title" content="%%subject%%" />    
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+         
+
+       <!-- Import the Design System style sheet-->
+       <apex:slds />
+    </head>   
+      
+    <!--removed from style body {background-color:#ebebeb;} -->
+    <style>
+       
+        
+        table { 
+                border-collapse: collapse; 
+        } 
+          
+        .info {
+            margin: 4px auto;
+            width: 100%;
+            border-collapse: separate;
+            font-size: 16px;
+            border-spacing:0 15px;
+        }
+          
+        body.info, td{
+            color: #5E656B;
+            padding: 30px;
+        }
+          
+        .inputText {
+            height: 33px;
+            width: 100%;
+            padding: 3x;
+            box-sizing: border-box;
+          
+        }
+
+        .content {
+              border: 0px solid #13283b;
+              background-color: #FFF;
+              max-width: 100%; 
+              max-height: 100%;
+          }
+
+      </style>
+  
+
+      
+     <body>
+        
+      <!-- REQUIRED SLDS WRAPPER -->
+      <div class="slds-scope">           
+        
+          <!-- PRIMARY CONTENT WRAPPER  -->
+ 
+          <!-- RESPONSIVE GRID EXAMPLE -->
+            <div class="slds-grid slds-wrap slds-grid_align-center">
+                
+                <!-- HEADING -->
+                <div class="slds-size--1-of-1 slds-medium-size--8-of-12 slds-large-size--5-of-12">
+                    <div class="slds-align_absolute-center" style="padding:10px; "> <!--border-bottom:10px solid #82BC00;-->
+                        <!--   <img src="https://storage.pardot.com/50492/143411/Valpak_logo.png" style="width:30%; max-width:120px;"/> -->
+                            <apex:image id="logo" value="{!franLogoUrl}"  style="width:30%;"/> 
+                        </div>
+            <!--   <div class="slds-align_absolute-center">
+                        <div id="triangle" style="position: absolute">
+                        <img src="https://storage.pardot.com/50492/203589/Triangle_Green.png" alt="triangle" width="40" />
+                    	</div> 
+                    </div>
+                -->
+                    <div id="contract" class="slds-text-heading_large slds-text-align_center slds-p-around_xx-large slds-text-color_inverse" style="background: url(https://storage.pardot.com/50492/205515/EmailBackground_ConractSigning.jpg) 50% 50% no-repeat; background-size: cover;">
+                        ENTER PAYMENT DETAILS
+                    </div>
+            
+                <!-- CONTENT slds--> 
+                  
+                    <div class="slds-box slds-theme_shade">
+                        
+                            <div class="slds-form">
+                                <apex:form >
+
+                                <apex:pageblock >
+                                    <apex:pageMessages id="showmsg"></apex:pageMessages>
+                                </apex:pageblock>
+                                    
+                                
+                                <div class="slds-text-body_regular slds-p-bottom_small">{!accountControl.ZVP_Payment_Consent_Notes__c}</div>
+
+                                
+                                
+                                <div class="slds-form-element slds-form-element_stacked"> <!--slds-form-element_1-col-->
+                                    <label class="slds-form-element__label" for="input-id-01">Account</label>
+                                    <div class="slds-form-element__control">
+                                        <input type="text" id="input-id-01" readonly="true" value="{!client.Name}" class="slds-input" />
+                                    </div>
+                                </div>   
+
+                                
+                                    
+                                <fieldset class="slds-form-element slds-form-element_compound"> 
+                                    <div class="slds-form-element__control"> 
+                                        <div class="slds-form-element__row slds-wrap"> 
+                                            <div class="slds-size--1-of-1 slds-medium-size--1-of-3 slds-large-size--1-of-3"> 
+                                                <div class="slds-form-element slds-form-element_stacked"> 
+                                                    <label class="slds-form-element__label" for="input-id-02">Payment Method Type</label> 
+                                                    <div class="slds-form-element__control"> 
+                                                        <input type="text" id="input-id-02" readonly="true" class="slds-input" />
+                                                    </div> 
+                                                </div> 
+                                            </div> 
+                                       
+
+                                            <div class="slds-size--1-of-1  slds-medium-size--2-of-3 slds-large-size--2-of-3"> 
+                                                <div class="slds-form-element slds-form-element_stacked">
+                                                    <label class="slds-form-element__label" for="input-id-05">
+                                                        <abbr class="slds-required">* </abbr>Payment Method Nickname</label>
+                                                    <div class="slds-form-element__control">
+                                                        <!--<input type="text" id="input-id-05" placeholder="ex. Elle Personal VISA 4569" required="" class="slds-input" onblur="passNickname(this.value)"/> -->
+                                                        <apex:actionFunction action="{!OrderPaymentNickname}" name="OrderPaymentNickname" rerender="showmsg" /> <!--showmsg-->
+                                                        <apex:inputText id="input-id-05" value="{!paymentNickname}" styleClass="slds-input" onblur="OrderPaymentNickname();"  />
+                                                        
+                                                        
+                                                    </div>
+                                                </div>
+                                            </div> 
+                                        </div> 
+                                    </div> 
+                                </fieldset> 
+
+                                
+
+                                    <p>For credit card, the minimum amount ($0.01 - $1.00) will be authorized at this time. For ACH, $0.01 will be charged and immediately voided.  
+                                        Avoid special characters in the Bank Account Name as this will cause it to fail.  For example, use 'and' instead of '&amp;'.
+                                        <b>Billing state should be the full state name.</b>
+                                    </p>
+                                </apex:form> 
+                                
+                                <!-- 1. showAddress - Boolean value to render the billing address section -->                                
+                                <!-- 2. cancel - Cancel page URL -->
+                                <!-- 3. success - Success page URL -->
+                                <!-- 4. fail - Fail page URL -->
+                                
+                            <!--   <div class="slds-box slds-theme_default" >  -->
+                                <div class="slds-align_absolute-center">                                           
+                                    <div id="container"></div>
+                                 <!--  <ChargentOrders:SitePaymentComponent showAddress="true" cancel="{!cancelURL}" success="{!successURL}" fail="{!failURL}"/>-->
+
+                                        <div class="slds-scope">
+                                            
+                                            <script type="text/javascript">
+                                               
+                                                window.onload = function() {
+                                                                                           
+                                                    document.getElementById('ConsentForm_PaymentRequest:j_id7:input-id-05').focus(); //
+                                              
+                                                      var gatewayParam = "{!$CurrentPage.parameters.gate}";
+                                                      console.log('gatewayParam ' + gatewayParam);
+                                                      if(gatewayParam == 'ACH'){
+                                                          document.getElementById('input-id-02').value = 'Bank Account';
+                                                      } else if(gatewayParam == 'CC'){
+                                                          document.getElementById('input-id-02').value = 'Credit Card';
+                                                      }else{
+                                                          document.getElementById('input-id-02').value = '';
+                                                      }
+                                                };                                          
+                                          
+                                                $Lightning.use("ChargentBase:ChargentTakePaymentApp", function () {
+                                                    $Lightning.createComponent(
+                                                          "ChargentBase:chargentPaymentRequest",
+                                                          {
+                                                                'req':'{!$CurrentPage.parameters.req}',
+                                                                'cancelPage': '{!cancelURL}',
+                                                                'successPage': '{!successURL}',
+                                                                'failPage': '{!failURL}'
+                                                          },
+                                                          "container",
+                                                          function (cmp) {}
+                                                    );
+                                              });
+                                                              
+                                          
+                                          
+                                          
+                                          
+                                          </script>   
+                                          </div>
+                                          
+
+                                      </div>   
+           
+                                 <!--  </div>-->
+
+                           </div> <!-- end slds form-->       
+                       </div> <!-- end box-->  
+                    </div> <!-- end col-->   
+                </div> <!-- end grid -->
+          
+                <!-- FOOTER -->
+          <!--    <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center slds-p-top_xx-small">Valpak is a registered trademark of Valpak Direct Systems, Inc., its subsidiaries and affiliates.</div>
+              <div class=" slds-text-body_regular slds-text-color_weak slds-text-align_center">&copy; <script>document.write(new Date().getFullYear())</script> Valpak Direct Marketing Systems, Inc. All Rights Reserved.</div>          
+            -->
+            </div> <!-- end scope -->
+        </body>
+    </html>
+</apex:page>

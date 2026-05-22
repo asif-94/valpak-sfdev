@@ -1,0 +1,25 @@
+/**
+ * Created by austinturner on 2/28/18.
+ */
+.THIS .filter {
+    min-height: 25px;
+    max-height: 25px;
+}
+.THIS .filter-text {
+    min-width: 250px;
+}
+
+.THIS .disabled-div {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    z-index: 100;
+    opacity: .3;
+    border-radius: 10px;
+}
+
+
+.THIS .nta-deleted {
+    color: #c23934;
+}

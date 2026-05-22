@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Planificateur de paiement</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Planificateurs de paiement</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c Payment Scheduler Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Monthly Configuration --></label>
+            <section>Monthly Configuration</section>
+        </sections>
+        <sections>
+            <label><!-- Weekly Configuration --></label>
+            <section>Weekly Configuration</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Payment Scheduler Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Monthly Configuration --></label>
+            <section>Monthly Configuration</section>
+        </sections>
+        <sections>
+            <label><!-- Weekly Configuration --></label>
+            <section>Weekly Configuration</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Payment Scheduler Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informations sur la date</label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label>Configuration du mois</label>
+            <section>Month Configuration</section>
+        </sections>
+        <sections>
+            <label>Configuration hebdomadaire</label>
+            <section>Weekly Configuration</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom du planificateur de paiement</nameFieldLabel>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

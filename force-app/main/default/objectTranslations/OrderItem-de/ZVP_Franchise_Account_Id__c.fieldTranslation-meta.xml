@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- franchise Account id. This looks at the order product billing account, then the order billing account, then lastly the order account to find the correct franchise account. --></help>
+    <label><!-- Franchise Account Id --></label>
+    <name>ZVP_Franchise_Account_Id__c</name>
+</CustomFieldTranslation>

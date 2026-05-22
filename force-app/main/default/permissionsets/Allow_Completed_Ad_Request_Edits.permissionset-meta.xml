@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Completed_Ad_Request_Edits</name>
+    </customPermissions>
+    <description>Allow Completed Ad Request Cases to Edit (Custom Permission )</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Completed Ad Request Edits</label>
+</PermissionSet>

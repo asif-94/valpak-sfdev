@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select the billing document line item display to use for Quotes and Invoices for this Account --></help>
+    <label><!-- Billing Document Lines Display --></label>
+    <name>ZVP_Billing_Document_Lines_Display__c</name>
+</CustomFieldTranslation>

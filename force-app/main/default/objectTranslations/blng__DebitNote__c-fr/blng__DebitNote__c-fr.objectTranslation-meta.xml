@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Note de débit</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Notes de débit</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>0001c Debit Note Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Balance Details --></label>
+            <section>Balance Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Debit Note Layout - Read Only</layout>
+        <sections>
+            <label><!-- Balance Details --></label>
+            <section>Balance Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Debit Note Layout</layout>
+        <sections>
+            <label>Détails du solde</label>
+            <section>Balance Details</section>
+        </sections>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Adresse fiscale</label>
+            <section>Tax Address</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Numéro de note de débit</nameFieldLabel>
+    <quickActions>
+        <label><!-- Apply Tax --></label>
+        <name>blng__ApplyTax</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Cancel Tax --></label>
+        <name>blng__CancelTax</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Estimate Tax --></label>
+        <name>blng__EstimateTax</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- The Debit Note Amount can not be a negative amount. --></errorMessage>
+        <name>Debit_Note_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Debit Note Date must be equal to today&apos;s date --></errorMessage>
+        <name>Debit_Note_Date_Must_Be_Todays_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The current Status only allows changes to the &quot;Notes field.&quot; --></errorMessage>
+        <name>Limit_Changes_is_not_in_draft</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Not Allow Debit Note w/o Billing Functionality Activated --></errorMessage>
+        <name>NotAllow_DebitNote_wo_Billing_Usage_Flag</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You can not change the status of a Debit note after it has been posted or cancelled. --></errorMessage>
+        <name>Only_Change_Status_when_draft</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Allocate --></label>
+        <name>Allocate</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Allocations --></label>
+        <name>blng__Allocations</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ApplyTax --></label>
+        <name>blng__ApplyTax</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CancelTax --></label>
+        <name>blng__CancelTax</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- EstimateTax --></label>
+        <name>blng__EstimateTax</name>
+    </webLinks>
+</CustomObjectTranslation>

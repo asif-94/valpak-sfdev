@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account_Name__c</columns>
+    <columns>ZVP_Account_Control__c</columns>
+    <columns>User__c</columns>
+    <columns>ZVP_Threshold_Percentage__c</columns>
+    <columns>ZVP_Approver1__c</columns>
+    <columns>ZVP_Approver2__c</columns>
+    <columns>ZVP_Delegated_User__c</columns>
+    <columns>ZVP_Delegation_Start__c</columns>
+    <columns>ZVP_Delegation_End__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Approver1__c</field>
+        <operation>contains</operation>
+        <value>webster</value>
+    </filters>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Local - NonClipper Jobs and SLH&apos;s Franchise is Same as Job&apos;s Franchise (Seller  = Mailer)
+Outbound - Others -->
+    </help>
+    <label><!-- Distribution Type --></label>
+    <name>ZVP_Distribution_Type__c</name>
+</CustomFieldTranslation>

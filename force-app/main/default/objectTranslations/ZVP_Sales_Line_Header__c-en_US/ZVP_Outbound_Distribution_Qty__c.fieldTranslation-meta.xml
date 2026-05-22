@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Outbound Distribution Qty Summarized from Distribution --></help>
+    <label><!-- Outbound Distribution Qty --></label>
+    <name>ZVP_Outbound_Distribution_Qty__c</name>
+</CustomFieldTranslation>

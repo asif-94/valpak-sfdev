@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total sum of all payments --></help>
+    <label><!-- Total Payments --></label>
+    <name>ZVP_Total_Payments__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <frameHeight>900</frameHeight>
+    <hasSidebar>false</hasSidebar>
+    <label>Franchise Management Portal</label>
+    <motif>Custom84: Presenter</motif>
+    <url>https://ctm-mstr.coxtarget.com:443/MicroStrategy/asp/Main.aspx?evt=2048026&amp;src=Main.aspx.2048026&amp;subscriptionID=2AFBF6AC42A125DD55329091521E0275&amp;Server=MSTR-PRD1&amp;Project=Valpak%20Sales%20Data&amp;Port=0&amp;loginReq=true&amp;Salesforce=true&amp;uid={!User.Username}</url>
+    <urlEncodingKey>UTF-8</urlEncodingKey>
+</CustomTab>

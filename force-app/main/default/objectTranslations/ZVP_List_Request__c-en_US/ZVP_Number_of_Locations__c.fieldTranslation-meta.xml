@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of Locations,  if applicable. Requires an attached list of addresses --></help>
+    <label><!-- Number of Locations --></label>
+    <name>ZVP_Number_of_Locations__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,18 @@
+<apex:page standardController="Order__c" standardStylesheets="false" showHeader="false" sidebar="false">
+<apex:outputPanel rendered="{!$User.UIThemeDisplayed == 'Theme3'}">
+    <apex:includeLightning />
+ 	<apex:includeScript value="/lightning/lightning.out.js" />
+    <div id="OrderDistribution" />
+
+ 
+    <script>
+    var recordId = '{!Order__c.id}';
+   
+    $Lightning.use("c:OrderDistributionApp", function()
+        {
+          var attributes = { recordId: recordId   }; 
+            $Lightning.createComponent("c:OrderDistribution", attributes, "OrderDistribution", function(cmp){});
+        });
+    </script>
+</apex:outputPanel>    
+</apex:page>

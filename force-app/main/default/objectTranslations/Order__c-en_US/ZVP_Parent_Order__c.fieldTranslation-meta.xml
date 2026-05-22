@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If populated, this order has associated versioned orders or page --></help>
+    <label><!-- Parent Order --></label>
+    <name>ZVP_Parent_Order__c</name>
+    <relationshipLabel><!-- VPO Orders (Parent Order) --></relationshipLabel>
+</CustomFieldTranslation>

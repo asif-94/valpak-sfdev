@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseAccessLevel>None</caseAccessLevel>
+    <contactAccessLevel>Edit</contactAccessLevel>
+    <description>Sales Operations &amp; Support</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>Sales Operations &amp; Support</name>
+    <opportunityAccessLevel>Edit</opportunityAccessLevel>
+    <parentRole>Owned_Billing_Team</parentRole>
+</Role>

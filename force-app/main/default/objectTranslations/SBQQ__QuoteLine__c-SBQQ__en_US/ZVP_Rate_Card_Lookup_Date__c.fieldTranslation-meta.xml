@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For Postage Use QL Start Date, For Amendments &amp; Contract Date Rate Model Use Contract Start Date and Other Use Quote Start Date --></help>
+    <label><!-- Rate Card Lookup Date --></label>
+    <name>ZVP_Rate_Card_Lookup_Date__c</name>
+</CustomFieldTranslation>

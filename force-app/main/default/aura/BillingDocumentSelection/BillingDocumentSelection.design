@@ -1,0 +1,7 @@
+<!--
+ - Created by pmelech on 12/2/2019.
+ -->
+
+<design:component>
+    <design:attribute name="documentType" label="Document Type" description="The type of document that should be displayed (default statement)." />
+</design:component>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total House Hold --></help>
+    <label><!-- Total House Hold --></label>
+    <name>ZVP_Total_House_Hold__c</name>
+</CustomFieldTranslation>

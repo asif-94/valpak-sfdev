@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Timezone --></label>
+    <name>ZVP_Timezone__c</name>
+    <picklistValues>
+        <masterLabel>+10:00 Australian Eastern Standard Time</masterLabel>
+        <translation><!-- +10:00 Australian Eastern Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+10:00 Vladivostok Standard Time</masterLabel>
+        <translation><!-- +10:00 Vladivostok Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+10:00 West Pacific Standard Time</masterLabel>
+        <translation><!-- +10:00 West Pacific Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+11:00 Central Pacific Standard Time</masterLabel>
+        <translation><!-- +11:00 Central Pacific Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+12:00 Fiji Standard Time</masterLabel>
+        <translation><!-- +12:00 Fiji Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+12:00 New Zealand Standard Time</masterLabel>
+        <translation><!-- +12:00 New Zealand Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+13:00 Tonga Standard Time</masterLabel>
+        <translation><!-- +13:00 Tonga Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+1:00 Central Europe Standard Time</masterLabel>
+        <translation><!-- +1:00 Central Europe Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+1:00 Central European Standard Time</masterLabel>
+        <translation><!-- +1:00 Central European Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+1:00 Romance Standard Time</masterLabel>
+        <translation><!-- +1:00 Romance Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+1:00 W. Central Africa Standard Time</masterLabel>
+        <translation><!-- +1:00 W. Central Africa Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+1:00 W. Europe Standard Time</masterLabel>
+        <translation><!-- +1:00 W. Europe Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+2:00 E. Europe Standard Time</masterLabel>
+        <translation><!-- +2:00 E. Europe Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+2:00 Egypt Standard Time</masterLabel>
+        <translation><!-- +2:00 Egypt Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+2:00 FLE Standard Time</masterLabel>
+        <translation><!-- +2:00 FLE Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+2:00 GTB Standard Time</masterLabel>
+        <translation><!-- +2:00 GTB Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+2:00 Jerusalem Standard Time</masterLabel>
+        <translation><!-- +2:00 Jerusalem Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+2:00 South Africa Standard Time</masterLabel>
+        <translation><!-- +2:00 South Africa Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+3:00 Arab Standard Time</masterLabel>
+        <translation><!-- +3:00 Arab Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+3:00 Arabic Standard Time</masterLabel>
+        <translation><!-- +3:00 Arabic Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+3:00 E. Africa Standard Time</masterLabel>
+        <translation><!-- +3:00 E. Africa Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+3:00 Iran Standard Time</masterLabel>
+        <translation><!-- +3:00 Iran Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+3:00 Russian Standard Time</masterLabel>
+        <translation><!-- +3:00 Russian Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+4:00 Afghanistan Standard Time</masterLabel>
+        <translation><!-- +4:00 Afghanistan Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+4:00 Arabian Standard Time</masterLabel>
+        <translation><!-- +4:00 Arabian Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+4:00 Caucasus Standard Time</masterLabel>
+        <translation><!-- +4:00 Caucasus Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+5:00 Ekaterinburg Standard Time</masterLabel>
+        <translation><!-- +5:00 Ekaterinburg Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+5:00 India Standard Time</masterLabel>
+        <translation><!-- +5:00 India Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+5:00 Nepal Standard Time</masterLabel>
+        <translation><!-- +5:00 Nepal Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+5:00 West Asia Standard Time</masterLabel>
+        <translation><!-- +5:00 West Asia Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+6:00 Central Asia Standard Time</masterLabel>
+        <translation><!-- +6:00 Central Asia Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+6:00 Myanmar Standard Time</masterLabel>
+        <translation><!-- +6:00 Myanmar Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+6:00 N. Central Asia Standard Time</masterLabel>
+        <translation><!-- +6:00 N. Central Asia Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+6:00 Sri Lanka Standard Time</masterLabel>
+        <translation><!-- +6:00 Sri Lanka Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+7:00 North Asia Standard Time</masterLabel>
+        <translation><!-- +7:00 North Asia Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+7:00 SE Asia Standard Time</masterLabel>
+        <translation><!-- +7:00 SE Asia Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+8:00 Australian Western Standard Time</masterLabel>
+        <translation><!-- +8:00 Australian Western Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+8:00 China Standard Time</masterLabel>
+        <translation><!-- +8:00 China Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+8:00 Malay Peninsula Standard Time</masterLabel>
+        <translation><!-- +8:00 Malay Peninsula Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+8:00 North Asia East Standard Time</masterLabel>
+        <translation><!-- +8:00 North Asia East Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+8:00 Taipei Standard Time</masterLabel>
+        <translation><!-- +8:00 Taipei Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+9:00 Korea Standard Time</masterLabel>
+        <translation><!-- +9:00 Korea Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+9:00 Tokyo Standard Time</masterLabel>
+        <translation><!-- +9:00 Tokyo Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+9:00 Yakutsk Standard Time</masterLabel>
+        <translation><!-- +9:00 Yakutsk Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>+9:30 Australian Central Standard Time</masterLabel>
+        <translation><!-- +9:30 Australian Central Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-10:00 Hawaii-Aleutian Standard Time</masterLabel>
+        <translation><!-- -10:00 Hawaii-Aleutian Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-11:00 Samoa Standard Time</masterLabel>
+        <translation><!-- -11:00 Samoa Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-12:00 Dateline Standard Time</masterLabel>
+        <translation><!-- -12:00 Dateline Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-1:00 Azores Standard Time</masterLabel>
+        <translation><!-- -1:00 Azores Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-1:00 Cape Verde Standard Time</masterLabel>
+        <translation><!-- -1:00 Cape Verde Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-2:00 Mid-Atlantic Standard Time</masterLabel>
+        <translation><!-- -2:00 Mid-Atlantic Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-2:30 Newfoundland Daylight Time</masterLabel>
+        <translation><!-- -2:30 Newfoundland Daylight Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-3:00 Atlantic Daylight Time</masterLabel>
+        <translation><!-- -3:00 Atlantic Daylight Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-3:00 E. South America Standard Time</masterLabel>
+        <translation><!-- -3:00 E. South America Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-3:00 Greenland Standard Time</masterLabel>
+        <translation><!-- -3:00 Greenland Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-3:00 SA Eastern Standard Time</masterLabel>
+        <translation><!-- -3:00 SA Eastern Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-4:00 Eastern Daylight Time</masterLabel>
+        <translation><!-- -4:00 Eastern Daylight Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-4:30 Venezuela Standard Time</masterLabel>
+        <translation><!-- -4:30 Venezuela Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-5:00 Central Daylight Time</masterLabel>
+        <translation><!-- -5:00 Central Daylight Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-6:00 Mountain Daylight Time</masterLabel>
+        <translation><!-- -6:00 Mountain Daylight Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-7:00 Mountain Standard Time (Arizona)</masterLabel>
+        <translation><!-- -7:00 Mountain Standard Time (Arizona) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-7:00 Pacific Daylight Time</masterLabel>
+        <translation><!-- -7:00 Pacific Daylight Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>-8:00 Alaska Daylight Time</masterLabel>
+        <translation><!-- -8:00 Alaska Daylight Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>0:00 GMT Standard Time</masterLabel>
+        <translation><!-- 0:00 GMT Standard Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>0:00 Greenwich Standard Time</masterLabel>
+        <translation><!-- 0:00 Greenwich Standard Time --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

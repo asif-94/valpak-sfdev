@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Event Mailers pitched/presented with GBB options --></help>
+    <label><!-- Event Mailers Presented Date --></label>
+    <name>ZVP_Event_Mailers_Presented_Date__c</name>
+</CustomFieldTranslation>

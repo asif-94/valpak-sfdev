@@ -1,0 +1,22 @@
+{
+  "required" : [ "Input:RecordId", "Input:DueDate" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:RecordId" : {
+      "title" : "RecordId",
+      "description" : "The record ID of the lead or contact. ",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:DueDate" : {
+      "title" : "DueDate",
+      "description" : "The due date of the event in the format \"YYYY-MM-DD\"",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

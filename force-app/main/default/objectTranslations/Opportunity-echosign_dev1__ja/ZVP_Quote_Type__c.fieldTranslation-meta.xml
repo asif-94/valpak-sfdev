@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Primary Quote Type --></help>
+    <label><!-- Quote Type --></label>
+    <name>ZVP_Quote_Type__c</name>
+</CustomFieldTranslation>

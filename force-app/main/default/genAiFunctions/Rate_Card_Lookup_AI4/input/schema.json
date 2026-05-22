@@ -1,0 +1,35 @@
+{
+  "required" : [ "Product" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "DiscountPromotion" : {
+      "title" : "DiscountPromotion",
+      "description" : "Discount Promotion like 'Standard','CCO','Dinning'",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "Product" : {
+      "title" : "Product",
+      "description" : "Product Record Id of the Product2 from the End User Context or Find the Product based on User Input and Pass 18 Digit Id",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "Quantity" : {
+      "title" : "Quantity",
+      "description" : "Quantity of Sale",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "SellingFrequency" : {
+      "title" : "SellingFrequency",
+      "description" : "Frequency of the Sale",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

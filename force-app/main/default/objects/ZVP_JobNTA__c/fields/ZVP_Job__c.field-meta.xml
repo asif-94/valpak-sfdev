@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Job__c</fullName>
+    <description>Master Relation to Job Object</description>
+    <label>Job Lookup</label>
+    <referenceTo>ZVP_Job__c</referenceTo>
+    <relationshipLabel>Job NTAs</relationshipLabel>
+    <relationshipName>Job_NTAs</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

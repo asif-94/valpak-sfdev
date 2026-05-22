@@ -1,0 +1,36 @@
+<!--
+ - Created by akantipu on 3/18/2020.
+ -->
+
+<!-- Lwc User Staff Combo -->
+<template>
+
+    <label for="FieldSelect" class="slds-form-element__label slds-no-flex">
+        <template if:true={isrequired}>
+            <abbr title="Staff required" class="slds-required">*</abbr>
+        </template>
+
+        {complabel}
+    </label>
+
+    <select class="slds-select" id="userStaffCombo"
+            onchange={handleChange}>
+        <template for:each={options} for:item="item">
+            <option key={item.value} value={item.value}>
+                {item.label}
+            </option>
+        </template>
+    </select>
+    <!--
+    <lightning-combobox
+            name="userStaffCombo"
+            label={complabel}
+            value=""
+            placeholder="Select User Staff"
+            options={options}
+            onchange={handleChange}
+            required={isrequired}
+
+    ></lightning-combobox>
+    -->
+</template>

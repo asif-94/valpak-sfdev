@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>収益スケジュールから継承します。この収益を記録する財務帳簿。</help>
+    <label><!-- Revenue Finance Book --></label>
+    <name>blng__RevenueFinanceBook__c</name>
+</CustomFieldTranslation>

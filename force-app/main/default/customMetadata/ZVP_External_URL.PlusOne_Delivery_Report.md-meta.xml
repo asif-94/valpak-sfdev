@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>PlusOne Delivery Report</label>
+    <protected>false</protected>
+    <values>
+        <field>URL_Value__c</field>
+        <value xsi:type="xsd:string">https://valpak.cloud.microstrategy.com:443/MicroStrategy/servlet/mstrWeb?evt=3140&amp;src=mstrWeb.3140&amp;documentID=409185EA488784B45D2A798AE9C810AF&amp;Server=ENV-339451LAIO1EASTUS2&amp;Project=Valpak%20Sales%20Data&amp;Port=39321&amp;share=1</value>
+    </values>
+</CustomMetadata>

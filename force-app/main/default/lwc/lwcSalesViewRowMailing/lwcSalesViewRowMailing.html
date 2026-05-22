@@ -1,0 +1,100 @@
+<template>
+
+    <td class="slds-cell-shrink slds-color__background_gray-4 sticky-column"  data-label="Book/Issue">
+        <div class="slds-truncate slds-color__background_gray-4 sticky-column" title={item.ClientExtId}>{item.issueName}</div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="Mailer">
+        <div class="slds-truncate">
+            {item.Mailer}
+        </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Mail Date">
+        <lightning-formatted-date-time value={item.MailDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Job NTA">
+        <div class="slds-truncate" title={item.ClientExtId}>{item.jobNTA}</div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Version">
+        <div class="slds-truncate" title={item.ClientExtId}>{item.dvShortName}</div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="Version">
+        <div class="slds-truncate" title={item.BundleName}>{item.BundleName}</div>
+    </td>
+
+
+    <td class="slds-cell-shrink"  data-label="Product">
+        <div class="slds-truncate">
+            {item.ProductCode}
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink" data-label="Mail Qty">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.projecetdQty}  >  </lightning-formatted-number>
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Promo">
+        <div class="slds-truncate" title={item.Discount_Promotion}>{item.Discount_Promotion}</div>
+    </td>
+
+    <td class="slds-cell-shrink slds-color__background_gray-4"  data-label="Account">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={AccountIdUrl} label={clientName} title={item.AccountName} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Ext Id">
+        <div class="slds-truncate" title={item.ClientExtId}>{item.ClientExtId}</div>
+    </td>
+ 
+    <td class="slds-cell-shrink"  data-label="Contract">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={ContractIdUrl} label={item.ContractNumber} target="_blank"></lightning-formatted-url>
+        </div>
+
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Owner">
+        <div class="slds-truncate">
+            {item.ContractOwnerName}
+        </div>
+    </td>
+
+
+    
+    <td class="slds-cell-shrink"  data-label="CaseNumber">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={CaseIdUrl} label={item.CaseNumber} title={item.Subject} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Status">
+        <div class="slds-truncate" >
+            <template if:true={item.graphicLinks}>
+                <lightning-formatted-url class={caseStsColor} value={item.graphicLinks} label={item.Status} title={item.Status} target="_blank"></lightning-formatted-url>
+            </template>
+            <template if:false={item.graphicLinks}>
+                <div class="slds-truncate" title={item.Status}>{item.Status}</div>
+            </template>
+            
+        </div>
+    </td>
+
+
+    <td class="slds-cell-shrink"  data-label="Graphic#">
+        <div class="slds-truncate">
+            {item.extGgraphicId}
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Selling Franchise">
+        <div class="slds-truncate">
+            {item.Franchise}
+        </div>
+    </td>
+
+</template>

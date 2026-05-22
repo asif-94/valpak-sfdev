@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used with payment request and authorization form process --></help>
+    <label><!-- Fixed Recurring Weekly Payments Offered --></label>
+    <name>ZVP_Fixed_Recurring_Weekly_Payments_Offe__c</name>
+</CustomFieldTranslation>

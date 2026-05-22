@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningExperienceTheme xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultBrandingSet>LEXTHEMINGValpakBlueLightBlue</defaultBrandingSet>
+    <description>Light Blue Global Header and Logo w Blue Letters</description>
+    <isDarkModeEnabled>false</isDarkModeEnabled>
+    <masterLabel>Valpak - Blue / Light Blue</masterLabel>
+    <shouldOverrideLoadingImage>false</shouldOverrideLoadingImage>
+</LightningExperienceTheme>

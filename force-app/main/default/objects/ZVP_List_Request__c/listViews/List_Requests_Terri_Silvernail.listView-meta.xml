@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_Requests_Terri_Silvernail</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_List_Request__c</columns>
+    <columns>ZVP_List_Request_Status__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_List_Type__c</columns>
+    <columns>ZVP_Order_Placed__c</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_Order__c</columns>
+    <columns>ZVP_Submitted_For_Billing__c</columns>
+    <columns>ZVP_Requestor_User__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>ZVP_Date_Order_Placed__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_LDS_Contact_Assigned_to_List_Request__c</field>
+        <operation>equals</operation>
+        <value>Terri Silvernail</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ZVP_List_Request__c.ZVP_List_Request</value>
+    </filters>
+    <filters>
+        <field>ZVP_Subject__c</field>
+        <operation>notContain</operation>
+        <value>solo go live,solo go-live</value>
+    </filters>
+    <filters>
+        <field>ZVP_List_Type__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>List Requests - Terri Silvernail</label>
+</ListView>

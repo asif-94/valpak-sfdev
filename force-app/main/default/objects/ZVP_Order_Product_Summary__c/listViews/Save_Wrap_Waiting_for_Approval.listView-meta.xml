@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Save_Wrap_Waiting_for_Approval</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Contract__c</columns>
+    <columns>ZVP_Franchise_Name__c</columns>
+    <columns>ZVP_Product_Code__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_Quantity__c</columns>
+    <columns>ZVP_ATF_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>contains</operation>
+        <value>CL-W</value>
+    </filters>
+    <filters>
+        <field>ZVP_ATF_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Approved,Canceled</value>
+    </filters>
+    <filters>
+        <field>ZVP_Start_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>Save Wrap - Waiting for Approval</label>
+</ListView>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Deadline Type to Find What Deadline DateTime to be Applied --></help>
+    <label><!-- Deadline Type --></label>
+    <name>ZVP_Deadline_Type__c</name>
+    <picklistValues>
+        <masterLabel>Desoto</masterLabel>
+        <translation><!-- Desoto --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Envelope</masterLabel>
+        <translation><!-- Envelope --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Non-Signature</masterLabel>
+        <translation><!-- Non-Signature --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NonCore</masterLabel>
+        <translation><!-- NonCore --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OffPage</masterLabel>
+        <translation><!-- OffPage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OnPage</masterLabel>
+        <translation><!-- OnPage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne</masterLabel>
+        <translation><!-- PlusOne --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Signature</masterLabel>
+        <translation><!-- Signature --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo</masterLabel>
+        <translation><!-- Solo --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

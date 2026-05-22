@@ -1,0 +1,30 @@
+.day-box {
+    font-weight: bold;
+    padding: 0.4rem;
+    border-radius: 4px;
+    text-align: center;
+    display: inline-block;
+    min-width: 4rem;
+}
+
+
+/* Updated colors based on new list */
+
+.day-4  { background-color: #DABEF5; color: black; }   /* 4 Days */
+.day-5  { background-color: #E7A96C; color: black; }   /* 5 Days */
+.day-6  { background-color: #A49FBA; color: black; }   /* 6 Days */
+.day-7  { background-color: #83A3BC; color: black; }   /* 7 Days */
+.day-12 { background-color: #C2A7CF; color: black; }   /* 12 Days */
+.day-13 { background-color: #9D95EB; color: black; }   /* 13 Days */
+.day-16 { background-color: #D8F6D0; color: black; }   /* 16 Days */
+.day-17 { background-color: #E7D3BE; color: black; }   /* 17 Days */
+.day-18 { background-color: #E0DEEE; color: black; }   /* 18 Days */
+
+.map-img {
+    width: 100%;
+    height: auto;
+    max-height: 700px;
+    object-fit: contain;
+    border: 1px solid #d8dde6;
+    border-radius: 6px;
+}

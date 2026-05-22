@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <customValue>
+        <fullName>Account Services</fullName>
+        <default>false</default>
+        <label>Account Services</label>
+    </customValue>
+    <customValue>
+        <fullName>Advertising Agency Fee</fullName>
+        <default>false</default>
+        <label>Advertising Agency Fee</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation Fee</fullName>
+        <default>false</default>
+        <label>Cancellation Fee</label>
+    </customValue>
+    <customValue>
+        <fullName>Credit Card Fee</fullName>
+        <default>false</default>
+        <label>Credit Card Fee</label>
+    </customValue>
+    <customValue>
+        <fullName>Flap Position Charge</fullName>
+        <default>false</default>
+        <label>Flap Position Charge</label>
+    </customValue>
+    <customValue>
+        <fullName>Go Live Balance Forward</fullName>
+        <default>false</default>
+        <label>Go Live Balance Forward</label>
+    </customValue>
+    <customValue>
+        <fullName>Late Fee</fullName>
+        <default>false</default>
+        <label>Late Fee</label>
+    </customValue>
+    <customValue>
+        <fullName>Multi-Client Charge</fullName>
+        <default>false</default>
+        <label>Multi-Client Charge</label>
+    </customValue>
+    <customValue>
+        <fullName>Plate Charge</fullName>
+        <default>false</default>
+        <label>Plate Charge</label>
+    </customValue>
+    <customValue>
+        <fullName>Postage</fullName>
+        <default>false</default>
+        <label>Postage</label>
+    </customValue>
+    <customValue>
+        <fullName>Red Nose Day Donation</fullName>
+        <default>false</default>
+        <label>Red Nose Day Donation</label>
+    </customValue>
+    <customValue>
+        <fullName>Red Nose Day Donation with Graphic</fullName>
+        <default>false</default>
+        <label>Red Nose Day Donation with Graphic</label>
+    </customValue>
+    <customValue>
+        <fullName>Second Proof</fullName>
+        <default>false</default>
+        <label>Second Proof</label>
+    </customValue>
+    <customValue>
+        <fullName>Set-Up Fee</fullName>
+        <default>false</default>
+        <label>Set-Up Fee</label>
+    </customValue>
+    <customValue>
+        <fullName>Shipping Charge</fullName>
+        <default>false</default>
+        <label>Shipping Charge</label>
+    </customValue>
+    <customValue>
+        <fullName>Solo Postage</fullName>
+        <default>false</default>
+        <label>Solo Postage</label>
+    </customValue>
+    <customValue>
+        <fullName>Solo Postcards</fullName>
+        <default>false</default>
+        <label>Solo Postcards</label>
+    </customValue>
+    <customValue>
+        <fullName>Surcharge</fullName>
+        <default>false</default>
+        <label>Surcharge</label>
+    </customValue>
+    <customValue>
+        <fullName>Web 5 Page Template Based - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Web 5 Page Template Based - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>Web Addl Page(s) - Setup</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Web Addl Page(s) - Setup</label>
+    </customValue>
+    <customValue>
+        <fullName>Web Mgmt Fee for Custom - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Web Mgmt Fee for Custom - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>DISPLAY AD</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Display Ad</label>
+    </customValue>
+    <customValue>
+        <fullName>WEBSITE</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Website</label>
+    </customValue>
+    <customValue>
+        <fullName>United Way Donation</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>United Way Donation</label>
+    </customValue>
+    <customValue>
+        <fullName>United Way Donation w/ Graphic</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>United Way Donation w/ Graphic</label>
+    </customValue>
+    <customValue>
+        <fullName>Web Mgmt Fee Mobile  - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Web Mgmt Fee Mobile  - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>Facebook Ad Spend</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Facebook Ad Spend</label>
+    </customValue>
+    <customValue>
+        <fullName>Facebook Management</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Facebook Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Local Claiming</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Local Claiming</label>
+    </customValue>
+    <customValue>
+        <fullName>MOBILE AD</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Mobile Ad</label>
+    </customValue>
+    <customValue>
+        <fullName>SEM</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>SEM</label>
+    </customValue>
+    <customValue>
+        <fullName>SEM Pay Per Click Adv Pkg - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>SEM Pay Per Click Adv Pkg - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>SEM Pay Per Click Adv Pkg - Setup</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>SEM Pay Per Click Adv Pkg - Setup</label>
+    </customValue>
+    <customValue>
+        <fullName>SEO w/Local Claiming Pkg - One Time</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>SEO w/Local Claiming Pkg - One Time</label>
+    </customValue>
+    <customValue>
+        <fullName>SGK Donation</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>SGK Donation</label>
+    </customValue>
+    <customValue>
+        <fullName>SGK Donation with Graphic</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>SGK Donation with Graphic</label>
+    </customValue>
+    <customValue>
+        <fullName>SOCIAL AD</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Social Ad</label>
+    </customValue>
+    <customValue>
+        <fullName>Soc Media FB Mgmt Pkg - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Soc Media FB Mgmt Pkg - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>Soc Media FB Tabs (Opt) - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Soc Media FB Tabs (Opt) - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>Soc Media Google+ Mgmt Pkg - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Soc Media Google+ Mgmt Pkg - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>Soc Media Presence Pkg - Monthly</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Soc Media Presence Pkg - Monthly</label>
+    </customValue>
+    <customValue>
+        <fullName>Web 10 Page Custom - Setup</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Web 10 Page Custom - Setup</label>
+    </customValue>
+    <customValue>
+        <fullName>Web 3 Page Custom - Setup</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Web 3 Page Custom - Setup</label>
+    </customValue>
+    <customValue>
+        <fullName>Web 5 Page Custom - Setup</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Web 5 Page Custom - Setup</label>
+    </customValue>
+    <description>Miscellaneous Charge Types</description>
+    <masterLabel>Misc Charge Types</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Best Time to Contact --></label>
+    <name>ZVP_Best_time_to_Contact__c</name>
+    <picklistValues>
+        <masterLabel>ASAP</masterLabel>
+        <translation><!-- ASAP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Afternoon</masterLabel>
+        <translation><!-- Afternoon --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Anytime</masterLabel>
+        <translation><!-- Anytime --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Evening</masterLabel>
+        <translation><!-- Evening --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Morning</masterLabel>
+        <translation><!-- Morning --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

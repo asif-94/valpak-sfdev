@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>vpDynPro Setup</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>vpDynPro Setup</value>
+    </caseValues>
+    <layouts>
+        <layout>vpDynPro Setup Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Main --></label>
+            <section>Main</section>
+        </sections>
+        <sections>
+            <label><!-- Sub Component Parameter --></label>
+            <section>Sub Component Parameter</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

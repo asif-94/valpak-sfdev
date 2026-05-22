@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- (Deprecated) The total number of times an email has been opened. --></help>
+    <label><!-- (Deprecated) Email Opens --></label>
+    <name>ringdna__Email_Opens__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Currency (OLD - do not use) --></label>
+    <name>ChargentBase__Currency__c</name>
+    <picklistValues>
+        <masterLabel>Australian Dollar</masterLabel>
+        <translation><!-- Australian Dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Belgian Franc</masterLabel>
+        <translation><!-- Belgian Franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Canadian Dollar</masterLabel>
+        <translation><!-- Canadian Dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deutsche Mark</masterLabel>
+        <translation><!-- Deutsche Mark --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Euro</masterLabel>
+        <translation><!-- Euro --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>French Franc</masterLabel>
+        <translation><!-- French Franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Japanese Yen</masterLabel>
+        <translation><!-- Japanese Yen --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Luxembourg Franc</masterLabel>
+        <translation><!-- Luxembourg Franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Zealand Dollar</masterLabel>
+        <translation><!-- New Zealand Dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pound Sterling</masterLabel>
+        <translation><!-- Pound Sterling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Russian Ruble</masterLabel>
+        <translation><!-- Russian Ruble --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Singapore Dollar</masterLabel>
+        <translation><!-- Singapore Dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Swiss Franc</masterLabel>
+        <translation><!-- Swiss Franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>US Dollar</masterLabel>
+        <translation><!-- US Dollar --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Personalization__c</fullName>
+    <inlineHelpText>Full Graphic Side</inlineHelpText>
+    <label>Side 1 Personalization</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>ZVP_Program__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>First Name</fullName>
+                <default>false</default>
+                <label>First Name</label>
+            </value>
+            <value>
+                <fullName>Last Name</fullName>
+                <default>false</default>
+                <label>Last Name</label>
+            </value>
+            <value>
+                <fullName>First and Last Name</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>First and Last Name</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Birthdays</controllingFieldValue>
+            <controllingFieldValue>New Movers</controllingFieldValue>
+            <controllingFieldValue>New Homeowners</controllingFieldValue>
+            <controllingFieldValue>Custom</controllingFieldValue>
+            <valueName>First Name</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Movers</controllingFieldValue>
+            <controllingFieldValue>New Homeowners</controllingFieldValue>
+            <controllingFieldValue>1-Year Home Anniversary</controllingFieldValue>
+            <controllingFieldValue>Insurance and Warranty</controllingFieldValue>
+            <controllingFieldValue>Custom</controllingFieldValue>
+            <valueName>Last Name</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

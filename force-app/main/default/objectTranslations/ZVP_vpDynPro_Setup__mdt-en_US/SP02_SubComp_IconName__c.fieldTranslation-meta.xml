@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sub Component Icon Name. See SLDS/icons with format &apos;category:Icon name&apos; --></help>
+    <label><!-- SP02: SubComp IconName --></label>
+    <name>SP02_SubComp_IconName__c</name>
+</CustomFieldTranslation>

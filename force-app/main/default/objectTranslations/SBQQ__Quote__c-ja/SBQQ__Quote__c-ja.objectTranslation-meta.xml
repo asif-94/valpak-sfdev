@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>見積</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Calculating Fields --></label>
+        <name>SBQQ__CalculatingFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Line Editor --></label>
+        <name>SBQQ__LineEditor</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Non-Current Quote Locked Fields --></label>
+        <name>SBQQ__NonCurrentQuoteLockedFields</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001c Franchise Locked Quote</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label>住所情報</label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label><!-- Approval --></label>
+            <section>Approval</section>
+        </sections>
+        <sections>
+            <label>契約情報</label>
+            <section>Contract Information</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Internal Notes --></label>
+            <section>Internal Notes</section>
+        </sections>
+        <sections>
+            <label><!-- Participation Agreement Notes --></label>
+            <section>Participation Agreement Notes</section>
+        </sections>
+        <sections>
+            <label>再計算</label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Warnings --></label>
+            <section>Warnings</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Franchise Working Quote</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label>住所情報</label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label><!-- Approval --></label>
+            <section>Approval</section>
+        </sections>
+        <sections>
+            <label>契約情報</label>
+            <section>Contract Information</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Internal Notes --></label>
+            <section>Internal Notes</section>
+        </sections>
+        <sections>
+            <label><!-- Participation Agreement Notes --></label>
+            <section>Participation Agreement Notes</section>
+        </sections>
+        <sections>
+            <label>再計算</label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Warnings --></label>
+            <section>Warnings</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quote Layout</layout>
+        <sections>
+            <label>追加テキスト</label>
+            <section>Additional Text</section>
+        </sections>
+        <sections>
+            <label>住所情報</label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label>契約情報</label>
+            <section>Contract Information</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>割引情報</label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label>パートナー情報</label>
+            <section>Partner Information</section>
+        </sections>
+        <sections>
+            <label>見積オプション</label>
+            <section>Quote Options</section>
+        </sections>
+        <sections>
+            <label>再計算</label>
+            <section>Recalculating</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>見積番号</nameFieldLabel>
+    <quickActions>
+        <label><!-- Cancel Quote --></label>
+        <name>CancelQuote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Order --></label>
+        <name>SBQQ__CreateOrderLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Update Sales Campaign --></label>
+        <name>Update_Sales_Campaign</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Rerun Failed Tax --></label>
+        <name>ZVP_Rerun_Failed_Tax</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Franchise CPQ Locked Quote --></description>
+        <label><!-- Franchise CPQ Locked Quote --></label>
+        <name>ZVP_Franchise_CPQ_Locked_Quote</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Franchise CPQ Working Quote --></description>
+        <label><!-- Franchise CPQ Working Quote --></label>
+        <name>ZVP_Franchise_CPQ_Working_Quote</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- Quotes cannot be created on an Account that is associated to a Franchise that&apos;s for second mailings only or is Inactive. The Accounts associated Franchise must be updated first, if possible. --></errorMessage>
+        <name>Associated_Franchise_is_not_a_Primary</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Status Changes are not allowed after Opportunity Closed Won. Use amendment process if needed. --></errorMessage>
+        <name>Change_Sts_Not_Allowed_After_Oppt_Closed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The contact selected is not related to this Quote&apos;s Account. Please specify the correct contact or create a new one for the Account. --></errorMessage>
+        <name>Contact_Must_Match_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Frequency must be greater than 0 --></errorMessage>
+        <name>Frequency_greater_than_0</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Not Allowed to Change Opportunity After Quote is Accepted --></errorMessage>
+        <name>Oppt_Chg_Not_Allowed_After_QT_Accepted</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Not Allowed to Assign A Closed Opportunity --></errorMessage>
+        <name>Oppt_Chg_Not_Allowed_To_Assign_ClosedOpp</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Quote Status updates are not allowed when the related account is Blocked --></errorMessage>
+        <name>Prevent_Status_Change_On_Blocked_Accts</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Use of Trade and Barter Description requires Trade and Barter Product to be used on Quote and  Quote to be in Draft status. --></errorMessage>
+        <name>Prevent_Trade_and_Barter_Desc_wo_Product</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The associated Account cannot be switched out on the Quote --></errorMessage>
+        <name>Prevent_associated_Acct_from_changing</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The associated Opportunity cannot be switched out on the Quote --></errorMessage>
+        <name>Prevent_associated_Opp_from_changing</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The End Date must come after the Start Date. --></errorMessage>
+        <name>SBQQ__End_Date_Before_Start_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- First Segment Term End Date must fall between Quote Start Date and Quote End Date --></errorMessage>
+        <name>SBQQ__Invalid_First_Segment_Term_End_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The subscription term must be a positive number. --></errorMessage>
+        <name>SBQQ__Invalid_Subscription_Term</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Quote Start Date is outside the selected Campaign time frame. Choose another Campaign or hit Cancel and change the quote Start Date --></errorMessage>
+        <name>Sales_Campaign_Not_Valid_Time_Frame</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Quote Start Date Cannot be in the Past --></errorMessage>
+        <name>Start_Date_Cannot_be_in_Past</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Subscription Term must not be blank. --></errorMessage>
+        <name>Subscription_Term_Must_Not_Be_Blank</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Generate_Adobe_Sign --></label>
+        <name>ASSFCPQ__Generate_Adobe_Sign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Client_Agreed --></label>
+        <name>Client_Agreed</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Preview_Approval --></label>
+        <name>Preview_Approval</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Recall_Approval --></label>
+        <name>Recall_Approval</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CalculateQuote --></label>
+        <name>SBQQ__CalculateQuote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CloneWithRelated --></label>
+        <name>SBQQ__CloneWithRelated</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CloneWithRelatedClassic --></label>
+        <name>SBQQ__CloneWithRelatedClassic</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CreateOrderFromQuote --></label>
+        <name>SBQQ__CreateOrderFromQuote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- EditLines --></label>
+        <name>SBQQ__EditLines</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GenerateDocument --></label>
+        <name>SBQQ__GenerateDocument</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ImportLines --></label>
+        <name>SBQQ__ImportLines</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- IncludeDocument --></label>
+        <name>SBQQ__IncludeDocument</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ModifyQuoteTerms --></label>
+        <name>SBQQ__ModifyQuoteTerms</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PreviewDocument --></label>
+        <name>SBQQ__PreviewDocument</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RefreshMultiplePrices --></label>
+        <name>SBQQ__RefreshMultiplePrices</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RefreshPrices --></label>
+        <name>SBQQ__RefreshPrices</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Submit_For_Approval --></label>
+        <name>Submit_For_Approval</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Cancel_Quote --></label>
+        <name>ZVP_Cancel_Quote</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Campaign_Set_Up_Fee_Change</name>
+    </customPermissions>
+    <description>The Custom permission with the same name allows changes to the Campaign setup fee- Used in QCP via QL-Formula. This Perm Set is part of the AutoOwned PSG, so it doesn&apos;t require direct assignment.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Campaign Set Up Fee Change</label>
+</PermissionSet>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Life_Event_LR_Required_Contract_Length</fullName>
+    <active>true</active>
+    <description>Life Event LR Required Contract Length Value.
+Upon ATP Status Change to Approved
+Post Card Life EVent and LR has Contract Length</description>
+    <errorConditionFormula>ISCHANGED( ZVP_ATF_Status__c )   &amp;&amp; 
+ ISPICKVAL(ZVP_ATF_Status__c ,  &apos;Approved&apos;)  &amp;&amp; 
+ CONTAINS(ZVP_Product_Code__c   , &apos;SOLO_Postcard&apos;)  &amp;&amp; 
+ CONTAINS(ZVP_Product_Code__c   , &apos;Life_Event&apos;)  &amp;&amp; 
+ text(ZVP_List_Request__r.ZVP_Contract_Length__c)  = null</errorConditionFormula>
+    <errorDisplayField>ZVP_List_Request__c</errorDisplayField>
+    <errorMessage>Contract Length is required on List Request</errorMessage>
+</ValidationRule>

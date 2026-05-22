@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used to indicate to Custom Quantity field on Invoice Line to not display on Invoice Template --></help>
+    <label><!-- Hide Quantity on Invoice --></label>
+    <name>ZVP_Hide_Quantity_on_Invoice__c</name>
+</CustomFieldTranslation>

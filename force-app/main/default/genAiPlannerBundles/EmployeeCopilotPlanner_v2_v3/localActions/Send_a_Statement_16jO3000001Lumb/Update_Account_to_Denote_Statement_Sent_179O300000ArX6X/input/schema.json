@@ -1,0 +1,18 @@
+{
+  "required" : [ "Input:Account_Name" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:Account_Name" : {
+      "title" : "Account Name",
+      "description" : "The Account Id from the selected Account.",
+      "lightning:type" : "lightning__recordInfoType",
+      "lightning:sObjectInfo" : {
+        "apiName" : "Account"
+      },
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

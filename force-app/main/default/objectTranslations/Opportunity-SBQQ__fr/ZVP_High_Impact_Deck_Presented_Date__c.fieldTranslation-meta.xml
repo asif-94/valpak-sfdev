@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Has high impact presentation deck from the master deck and other available resources been created and presented? --></help>
+    <label><!-- High Impact Deck Presented Date --></label>
+    <name>ZVP_High_Impact_Deck_Presented_Date__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Records_Per_Page__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Number of Records Per will give Pagination. Set 0 to show All in one Page.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Number of Records Per will give Pagination or load Initial records in Grid. Grid Infinite scrolling control by this parameter. Set 0 to show All in one Page.</inlineHelpText>
+    <label>S03:Records Per Page</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

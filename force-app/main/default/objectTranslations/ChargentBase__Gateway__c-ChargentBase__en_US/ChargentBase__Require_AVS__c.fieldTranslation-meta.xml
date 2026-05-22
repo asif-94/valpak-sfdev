@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When this is set to TRUE Chargent requires that the Address on the record matches the billing address of the credit card.  If they do not match or the address is blank the transaction will be declined by Chargent before being sent to the gateway. --></help>
+    <label><!-- Require AVS --></label>
+    <name>ChargentBase__Require_AVS__c</name>
+</CustomFieldTranslation>

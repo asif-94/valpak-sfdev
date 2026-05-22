@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Tax Result</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Tax Results</value>
+    </caseValues>
+    <layouts>
+        <layout>Tax Result Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Jurisdiction Info --></label>
+            <section>Jurisdiction Info</section>
+        </sections>
+        <sections>
+            <label><!-- Request Distribution --></label>
+            <section>Request Distribution</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

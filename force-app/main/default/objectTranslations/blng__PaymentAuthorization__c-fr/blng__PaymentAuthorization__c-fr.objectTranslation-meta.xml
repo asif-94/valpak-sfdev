@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Autorisation de paiement</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Autorisations de paiement</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>0001c Payment Authorization Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Payment Authorization Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de l&apos;autorisation de paiement</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+</CustomObjectTranslation>

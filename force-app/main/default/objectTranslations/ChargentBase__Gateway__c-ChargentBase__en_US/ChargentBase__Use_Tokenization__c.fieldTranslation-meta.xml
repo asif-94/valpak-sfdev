@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Tokenization is a feature that helps lower your PCI scope.  Tokenization works on a number of our gateways, check AppFrontier.com for a complete list. --></help>
+    <label><!-- Use Tokenization --></label>
+    <name>ChargentBase__Use_Tokenization__c</name>
+</CustomFieldTranslation>

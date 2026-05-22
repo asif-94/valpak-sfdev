@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allow Campaign Set Up Fee Change Used in QCP via QL-Formula.  Custom Perm Assigned to the Permission Sets &apos;Allow Discounting Nondiscountable Products&apos; and to Allow Campaign Setup Fee</description>
+    <isLicensed>false</isLicensed>
+    <label>Allow Campaign Set Up Fee Change</label>
+</CustomPermission>

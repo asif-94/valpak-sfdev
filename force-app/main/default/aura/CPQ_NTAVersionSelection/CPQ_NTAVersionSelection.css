@@ -1,0 +1,53 @@
+/**
+ * Created by austinturner on 3/26/18.
+ */
+.THIS {
+}
+
+.THIS .qty-under {
+    color: #ffb75d;
+}
+
+.THIS .qty-over {
+    color: #c23934;
+}
+
+.THIS .qty-match {
+    color: #04844b;
+}
+
+.THIS.example-item {
+    border-style: dotted;
+    padding: 5px;
+    margin-top: 10px;
+}
+
+
+.THIS .version-list {
+    overflow-y: scroll;
+    max-height: 300px;
+}
+
+.THIS .version-card {
+
+}
+
+.THIS .quote-info-card {
+    /*min-width: 350px;*/
+}
+
+.THIS .version-scroll-container {
+    max-height: 200px;
+}
+
+.THIS .expand-btn {
+
+}
+
+.THIS .opacity-60 {
+    opacity: .6;
+}
+
+.THIS .is-edited-important {
+    background: rgb(250, 255, 189) !important;
+}

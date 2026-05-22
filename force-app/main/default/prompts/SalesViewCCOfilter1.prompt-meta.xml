@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Sales View - CCO filter Copy</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;You can now filter and view quotes and contracts that contain CCO ads by selecting “CCO” from the Promo column.&amp;nbsp;This filter will work for the following Data Views: Quotes, Contracts and Mailing.&lt;/p&gt;&lt;p&gt;&amp;nbsp;&lt;/p&gt;&lt;p&gt;A CCO column has been added to the Magazine Summary data view as well.&amp;nbsp;If you would like additional information on CCO or Sales View, please visit Clipper University or Inside Valpak.&lt;/p&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2025-01-02</endDate>
+        <experience>Lightning</experience>
+        <header>ENHANCEMENT</header>
+        <imageAltText>Image of Quote data view with CCO filter selected.</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>Sales View - CCO filter Copy</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>false</shouldIgnoreGlobalDelay>
+        <startDate>2024-12-19</startDate>
+        <targetPageKey1>Sales_View</targetPageKey1>
+        <targetPageType>standard__navItemPage</targetPageType>
+        <timesToDisplay>1</timesToDisplay>
+        <title>CCO added to Sales View</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

@@ -1,0 +1,102 @@
+<!--
+ - Created by aturner on 2019-04-03.
+ -->
+
+<aura:component description="CPQ_CommissionManagementHistory" controller="CPQ_CommissionManagementController">
+
+    <aura:attribute name="recordId" type="String" required="true" />
+    <aura:attribute name="sObjectName" type="String" required="true" />
+    <aura:attribute name="loading" type="Boolean" default="true" />
+    <aura:attribute name="data" type="List" />
+    <aura:attribute name="expanded" type="Boolean" default="false" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <lightning:card title="Staff Assignment History" iconName="utility:clock">
+        <aura:set attribute="actions">
+            <div class="slds-form-element slds-size_2-of-12 slds-p-around_x-small">
+                <label class="slds-checkbox_toggle slds-grid">
+                    <ui:inputCheckbox value="{!v.expanded}"/>
+                    <span class="slds-checkbox_faux_container" aria-live="assertive">
+                        <span class="slds-checkbox_faux"></span>
+                        <span class="slds-checkbox_on"></span>
+                        <span class="slds-checkbox_off"></span>
+                    </span>
+                </label>
+            </div>
+        </aura:set>
+        <aura:if isTrue="{! v.loading }">
+            <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+        </aura:if>
+        <aura:if isTrue="{! and(v.data, v.expanded)}">
+            <table aria-readonly="true" class="slds-table slds-table_bordered slds-table_fixed-layout">
+                <thead>
+                <tr class="slds-hint-parent">
+                    <th class="slds-text-align_center" data-label="Date" scope="row" style="width: 150px;">
+                        Date
+                    </th>
+                    <th class="slds-text-align_center" data-label="User" style="width: 150px;">
+                        User
+                    </th>
+                    <th class="slds-text-align_center" data-label="Type" style="width: 80px;">
+                        Type
+                    </th>
+                    <th class="slds-text-align_center" data-label="Action">
+                        Actions
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <aura:iteration items="{!v.data}" var="item">
+                    <tr>
+                        <th data-label="Date" scope="row" class="slds-text-align_center">
+<!--                            <lightning:formattedDateTime-->
+<!--                                value="{!item.date}"-->
+<!--                                timeZone="UTC"-->
+<!--                                year="numeric"-->
+<!--                                month="short"-->
+<!--                                day="2-digit"-->
+<!--                            />-->
+                            <lightning:formattedDateTime
+                                value="{!item.date}"
+                                year="numeric"
+                                month="numeric"
+                                day="numeric"
+                                hour="2-digit"
+                                minute="2-digit"
+                                hour12="true"
+                            />
+                        </th>
+                        <td data-label="User" class="slds-text-align_center slds-truncate">
+                            {!item.user}
+                        </td>
+                        <td data-label="Type" class="slds-text-align_center">
+                            {!item.type}
+                        </td>
+                        <td data-label="Actions" class="slds-p-left--medium slds-truncate">
+                            <aura:iteration items="{!item.actions}" var="action">
+                                <div>
+                                    <aura:if isTrue="{!item.type == 'Add'}">
+                                        Set <strong>{!action.field}</strong> to <strong>{!action.newValue}</strong>.
+                                    </aura:if>
+                                    <aura:if isTrue="{!item.type == 'Delete'}">
+                                        Deleted <strong>{!action.field}</strong>, old value
+                                        <strong>{!action.prevValue}</strong>.
+                                    </aura:if>
+                                    <aura:if isTrue="{!item.type == 'Update'}">
+                                        Changed <strong>{!action.field}</strong> from {!action.prevValue} to
+                                        <strong>{!action.newValue}</strong>.
+                                    </aura:if>
+                                </div>
+                            </aura:iteration>
+                        </td>
+                    </tr>
+                </aura:iteration>
+
+                </tbody>
+            </table>
+        </aura:if>
+    </lightning:card>
+
+</aura:component>

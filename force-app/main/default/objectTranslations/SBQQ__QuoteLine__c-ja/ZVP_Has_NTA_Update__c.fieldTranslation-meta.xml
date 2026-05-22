@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If NTA Selections are updated or deleted, this field is set to true. This is used to track dist updates for amendment lines where the line quantity is not modified. --></help>
+    <label><!-- Has NTA Update --></label>
+    <name>ZVP_Has_NTA_Update__c</name>
+</CustomFieldTranslation>

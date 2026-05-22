@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Stamps summary variable CPQ Count Bundles for Frequency Validation. Used to do a comparison of frequency and mailings for approval validation. --></help>
+    <label><!-- Number of Mailings --></label>
+    <name>ZVP_Number_of_Mailings__c</name>
+</CustomFieldTranslation>

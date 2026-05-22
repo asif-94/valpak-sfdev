@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Compensation_Management_Export</name>
+    </customPermissions>
+    <description>Final step to export for payroll.  More locked down than updating status</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_Compensation_Calculations__c.ZVP_Latest_Payroll_Export__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_Compensation_Calculations__c.ZVP_Payroll_Exported_By__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_Compensation_Calculations__c.ZVP_Payroll_Exported_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Compensation Management Export</label>
+</PermissionSet>

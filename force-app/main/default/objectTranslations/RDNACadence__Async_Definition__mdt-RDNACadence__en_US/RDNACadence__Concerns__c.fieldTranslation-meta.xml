@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Give an HTML-formatted description of the concerns handled by this job in an unordered list:
+
+&lt;ul&gt;&lt;li&gt;{your_content_here}&lt;/li&gt;&lt;/ul&gt; -->
+    </help>
+    <label><!-- Concerns --></label>
+    <name>RDNACadence__Concerns__c</name>
+</CustomFieldTranslation>

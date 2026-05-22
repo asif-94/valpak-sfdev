@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <frameHeight>900</frameHeight>
+    <hasSidebar>false</hasSidebar>
+    <label>MicroStrategy</label>
+    <motif>Custom84: Presenter</motif>
+    <url>https://ctm-mstr.coxtarget.com/MicroStrategy/asp/Main.aspx?evt=3010&amp;src=mstrWeb.3010&amp;Port=0&amp;Project=Valpak%20Sales%20Data&amp;Server=MSTR-PRD1&amp;loginReq=true&amp;Salesforce=true&amp;uid={!User.Username}</url>
+    <urlEncodingKey>UTF-8</urlEncodingKey>
+</CustomTab>

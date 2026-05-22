@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- At this stage, Chargent will automatically attempt to charge the card / bank account on file for this Chargent Order record. --></help>
+    <label><!-- Retry --></label>
+    <name>ChargentOrders__Retry__c</name>
+    <picklistValues>
+        <masterLabel>No</masterLabel>
+        <translation><!-- No --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>No Retry - Mark Order as Error</masterLabel>
+        <translation><!-- No Retry - Mark Order as Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yes</masterLabel>
+        <translation><!-- Yes --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

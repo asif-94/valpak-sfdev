@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_My_Commission_Percentage__c</fullName>
+    <description>My Commission % ( Where the Login User Commission will show)</description>
+    <formula>IF(  ZVP_Staff_as_Me__c ,   ZVP_Commission_Percentage__c , 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>The Commission Percentage for Flat Commission Rates.  This will be blank for Mark Up/Down and Aging modifiers.</inlineHelpText>
+    <label>My Commission %</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>4</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

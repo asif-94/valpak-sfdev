@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>계약 템플릿</label>
+    <name>echosign_dev1__Agreement_Template__c</name>
+    <relationshipLabel>데이터를 계약 필드에 매핑</relationshipLabel>
+</CustomFieldTranslation>

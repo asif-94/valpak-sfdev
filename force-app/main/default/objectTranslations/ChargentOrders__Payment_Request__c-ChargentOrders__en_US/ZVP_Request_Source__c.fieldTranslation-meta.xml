@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Request created by process --></help>
+    <label><!-- Request Source --></label>
+    <name>ZVP_Request_Source__c</name>
+    <picklistValues>
+        <masterLabel>Auto Contract Additional</masterLabel>
+        <translation><!-- Auto Contract Additional --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Contract Initial</masterLabel>
+        <translation><!-- Auto Contract Initial --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invoice</masterLabel>
+        <translation><!-- Invoice --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Manual</masterLabel>
+        <translation><!-- Manual --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

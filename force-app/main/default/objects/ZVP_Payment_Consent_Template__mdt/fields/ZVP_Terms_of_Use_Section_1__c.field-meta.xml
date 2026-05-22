@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Terms_of_Use_Section_1__c</fullName>
+    <description>Terms of use section before dynamic terms</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Terms of use section before dynamic terms</inlineHelpText>
+    <label>Terms of Use Section 1</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

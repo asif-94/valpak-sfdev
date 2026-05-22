@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_UserStaff__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>User Staff</description>
+    <inlineHelpText>User Staff of this Quote&apos;s Franchise</inlineHelpText>
+    <label>UserStaff</label>
+    <referenceTo>ZVP_UserStaff__c</referenceTo>
+    <relationshipLabel>Staff Sales Details</relationshipLabel>
+    <relationshipName>Staff_Sales_Details</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

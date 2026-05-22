@@ -1,0 +1,92 @@
+{"lord": {
+        "Launchid": "12345678",
+        "authUser": {
+            "userId": "test",
+            "type": "INVP",
+            "userName": "TEST"
+        },
+        "placeId": "ChIJL7I1Pp3mwogRETFe68pEaJg",
+        "dbusaId": null,
+        "accountid": null,
+        "leadid": null,
+        "categoryDescription": "Dining / Food / Beverage",
+        "categoryDescription2": "Sub Shops / Deli",
+        "demographics": {
+            "businessName": "Sangwich Block",
+            "formattedAddress": "9291 Dr M.L.K. Jr St N, St. Petersburg, FL 33702, USA",
+            "formattedPhoneNumber": "(727) 577-0888",
+            "franchise": {
+                "franchiseId": "9999",
+                "franchiseName": "Valpak of Tampa Bay",
+                "franchiseTypeId": "0",
+                "email": "tampa_st.petersburg@valpak.com",
+                "phoneNumber": "7272870200",
+                "faxNumber": "7272870239",
+                "callTrackingPhoneNumber": null,
+                "streetAddress": "132 10th Ave North Ste. 101",
+                "city": "Safety Harbor",
+                "state": "FL",
+                "postalCode": "34695",
+                "country": "US",
+                "franchiseURL": "tampabay",
+                "mailRegionCode": "S",
+                "owner": "Dan and Adele Harlacher",
+                "marketSizeId": "VA"
+            },
+            "lat": "27.85634719999999",
+            "lng": "-82.6466387",
+            "radius": "5",
+            "physicalAddress": "9291 Dr M.L.K. Jr St N",
+            "physicalAddressState": "FL",
+            "physicalAddressCity": "St. Petersburg",
+            "physicalAddressZip": "33702",
+            "phone": null,
+            "email": null,
+            "url": "https://www.facebook.com/Sangwich-Block-112445175490340/",
+            "urlFacebook": null,
+            "urlTwitter": null
+        },
+        "selectedMailings": null,
+        "instructions": "",
+        "createTs": "2019-01-18T10:02:59",
+        "updateTs": "2019-10-11T15:37:24",
+        "status": "OPEN",
+        "totalHouseholds": 60000,
+        "campaign": {
+            "advFirstName": null,
+            "advLastName": null,
+            "advStreetAddress": "9291 Dr M.L.K. Jr St N",
+            "advCity": "St. Petersburg",
+            "advState": "FL",
+            "advZipCode": "33702",
+            "advEmail": null,
+            "advPhone": null,
+            "advTerms": "false",
+            "repName": "John Dodd",
+            "repEmail": "john_dodd@valpak.com",
+            "advTotalMonthlyCost": null,
+            "repDiscount": null,
+            "advTotalCost": 1890,
+            "advContractDate": "2019-10-07T14:46:54",
+            "advNtaCost": 315,
+            "advTax": null,
+            "repNotes": null,
+            "advAddFees": []
+        },
+        "material": "CP44",
+        "busInformation": "",
+        "campaignName": "Test",
+        "dist": [
+            {
+                "franchiseId": "9999",
+                "ntas": [
+                    "CL"
+                ],
+                "jobs": [
+                    "653385"
+                ]
+            } 
+             
+        ]
+    }
+}

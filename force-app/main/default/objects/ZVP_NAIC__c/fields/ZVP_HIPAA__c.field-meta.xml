@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_HIPAA__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If Checked the NAIC needs to be HIPAA compliant. Eg.  Call Tracking record calls should always be set to FALSE so the call is not recorded.</description>
+    <label>HIPAA</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used with flat amount recurring --></help>
+    <label><!-- Number of Payments --></label>
+    <name>ZVP_Number_of_Payments__c</name>
+</CustomFieldTranslation>

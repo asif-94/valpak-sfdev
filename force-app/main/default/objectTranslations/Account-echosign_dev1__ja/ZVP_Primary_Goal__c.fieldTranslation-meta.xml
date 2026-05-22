@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Primary Goal --></label>
+    <name>ZVP_Primary_Goal__c</name>
+    <picklistValues>
+        <masterLabel>Audience Targeting</masterLabel>
+        <translation><!-- Audience Targeting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Acquisition</masterLabel>
+        <translation><!-- Customer Acquisition --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data Enrichment</masterLabel>
+        <translation><!-- Data Enrichment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data Monetization</masterLabel>
+        <translation><!-- Data Monetization --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Insights &amp; Analytics</masterLabel>
+        <translation><!-- Insights &amp; Analytics --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Measurement &amp; Attribution</masterLabel>
+        <translation><!-- Measurement &amp; Attribution --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

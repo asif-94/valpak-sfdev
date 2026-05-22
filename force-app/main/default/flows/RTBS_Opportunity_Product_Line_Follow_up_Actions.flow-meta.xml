@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Update_Sales_Price_0_0</name>
+        <label>Update Sales Price</label>
+        <locationX>440</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.UnitPrice</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fTotalPrice_Calc</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Update_ServiceDate</name>
+        <label>Update ServiceDate</label>
+        <locationX>176</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ServiceDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fQlEffectStartDate</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>is_New</name>
+        <label>is New</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Record_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Record_Type</name>
+        <label>Record Type</label>
+        <locationX>440</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Fran</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Opportunity.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Franchise_Opportunity</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_ServiceDate</targetReference>
+            </connector>
+            <label>Fran</label>
+        </rules>
+        <rules>
+            <name>NS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Opportunity.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_National_Sales_Opportunity</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Sales_Price_0_0</targetReference>
+            </connector>
+            <label>NS</label>
+        </rules>
+    </decisions>
+    <description>07.19.2022 QL effective start date
+07.11.2022 Update date from QL (fran)
+12/8/23 - Add Plus One Variable Graphics</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Use QL start date if populated, else quote start date</description>
+        <name>fQlEffectStartDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(ISBLANK({!$Record.SBQQ__QuoteLine__r.SBQQ__StartDate__c}),
+{!$Record.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__StartDate__c},
+{!$Record.SBQQ__QuoteLine__r.SBQQ__StartDate__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>fTotalPrice_Calc</name>
+        <dataType>Currency</dataType>
+        <expression>NULLVALUE({!$Record.ZVP_Print_Price__c}, 0)  +
+NULLVALUE( {!$Record.ZVP_Insert_Price__c}, 0)  +
+NULLVALUE( {!$Record.ZVP_Miscellaneous_Price__c}, 0)  +
+NULLVALUE({!$Record.ZVP_Overweight_Price__c}, 0)  +
+NULLVALUE({!$Record.ZVP_Remnant_Price__c}, 0)  +
+NULLVALUE({!$Record.ZVP_Solo_Price__c}, 0)  +
+NULLVALUE({!$Record.ZVP_Valpak_com_Price__c }, 0)  +
+NULLVALUE({!$Record.ZVP_On_Pak_Price__c }, 0)  +
+NULLVALUE( {!$Record.ZVP_Selective_Targeting_Price__c }, 0)  +
+NULLVALUE({!$Record.ZVP_PlusOne_Print_Price__c}, 0)  +
+NULLVALUE({!$Record.ZVP_PlusOne_Postage_Price__c } , 0)  +
+NULLVALUE({!$Record.ZVP_Social_Price__c}, 0) +
+NULLVALUE({!$Record.ZVP_PlusOne_Variable_Graphics__c }, 0) +
+NULLVALUE({!$Record.ZVP_PlusOne_Unique_Codes__c}, 0) +
+NULLVALUE({!$Record.ZVP_PlusOne_Address_Suppression__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>RTBS Opportunity Product/Line Follow-up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS Opportunity Product/Line Follow-up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>is_New</targetReference>
+        </connector>
+        <object>OpportunityLineItem</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

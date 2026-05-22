@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Current standing of this account --></help>
+    <label><!-- Account Status --></label>
+    <name>ZVP_Account_Status__c</name>
+    <picklistValues>
+        <masterLabel>Active Business</masterLabel>
+        <translation><!-- Active Business --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bad Debt</masterLabel>
+        <translation><!-- Bad Debt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Out of Business</masterLabel>
+        <translation><!-- Out of Business --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partnership Approved</masterLabel>
+        <translation><!-- Partnership Approved --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partnership Ended</masterLabel>
+        <translation><!-- Partnership Ended --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partnership Pending Approval</masterLabel>
+        <translation><!-- Partnership Pending Approval --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partnership Rejected</masterLabel>
+        <translation><!-- Partnership Rejected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partnership Requested</masterLabel>
+        <translation><!-- Partnership Requested --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reactivation</masterLabel>
+        <translation><!-- Reactivation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recycle</masterLabel>
+        <translation><!-- Recycle --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Request Re-submitted</masterLabel>
+        <translation><!-- Request Re-submitted --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

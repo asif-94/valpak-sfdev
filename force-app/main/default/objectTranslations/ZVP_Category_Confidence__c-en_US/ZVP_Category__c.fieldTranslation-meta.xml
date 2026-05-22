@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Category --></label>
+    <name>ZVP_Category__c</name>
+    <picklistValues>
+        <masterLabel>Auto / Transportation [1]</masterLabel>
+        <translation><!-- Auto / Transportation [1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dining / Food / Beverage [2]</masterLabel>
+        <translation><!-- Dining / Food / Beverage [2] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Entertainment / Recreation / Leisure [3]</masterLabel>
+        <translation><!-- Entertainment / Recreation / Leisure [3] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General Services [4]</masterLabel>
+        <translation><!-- General Services [4] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Health / Beauty / Fitness [5]</masterLabel>
+        <translation><!-- Health / Beauty / Fitness [5] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Home / Garden [6]</masterLabel>
+        <translation><!-- Home / Garden [6] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Medical [7]</masterLabel>
+        <translation><!-- Medical [7] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other [8]</masterLabel>
+        <translation><!-- Other [8] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail [9]</masterLabel>
+        <translation><!-- Retail [9] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Piece [10]</masterLabel>
+        <translation><!-- Valpak Piece [10] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

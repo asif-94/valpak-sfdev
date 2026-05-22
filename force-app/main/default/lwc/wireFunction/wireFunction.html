@@ -1,0 +1,13 @@
+<!-- wireFunction.html -->
+<template>
+    <lightning-card title="Wire Function" >
+      <template lwc:if={record}>
+        <div class="slds-m-around_medium">
+          <p>{name}</p>
+        </div>
+      </template>
+      <template lwc:if={error}>
+        {error}
+      </template>
+    </lightning-card>
+  </template>

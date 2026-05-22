@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- ISC Support Level --></label>
+    <name>ZVP_ISR_Support_Level__c</name>
+    <picklistValues>
+        <masterLabel>Call-in leads</masterLabel>
+        <translation><!-- Call-in leads --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full support</masterLabel>
+        <translation><!-- Full support --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Moderate support</masterLabel>
+        <translation><!-- Moderate support --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>None</masterLabel>
+        <translation><!-- None --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Adobe Acrobat Sign-groep</label>
+    <name>echosign_dev1__Group_Key__c</name>
+</CustomFieldTranslation>

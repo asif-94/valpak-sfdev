@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select the desired default delivery method for the franchise.  This method can be overridden at an account level. --></help>
+    <label><!-- Invoice Delivery Method --></label>
+    <name>ZVP_Invoice_Delivery_Method__c</name>
+    <picklistValues>
+        <masterLabel>Do Not Send</masterLabel>
+        <translation><!-- Do Not Send --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Email</masterLabel>
+        <translation><!-- Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Postal Mail</masterLabel>
+        <translation><!-- Postal Mail --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

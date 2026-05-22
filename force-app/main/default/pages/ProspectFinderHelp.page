@@ -1,0 +1,68 @@
+<apex:page standardStylesheets="false">
+
+
+<style>
+.content-block {
+    width: 50%;
+    float: left;
+}
+
+@media screen and (max-width: 767px) {
+    .content-block {
+        width: 100%;
+        float: none;
+    }
+}
+ 
+html, body, k { 
+        font-family: "ProximaNovaSoft-Regular", Calibri, 
+            "Gill Sans", "Gill Sans MT", Candara, Segoe, 
+            "Segoe UI", Arial, sans-serif; 
+        font-size: 100%;
+    }
+    input { font-size: 90%; }
+</style>
+
+
+<apex:sectionHeader title="Prospect Finder" subtitle="Find business Prospects real time at any location"   />
+
+ <p>    Prospect Finder helps the Sales team find businesses around the current location or given address.
+   This will help Valpak collect new Prospects easily and get more sales quickly. 
+   If your user is attached to multiple Franchsies then select your desired Franchise.
+   If your User Account is Not Associated with any franchise then you are not allowed to Add Leads.</p>
+    
+
+<p> <b> Search Address: </b> Enter the address (or ZIP) where you would like to find businesses or leave it blank for current GPS location.
+Enter search address with comma between city and state.  </p>
+<p> Examples: </p>
+<p> 1. 1234 Main Street, Largo, FL, 33773  </p>
+<p> 2. Largo, FL </p>
+<p> 3. 33773 </p>
+<p> <b> Radius: </b> Enter the radius in miles. Maximum 25 miles allowed to search for any type of business. </p>
+
+<p> <b> Category: </b> Select a Category to filter businesses. </p>
+<p> <b> Sub-Category: </b> Select a Sub-Category to filter the selected Category. </p>
+
+<p> <b> Advanced Search: </b> Select Advanced Search to limit the search results within your selected category and radius.  Click CTRL to select multiple options for Address Information, Advertising Budgets, Annual Sales and Employee Counts.
+The results will only return Leads that match ALL of the search filters that you have selected. Not all of the advanced search data selected will display as fields in the search results, the data will display when the Lead is added. </p>
+
+
+<p> <b> Find Businesses: </b> Click the "Find Businesses" button to show a list of businesses within the selected parameters. 
+ </p>
+ 
+<p>  </p>
+<p> <b> Businesses: </b> Shows the list of businesses in your search radius. </p>
+<p> <b> Select All: </b> Select or Deselect All the Businesses displayed in the list. </p>
+
+<p> <b> Add to My Leads: </b> Select checkbox next to Add New / Update icon for each required Business and click Add to MyLeads button.
+    This will save (or update) the Leads into Saleforce on the Leads tab. 
+        If user is not associated with any Franchise, the program will raise an error message and will not allow to save Leads. 
+        If the new Business Records match an existing lead in your franchise then a duplicate error is raised and that business will not be saved. 
+        Non-duplicate businesses will be saved as Leads in your Franchise.</p>
+
+<p> <b> Duplicate Records Found: </b> Shows the list of Duplicate Leads Found in the System, if any. These are existing leads that are matched to new businesses you are trying to insert. </p>
+
+
+<p> <b> Contact the Valpak Support Center if you have any questions related to the Prospect Finder application. </b> </p>
+     
+</apex:page>

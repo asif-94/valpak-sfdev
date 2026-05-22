@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Order With Error --></label>
+    <name>ChargentOrders__Order_With_Error__c</name>
+    <relationshipLabel><!-- Account Updater Logs (Order With Error) --></relationshipLabel>
+</CustomFieldTranslation>

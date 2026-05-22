@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Use this field to associate this order with the Contact that owns this payment profile, aka Chargent Order. When Payment Methods is Enabled, this should represent the same Contact associated with the Payment Method Default. --></help>
+    <label><!-- Billing Contact --></label>
+    <name>ChargentOrders__Contact__c</name>
+    <relationshipLabel><!-- Chargent Orders --></relationshipLabel>
+</CustomFieldTranslation>

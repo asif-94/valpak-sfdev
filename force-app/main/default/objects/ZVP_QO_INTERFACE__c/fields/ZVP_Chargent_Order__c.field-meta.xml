@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Chargent_Order__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Chargent Order</description>
+    <inlineHelpText>Chargent Order</inlineHelpText>
+    <label>Chargent Order</label>
+    <referenceTo>ChargentOrders__ChargentOrder__c</referenceTo>
+    <relationshipLabel>Out Queues</relationshipLabel>
+    <relationshipName>Out_Queues</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

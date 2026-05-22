@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>List Request is now Data Request - Home</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;The &lt;em&gt;List Request&lt;/em&gt; object has been renamed to be &lt;em&gt;Data Request&lt;/em&gt; to set the ground work for some exciting future enhancements.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;What differences will I see?&lt;/p&gt;&lt;ul&gt;&lt;li&gt;When searching for the &lt;em style=&quot;color: rgb(68, 68, 68);&quot;&gt;List Request&lt;/em&gt;&lt;span style=&quot;color: rgb(68, 68, 68);&quot;&gt; tab, you will now use the term &lt;/span&gt;&lt;em style=&quot;color: rgb(68, 68, 68);&quot;&gt;Data Request&lt;/em&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Individual List Request records will now start with &quot;DR&quot; instead of &quot;LR&quot;.   For example: &lt;strong&gt;&lt;u&gt;LR&lt;/u&gt;&lt;/strong&gt;00001234 will now be &lt;strong&gt;&lt;u&gt;DR&lt;/u&gt;&lt;/strong&gt;00001234&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Historical List Request records will be updated to use the new prefix (the numbers will not change but the &quot;L&quot; will become a &quot;D&quot;)&lt;/li&gt;&lt;/ul&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <description>List Request name and prefix changed to Data Request</description>
+        <displayType>DockedComposer</displayType>
+        <endDate>2023-05-12</endDate>
+        <header>SALESFORCE ENHANCEMENT</header>
+        <imageAltText>List Request is now Data Request</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>List Request is now Data Request - Home</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>false</shouldIgnoreGlobalDelay>
+        <startDate>2023-05-05</startDate>
+        <targetPageKey1>home</targetPageKey1>
+        <targetPageType>standard__namedPage</targetPageType>
+        <timesToDisplay>2</timesToDisplay>
+        <title>List Request is now Data Request</title>
+        <userAccess>Everyone</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

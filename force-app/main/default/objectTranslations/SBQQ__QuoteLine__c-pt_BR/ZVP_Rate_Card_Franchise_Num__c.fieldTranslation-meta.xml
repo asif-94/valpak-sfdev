@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Market Value to Lookup for Rate Cards. For Owned (Valpak and Clipper) use &quot;OWNED&quot; else use Franchise Number for Non-Owned Markets. --></help>
+    <label><!-- Rate Card Franchise Num --></label>
+    <name>ZVP_Rate_Card_Franchise_Num__c</name>
+</CustomFieldTranslation>

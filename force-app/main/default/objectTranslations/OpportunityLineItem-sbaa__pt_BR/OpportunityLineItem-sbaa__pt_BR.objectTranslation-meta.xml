@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- ringDNA Sequence Opportunity Products --></label>
+        <name>RDNACadence__ringDNA_Sequence_Opportunity_Products</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Deal Desk --></label>
+        <name>sbaa__DealDesk</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001a Franch Opportunity Product</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001a National Sales Opportunity Product</layout>
+        <sections>
+            <label><!-- Account Fees --></label>
+            <section>Account Fees</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Pricing --></label>
+            <section>Pricing</section>
+        </sections>
+    </layouts>
+    <webLinks>
+        <label><!-- Send_SMS --></label>
+        <name>rcsfl__Send_SMS</name>
+    </webLinks>
+</CustomObjectTranslation>

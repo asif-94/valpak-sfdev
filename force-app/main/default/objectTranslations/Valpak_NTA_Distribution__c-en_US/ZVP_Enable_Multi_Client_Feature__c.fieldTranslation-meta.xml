@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This Will Allow to Choose Multi-client on Distribution Screen --></help>
+    <label><!-- Enable Multi Client Feature --></label>
+    <name>ZVP_Enable_Multi_Client_Feature__c</name>
+</CustomFieldTranslation>

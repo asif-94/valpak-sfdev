@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Provide names and job titles of anyone employed by your company related to anyone employed by our company or any of its affiliates --></help>
+    <label><!-- List of Related Affiliates --></label>
+    <name>ZVP_ListRelatedAffiliates__c</name>
+</CustomFieldTranslation>

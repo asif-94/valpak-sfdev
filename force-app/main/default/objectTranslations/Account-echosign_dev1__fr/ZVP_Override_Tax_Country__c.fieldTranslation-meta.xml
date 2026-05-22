@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enter country (2 characters only) to override entry in Billing Country field --></help>
+    <label><!-- Override Tax Country --></label>
+    <name>ZVP_Override_Tax_Country__c</name>
+</CustomFieldTranslation>

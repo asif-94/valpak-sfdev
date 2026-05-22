@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>GroupMember</baseObject>
+    <category>admin</category>
+    <deployed>true</deployed>
+    <description>User Public Group and Queue Membership</description>
+    <label>Group Member</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Group</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>GroupMember-Group</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>GroupMember-User</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>User Active</displayNameOverride>
+            <field>GroupMember-User.IsActive</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Group: Type</displayNameOverride>
+            <field>Group.Type</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Group: Developer Name</displayNameOverride>
+            <field>Group.DeveloperName</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Group: Send Email to Members</displayNameOverride>
+            <field>Group.DoesSendEmailToMembers</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Group: Name</displayNameOverride>
+            <field>Group.Name</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Included Group: Type</displayNameOverride>
+            <field>GroupMember-Group.Type</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Included Group: Name</displayNameOverride>
+            <field>GroupMember-Group.Name</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Group: Include Bosses-Grant Access Using Hierarchies</displayNameOverride>
+            <field>Group.DoesIncludeBosses</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Included Group: Include Bosses:Grant Access Using Hierarchies</displayNameOverride>
+            <field>GroupMember-Group.DoesIncludeBosses</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Included Group: Send Email to Members</displayNameOverride>
+            <field>GroupMember-Group.DoesSendEmailToMembers</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Included Group: Developer Name</displayNameOverride>
+            <field>GroupMember-Group.DeveloperName</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Group: Created Date</displayNameOverride>
+            <field>Group.CreatedDate</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Group: Last Modified Date</displayNameOverride>
+            <field>Group.LastModifiedDate</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>GroupMember-User.Profile_Name__c</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>GroupMember-User.UserRole.Name</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Group.Email</field>
+            <table>GroupMember-QueuePublicGroupMembership</table>
+        </columns>
+        <masterLabel>Group Member</masterLabel>
+    </sections>
+</ReportType>

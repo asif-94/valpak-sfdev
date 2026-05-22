@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Map_List_View__c</fullName>
+    <description>Map List view show as per List view Setting</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Auto-Show Map List when more than one or Choose Data Style to Add After Map, if needed</inlineHelpText>
+    <label>S12:Map List View</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>auto</fullName>
+                <default>true</default>
+                <label>auto</label>
+            </value>
+            <value>
+                <fullName>visible</fullName>
+                <default>false</default>
+                <label>visible</label>
+            </value>
+            <value>
+                <fullName>hidden</fullName>
+                <default>false</default>
+                <label>hidden</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

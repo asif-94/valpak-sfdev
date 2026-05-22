@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sub Component  #Columns Columns to Show --></help>
+    <label><!-- SP03. SubComp #Columns --></label>
+    <name>SP03_SubComp_Columns__c</name>
+</CustomFieldTranslation>

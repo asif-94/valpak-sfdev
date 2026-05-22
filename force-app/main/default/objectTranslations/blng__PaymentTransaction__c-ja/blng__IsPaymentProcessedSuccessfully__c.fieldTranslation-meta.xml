@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>トランザクションにより、支払および支払割り当てが作成されたかどうかを判断します。
+料金が発生するトランザクション専用です。</help>
+    <label><!-- Payment Created --></label>
+    <name>blng__IsPaymentProcessedSuccessfully__c</name>
+</CustomFieldTranslation>

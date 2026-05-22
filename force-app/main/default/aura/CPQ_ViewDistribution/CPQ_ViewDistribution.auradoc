@@ -1,0 +1,10 @@
+<!--
+ - Created by aturner on 5/28/18.
+ -->
+
+<aura:documentation>
+    <aura:description>Documentation for CPQ_ViewDistribution</aura:description>
+    <aura:example name="CPQ_ViewDistribution" ref="CPQ_ViewDistribution" label="CPQ_ViewDistribution">
+        <p>This component is meant for adding to lightning page layouts for record pages and will only work with Contract and CPQ Quote pages.</p>
+    </aura:example>
+</aura:documentation>

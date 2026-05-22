@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Rate Card Lookup Product code w/o Tax --></help>
+    <label><!-- Rate Card Product Code --></label>
+    <name>ZVP_Rate_Card_Product_Code__c</name>
+</CustomFieldTranslation>

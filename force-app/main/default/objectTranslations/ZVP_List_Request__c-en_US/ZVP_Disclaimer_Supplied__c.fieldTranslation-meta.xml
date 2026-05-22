@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Disclaimer text supplied through submission form --></help>
+    <label><!-- Disclaimer Supplied --></label>
+    <name>ZVP_Disclaimer_Supplied__c</name>
+</CustomFieldTranslation>

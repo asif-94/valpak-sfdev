@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_SF_Role__c</fullName>
+    <label>SF Role</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Franchise_Owner_XXXX</fullName>
+                <default>false</default>
+                <label>Franchise_Owner_XXXX</label>
+            </value>
+            <value>
+                <fullName>Franchise_Mngr_XXXX</fullName>
+                <default>false</default>
+                <label>Franchise_Mngr_XXXX</label>
+            </value>
+            <value>
+                <fullName>Franchise_Rep_XXXX</fullName>
+                <default>false</default>
+                <label>Franchise_Rep_XXXX</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

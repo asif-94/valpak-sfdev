@@ -1,0 +1,126 @@
+{
+  "listingsDetailsResult": {
+    "metaProperties": {
+      "@xsi.type": "listingsDetailsMetaProperties",
+      "errorCode": "",
+      "listingCount": 1,
+      "message": "",
+      "inputParams": {
+        "@xsi.type": "listingDetailRequest",
+        "appId": "s66j1nx8x2",
+        "dnt": "",
+        "format": "json",
+        "userIpAddress": "10.3.8.15",
+        "userReferrer": "internalReferrer",
+        "requestId": "fe8a8d2c-49a1-4e0e-9884-e9842f8b6f6f",
+        "test": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:41.0) Gecko/20100101 Firefox/41.0",
+        "visitorId": "s66j1nx8x2",
+        "listingId": 474240886
+      },
+      "requestId": "fe8a8d2c-49a1-4e0e-9884-e9842f8b6f6f",
+      "resultCode": "Success",
+      "totalAvailable": "",
+      "trackingRequestURL": "http://c.ypcdn.com/2/d/rtd?vrid=s66j1nx8x2&rid=fe8a8d2c-49a1-4e0e-9884-e9842f8b6f6f&ptid=s66j1nx8x2&ypid=474240886&lsrc=MDM&cp=_"
+    },
+    "listingsDetails": {
+      "listingDetail": [
+        {
+          "accreditations": "",
+          "adImage": "",
+          "adImageClick": "",
+          "additionalTexts": "",
+          "afterHoursPhone": "",
+          "akas": "",
+          "amenities": "",
+          "associations": "",
+          "attribution": "http://www.yellowpages.com/saint-petersburg-fl/mip/cat-hospital-of-tampa-bay-474240886?from=pubapi_s66j1nx8x2",
+          "attributionLogo": "http://i1.ypcdn.com/attilp/g/wp/powered_by_YP.png",
+          "audioURL": "",
+          "averageRating": "",
+          "baseClickURL": "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=fe8a8d2c-49a1-4e0e-9884-e9842f8b6f6f&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&lsrc=MDM",
+          "businessName": "Cat Hospital of Tampa Bay",
+          "categories": {
+            "category": [
+              "Veterinary Clinics & Hospitals",
+              "Veterinarians",
+              "Veterinary Specialty Services",
+              "Pet Services",
+              "Veterinarian Emergency Services",
+              "Pet Specialty Services"
+            ]
+          },
+          "certification": "",
+          "city": "Saint Petersburg",
+          "claimed": false,
+          "claimedStatus": false,
+          "couponFlag": false,
+          "couponImageURL": "",
+          "couponURL": "",
+          "coupons": "",
+          "customLink": "",
+          "customLinkText": "",
+          "description1": "",
+          "description2": "",
+          "detailedHours": {
+            "defaultHours": {
+              "standardHours": {
+                "friday": "",
+                "monday": "",
+                "saturday": "",
+                "sunday": "",
+                "thursday": "",
+                "tuesday": "",
+                "wednesday": ""
+              }
+            }
+          },
+          "distribAdImage": "",
+          "distribAdImageClick": "",
+          "email": "",
+          "emergencyPhone": "",
+          "extraEmails": "",
+          "extraFax": "",
+          "extraPhone": "",
+          "extraTollFree": "",
+          "extraWebsiteURLs": {
+            "extraWebsiteURL": [
+              "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=fe8a8d2c-49a1-4e0e-9884-e9842f8b6f6f&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&tl=6&lsrc=MDM&dest=http%3A%2F%2Fwww.cathospitaltampabay.com%2Fcontact.html"
+            ]
+          },
+          "features": "",
+          "generalInfo": "",
+          "hasDisplayAddress": true,
+          "hasPriorityShading": false,
+          "inBusinessSince": "",
+          "isRedListing": false,
+          "languagesSpoken": "",
+          "latitude": 27.865576,
+          "listingId": 474240886,
+          "longitude": -82.6319,
+          "mobilePhone": "",
+          "moreInfoURL": "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=fe8a8d2c-49a1-4e0e-9884-e9842f8b6f6f&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&tl=7&lsrc=MDM&dest=http%3A%2F%2Fwww.yellowpages.com%2Fsaint-petersburg-fl%2Fmip%2Fcat-hospital-of-tampa-bay-474240886%3Ffrom%3Dpubapi_s66j1nx8x2",
+          "neighborhoods": "",
+          "omitAddress": false,
+          "omitPhone": false,
+          "openHours": "",
+          "openStatus": "",
+          "paymentMethods": "",
+          "phone": "(813) 645-5190",
+          "primaryCategory": "Veterinary Clinics & Hospitals",
+          "printAdImage": "",
+          "printAdImageClick": "",
+          "ratingCount": 0,
+          "services": "<ul> \n<li>Behavior Therapy</li> \n<li>Emergency Services</li> \n<li>Homeopathy</li> \n<li>Small Animals</li> \n</ul>",
+          "slogan": "",
+          "state": "FL",
+          "street": "10370 Gandy Blvd N",
+          "videoURL": "",
+          "viewPhone": "http://c.ypcdn.com/2/c/rtd?vrid=s66j1nx8x2&rid=fe8a8d2c-49a1-4e0e-9884-e9842f8b6f6f&ptid=s66j1nx8x2&ypid=474240886&lid=474240886&tl=1015&lsrc=MDM",
+          "websiteURL": "",
+          "zip": 33702
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Set a W(Wrap Text) or C(Clip Text) for Each Column in the same Order of Fields display.
+Ex. CWWCC. Wrap Text Off as Default. -->
+    </help>
+    <label><!-- S20: Grid Columns Wrap Text Control --></label>
+    <name>Grid_Columns_Wrap_Text_Control__c</name>
+</CustomFieldTranslation>

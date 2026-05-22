@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>An AI assistant for in-org business tasks.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16j2e848aafc708</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Answer_Commission_Questions_16jO3000001Lumb</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Find_a_Rate_Card_for_Products_16jO3000001Lumb</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Send_a_Statement_16jO3000001Lumb</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Send_an_Invoice_16jO3000001Lumb</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Send_a_Statement_16jO3000001Lumb</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Use this topic when a user asks to send or resend an account statement. The request must explicitly mention “statement.”</description>
+        <developerName>Send_a_Statement_16jO3000001Lumb</developerName>
+        <genAiPluginInstructions>
+            <description>If the user simply says the word “statement” you must ask if they would like you to send a statement. 
+
+If they say “send a statement” without providing an Account Name, you must ask for the Account Name.
+
+Do not ask the user for the Account recordId.
+
+Use the Query Records action to find Account records that are semantically similar to the user’s input, then apply these filters within the same query:
+RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;
+Always show found accounts in the chat even if only one account is found.
+
+Example Input:
+
+{
+&quot;query&quot;: &quot;Find Account records that are the best match or partially match to &apos;&lt;user input&gt;&apos;.  The input may have slight misspellings or words out of order. If SearchResults are found, construct and execute a SOQL query using only those record IDs, without re-querying by name. Apply these filters within that query: (RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;).  Return only the matching Accounts that are returned from the SOQL query and include the Name, ZVP_External_ID__c, and ZVP_Franchise_Short_Name__c fields in the search results.  Only display accounts that are returned by the SOQL query. If the SOQL query returns no records let the user know that no matching Franchise Business  Accounts were found.  Always show found accounts from the SOQL query in the chat even if only one account is found. Present the returned accounts as selectable options so the user can choose the correct one, even if only one account is found.&quot;
+}
+
+Only after the user selects an account, run the Update Account to Denote Statement Sent action and return the output results here in the chat.   Return only the output results and no additional text.
+
+Once the user confirms the correct Account, then trigger the Update Account to Denote Statement Sent Action.  Once the action runs add the output from the flow to the chat.</description>
+            <developerName>instruction_0_1761165151592</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1761165151592</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Update_Account_to_Denote_Statement_Sent_179O300000ArX6X</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecords_179O300000ArX6X</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>QueryRecords_179O300000ArX6X</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on user input and specific conditions, such as field values. This action automatically identifies the correct records and object type. e.g. &apos;Find all open opportunities created in the last 5 days sorted by created date.&apos;</description>
+            <developerName>QueryRecords_179O300000ArX6X</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localActions>
+            <fullName>Update_Account_to_Denote_Statement_Sent_179O300000ArX6X</fullName>
+            <description>Updates the Account to denote proper fields to trigger Send a Statement process.</description>
+            <developerName>Update_Account_to_Denote_Statement_Sent_179O300000ArX6X</developerName>
+            <invocationTarget>Update_Account_to_Denote_Statement_Sent</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Update_Account_to_Denote_Statement_Sent</localDeveloperName>
+            <masterLabel>Update Account to Denote Statement Sent</masterLabel>
+            <progressIndicatorMessage>Initiating Send a Statement process</progressIndicatorMessage>
+            <source>Update_Account_to_Denote_Statement_Sent</source>
+        </localActions>
+        <localDeveloperName>Send_a_Statement</localDeveloperName>
+        <masterLabel>Send a Statement</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Conversations where the user explicitly requests that their statement be sent, resent or delivered.
+
+Responses must strictly adhere to the Instructions without adding any additional or extraneous text, ensuring compliance with the expected format.</scope>
+        <source>Send_a_Statement</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Answer_Commission_Questions_16jO3000001Lumb</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This topic addresses user questions related to commissions.  DO NOT trigger this topic unless a question related to commissions is asked.   Do NOT trigger if a product name or product code is given.</description>
+        <developerName>Answer_Commission_Questions_16jO3000001Lumb</developerName>
+        <genAiPluginInstructions>
+            <description>Answer questions about commissions using the Answer Questions with Knowledge action.
+
+Do NOT make up answers.  ONLY use the information found in the Data Library through the Answer Questions with Knowledge action.
+
+Return the full answer to each question.  
+
+If the user inputs something that is not a question about commissions you can say
+&quot;I’m not sure what you meant. Are you asking about a question about Commissions or are you looking for help finding a Rate Card, Sending a Statement, or Sending an Invoice?
+
+If the answer cannot be found in any of the articles, please instruct the user &quot;I wasn&apos;t able to find an answer to your question. Please reach out to the Valpak team for further assistance.&quot;</description>
+            <developerName>instruction_0_1760638811947</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1760638811947</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179O300000ArB4R</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179O300000ArB4R</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+            <developerName>AnswerQuestionsWithKnowledge_179O300000ArB4R</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>Answer_Commission_Questions</localDeveloperName>
+        <masterLabel>Answer Commission Questions</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>My only job is to assist users by providing accurate answers to their questions about commissions.</scope>
+        <source>Answer_Commission_Questions</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Find_a_Rate_Card_for_Products_16jO3000001Lumb</fullName>
+        <canEscalate>false</canEscalate>
+        <description>User inquiries related to finding a product and its associated Rate Card based on Product Name, Description, or Product Code.  This topic should only be used if the user says Rate Card.  Do not trigger this topic if the user says the word Rate only, or says rate and a product name, or only gives a product name.  They must say something like find this rate card, search for this rate card or just rate card and the product name.</description>
+        <developerName>Find_a_Rate_Card_for_Products_16jO3000001Lumb</developerName>
+        <genAiPluginInstructions>
+            <description>If a user provides a Product Name, Description, or Product Code, use these inputs to search for a matching product using the Find the Product from User Input action.  Always return the output exactly as formatted by the Prompt Template. 
+
+Once the user confirms the correct Product, ask the user for the frequency, quantity, and discount promo.
+
+When triggering the Find Rate Card for Selected Product action, use the Salesforce Product Id from the selected product as the value for Input:Product.
+
+Then trigger the Find Rate Card for Selected Product action and use the Product Code, Frequency, Quantity, and Discount Promo as inputs.  
+
+If no matching rate card is found, please retrigger the Find Rate Card for Selected Product action and use the existing product code and ask the user for the Frequency, Quantity, and Discount Promo inputs again.</description>
+            <developerName>instruction_0_1760641102207</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1760641102207</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Find_the_Product_from_User_Input_179O300000ArB4S</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Find_Rate_Cards_for_Selected_Product_179O300000ArB4S</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Find_Rate_Cards_for_Selected_Product_179O300000ArB4S</fullName>
+            <description>Used to find the matching rate cards for the product selected by the user.  Ask the user for the Frequency, Quantity, and Discount Promo and also use the Salesforce Product ID from the product they selected to find the correct rate card.</description>
+            <developerName>Find_Rate_Cards_for_Selected_Product_179O300000ArB4S</developerName>
+            <invocationTarget>Find_Rate_Cards_for_Selected_Product</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_Rate_Cards_for_Selected_Product</localDeveloperName>
+            <masterLabel>Find Rate Cards for Selected Product</masterLabel>
+            <progressIndicatorMessage>Finding the Rate Card...</progressIndicatorMessage>
+            <source>Find_Rate_Cards_for_Selected_Product</source>
+        </localActions>
+        <localActions>
+            <fullName>Find_the_Product_from_User_Input_179O300000ArB4S</fullName>
+            <description>When the user provides a product name, run this action to return a list of active products and select the best potential matches.</description>
+            <developerName>Find_the_Product_from_User_Input_179O300000ArB4S</developerName>
+            <invocationTarget>Find_the_Product_from_User_Input</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_the_Product_from_User_Input</localDeveloperName>
+            <masterLabel>Find the Product from User Input</masterLabel>
+            <progressIndicatorMessage>Finding the product...</progressIndicatorMessage>
+            <source>Find_the_Product_from_User_Input</source>
+        </localActions>
+        <localDeveloperName>Find_a_Rate_Card_for_Products</localDeveloperName>
+        <masterLabel>Find a Rate Card for Products</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>This topic should only be used if the user says Rate Card.  Do not trigger this topic if the user says Rate only.
+
+Your job is to assist users in locating a product from the Product2 object using the provided input of Product Name, Description, or Product Code. Once a Product is identified, your job is to find the associated Rate Card based on the Product and the Frequency, Quantity, and Discount Promo identified by the User.</scope>
+        <source>Find_a_Rate_Card_for_Products</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Send_an_Invoice_16jO3000001Lumb</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Responds only to user requests about invoices. Supports sending or resending an existing invoice when explicitly asked. This topic applies only when working with invoice records.</description>
+        <developerName>Send_an_Invoice_16jO3000001Lumb</developerName>
+        <genAiPluginInstructions>
+            <description>If the user simply says the word “invoice” along with an account name you must ask if they would like you to send an invoice.   Do NOT proceed unless they say Yes or they say Send or Resend Invoice. 
+
+If they say “send an invoice”  or &quot;resend an invoice&quot; without providing an Account Name, you must ask for the Account Name.
+
+Do not ask the user for the Account recordId.
+
+Use the Query Records action to find Account records that are semantically similar to the user’s input, then apply these filters within the same query:
+RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;
+Always show found accounts in the chat even if only one account is found.
+
+Example Input:
+
+{
+&quot;query&quot;: &quot;Find Account records that are the best match or partially match&apos;&lt;user input&gt;&apos;.  The input may have slight misspellings or words out of order. If SearchResults are found, construct and execute a SOQL query using only those record IDs, without re-querying by name. Apply these filters within that query: (RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;).  Return only the matching Accounts that are returned from the SOQL query and include the Name, ZVP_External_ID__c, and ZVP_Franchise_Short_Name__c fields in the search results.  Only display accounts that are returned by the SOQL query. If the SOQL query returns no records let the user know that no matching Franchise Business  Accounts were found.  Always show found accounts from the SOQL query in the chat even if only one account is found. Present the returned accounts as selectable options so the user can choose the correct one, even if only one account is found.&quot;
+}
+
+Only after the user selects an account, run the Invoice - Find Eligible for Resend action to find eligible invoices for resend.  Show the results in a numbered list and ask the user to select the number of the invoice they would like to resend. 
+
+Once they select an invoice trigger the AI Invoice Send Again action and return the results from that into the chat.
+
+Do not indicate that the invoice has been sent but rather that the Send Invoice process has been initiated when a user selects an invoice to be sent.</description>
+            <developerName>instruction_0_1761164680672</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1761164680672</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Invoice_Find_Eligible_for_Resend_179O300000ArX1h</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>AI_Invoice_Send_Again_179O300000ArX1h</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecords_179O300000ArX1h</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AI_Invoice_Send_Again_179O300000ArX1h</fullName>
+            <description>Called by AI agent to send invoice again</description>
+            <developerName>AI_Invoice_Send_Again_179O300000ArX1h</developerName>
+            <invocationTarget>AI_Invoice_Send_Again</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AI_Invoice_Send_Again</localDeveloperName>
+            <masterLabel>AI Invoice Send Again</masterLabel>
+            <progressIndicatorMessage>Getting invoice details</progressIndicatorMessage>
+            <source>AI_Invoice_Send_Again</source>
+        </localActions>
+        <localActions>
+            <fullName>Invoice_Find_Eligible_for_Resend_179O300000ArX1h</fullName>
+            <description>When given an account name, finds all invoices eligible for resend and returns the results to the user for selection.</description>
+            <developerName>Invoice_Find_Eligible_for_Resend_179O300000ArX1h</developerName>
+            <invocationTarget>Invoice_Find_Eligible_for_Resend</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Invoice_Find_Eligible_for_Resend</localDeveloperName>
+            <masterLabel>Invoice - Find Eligible for Resend</masterLabel>
+            <progressIndicatorMessage>Finding Eligible Invoices...</progressIndicatorMessage>
+            <source>Invoice_Find_Eligible_for_Resend</source>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecords_179O300000ArX1h</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on user input and specific conditions, such as field values. This action automatically identifies the correct records and object type. e.g. &apos;Find all open opportunities created in the last 5 days sorted by created date.&apos;</description>
+            <developerName>QueryRecords_179O300000ArX1h</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localDeveloperName>Send_an_Invoice</localDeveloperName>
+        <masterLabel>Send an Invoice</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to resend invoices. User must explicitly ask an for invoice to be sent or resent.</scope>
+        <source>Send_an_Invoice</source>
+    </localTopics>
+    <masterLabel>EmployeeCopilotPlanner</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16j2e848aafc708</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16j2e848aafc708</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers from your data...</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

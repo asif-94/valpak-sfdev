@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Change_Franchise_User_Access</fullName>
+    <active>true</active>
+    <description>Change the Franchise User Access in SalesForce</description>
+    <label>Change Franchise User Access</label>
+    <picklistValues>
+        <picklist>Create_Clients_in_VPO__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Action__c</picklist>
+        <values>
+            <fullName>Add Engage License</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Deactivate CRM User</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reactivate CRM User</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Remove Engage License</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Country__c</picklist>
+        <values>
+            <fullName>CA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Engage_License__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Inheriting_records_from_another_user__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Licence_Type__c</picklist>
+        <values>
+            <fullName>Partner Portal Without Mobile APP  %28%2435 per Month%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Portal with Mobile APP  %28%2454 per Month%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unlimited with Mobile APP  %28%2475 per Month%29</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Lightning_User__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Manage_Leads_in_Queue__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Pardot_License__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Profile__c</picklist>
+        <values>
+            <fullName>Can Create Clients in VPO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Is a Sales Rep</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Is a Telemarketer for the reps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manages the reps</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Role__c</picklist>
+        <values>
+            <fullName>Franchise Digital Specialist</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Franchise Office Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Franchise Owner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Franchise Sales Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Franchise Sales Rep</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Franchise Telemarketer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Salesforce_IQ_Inbox__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Share_Records__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Request</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recalled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Termination_Form_Submitted__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_TimeZone__c</picklist>
+        <values>
+            <fullName>Alaska Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eastern Time</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Hawaii-Aleutian Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mountain Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pacific Time</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

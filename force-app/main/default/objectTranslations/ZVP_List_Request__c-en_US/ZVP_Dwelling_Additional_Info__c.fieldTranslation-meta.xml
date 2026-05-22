@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Dwelling Additional Info --></label>
+    <name>ZVP_Dwelling_Additional_Info__c</name>
+    <picklistValues>
+        <masterLabel>Businesses</masterLabel>
+        <translation><!-- Businesses --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MFDUs (Multi-Family Dwellings)</masterLabel>
+        <translation><!-- MFDUs (Multi-Family Dwellings) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PO Boxes</masterLabel>
+        <translation><!-- PO Boxes --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Trailers</masterLabel>
+        <translation><!-- Trailers --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>​SFDUs (Single Family Dwellings)</masterLabel>
+        <translation><!-- ​SFDUs (Single Family Dwellings) --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

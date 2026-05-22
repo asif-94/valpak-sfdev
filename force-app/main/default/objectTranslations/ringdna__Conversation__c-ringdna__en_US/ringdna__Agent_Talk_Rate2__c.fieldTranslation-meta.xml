@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The speed at which an agent spoke in a conversation defined by spoken words per minute. --></help>
+    <label><!-- Agent Talk Rate --></label>
+    <name>ringdna__Agent_Talk_Rate2__c</name>
+</CustomFieldTranslation>

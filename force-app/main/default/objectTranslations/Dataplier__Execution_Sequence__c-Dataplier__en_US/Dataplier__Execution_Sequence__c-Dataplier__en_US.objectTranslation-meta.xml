@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Execution Sequence</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Sequences</value>
+    </caseValues>
+    <layouts>
+        <layout>Execution Sequence Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- for test --></description>
+        <label><!-- ExecutionSequence --></label>
+        <name>Dataplier__ExecutionSequence</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Auto_Generate_Sequence --></label>
+        <name>Dataplier__Auto_Generate_Sequence</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Dry_Run --></label>
+        <name>Dataplier__Dry_Run</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PrePostActions --></label>
+        <name>Dataplier__PrePostActions</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Schedule_Migration --></label>
+        <name>Dataplier__Schedule_Migration</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Start_Execution --></label>
+        <name>Dataplier__Start_Execution</name>
+    </webLinks>
+</CustomObjectTranslation>

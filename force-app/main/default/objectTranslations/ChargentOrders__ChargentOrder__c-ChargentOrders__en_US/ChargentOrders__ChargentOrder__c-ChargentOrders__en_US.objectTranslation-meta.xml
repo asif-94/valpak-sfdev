@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Chargent Order</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Chargent Orders</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c - Chargent Order - Admin</layout>
+        <sections>
+            <label><!-- Billing Information --></label>
+            <section>Billing Information</section>
+        </sections>
+        <sections>
+            <label><!-- Chargent Order Information --></label>
+            <section>Chargent Order Information</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Order Summary --></label>
+            <section>Order Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recurring Payments --></label>
+            <section>Recurring Payments</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c - Chargent Order - Locked</layout>
+        <sections>
+            <label><!-- Billing Information --></label>
+            <section>Billing Information</section>
+        </sections>
+        <sections>
+            <label><!-- Chargent Order Information --></label>
+            <section>Chargent Order Information</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Order Summary --></label>
+            <section>Order Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recurring Payments --></label>
+            <section>Recurring Payments</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c - Chargent Order - Unlocked</layout>
+        <sections>
+            <label><!-- Billing Information --></label>
+            <section>Billing Information</section>
+        </sections>
+        <sections>
+            <label><!-- Chargent Order Information --></label>
+            <section>Chargent Order Information</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Order Summary --></label>
+            <section>Order Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recurring Payments --></label>
+            <section>Recurring Payments</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>OBSOLETE 0001c - Chargent Order - CPQ Admin</layout>
+        <sections>
+            <label><!-- Billing Information --></label>
+            <section>Billing Information</section>
+        </sections>
+        <sections>
+            <label><!-- Chargent Order Information --></label>
+            <section>Chargent Order Information</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Order Summary --></label>
+            <section>Order Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recurring Payments --></label>
+            <section>Recurring Payments</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Order Layout</layout>
+        <sections>
+            <label><!-- Billing Information --></label>
+            <section>Billing Information</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Level II Details --></label>
+            <section>Level II Details</section>
+        </sections>
+        <sections>
+            <label><!-- Order Summary --></label>
+            <section>Order Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recurring Billing --></label>
+            <section>Recurring Billing</section>
+        </sections>
+        <sections>
+            <label><!-- Shipping Information --></label>
+            <section>Shipping Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Authorize --></label>
+        <name>ChargentOrders__Authorize</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Authorize(deprecated) --></label>
+        <name>ChargentOrders__AuthorizeLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Charge --></label>
+        <name>ChargentOrders__Charge</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Charge(deprecated) --></label>
+        <name>ChargentOrders__ChargeLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Credit --></label>
+        <name>ChargentOrders__Credit</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Payment Console --></label>
+        <name>ChargentOrders__PaymentConsole</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Payment Console(deprecated) --></label>
+        <name>ChargentOrders__Payment_Console</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Refund --></label>
+        <name>ChargentOrders__Refund</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Refund(deprecated) --></label>
+        <name>ChargentOrders__RefundLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Send Pay Request --></label>
+        <name>ChargentOrders__Send_Pay_Request</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Start Automated Collections --></label>
+        <name>ChargentOrders__Start_Automated_Collections</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Void --></label>
+        <name>ChargentOrders__Void</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Void(deprecated) --></label>
+        <name>ChargentOrders__VoidLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- External ACH --></label>
+        <name>External_ACH</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Set order As Primary --></label>
+        <name>Set_order_As_Primary</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Cash Payment --></label>
+        <name>ZVP_Cash_Payment</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Check Payment --></label>
+        <name>ZVP_Check_Payment</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Deactivate Payment Method --></label>
+        <name>ZVP_Deactivate_Payment_Method</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Payment Consent Request --></label>
+        <name>ZVP_Payment_Consent_Request</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Reactivate Payment Method --></label>
+        <name>ZVP_Reactivate_Payment_Method</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Franchise business specific Chargent Orders only included here. --></description>
+        <label><!-- Franchise Chargent Order --></label>
+        <name>ZVP_Franchise_Chargent_Order</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Used for Chargent Orders that are no longer used. --></description>
+        <label><!-- Franchise Chargent Order - Deactivated --></label>
+        <name>ZVP_Franchise_Chargent_Order_Deactivated</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Auto-pay option is only available for users on Salesforce Billing. --></errorMessage>
+        <name>Auto_Pay_Must_be_on_Billing</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Standard Payments &amp; Auto-Pay require the Primary field to be checked. Only one Chargent Order per client can be set to Standard/ Auto-Pay and it must be the primary.  To fix, either set Primary to true or update Payment Collection Type to Other(Manual). --></errorMessage>
+        <name>Auto_Pay_Std_Payment_must_be_Primary</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invalid Customer IP --></errorMessage>
+        <name>ChargentOrders__Customer_IP_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You must enter an Account for the Accounting Seed integration to work with Chargent payment processing for salesforce. --></errorMessage>
+        <name>ChargentOrders__Payment_Account_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You must enter a value for &quot;Payment Count&quot; if you wish to stop after a certain number of recurring transactions --></errorMessage>
+        <name>ChargentOrders__Payment_Count_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Payment Count should be positive numeric --></errorMessage>
+        <name>ChargentOrders__Payment_Count_Value_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You must specify an End Date for the recurring transaction schedule --></errorMessage>
+        <name>ChargentOrders__Payment_Date_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Payment End Date should be greater or equal to Payment Start Date --></errorMessage>
+        <name>ChargentOrders__Payment_End_Date_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You must choose a Start Date to begin a new recurring transaction schedule --></errorMessage>
+        <name>ChargentOrders__Payment_Start_Date_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You must choose a payment status of &quot;Recurring&quot; and a payment frequency to begin a new recurring transaction schedule --></errorMessage>
+        <name>ChargentOrders__Payment_Status_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Nickname cannot include 14 or more numbers in a row. --></errorMessage>
+        <name>Nickname_PCI</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Recurring: Payment Collection Type needs to be Recurring Fixed Amount and Manual Charge needs to be checked and monthly frequency needs Charge Date set. --></errorMessage>
+        <name>Recurring_Field_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Recurring payments are currently not available.  Select a different collection type. --></errorMessage>
+        <name>Recurring_Must_Have_Permission_Set</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- AstroPay_Charge --></label>
+        <name>ChargentOrders__AstroPay_Charge</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Authorize --></label>
+        <name>ChargentOrders__Authorize</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Authorize_Page --></label>
+        <name>ChargentOrders__Authorize_Page</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Charge --></label>
+        <name>ChargentOrders__Charge</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Charge_Page --></label>
+        <name>ChargentOrders__Charge_Page</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Chargent_Orders_Help --></label>
+        <name>ChargentOrders__Chargent_Orders_Help</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Chargent_Orders_HelpLV --></label>
+        <name>ChargentOrders__Chargent_Orders_HelpLV</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Credit --></label>
+        <name>ChargentOrders__Credit</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Payment --></label>
+        <name>ChargentOrders__Payment</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Refund --></label>
+        <name>ChargentOrders__Refund</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Refund_Page --></label>
+        <name>ChargentOrders__Refund_Page</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Pay_Request --></label>
+        <name>ChargentOrders__Send_Pay_Request</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Void --></label>
+        <name>ChargentOrders__Void</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Void_Page --></label>
+        <name>ChargentOrders__Void_Page</name>
+    </webLinks>
+</CustomObjectTranslation>

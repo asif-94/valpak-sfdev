@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Unlinked Refunds (aka Credits) enable Chargent to send money to credit cards and bank accounts.  Setting this field to TRUE allows Chargent users to send money from your bank account to other bank accounts.  Use this setting carefully and with forethought --></help>
+    <label><!-- Allow Unlinked Refund --></label>
+    <name>ChargentBase__Allow_Unlinked_Refund__c</name>
+</CustomFieldTranslation>

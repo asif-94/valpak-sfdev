@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Search_Option__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Show Search Filter</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Activate the Search Filter to allow Text Search. This did not work for Map, PDF, Carousel.</inlineHelpText>
+    <label>S21: Show Search Option</label>
+    <type>Checkbox</type>
+</CustomField>

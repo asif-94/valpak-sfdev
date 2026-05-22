@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Requests_All</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_List_Request__c</columns>
+    <columns>ZVP_List_Request_Status__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_List_Type__c</columns>
+    <columns>ZVP_Order_Placed__c</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_Order__c</columns>
+    <columns>ZVP_Submitted_For_Billing__c</columns>
+    <columns>ZVP_Requestor_User__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>ZVP_Date_Order_Placed__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ZVP_List_Request__c.ZVP_List_Request,ZVP_List_Request__c.ZVP_Research_Request</value>
+    </filters>
+    <label>Data Requests - All</label>
+</ListView>

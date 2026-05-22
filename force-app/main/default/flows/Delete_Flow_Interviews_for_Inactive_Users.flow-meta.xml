@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Has_flow_Interview_by_Create</name>
+        <label>Has flow Interview by Create</label>
+        <locationX>196</locationX>
+        <locationY>385</locationY>
+        <defaultConnectorLabel>[Default Outcome]</defaultConnectorLabel>
+        <rules>
+            <name>Yes2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>scobjFlowInterviewsbyCreate</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_by_Create_Id</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_flow_interviews</name>
+        <label>Has flow interviews</label>
+        <locationX>175</locationX>
+        <locationY>148</locationY>
+        <defaultConnector>
+            <targetReference>Find_Flows_by_Create_By</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>[Default Outcome]</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>scobjFlowInterviews</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_flow_interview2</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Delete Flow Interviews for Inactive Users</description>
+    <interviewLabel>Delete Flow Interviews for Inactive Users {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Delete Flow Interviews for Inactive Users</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordDeletes>
+        <name>Delete_by_Create_Id</name>
+        <label>Delete by Create Id</label>
+        <locationX>416</locationX>
+        <locationY>380</locationY>
+        <inputReference>scobjFlowInterviewsbyCreate</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <name>Delete_flow_interview2</name>
+        <label>Delete flow interview</label>
+        <locationX>388</locationX>
+        <locationY>144</locationY>
+        <connector>
+            <targetReference>Find_Flows_by_Create_By</targetReference>
+        </connector>
+        <inputReference>scobjFlowInterviews</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <name>Find_Flow_Interviews</name>
+        <label>Find Flow Interviews</label>
+        <locationX>170</locationX>
+        <locationY>28</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Has_flow_interviews</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varUserID</elementReference>
+            </value>
+        </filters>
+        <object>FlowInterview</object>
+        <outputReference>scobjFlowInterviews</outputReference>
+        <queriedFields>Id</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <name>Find_Flows_by_Create_By</name>
+        <label>Find Flows by Create By</label>
+        <locationX>186</locationX>
+        <locationY>282</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Has_flow_Interview_by_Create</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedById</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varUserID</elementReference>
+            </value>
+        </filters>
+        <object>FlowInterview</object>
+        <outputReference>scobjFlowInterviewsbyCreate</outputReference>
+        <queriedFields>Id</queriedFields>
+    </recordLookups>
+    <startElementReference>Find_Flow_Interviews</startElementReference>
+    <status>Active</status>
+    <variables>
+        <name>scobjFlowInterviews</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>FlowInterview</objectType>
+    </variables>
+    <variables>
+        <name>scobjFlowInterviewsbyCreate</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>FlowInterview</objectType>
+    </variables>
+    <variables>
+        <description>User Id</description>
+        <name>varUserID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>varUserID2</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>User</objectType>
+    </variables>
+</Flow>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When set to TRUE, Cybersource will not decline transactions which failed AVS check. This enables you to accept &quot;soft declines&quot; from Cybersource. This also means you might be storing bad card data at the gateway. --></help>
+    <label><!-- Ignore AVS Results --></label>
+    <name>ChargentBase__Ignore_AVS_check__c</name>
+</CustomFieldTranslation>

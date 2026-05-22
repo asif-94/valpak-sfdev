@@ -1,0 +1,137 @@
+.success-container {
+    text-align: center;
+    padding: 3rem;
+}
+
+.quote-id {
+    margin: 2rem 0;
+    font-size: 1.1rem;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.spinner-text {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #444;
+}
+
+/* Default (desktop) → keep SLDS behavior */
+.header-actions {
+    display: inline-flex;
+    gap: 0.25rem; /* optional polish */
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .header-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 8px;
+        float: none;
+        justify-content: stretch;
+    }
+
+    .header-actions lightning-button {
+        width: 100%;
+        display: block;
+    }
+
+    /* Target the actual SLDS button inside shadow */
+    .header-actions lightning-button::part(button) {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .slds-text-heading_medium {
+        font-size: 1.1rem;
+    }
+
+    .header-actions.slds-button-group {
+        display: flex;
+        gap: 8px;
+    }
+
+    .slds-progress-bar {
+        margin-top: 4px;
+    }
+
+    /* Stack entire footer */
+    .slds-grid_align-spread {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Cancel button full width */
+    .slds-grid_align-spread > lightning-button {
+        width: 100%;
+    }
+
+
+    .footer-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    lightning-button {
+        display: block;
+        width: 100%;
+    }
+
+    lightning-button::part(button) {
+        width: 100%;
+        display: block;
+        text-align: center;
+        justify-content: center;
+    }
+
+    /* Make buttons full width */
+    .footer-actions lightning-button,
+    .slds-grid_align-spread > lightning-button {
+        display: block;
+        width: 100%;
+    }
+
+    /* Force internal SLDS button to stretch */
+    .footer-actions lightning-button::part(button),
+    .slds-grid_align-spread > lightning-button::part(button) {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Remove tiny SLDS spacing that looks awkward stacked */
+    .footer-actions .slds-p-right_xx-small {
+        padding-right: 0;
+    }
+
+    lightning-card {
+        margin: 0;
+        border-radius: 0;
+    }
+}
+
+.footer-actions {
+    display: flex;
+    gap: 8px;
+}

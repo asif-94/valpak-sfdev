@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used in Process Builder to default product on Debit &amp; Credit Note Lines. --></help>
+    <label><!-- Billing Collection Fees --></label>
+    <name>ZVP_Collection_Fees__c</name>
+</CustomFieldTranslation>

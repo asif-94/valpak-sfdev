@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Abonnement</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Abonnements</value>
+    </caseValues>
+    <fieldSets>
+        <label>Filtres de recherche d&apos;abonnement</label>
+        <name>SBQQ__SubscriptionSearchFilters</name>
+    </fieldSets>
+    <fieldSets>
+        <label>Résultats de recherche d&apos;abonnement</label>
+        <name>SBQQ__SubscriptionSearchResults</name>
+    </fieldSets>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c Subscription Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Pricing Info --></label>
+            <section>Pricing Info</section>
+        </sections>
+        <sections>
+            <label><!-- Renewal Info --></label>
+            <section>Renewal Info</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Subscription Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Pricing Info --></label>
+            <section>Pricing Info</section>
+        </sections>
+        <sections>
+            <label><!-- Renewal Info --></label>
+            <section>Renewal Info</section>
+        </sections>
+        <sections>
+            <label><!-- Segment Info --></label>
+            <section>Segment Info</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>N° d&apos;abonnement</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- This Quantity cannot be changed. --></errorMessage>
+        <name>Prevent_Quantity_updates</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Si l&apos;option « Préserver structure offre groupée est sélectionnée dans le contrat, la Quantité de renouvellement ne peut pas être différente de la Quantité.</errorMessage>
+        <name>SBQQ__Renewal_Quantity_cannot_be_editable</name>
+    </validationRules>
+</CustomObjectTranslation>

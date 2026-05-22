@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- User that charged the payment method on file with the Chargent Order. --></help>
+    <label><!-- Charged By --></label>
+    <name>ZVP_Charged_By__c</name>
+</CustomFieldTranslation>

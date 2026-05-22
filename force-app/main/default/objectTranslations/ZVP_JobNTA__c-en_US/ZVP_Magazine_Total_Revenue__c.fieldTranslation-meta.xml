@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Clipper Magazine Total Revenue for all Accepted Sales --></help>
+    <label><!-- Magazine Total Revenue --></label>
+    <name>ZVP_Magazine_Total_Revenue__c</name>
+</CustomFieldTranslation>

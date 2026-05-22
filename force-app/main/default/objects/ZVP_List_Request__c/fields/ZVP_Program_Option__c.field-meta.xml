@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Program_Option__c</fullName>
+    <label>Program Option</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>ZVP_Program__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>64 yrs and 6 months old</fullName>
+                <default>false</default>
+                <label>64 yrs and 6 months old (1 Touch)</label>
+            </value>
+            <value>
+                <fullName>64 yrs and 6-8 months old</fullName>
+                <default>false</default>
+                <label>64 yrs and 6-8 months old (3 Touch)</label>
+            </value>
+            <value>
+                <fullName>64 yrs and 5-9 months old</fullName>
+                <default>false</default>
+                <label>64 yrs and 5-9 months old (5 Touch)</label>
+            </value>
+            <value>
+                <fullName>New to Zip Code</fullName>
+                <default>false</default>
+                <label>New to Zip Code</label>
+            </value>
+            <value>
+                <fullName>All Zip Codes</fullName>
+                <default>false</default>
+                <label>All Zip Codes</label>
+            </value>
+            <value>
+                <fullName>Last 30 Days (1 Touch)</fullName>
+                <default>false</default>
+                <label>Last 30 Days (1 Touch)</label>
+            </value>
+            <value>
+                <fullName>Last 60 Days (2 Touch)</fullName>
+                <default>false</default>
+                <label>Last 60 Days (2 Touch)</label>
+            </value>
+            <value>
+                <fullName>Men</fullName>
+                <default>false</default>
+                <label>Men</label>
+            </value>
+            <value>
+                <fullName>Women</fullName>
+                <default>false</default>
+                <label>Women</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Birthdays</controllingFieldValue>
+            <valueName>Men</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Birthdays</controllingFieldValue>
+            <valueName>Women</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Movers</controllingFieldValue>
+            <valueName>New to Zip Code</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Movers</controllingFieldValue>
+            <valueName>All Zip Codes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-Medicare</controllingFieldValue>
+            <valueName>64 yrs and 6 months old</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-Medicare</controllingFieldValue>
+            <valueName>64 yrs and 6-8 months old</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre-Medicare</controllingFieldValue>
+            <valueName>64 yrs and 5-9 months old</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Homeowners</controllingFieldValue>
+            <controllingFieldValue>1-Year Home Anniversary</controllingFieldValue>
+            <controllingFieldValue>Insurance and Warranty</controllingFieldValue>
+            <controllingFieldValue>Retirement Funds</controllingFieldValue>
+            <valueName>Last 30 Days (1 Touch)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Homeowners</controllingFieldValue>
+            <controllingFieldValue>1-Year Home Anniversary</controllingFieldValue>
+            <controllingFieldValue>Insurance and Warranty</controllingFieldValue>
+            <controllingFieldValue>Retirement Funds</controllingFieldValue>
+            <valueName>Last 60 Days (2 Touch)</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

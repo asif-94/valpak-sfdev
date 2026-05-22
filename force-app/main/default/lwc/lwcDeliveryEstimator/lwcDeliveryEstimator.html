@@ -1,0 +1,91 @@
+<template>
+    <lightning-card
+        title="Solo In-Home Dates Estimator"
+        icon-name="custom:custom63">
+
+        <!-- Show Error if any -->
+        <template if:true={error}>
+            <p><b>{error}</b></p>
+        </template>
+        
+       
+             
+
+            <!-- Output Table and Map Side by Side -->
+            <lightning-layout multiple-rows>
+                <!-- Map -->
+                <lightning-layout-item size="12" 
+                        small-device-size="12" 
+                        medium-device-size="12" 
+                        large-device-size="10"
+                        padding="around-small">
+                    <template if:true={inHomeDateMapUrl}>
+                        <img src={inHomeDateMapUrl} alt="In-Home Date Map" class="map-img" />
+                    </template>
+                </lightning-layout-item>
+                <!-- Table -->
+                <lightning-layout-item size="12" 
+                        small-device-size="12" 
+                        medium-device-size="12" 
+                        large-device-size="2"
+                        padding="around-small">
+
+                            <!-- Input Fields -->
+                <div class="slds-var-m-around_medium">
+                    <div class="slds-box_border">
+                        <lightning-layout vertical-align="end">
+                            <lightning-layout-item flexibility="auto" padding="around-small">
+                                <lightning-input
+                                    label="Start Date/Mail Date [ Vendor Mail Drop Date ]"
+                                    type="date"
+                                    value={start_date}
+                                    class="date-input"
+                                    onchange={handleStDateChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    </div>
+                    
+                    <template if:true={InHomeDates}>
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal">
+                            <thead>
+                                <tr class="slds-line-height_reset slds-hint-parent">
+                                    <th scope="col">
+                                        <div class="slds-cell-wrap">Zone Days</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-cell-wrap">Est. In-Home Date</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={InHomeDates} for:item="d">
+                                    <tr key={d.index}>
+                                        <!-- Colored Days -->
+                                        <td data-label="Zone Days">
+                                            <div class={d.dayClass}>
+                                                {d.days}
+                                            </div>
+                                        </td>
+
+                                        <!-- In-Home Date -->
+                                        <td data-label="In-Home Date">
+                                            <div class={d.dayClass}>
+                                                <div class="slds-truncate">{d.inhdt1_format}</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <p class="slds-m-top_small"><b>→ Estimated In-Home Dates</b> for Standard Solo Vendor.</p>
+                        <p>Solo quote Start Dates/Mail Dates require a <i>minimum of 6 business days</i> in the future.</p>
+                    </template>
+                </lightning-layout-item>
+
+                
+            </lightning-layout>
+         
+    </lightning-card>
+</template>

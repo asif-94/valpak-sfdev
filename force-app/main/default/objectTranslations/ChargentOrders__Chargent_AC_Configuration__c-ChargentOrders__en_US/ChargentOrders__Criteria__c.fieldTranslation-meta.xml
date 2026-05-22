@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Choose “All Chargent Orders” if you want this AC Process to apply to all Chargent Order records in your Org. Choose “Rule-based” if you wish to limit this AC Process to a specific criteria. --></help>
+    <label><!-- Criteria --></label>
+    <name>ChargentOrders__Criteria__c</name>
+    <picklistValues>
+        <masterLabel>All Chargent Orders</masterLabel>
+        <translation><!-- All Chargent Orders --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rule-based</masterLabel>
+        <translation><!-- Rule-based --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

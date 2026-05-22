@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Contract associated to this order. For new contracts, this is populated on contract activation. For amendments, this is populated when an order is created. --></help>
+    <label><!-- Contract --></label>
+    <name>ZVP_Contract__c</name>
+    <relationshipLabel><!-- Orders --></relationshipLabel>
+</CustomFieldTranslation>

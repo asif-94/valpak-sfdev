@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Recurring = Client will be charged on Next Transaction Date.
+Complete = All scheduled recurring charges completed.
+Stopped = Manually stopped recurring schedule.
+Error = Charge failed, check the transaction. -->
+    </help>
+    <label><!-- Payment Status --></label>
+    <name>ChargentOrders__Payment_Status__c</name>
+    <picklistValues>
+        <masterLabel>Complete</masterLabel>
+        <translation><!-- Complete --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Error</masterLabel>
+        <translation><!-- Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recurring</masterLabel>
+        <translation><!-- Recurring --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stopped</masterLabel>
+        <translation><!-- Stopped --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

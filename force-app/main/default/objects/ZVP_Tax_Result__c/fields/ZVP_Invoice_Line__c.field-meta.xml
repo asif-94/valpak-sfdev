@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Invoice_Line__c</fullName>
+    <label>Invoice Line</label>
+    <referenceTo>blng__InvoiceLine__c</referenceTo>
+    <relationshipLabel>Tax Results</relationshipLabel>
+    <relationshipName>Tax_Results</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>true</writeRequiresMasterRead>
+</CustomField>

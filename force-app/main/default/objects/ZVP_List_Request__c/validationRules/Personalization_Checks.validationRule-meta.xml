@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Personalization_Checks</fullName>
+    <active>true</active>
+    <description>Personalization Checks</description>
+    <errorConditionFormula>IF( OR( ISPICKVAL( ZVP_Personalization__c, &quot;&quot;), 
+ISPICKVAL( ZVP_Side_2_Personalization__c, &quot;&quot;)),
+FALSE,
+IF( AND( OR( ISPICKVAL( ZVP_Personalization__c, &quot;First Name&quot;), 
+ISPICKVAL( ZVP_Side_2_Personalization__c, &quot;First Name&quot;)
+),
+OR( ISPICKVAL( ZVP_Personalization__c, &quot;Last Name&quot;), 
+ISPICKVAL( ZVP_Side_2_Personalization__c, &quot;Last Name&quot;)
+)
+),
+TRUE, FALSE
+)
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_Personalization__c</errorDisplayField>
+    <errorMessage>Cannot use different Personalization each side</errorMessage>
+</ValidationRule>

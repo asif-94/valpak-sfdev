@@ -1,0 +1,113 @@
+<template>
+    <td class="slds-cell-shrink slds-color__background_gray-4 sticky-column"  data-label="Account">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={AccountIdUrl} label={clientName} title={item.AccountName} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Ext Id">
+        <div class="slds-truncate" title={item.ClientExtId}>{item.ClientExtId}</div>
+    </td>
+  
+    <td class="slds-cell-shrink"  data-label="Start Date">
+        <lightning-formatted-date-time value={item.StartDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+        </td>
+
+    <td class="slds-cell-shrink "  data-label="CaseNumber">
+            <div class="slds-truncate" >
+                <lightning-formatted-url value={CaseIdUrl} label={item.CaseNumber} title={item.Subject} target="_blank"></lightning-formatted-url>
+            </div>
+    </td>
+
+    <td class="slds-cell-shrink "  data-label="Status">
+        <div class="slds-truncate" >
+            <template if:true={item.graphicLinks}>
+                <lightning-formatted-url class={caseStsColor} value={item.graphicLinks} label={item.Status} title={item.Status} target="_blank"></lightning-formatted-url>
+            </template>
+            <template if:false={item.graphicLinks}>
+                <div class="slds-truncate" title={item.Status}>{item.Status}</div>
+            </template>
+            
+        </div>
+    </td>
+     <td class="slds-cell-shrink" data-label="Auto E-Repeated">
+        <div class="slds-truncate">
+
+            <lightning-input
+                type="checkbox"
+                checked={item.eRepeated}
+                disabled
+                variant="label-hidden"
+            ></lightning-input>
+
+        </div>
+        </td>
+
+    <td class="slds-cell-shrink"  data-label="Product">
+        <div class="slds-truncate" title={item.supportLevel}>
+              {formatedProductCode} 
+        </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Version">
+        <div class="slds-truncate">
+            {item.VersionName}
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Graphic#">
+        <div class="slds-truncate">
+            {item.extGgraphicId}
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Order/Copy Deadline">
+        <lightning-formatted-date-time value={item.earliestDeadlineTime} year="numeric" month="numeric" day="numeric" hour="2-digit"
+            minute="2-digit"></lightning-formatted-date-time>
+    </td>
+    <td class="slds-cell-shrink" data-label="Art Approval Deadline">
+    <div class={deadlineClass}>
+        <lightning-formatted-date-time 
+            value={item.graphicDeadlineTime}
+            year="numeric" month="numeric" day="numeric"
+            hour="2-digit" minute="2-digit">
+        </lightning-formatted-date-time>
+    </div>
+</td>
+    <td class="slds-cell-shrink"  data-label="Quote">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={QuoteIdUrl} label={item.quoteName} title={item.quoteName} target="_blank"></lightning-formatted-url>
+        </div>
+
+    </td>
+    <td class="slds-cell-shrink"  data-label="QuoteStatus">
+        <div class="slds-truncate" title={item.quoteStatus}>{item.quoteStatus}</div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Owner">
+        <div class="slds-truncate">
+            {item.AccountOwnerName}
+        </div>
+    </td>
+
+
+    <td class="slds-cell-shrink"  data-label="Franchise">
+        <div class="slds-truncate">
+            {item.Franchise}
+        </div>
+    </td>
+ 
+    <td class="slds-cell-shrink"  data-label="vpoordName">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={vpoordIdUrl} label={item.vpoordName} title={item.vpoordName} target="_blank"></lightning-formatted-url>
+        </div>
+
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Bundle Name">
+        <div class="slds-truncate" title={item.BundleName}>{item.BundleName}</div>
+    </td>
+
+ 
+
+
+</template>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enter VPO Staff ID. Separate by commas if more than one. --></help>
+    <label><!-- VPO Staff ID (s) --></label>
+    <name>ZVP_VPO_Staff_ID_s__c</name>
+</CustomFieldTranslation>

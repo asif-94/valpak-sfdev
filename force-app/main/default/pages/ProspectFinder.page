@@ -1,0 +1,517 @@
+<!-- ******************************************************************************************** -->
+<!-- Prospect Finder. Developer: Adi K Date: 10/28/2014   -->
+<!-- ******************************************************************************************** -->
+
+
+<apex:page Controller="ProspectFinder_Controller" name="ProspectFinder" id="pfpage" title="Prospect Finder" standardStylesheets="true" lightningStylesheets="false" DocType="html-5.0" >
+<apex:slds /> 
+<apex:sectionHeader title="Prospect Finder" subtitle="Find Business Prospects real time at any Location"  
+        help="{!URLFOR($Page.ProspectFinderHelp)}"  />
+
+
+<apex:pageMessages id="pageMessages" escape="false"></apex:pageMessages>
+
+<apex:form id="pfform">
+
+<!-- keep Focus Out of Edit fields, so it will not show keyboard automatically on Mobile  -->
+<input id="hiddenElementId" type="hidden" />  
+
+<apex:inputHidden value="{!currLat}" id="lati" />  <!-- These Hidden fields Capture current Location by Java Script  -->
+<apex:inputHidden id="long" value="{!currLong}" />
+<!-- ........................................................................................................-->
+<!-- Duplicate Records List , if Any Found -->
+        <apex:pageBlock title="Duplicate Records Found" rendered="{!hasDuplicateResult}">
+            
+            <apex:pageBlockTable value="{!duplicateLeads}" var="item" rendered="{!duplicateLeads.size > 0}">
+                <apex:column >
+                    <apex:facet name="header">Lead Company</apex:facet>
+                    <apex:outputLink value="/{!item['Id']}">{!item['Company']}</apex:outputLink>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Owner</apex:facet>
+                    <apex:outputField value="{!item['OwnerId']}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Last Modified Date</apex:facet>
+                    <apex:outputField value="{!item['LastModifiedDate']}"/>
+                </apex:column>
+            </apex:pageBlockTable> 
+            
+            
+            <apex:pageBlockTable value="{!duplicateAccounts}" var="item" rendered="{!duplicateAccounts.size > 0}">
+                <apex:column >
+                    <apex:facet name="header">Account Name</apex:facet>
+                    <apex:outputLink value="/{!item['Id']}">{!item['Name']}</apex:outputLink>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Owner</apex:facet>
+                    <apex:outputField value="{!item['OwnerId']}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Last Modified Date</apex:facet>
+                    <apex:outputField value="{!item['LastModifiedDate']}"/>
+                </apex:column>
+            </apex:pageBlockTable> 
+   
+            <apex:pageBlockTable value="{!duplicateContacts}" var="item" rendered="{!duplicateContacts.size > 0}">
+                <apex:column >
+                    <apex:facet name="header">Contact Name</apex:facet>
+                    <apex:outputLink value="/{!item['Id']}">{!item['Name']}</apex:outputLink>
+                </apex:column>
+                 <apex:column >
+                    <apex:facet name="header">Phone</apex:facet>
+                    <apex:outputField value="{!item['Phone']}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Owner</apex:facet>
+                    <apex:outputField value="{!item['OwnerId']}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Last Modified Date</apex:facet>
+                    <apex:outputField value="{!item['LastModifiedDate']}"/>
+                </apex:column>
+            </apex:pageBlockTable> 
+                        
+        </apex:pageBlock>
+         
+
+<!-- ........................................................................................................-->
+    <apex:pageBlock id="searchAddress"> 
+        <apex:outputpanel id="franchise">
+            <apex:actionSupport event="onclick" action="{!getCurrentGeoLocation}"  >
+            </apex:actionSupport>
+        </apex:outputpanel>
+        
+        <!--<apex:pageblockSection columns="1">
+            <apex:selectRadio layout="pageDirection" value="{!source}" styleClass="matchPageBlockSection" > 
+                <apex:selectOptions value="{!sourcesoptions}"/> 
+                <apex:actionsupport event="onchange" action="{!actionsourceOptChange}" />
+            </apex:selectRadio><p/> 
+        </apex:pageblockSection>-->
+        
+        <apex:pageblockSection collapsible="false" columns="1" title="Select Business Type">
+        
+            <apex:selectList size="1" id="SelectType" value="{!SelectedCategory}"  label="Category" 
+                        title="Select business type to filter businesses and Search large radius area">  
+                <apex:selectOptions value="{!CategoryOptions}"  /> 
+                <apex:actionSupport event="onchange" reRender="SelectSubType"/>
+            </apex:selectList>
+            <apex:selectList size="1" id="SelectSubType" value="{!SelectedSubCategory}"  label="Sub-Category"  
+            title="Select business type to filter businesses and Search large radius area"  >  
+            <apex:selectOptions value="{!SubCategoryOptions}"  /> 
+            <apex:actionSupport event="onchange" reRender="SelectType"/>
+            </apex:selectList>
+
+        </apex:pageblockSection>
+        <!--
+        <apex:pageblockSection columns="1" >
+
+        </apex:pageblockSection>
+        -->
+        <apex:pageblockSection collapsible="false" columns="2" title="Select Geography">
+        
+            <apex:inputText value="{!searchAddress}" size="39" title="Enter Address where you like to find businesses. Leave blank for Current Location" 
+                            label="Search Address" html-placeholder="Current Location"  /> 
+            <apex:inputText value="{!searchRadius}"  size="3" title="Enter radius in miles (Max 25 miles allowed)" label="Radius (Max 25 miles)"  />
+            <apex:outputText value="     " label="OR" title="Search by Address or Zip" />
+            <apex:outputText value="     " label="" title="" />
+            
+            <apex:inputText value="{!searchZipCode}" size="10" title="Enter Zip Code where you like to find businesses." 
+            label="Search Zip Code" html-placeholder="Zip"  />
+
+        </apex:pageblockSection>
+
+
+        <apex:pageBlockButtons id="SubmitButton" location="bottom">
+            <apex:commandButton title="Enter Search Address and Search to get the List of Businesses around the given Address" value="Find Businesses" action="{!findLeads}"
+                    status="actStatusId"  reRender="block,potentialLeads,pageMessages"/>
+            <apex:actionStatus id="actStatusId" >
+                <apex:facet name="start" > <img src="/img/loading.gif" />Loading...
+                </apex:facet>
+            </apex:actionStatus>
+        </apex:pageBlockButtons>
+        
+        <apex:pageblockSection >
+            
+        <div style="max-width:900px;"> 
+            <apex:inputCheckbox value="{!showMyMarketdata}"  label="Show my Market Prospects" title="Filter Prospects those zip codes in my Market" /> 
+            <apex:commandLink value="Advanced Search" action="{!AdvancedSearch_Show}" style="float: right;" rendered="{! !ShowAdvancedSearch}"/>
+            <apex:commandLink value="Hide Advanced Search" action="{!AdvancedSearch_Hide}" style="float: right;" rendered="{! ShowAdvancedSearch}"/>            
+        </div> 
+        </apex:pageblockSection> 
+        
+
+
+        <apex:outputPanel id="AdvancedSearchPanel" rendered="{!ShowAdvancedSearch}" title="Advanced Search" >
+            <div style="padding:2%; padding-bottom:0%; padding-left:1%; ">
+                <apex:outputText value="Narrow your results by filtering on:"/>                   
+            </div>             
+
+            <div>
+                <table style="max-width:900px;" class="AdvancedSearchTbl">                    
+                    <tr style="padding-top:2%;">
+                        <td style="width:30%; padding:2%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Business Name / Keyword:" />
+                        </td>
+                        <td  style="width:20%; padding-top:0%; padding-left:2%;">                        	
+                            <apex:inputText value="{!KeywordSearch}" title="Enter Business Name or Keyword"/>
+                        </td>
+                        <td style="width:30%; padding:2%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Year Established:" />
+                        </td>
+                        <td  style="width:20%; padding-top:0%; padding-left:2%; text-align:right;">  
+                            <apex:selectList size="1" id="YearLower" value="{!YearEstablishedLowerBoundary}" style="max-width:60px"
+                                             title="Select the lowest year established you want to find prospects for" >  
+                                <apex:selectOptions value="{!YearEstablishedOptions}"  />   
+                            </apex:selectList>
+                            <apex:outputText value="To" style="padding-left:8%; padding-right:8%;"/>
+                            <apex:selectList size="1" id="YearUpper" value="{!YearEstablishedUpperBoundary}" style="max-width:60px"
+                                             title="Select the highest year established you want to find prospects for" >  
+                                <apex:selectOptions value="{!YearEstablishedOptions}"  />   
+                            </apex:selectList>
+                        </td>
+                    </tr>
+                    
+                    <tr >
+                        <td style="width:30%; padding:2%; padding-right:0%; text-align:right;">
+                            <apex:outputLabel value="Address Information:" />
+                        </td>
+                        <td style="width:20%; padding:2%; padding-left:0%;">
+                            <apex:pageBlockSection columns="1">
+                                <apex:selectList multiselect="true" value="{!SelectedAddressInfos}" style="overflow:hidden">
+                                    <apex:selectOptions value="{!AddressInfos}"/>
+                                </apex:selectList>                                
+                            </apex:pageBlockSection>                              
+                        </td>
+                        <td style="width:30%; padding:2%; padding-left:3%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Advertising Budgets:" />  
+                        </td>
+                        <td style="width:20%; padding:2%; padding-left:0%;">
+                            <apex:pageBlockSection columns="1">                                
+                                <apex:selectList multiselect="true" value="{!SelectedAdBudgets}" style="overflow:hidden">
+                                    <apex:selectOptions value="{!AdBudgets}"/>
+                                </apex:selectList>
+                            </apex:pageBlockSection>                            
+                        </td>
+                    </tr>
+                    
+                    <tr >
+                        <td style="width:30%; padding:1%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Annual Sales:" />
+                        </td>
+                        <td style="width:20%; padding:1%; padding-left:0%;">
+                            <apex:pageBlockSection columns="1">
+                                <apex:selectList multiselect="true" value="{!SelectedLocationSales}" style="overflow:hidden">
+                                    <apex:selectOptions value="{!LocationSales}"/>
+                                </apex:selectList>
+                            </apex:pageBlockSection>                              
+                        </td>
+                        <td style="width:30%; padding:1%; padding-left:3%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Employee Counts:" />
+                        </td>
+                        <td style="width:20%; padding:1%; padding-left:0%;">
+                            <apex:pageBlockSection columns="1" >
+                                <apex:selectList multiselect="true" value="{!SelectedEmployeeCounts}" style="overflow:hidden">
+                                    <apex:selectOptions value="{!EmployeeCounts}"/>
+                                </apex:selectList>
+                            </apex:pageBlockSection>
+                        </td>
+                    </tr>
+                    
+                	<tr>
+                    	<td style="width:30%; padding:1%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Business Size:" />
+                        </td>
+                        <td style="width:20%; padding:1%; padding-left:0%;">
+                            <apex:pageBlockSection columns="1">
+                                <apex:selectRadio value="{!SelectedBusinessSize}" style="overflow:hidden" layout="pageDirection">
+                                    <apex:selectOptions value="{!BusinessSizes}"/>
+                                </apex:selectRadio>
+                            </apex:pageBlockSection>                              
+                        </td>
+                        
+                        <td style="width:30%; padding:1%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Business Maturity:" />
+                        </td>
+                        <td style="width:20%; padding:1%; padding-left:0%;">
+                            <apex:pageBlockSection columns="1">
+                                <apex:selectRadio value="{!SelectedBusinessMaturity}" style="overflow:hidden" layout="pageDirection">
+                                    <apex:selectOptions value="{!BusinessMaturities}"/>
+                                </apex:selectRadio>
+                            </apex:pageBlockSection>                              
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                    	<td style="width:30%; padding:1%; padding-right:0%; text-align:right;">
+                            <apex:outputText value="Organization Status:" />
+                        </td>
+                        <td style="width:20%; padding:1%; padding-left:0%;">
+                            <apex:pageBlockSection columns="1">
+                                <apex:selectRadio value="{!SelectedOrganizationStatus}" style="overflow:hidden" layout="pageDirection">
+                                    <apex:selectOptions value="{!OrganizationStatuses}"/>
+                                </apex:selectRadio>
+                            </apex:pageBlockSection>                              
+                        </td>
+                    </tr>
+                </table>
+                
+               <table style="max-width:900px;" >
+                    
+                    <tr>
+                        <!--<td style="width:15%; padding:2%; padding-right:0%; text-align:right;">
+                            <apex:outputLabel value="Small Business:" />
+                        </td>
+                        <td style="width:5%; padding:2%; padding-left:1%;">
+                            <apex:inputCheckbox value="{!SmallBusiness}" title="Prospect works for a Small Business"/>
+                        </td>
+                        
+                        <td style="width:5%; padding:2%; padding-right:0%; text-align:right;">
+                            <apex:outputLabel value="New Business:" />
+                        </td>
+                        <td style="width:5%; padding:2%; padding-left:1%;">
+                            <apex:inputCheckbox value="{!NewBusiness}" title="Prospect works for a New Business"/>
+                        </td>
+                        
+                        <td style="width:5%; padding:2%; padding-right:0%; text-align:right;">
+                            <apex:outputLabel value="Non Profit:" />
+                        </td>
+                        <td style="width:5%; padding:2%; padding-left:1%;">
+                            <apex:inputCheckbox value="{!NonProfit}" title="Prospect works for a Not For Profit Business"/>
+                        </td>-->
+                    </tr>
+                    
+                </table>
+            </div>
+                                  
+        </apex:outputPanel>        
+        
+    </apex:pageBlock>   
+    
+    <!-- ........................................................................................................-->    
+    <apex:pageBlock id="potentialLeads">
+        
+        <apex:pageblockSection columns="1" Title="{!LeadList.size} Prospects Found. Select Desired Prospects and Click 'Add to My Leads' button" >
+            
+                <apex:pageBlockSection columns="5" >   
+                                        
+                    <apex:inputCheckbox label="Select All" selected="false" rendered="{!LeadList.size > 0}" value="{!SelectAll}"> 
+                        <apex:actionSupport event="onclick" action="{!getSelected}" onsubmit="checkAll(this)" rerender="Selected_chkbs"/>
+                    </apex:inputCheckbox>    
+                    
+                    <apex:commandButton value="Add to My Leads" title="Click if you want to Add Selected Leads to Salesforce My Leads" 
+                                        action="{!addSelectedLeads}" rendered="{!LeadList.size > 0}" /> 
+                    
+                    <apex:commandButton rendered="{!LeadList.size > 0}" value="< Prev" action="{!PreviousPage}" reRender="potentialLeads" disabled="{!CurrentLeadListPage == 1}"/>
+                    
+                    <apex:outputLabel value="Page {!CurrentLeadListPage} of {!TotalLeadListPages}" title="{!CurrentLeadListPage}" rendered="{!LeadList.size > 0}"/>
+                    
+                    <apex:commandButton rendered="{!LeadList.size > 0}" value="Next >"  action="{!NextPage}" reRender="potentialLeads" disabled="{!NextPageDisabled}"/>   
+                                        
+                </apex:pageBlockSection>
+            
+            <apex:repeat value="{!llist}" var="ll" rendered="{!LeadList.size > 0}" id="prospectlist">
+                <apex:pageBlockSection >
+                    <apex:pageBlockSectionItem dataStyleClass="recordLeft">
+                        <apex:inputcheckbox value="{!ll.selected}" id="checkdone" style="margin:5%;">
+                            <apex:actionsupport />
+                            <apex:image url="{!URLFOR($Resource.GraphicsPack, '16/famfamfam/silk/add.png')}" rendered="{! NOT (ll.existing_lead)}"
+                                        title="This is a New Prospect Business" />
+                            <apex:image url="{!URLFOR($Resource.GraphicsPack, '16/famfamfam/silk/weather_clouds.png')}" rendered="{! (ll.existing_lead)}"
+                                        title="This is a Existing Lead" />
+                            <apex:outputtext value="{!ll.labelExisting}" styleClass="matchPageBlockSection" />
+                        </apex:inputcheckbox>
+                        
+                    </apex:pageBlockSectionItem>
+                    
+                    
+                    <apex:pageBlockSectionItem > 
+                        <apex:pageBlockSection columns="1">
+                            <apex:outputText value="{!ll.ld.Company}"/>  
+                            <apex:outputText value="{!ll.firstlastname}" label="Name" rendered="{!ll.firstlastname != ' '}"/>
+                            <apex:outputtext value="{!ll.ld.website}" rendered="{!ll.ld.website!= ''}"  />
+                            <apex:outputtext value="{!ll.ld.email}" rendered="{!ll.ld.email != ''}"  />
+                            <apex:outputText value="{!ll.ld.Phone}"/>
+                            <apex:outputText value="{!ll.ld.Street}"/>
+                            <apex:outputText value="{!ll.address1}" label="Address"/>
+                            <apex:outputText value="{!ll.ld.ZVP_VIC_Category1__c}" label="Category" rendered="{!ll.ld.ZVP_VIC_Category1__c != ''}"/>
+                            <apex:outputText value="{!ll.ld.ZVP_VIC_Category2__c}" label="Sub Category" rendered="{!ll.ld.ZVP_VIC_Category2__c != ''}" />  
+                        </apex:pageBlockSection>
+                        
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                
+                
+            </apex:repeat>
+            
+            <apex:pageBlockSection columns="5" >   
+                                        
+                    <apex:inputCheckbox label="Select All" selected="{!SelectAll}" rendered="{!LeadList.size > 0}" value="{!SelectAll}"> 
+                        <apex:actionSupport event="onclick" action="{!getSelected}" onsubmit="checkAll(this)" rerender="Selected_chkbs" />
+                    </apex:inputCheckbox>    
+                    
+                    <apex:commandButton value="Add to My Leads" title="Click if you want to Add Selected Leads to Salesforce My Leads" 
+                                        action="{!addSelectedLeads}" rendered="{!LeadList.size > 0}" /> 
+                    
+                    <apex:commandButton rendered="{!LeadList.size > 0}" value="< Prev" action="{!PreviousPage}" reRender="potentialLeads" disabled="{!CurrentLeadListPage == 1}"/>
+                    
+                    <apex:outputLabel value="Page {!CurrentLeadListPage} of {!TotalLeadListPages}" title="{!CurrentLeadListPage}" rendered="{!LeadList.size > 0}"/>
+                    
+                    <apex:commandButton rendered="{!LeadList.size > 0}" value="Next >"  action="{!NextPage}" reRender="potentialLeads" disabled="{!NextPageDisabled}"/>   
+                                        
+                </apex:pageBlockSection>
+            
+        </apex:pageblockSection>
+        
+    </apex:pageBlock>
+
+ 
+<!-- ........................................................................................................-->
+
+<apex:outputPanel id="ShowFranSelect">
+        <apex:outputPanel styleClass="popupBackground" layout="block" rendered="{!displayFranSel}"/>
+            <apex:outputPanel styleClass="FranSelPopup" layout="block" rendered="{!displayFranSel}">
+                <p><b> Your User login is Associated with multiple franchises. </b> </p>
+                <p><b> Select the desired franchise for this session. </b> </p> 
+                <b>Franchise: </b> 
+                <apex:selectList size="1" id="SelectFranchise" value="{!SelectFranchise}"
+                    title="Select Franchise to Assign Leads"> 
+                <apex:selectOptions value="{!FranchiseSelOptions}"  />    
+                </apex:selectList> 
+
+                <br/><br/><br/>
+                <apex:commandButton value="Continue" action="{!hideFranSel}" rerender="ShowFranSelect"/>
+                <br/>
+                
+                <br/><br/>
+            </apex:outputPanel>
+</apex:outputPanel>
+        
+<!-- ........................................................................................................--> 
+
+</apex:form>
+ 
+<!-- ........................................................................................................--> 
+
+<script type="text/javascript"> 
+
+// On Load Set the Focus of the Field to Hidden 
+    window.onload = setFocus
+
+function setFocus() { document.getElementById("hiddenElementId").focus();  }
+
+// Check All Function will Select the Check box for all the List Items 
+function checkAll(cb)  
+ {  
+  var inputElem = document.getElementsByTagName("input");  
+    for(var i=0; i<inputElem.length; i++)  
+    {  
+    if(inputElem[i].id.indexOf("checkdone")!=-1)  
+        inputElem[i].checked = cb.checked;  
+     }  
+ } // Function Checkall  
+ 
+// Geo Find me Functiion will use Java navigator and Find Current Latitude and Longitude Values 
+function geoFindMe() {
+  var output = document.getElementById("out");
+
+  if (!navigator.geolocation){
+    output.innerHTML = "<p>Geolocation is not supported by your browser</p>";
+    return;
+  }
+
+  function success(position) {
+    var latitude  = position.coords.latitude;
+    var longitude = position.coords.longitude;
+    document.getElementById('pfpage:pfform:lati').value = latitude  ;
+    document.getElementById('pfpage:pfform:long').value = longitude  ;  
+   
+   
+  };
+
+// Set the Error of geo Location 
+
+  function error() {
+    output.innerHTML = "Unable to retrieve your location";
+  };
+
+  navigator.geolocation.getCurrentPosition(success, error);
+}
+
+
+
+
+// Call geo Finding by Default to find the Current Geo Location 
+
+    geoFindMe()
+
+</script> 
+<!-- ........................................................................................................--> 
+
+
+    <style type="text/css">  
+        
+        .AdvancedSearchTbl > tbody > tr > td > div > div > .detailList > tbody > tr > .labelCol {
+        width: 85% !important; 
+        }
+
+        .AdvancedSearchSection{
+        padding: 4%;
+        }
+        
+        .pbBody td{
+        color: #4a4a56 !important;
+        }
+        
+        .matchPageBlockSection{
+        color: #4a4a56 !important;
+        font-size: 91%;
+        font-weight: bold;
+        font-family: 'Salesforce Sans',Arial,sans-serif;
+        text-shadow: none;
+        }
+        
+        .bPageBlock .detailList .dataCol{
+        width: 0;
+        }
+        
+        .recordLeft{
+        width: 10% !important;
+        }
+        
+        .FranSelPopup{
+        background-color: white;
+        border: 2px solid #CC0000;
+        z-index: 12;
+        left: 5%;
+        padding: 10px;
+        padding-bottom: 0px;
+        position: absolute;
+        width: 275px;
+        margin-left: -12px;
+        top: 75px;
+        border-radius: 15px;
+        -moz-border-radius: 15px;
+        border-radius: 15px;
+        -moz-box-shadow: 5px 5px 5px #333;
+        -webkit-box-shadow: 5px 5px 5px #333;
+        box-shadow: 5px 5px 5px #333;
+        }
+        
+        .popupBackground {
+        background-color: #2F4E6F;
+        opacity: 0.70;
+        filter: alpha(opacity =   70);
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        }
+    </style>
+
+
+</apex:page>
+
+<!-- ........................................................................................................-->

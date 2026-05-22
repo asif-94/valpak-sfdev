@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Send Email</description>
+        <name>Inserts_Email_Alert</name>
+        <label>Inserts Email Alert</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recipientAddresses</name>
+            <value>
+                <collectionElements>
+                    <stringValue>ldp-v@valpakclipp.com</stringValue>
+                </collectionElements>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>composeEmailContent</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>fInsertsEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
+                <stringValue>&lt;p&gt;&lt;span style=&quot;font-family: &amp;quot;Calibri Light&amp;quot;, sans-serif;&quot;&gt; Account Name: {!$Record.ZVP_Account__r.Name} &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-family: &amp;quot;Calibri Light&amp;quot;, sans-serif;&quot;&gt;Product Code: {!$Record.ZVP_Product_Code__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-family: &amp;quot;Calibri Light&amp;quot;, sans-serif;&quot;&gt;Mail Date: {!$Record.ZVP_Start_Date__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-family: &amp;quot;Calibri Light&amp;quot;, sans-serif;&quot;&gt;Sales Rep: {!$Record.ZVP_Contract__r.Account.Owner.ZVP_Full_Name__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;{!varInsertDistibutionInfo}&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;{!fRecordIdUrl}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;{!$Record.Name}&lt;/a&gt;&lt;/p&gt;</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>2.0.1</versionString>
+    </actionCalls>
+    <actionCalls>
+        <name>Save_Wrap_Email_Alert</name>
+        <label>Save Wrap Email Alert</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recipientAddresses</name>
+            <value>
+                <collectionElements>
+                    <stringValue>wrapnotifications@valpakclipp.com</stringValue>
+                </collectionElements>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>composeEmailContent</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>sSaveWrapEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
+                <stringValue>&lt;p&gt;&lt;span style=&quot;font-family: &amp;quot;Calibri Light&amp;quot;, sans-serif;&quot;&gt;Account Name: {!$Record.ZVP_Account__r.Name} &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-family: &amp;quot;Calibri Light&amp;quot;, sans-serif;&quot;&gt;Product Code: {!$Record.ZVP_Product_Code__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-family: &amp;quot;Calibri Light&amp;quot;, sans-serif;&quot;&gt;Mail Date: {!$Record.ZVP_Start_Date__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;﻿{!varSaveWrapZones}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;{!fRecordIdUrl}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;{!$Record.Name}&lt;/a&gt;&lt;/p&gt;</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>2.0.1</versionString>
+    </actionCalls>
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Collect_Inserts_Dist</name>
+        <label>Collect Inserts Dist</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varInsertDistibutionInfo</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>fNewJobNTAIssue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>For_all_Insert_Dist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Collect_Zone_Names</name>
+        <label>Collect Zone Names</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varSaveWrapZones</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>All_Save_Wrap_Dist.ZVP_JobNTA__r.ZVP_NTA_Desc__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varSaveWrapZones</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>,</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>All_Save_Wrap_Dist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Desoto_Add</name>
+        <label>Desoto# Add</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varInsertDistibutionInfo</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>fDesotNumText</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Insert_Distribution</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Up on Status Change to Canceled for Save Wrap Products</description>
+        <name>Cancel_OPS</name>
+        <label>Cancel OPS</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Cancel_Save_Wrap</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_ATF_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.Product2.ZVP_is_Save_Wrap_onPage__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_ATF_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Get_Save_Wrap_Zones</targetReference>
+            </connector>
+            <label>Cancel Save Wrap</label>
+        </rules>
+        <rules>
+            <name>Desoto_Inserts_Canceled</name>
+            <conditionLogic>1 AND 2 AND 3 AND ( 4 OR  5 OR  6 )</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_ATF_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_ATF_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Canceled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.Product2.Family</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Clipper Print</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.ZVP_Desoto_Scenario__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.SBQQ__QuoteLine__r.SBQQ__RequiredBy__r.SBQQ__ProductCode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CL-OFFPAGE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.SBQQ__QuoteLine__r.SBQQ__RequiredBy__r.SBQQ__ProductCode__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>CL-LDPV</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Desoto_Add</targetReference>
+            </connector>
+            <label>Desoto / Inserts Canceled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>is_New</name>
+        <label>is New</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Cancel_OPS</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Product_Group</targetReference>
+            </connector>
+            <label>New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Desoto Products, All Off-Pages (Includes Save Inserts) and LDPV/LDPV-Express</description>
+        <name>Product_Group</name>
+        <label>Product Group</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Other Products</defaultConnectorLabel>
+        <rules>
+            <name>Save_Wrap</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.Product2.ZVP_is_Save_Wrap_onPage__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Save_Wrap_Zones</targetReference>
+            </connector>
+            <label>Save Wrap</label>
+        </rules>
+        <rules>
+            <name>Desoto_Off_Page_LDPV</name>
+            <conditionLogic>(1 OR 2 OR 3 ) AND  4</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.ZVP_Desoto_Scenario__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.SBQQ__QuoteLine__r.SBQQ__RequiredBy__r.SBQQ__ProductCode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CL-OFFPAGE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>CL-LDPV</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Latest_Order_Product__r.Product2.Family</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Clipper Print</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Desoto_Add</targetReference>
+            </connector>
+            <label>Desoto/Off-Page/LDPV</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>fDesotNumText</name>
+        <dataType>String</dataType>
+        <expression>&apos;Desoto#:&apos; + Text({!$Record.ZVP_Latest_Order_Product__r.ZVP_Desoto_Scenario__c} )</expression>
+    </formulas>
+    <formulas>
+        <name>fInsertsEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.ZVP_Product_Code__c} + &apos;-&apos; + {!$Record.ZVP_Account__r.Name} + &apos;:&apos; + 
+IF(
+    TEXT({!$Record.ZVP_ATF_Status__c}) = &apos;Canceled&apos;,
+    &apos;Canceled&apos;,
+    &apos;Order&apos;
+) +
+&apos; &apos; +
+LPAD(TEXT(MONTH({!$Record.ZVP_Start_Date__c})),2,&apos;0&apos;) + &apos;/&apos; +
+LPAD(TEXT(DAY({!$Record.ZVP_Start_Date__c})),2,&apos;0&apos;) + &apos;/&apos; +
+RIGHT(TEXT(YEAR({!$Record.ZVP_Start_Date__c})),2)</expression>
+    </formulas>
+    <formulas>
+        <description>Issue Already Contains in Text return blank, so it will not add Duplicate</description>
+        <name>fNewJobNTAIssue</name>
+        <dataType>String</dataType>
+        <expression>IF( CONTAINS({!varInsertDistibutionInfo} , {!For_all_Insert_Dist.ZVP_JobNTA__r.ZVP_Legacy_Issue__c}   )   , 
+null , {!For_all_Insert_Dist.ZVP_JobNTA__r.ZVP_Legacy_Issue__c}  + &apos;,&apos;   )</expression>
+    </formulas>
+    <formulas>
+        <name>fNewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>fRecordIdUrl</name>
+        <dataType>String</dataType>
+        <expression>LEFT($Api.Partner_Server_URL_260, FIND( &apos;/services&apos;, $Api.Partner_Server_URL_260))&amp;{!$Record.Id}</expression>
+    </formulas>
+    <formulas>
+        <name>sSaveWrapEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.ZVP_Product_Code__c} + &apos;-&apos; + {!$Record.ZVP_Account__r.Name} + &apos;:&apos; + 
+IF(
+    TEXT({!$Record.ZVP_ATF_Status__c}) = &apos;Canceled&apos;,
+    &apos;Canceled&apos;,
+    &apos;Order&apos;
+) +
+&apos; &apos; +
+LPAD(TEXT(MONTH({!$Record.ZVP_Start_Date__c})),2,&apos;0&apos;) + &apos;/&apos; +
+LPAD(TEXT(DAY({!$Record.ZVP_Start_Date__c})),2,&apos;0&apos;) + &apos;/&apos; +
+RIGHT(TEXT(YEAR({!$Record.ZVP_Start_Date__c})),2)</expression>
+    </formulas>
+    <interviewLabel>RTAS: Order Product Summary Follow-up - Send Emails {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS: Order Product Summary Follow-up - Send Emails</label>
+    <loops>
+        <name>All_Save_Wrap_Dist</name>
+        <label>All Save Wrap Dist</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Save_Wrap_Zones</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Collect_Zone_Names</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Save_Wrap_Email_Alert</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>For_all_Insert_Dist</name>
+        <label>For all Insert Dist</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Insert_Distribution</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Collect_Inserts_Dist</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Inserts_Email_Alert</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Insert_Distribution</name>
+        <label>Get Insert Distribution</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>For_all_Insert_Dist</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ZVP_Sales_Line_Header__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ZVP_Sales_Line_Header__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ZVP_Job_NTA_Selection__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Save_Wrap_Zones</name>
+        <label>Get Save Wrap Zones</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>All_Save_Wrap_Dist</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ZVP_Sales_Line_Header__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ZVP_Sales_Line_Header__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ZVP_Job_NTA_Selection__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>is_New</targetReference>
+        </connector>
+        <object>ZVP_Order_Product_Summary__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varInsertDistibutionInfo</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varSaveWrapZones</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

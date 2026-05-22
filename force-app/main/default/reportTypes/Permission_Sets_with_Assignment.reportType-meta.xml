@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>PermissionSetAssignment</baseObject>
+    <category>admin</category>
+    <deployed>true</deployed>
+    <description>Permission Sets with User Assignment</description>
+    <label>Permission Sets with Assignment</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>PermissionSet</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Id</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>PermissionSetGroup</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Assignee</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Permission Set: Created Date</displayNameOverride>
+            <field>PermissionSet.CreatedDate</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Permission Set: Last Modified Date</displayNameOverride>
+            <field>PermissionSet.LastModifiedDate</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Permission Set: Namespace Prefix</displayNameOverride>
+            <field>PermissionSet.NamespacePrefix</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>User: Active</displayNameOverride>
+            <field>Assignee.IsActive</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>User: Full Name</displayNameOverride>
+            <field>Assignee.Name</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User: Profile Name</displayNameOverride>
+            <field>Assignee.Profile_Name__c</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User: Role</displayNameOverride>
+            <field>Assignee.UserRole</field>
+            <table>PermissionSetAssignment</table>
+        </columns>
+        <masterLabel>Permission Set Assignments</masterLabel>
+    </sections>
+</ReportType>

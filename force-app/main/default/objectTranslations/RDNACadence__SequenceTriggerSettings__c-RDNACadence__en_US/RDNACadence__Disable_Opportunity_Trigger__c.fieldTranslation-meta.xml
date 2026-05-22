@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Un-check to disable Opportunity Trigger. --></help>
+    <label><!-- Disable Opportunity Trigger --></label>
+    <name>RDNACadence__Disable_Opportunity_Trigger__c</name>
+</CustomFieldTranslation>

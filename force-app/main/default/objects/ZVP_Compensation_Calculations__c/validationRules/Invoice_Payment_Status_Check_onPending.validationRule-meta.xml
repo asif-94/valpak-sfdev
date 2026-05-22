@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Payment_Status_Check_onPending</fullName>
+    <active>true</active>
+    <description>Invoice Payment Check on Pending upon Status Change only</description>
+    <errorConditionFormula>AND (
+RecordType.DeveloperName = &apos;ZVP_System_Comp_Calculation&apos;,
+ISCHANGED(ZVP_Compensation_Status__c), 
+ISPICKVAL(ZVP_Compensation_Status__c, &apos;Pending Paid Invoice&apos;) ,
+ZVP_Invoice_Line__r.blng__Invoice__r.blng__Balance__c = 0 )</errorConditionFormula>
+    <errorMessage>A Paid Invoice Commissions cannot be set to Pending Paid Invoice</errorMessage>
+</ValidationRule>

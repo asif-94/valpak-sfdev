@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Id_to_CN_GL_Rule</name>
+        <label>Set Id to CN GL Rule</label>
+        <locationX>264</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>vGLRuleId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Matching</name>
+        <label>Matching</label>
+        <locationX>396</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Loop</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Match</defaultConnectorLabel>
+        <rules>
+            <name>Match</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fCnGlRuleName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Loop.Name</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Id_to_CN_GL_Rule</targetReference>
+            </connector>
+            <label>Match</label>
+        </rules>
+    </decisions>
+    <description>Credit note line for cancel and rebill with tax
+07.23.2022 loop fix
+07.22.2024 compensate for sovos vs internal</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fCnGlRuleName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.blng__InvoiceLine__r.blng__TaxGLRule__r.Name} + &apos; - CN&apos;</expression>
+    </formulas>
+    <interviewLabel>RTAS: Credit Note Line - Cancel &amp; Rebill Tax {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS: Credit Note Line - Cancel &amp; Rebill Tax</label>
+    <loops>
+        <name>Loop</name>
+        <label>Loop GL Rules</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
+        <collectionReference>Get_Tax_GL_CN_Rule</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Matching</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Tax_CN_GL_Treatment</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Tax_CN_GL_Treatment</name>
+        <label>Get Tax CN GL Treatment</label>
+        <locationX>176</locationX>
+        <locationY>887</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Tax_GL</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>blng__GLLegalEntity__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.blng__LegalEntity__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>blng__GLRule__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>vGLRuleId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>blng__Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>blng__GLTreatment__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Tax_GL_CN_Rule</name>
+        <label>Get Tax GL CN Rule</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop</targetReference>
+        </connector>
+        <filterLogic>(1 OR 2) AND 3</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Tax GL Rule - CN</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Sovos Tax GL Rule - CN</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>blng__Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>blng__GLRule__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Set_Tax_GL</name>
+        <label>Set Tax GL</label>
+        <locationX>176</locationX>
+        <locationY>995</locationY>
+        <inputAssignments>
+            <field>blng__TaxGLRule__c</field>
+            <value>
+                <elementReference>vGLRuleId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>blng__TaxGLTreatment__c</field>
+            <value>
+                <elementReference>Get_Tax_CN_GL_Treatment.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Tax_GL_CN_Rule</targetReference>
+        </connector>
+        <filterFormula>AND(TEXT({!$Record.blng__CreditNote__r.blng__CreditNoteSourceAction__c}) = &quot;Cancel &amp; Rebill&quot;,
+!ISBLANK({!$Record.blng__InvoiceLine__r.blng__TaxRule__c}), 
+{!$Record.blng__InvoiceLine__r.blng__TaxRule__r.Name} &lt;&gt; &apos;Tax Exempt&apos;
+)</filterFormula>
+        <object>blng__CreditNoteLine__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>currentItem_Get_Sovos_GL_Rule</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>blng__GLRule__c</objectType>
+    </variables>
+    <variables>
+        <name>vGLRuleId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

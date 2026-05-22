@@ -1,0 +1,38 @@
+<!--
+ - Created by akantipu on 3/17/2020.
+ -->
+
+<!-- Lwc Franchise Combo -->
+<template>
+
+    <label for="FieldSelect" class="slds-form-element__label slds-no-flex">
+        <template if:true={isrequired}>
+        <abbr title="Franchise required" class="slds-required">*</abbr>
+        </template>
+        {complabel}
+     </label>
+
+     <select class="slds-select" id="franchiseCombo"
+             onchange={handleChange}>
+         <template for:each={options} for:item="item">
+             <option key={item.value} value={item.value}>
+                 {item.label}
+             </option>
+         </template>
+     </select>
+
+   <!--
+     <lightning-combobox class="slds-combobox"
+             dropdown-alignment="auto"
+             name="franchiseCombo"
+             label={complabel}
+             value={selectedFranchise}
+             placeholder="Select Franchise"
+             options={options}
+             onchange={handleChange}
+             required={isrequired}
+
+     ></lightning-combobox>
+      -->
+
+</template>

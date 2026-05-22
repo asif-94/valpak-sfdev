@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_AR_Contact_User__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Account_Number__c</columns>
+    <columns>ZVP_Deadline_Offset_Hours__c</columns>
+    <columns>ZVP_Interest_Rate__c</columns>
+    <columns>ZVP_Opt_in_Approval_Process__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Account_Name__c</field>
+        <operation>notContain</operation>
+        <value>inactive</value>
+    </filters>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Check to start creating logs at different application flows. --></help>
+    <label><!-- IsEnabled --></label>
+    <name>RDNACadence__IsEnabled__c</name>
+</CustomFieldTranslation>

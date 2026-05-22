@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Last Renewal Option chosen by the buttons --></help>
+    <label><!-- Renewal Option --></label>
+    <name>ZVP_Renewal_Option__c</name>
+    <picklistValues>
+        <masterLabel>No Renewal Required</masterLabel>
+        <translation><!-- No Renewal Required --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Renew with Distribution</masterLabel>
+        <translation><!-- Renew with Distribution --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Renew without Distribution</masterLabel>
+        <translation><!-- Renew without Distribution --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

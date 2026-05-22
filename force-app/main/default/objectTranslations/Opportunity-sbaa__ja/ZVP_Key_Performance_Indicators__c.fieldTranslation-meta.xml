@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Key Performance Indicators --></label>
+    <name>ZVP_Key_Performance_Indicators__c</name>
+    <picklistValues>
+        <masterLabel>Conversion Ratio</masterLabel>
+        <translation><!-- Conversion Ratio --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lift Analysis</masterLabel>
+        <translation><!-- Lift Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Cust/CPA</masterLabel>
+        <translation><!-- New Cust/CPA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Online Digital Coupon Redemption</masterLabel>
+        <translation><!-- Online Digital Coupon Redemption --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ROAS/ROI Expectations</masterLabel>
+        <translation><!-- ROAS/ROI Expectations --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Target Cost Per Lead</masterLabel>
+        <translation><!-- Target Cost Per Lead --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Test and Controls</masterLabel>
+        <translation><!-- Test and Controls --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

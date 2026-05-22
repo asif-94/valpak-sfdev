@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The user that posted the Invoice --></help>
+    <label><!-- Posted By --></label>
+    <name>ZVP_Posted_By__c</name>
+    <relationshipLabel><!-- Invoices (Posted By) --></relationshipLabel>
+</CustomFieldTranslation>

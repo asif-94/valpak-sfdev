@@ -1,0 +1,1041 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>blng__InvoiceLine__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Invoice Lines without Compensation Calculations</description>
+    <join>
+        <outerJoin>true</outerJoin>
+        <relationship>Compensation_Calculations__r</relationship>
+    </join>
+    <label>Invoice Lines w/ or w/o Compensation Calculations</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Category 1</displayNameOverride>
+            <field>ZVP_Account_VIC_Category_1__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Category 2</displayNameOverride>
+            <field>ZVP_Account_VIC_Category_2__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Id</displayNameOverride>
+            <field>ZVP_Account_Id__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Name</displayNameOverride>
+            <field>ZVP_Account_Name__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Allocations Against Debit Note Lines</displayNameOverride>
+            <field>blng__PaymentsAgainstDebitNoteLines__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Allocations Against Invoice Lines</displayNameOverride>
+            <field>blng__PaymentsAgainstInvoiceLines__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>AR Status</displayNameOverride>
+            <field>blng__ARStatus__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset</displayNameOverride>
+            <field>blng__Asset__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Balance</displayNameOverride>
+            <field>blng__Balance__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Balance without Debits</displayNameOverride>
+            <field>blng__BalancewithoutDebits__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Base Currency</displayNameOverride>
+            <field>blng__BaseCurrency__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Base Currency Amount</displayNameOverride>
+            <field>blng__BaseCurrencyAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Base Currency FX Date</displayNameOverride>
+            <field>blng__BaseCurrencyFXDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Base Currency FX Rate</displayNameOverride>
+            <field>blng__BaseCurrencyFXRate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Finance Book</displayNameOverride>
+            <field>blng__BillingFinanceBook__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Finance Period</displayNameOverride>
+            <field>blng__BillingFinancePeriod__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Frequency</displayNameOverride>
+            <field>blng__BillingFrequency__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing GL Rule</displayNameOverride>
+            <field>blng__BillingGLRule__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing GL Treatment</displayNameOverride>
+            <field>blng__BillingGLTreatment__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Rule</displayNameOverride>
+            <field>blng__BillingRule__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Transaction</displayNameOverride>
+            <field>blng__BillingTransaction__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Treatment</displayNameOverride>
+            <field>blng__BillingTreatment__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Calculated Quantity</displayNameOverride>
+            <field>blng__CalculatedQuantity__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Date</displayNameOverride>
+            <field>blng__ChargeDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Type</displayNameOverride>
+            <field>blng__ChargeType__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commissionable Credit Note Allocations</displayNameOverride>
+            <field>ZVP_Commissionable_Credit_Allocations__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commissionable Debit Note Allocations</displayNameOverride>
+            <field>ZVP_Commissionable_Debit_Note_Allocation__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commissionable Subtotal</displayNameOverride>
+            <field>ZVP_Commissionable_Subtotal__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commission Group</displayNameOverride>
+            <field>ZVP_Commission_Group__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Contract Impact Amount</displayNameOverride>
+            <field>ZVP_Contract_Impact_Amount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Contract Number</displayNameOverride>
+            <field>ZVP_Contract_Number__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Converted Credit Note Line</displayNameOverride>
+            <field>blng__ConvertedCreditNoteLine__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Credits</displayNameOverride>
+            <field>blng__Credits__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Days Past Due</displayNameOverride>
+            <field>blng__DaysPastDue__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Debit Payments</displayNameOverride>
+            <field>blng__DebitPayments__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Debits</displayNameOverride>
+            <field>blng__Debits__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Debits (Payment Allocations)</displayNameOverride>
+            <field>blng__DebitsPaymentAllocations__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Debits (Payment Unallocations)</displayNameOverride>
+            <field>blng__DebitsPaymentUnallocations__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Due Date</displayNameOverride>
+            <field>blng__DueDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>End Date</displayNameOverride>
+            <field>blng__EndDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise Id</displayNameOverride>
+            <field>ZVP_Franchise_Id__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise Name</displayNameOverride>
+            <field>ZVP_Franchise_Name__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Grouped Quantity</displayNameOverride>
+            <field>blng__GroupedQuantity__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Impact Amount</displayNameOverride>
+            <field>blng__ImpactAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice</displayNameOverride>
+            <field>blng__Invoice__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Description</displayNameOverride>
+            <field>ZVP_Invoice_Description__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line ID</displayNameOverride>
+            <field>Id</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line Type</displayNameOverride>
+            <field>blng__InvoiceLineState__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Number</displayNameOverride>
+            <field>ZVP_Invoice_Number__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Run</displayNameOverride>
+            <field>blng__InvoiceRun__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Legal Entity</displayNameOverride>
+            <field>blng__LegalEntity__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>LegalEntityReference</displayNameOverride>
+            <field>blng__LegalEntityReference__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Negative Line Conversion</displayNameOverride>
+            <field>blng__NegativeLineConversion__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Net Allocations Against Invoice Lines</displayNameOverride>
+            <field>blng__NetAllocationsAgainstInvoiceLines__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Notes</displayNameOverride>
+            <field>blng__Notes__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Product</displayNameOverride>
+            <field>blng__OrderProduct__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Product Discount Promotion</displayNameOverride>
+            <field>ZVP_Order_Product_Discount_Promotion__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Product Start Date</displayNameOverride>
+            <field>ZVP_Order_Product_Start_Date__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Override Initial Revenue End Date</displayNameOverride>
+            <field>blng__OverrideInitialRevenueEndDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Override Initial Revenue Start Date</displayNameOverride>
+            <field>blng__OverrideInitialRevenueStartDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Paid</displayNameOverride>
+            <field>ZVP_Paid__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Payments</displayNameOverride>
+            <field>blng__Payments__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Print Quantity</displayNameOverride>
+            <field>ZVP_Print_Quantity__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product</displayNameOverride>
+            <field>blng__Product__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Code</displayNameOverride>
+            <field>ZVP_Product_Code__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Product Name</displayNameOverride>
+            <field>Name</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quantity</displayNameOverride>
+            <field>blng__Quantity__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Revenue Allocation Amount</displayNameOverride>
+            <field>blng__AllocatedRevenueAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Revenue Expected Amount</displayNameOverride>
+            <field>blng__RevenueExpectedAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Revenue Liability Amount</displayNameOverride>
+            <field>blng__RevenueLiabilityAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Revenue Most Likely Amount</displayNameOverride>
+            <field>blng__RevenueMostLikelyAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Revenue Schedule Status</displayNameOverride>
+            <field>blng__RevenueScheduleStatus__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Roll up Product?</displayNameOverride>
+            <field>ZVP_Roll_up_Product__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Start Date</displayNameOverride>
+            <field>blng__StartDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Status</displayNameOverride>
+            <field>blng__InvoiceLineStatus__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subtotal</displayNameOverride>
+            <field>blng__Subtotal__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Suppress Invoice Line</displayNameOverride>
+            <field>ZVP_Suppress_Invoice_Line__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax</displayNameOverride>
+            <field>blng__TaxAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax City</displayNameOverride>
+            <field>blng__TaxCity__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Country</displayNameOverride>
+            <field>blng__TaxCountry__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax County (Override)</displayNameOverride>
+            <field>blng__TaxCounty__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Error</displayNameOverride>
+            <field>blng__TaxError__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Error Message</displayNameOverride>
+            <field>blng__TaxErrorMessage__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax GL Rule</displayNameOverride>
+            <field>blng__TaxGLRule__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax GL Treatment</displayNameOverride>
+            <field>blng__TaxGLTreatment__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Location Code (Override)</displayNameOverride>
+            <field>blng__TaxLocationCode__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Percentage Applied</displayNameOverride>
+            <field>blng__TaxPercentageApplied__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Postal Code</displayNameOverride>
+            <field>blng__TaxZipCode__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Rule</displayNameOverride>
+            <field>blng__TaxRule__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax State</displayNameOverride>
+            <field>blng__TaxState__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Status</displayNameOverride>
+            <field>blng__TaxStatus__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Street 1</displayNameOverride>
+            <field>blng__TaxStreet__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Street 2</displayNameOverride>
+            <field>blng__TaxStreet2__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax Treatment</displayNameOverride>
+            <field>blng__TaxTreatment__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Amount (With Tax)</displayNameOverride>
+            <field>blng__TotalAmount__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unallocations Against Debit Note Lines</displayNameOverride>
+            <field>blng__RefundsAgainstDebitNoteLines__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unallocations Against Invoice Lines</displayNameOverride>
+            <field>blng__RefundsAgainstInvoiceLines__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unique Id</displayNameOverride>
+            <field>blng__UniqueId__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unit Price</displayNameOverride>
+            <field>blng__UnitPrice__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Usage Summary</displayNameOverride>
+            <field>blng__UsageSummary__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Invoice : Status</displayNameOverride>
+            <field>blng__Invoice__c.blng__InvoiceStatus__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Product : Commissionable</displayNameOverride>
+            <field>blng__Product__c.ZVP_Commissionable__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Invoice : Account Owner</displayNameOverride>
+            <field>blng__Invoice__c.ZVP_Account_Owner__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Order Product : Quote Number</displayNameOverride>
+            <field>blng__OrderProduct__c.ZVP_Quote_Number__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Order Product : Quote Line</displayNameOverride>
+            <field>blng__OrderProduct__c.SBQQ__QuoteLine__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Invoice : Invoice Paid in Full Date</displayNameOverride>
+            <field>blng__Invoice__c.ZVP_Invoice_Paid_in_Full_Date__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Invoice : Invoice Posted Date</displayNameOverride>
+            <field>blng__Invoice__c.blng__InvoicePostedDate__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line : Order Product : Order : Contract : Commission Lock Date</displayNameOverride>
+            <field>blng__OrderProduct__c.Order.ZVP_Contract__c.ZVP_Commission_Lock_Date__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>blng__OrderProduct__c.SBQQ__QuoteLine__c.ZVP_Staff_Sales_Header__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>blng__OrderProduct__c.Order.ZVP_Contract__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>blng__OrderProduct__c.Order.ZVP_Contract__c.ZVP_Recalculate_Commissions__c</field>
+            <table>blng__InvoiceLine__c</table>
+        </columns>
+        <masterLabel>Invoice Lines</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account</displayNameOverride>
+            <field>ZVP_Account__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Name</displayNameOverride>
+            <field>ZVP_Account_Name__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Aging Days</displayNameOverride>
+            <field>ZVP_Aging_Days__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Calc Comm Rate</displayNameOverride>
+            <field>ZVP_Calculated_Comm_Rate__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Calc Comp Amount</displayNameOverride>
+            <field>ZVP_Calculated_Compensation_Amount__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Calc Net Total</displayNameOverride>
+            <field>ZVP_Calculated_Net_Total__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Calculation Type</displayNameOverride>
+            <field>ZVP_Calculation_Type__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commission Component</displayNameOverride>
+            <field>ZVP_Commission_Component__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Calculations ID</displayNameOverride>
+            <field>Id</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Date</displayNameOverride>
+            <field>ZVP_Compensation_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Date + Calculation Type</displayNameOverride>
+            <field>ZVP_Compensation_Date_Calculation_Type__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Notes</displayNameOverride>
+            <field>ZVP_Compensation_Notes__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Status</displayNameOverride>
+            <field>ZVP_Compensation_Status__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Type</displayNameOverride>
+            <field>ZVP_Compensation_Type__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Contract</displayNameOverride>
+            <field>ZVP_Contract__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Data Visible Rule</displayNameOverride>
+            <field>ZVP_Data_Visible_Rule__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Earned Flag</displayNameOverride>
+            <field>ZVP_Earned_Flag__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise</displayNameOverride>
+            <field>ZVP_Franchise__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line Amount</displayNameOverride>
+            <field>ZVP_Invoice_Line_Amount__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line Name</displayNameOverride>
+            <field>ZVP_Invoice_Line_Name__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Number</displayNameOverride>
+            <field>ZVP_Invoice_Number__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Paid in Full Date</displayNameOverride>
+            <field>ZVP_Invoice_Paid_in_Full_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Latest Payroll Export</displayNameOverride>
+            <field>ZVP_Latest_Payroll_Export__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Latest Rejected Date</displayNameOverride>
+            <field>ZVP_Latest_Rejected_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Latest Rejected Reason</displayNameOverride>
+            <field>ZVP_Latest_Rejected_Reason__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Mark Up/Down Used %</displayNameOverride>
+            <field>ZVP_MarkUpDown_Used__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Name</displayNameOverride>
+            <field>Name</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Product</displayNameOverride>
+            <field>ZVP_Order_Product__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Payroll Exported By</displayNameOverride>
+            <field>ZVP_Payroll_Exported_By__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Payroll Exported Date</displayNameOverride>
+            <field>ZVP_Payroll_Exported_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Plan Comm Rate</displayNameOverride>
+            <field>ZVP_Plan_Comm_Rate__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Process Eligible Date</displayNameOverride>
+            <field>ZVP_Process_Eligible_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Code</displayNameOverride>
+            <field>ZVP_Product_Code__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line</displayNameOverride>
+            <field>ZVP_Quote_Line__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Number</displayNameOverride>
+            <field>ZVP_Quote_Number__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Record Type</displayNameOverride>
+            <field>RecordType</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Related Record</displayNameOverride>
+            <field>ZVP_Related_Record__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Responsibility %</displayNameOverride>
+            <field>ZVP_Percentage_Responsible__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Staff as Me</displayNameOverride>
+            <field>ZVP_Staff_as_Me__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Staff Sales Header</displayNameOverride>
+            <field>ZVP_Staff_Sales_Header__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Submitted By</displayNameOverride>
+            <field>ZVP_Submitted_By__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Submitted Date</displayNameOverride>
+            <field>ZVP_Submitted_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User Staff Name</displayNameOverride>
+            <field>ZVP_User_Staff_Name__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User Staff Number</displayNameOverride>
+            <field>ZVP_User_Staff__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User Staff Position</displayNameOverride>
+            <field>ZVP_User_Staff_Position__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Calculations : User Staff Number : User : Full Name</displayNameOverride>
+            <field>ZVP_User_Staff__c.ZVP_User__c.Name</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Calculations : Commission Component : Start Date</displayNameOverride>
+            <field>ZVP_Commission_Component__c.ZVP_Start_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Calculations : Commission Component : End Date</displayNameOverride>
+            <field>ZVP_Commission_Component__c.ZVP_End_Date__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Calculations : Commission Component : Commission Group</displayNameOverride>
+            <field>ZVP_Commission_Component__c.ZVP_Commission_Group__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compensation Calculations : User Staff Number : User : Commission Plan Assignment</displayNameOverride>
+            <field>ZVP_User_Staff__c.ZVP_User__c.ZVP_Commission_Plan_Assignment__c</field>
+            <table>blng__InvoiceLine__c.Compensation_Calculations__r</table>
+        </columns>
+        <masterLabel>Compensation Calculations</masterLabel>
+    </sections>
+</ReportType>

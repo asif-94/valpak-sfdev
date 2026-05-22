@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Payment_Status_Check_onApproval</fullName>
+    <active>true</active>
+    <description>Invoice Payment Check
+CCO is eligible immediately</description>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName = &apos;ZVP_System_Comp_Calculation&apos;,
+ISPICKVAL(ZVP_Compensation_Status__c, &apos;Eligible for Approval&apos;),
+NOT(ISBLANK(ZVP_Invoice_Line__r.blng__Invoice__r.blng__Balance__c)),
+ROUND(ZVP_Invoice_Line__r.blng__Invoice__r.blng__Balance__c, 2) &lt;&gt; 0,
+ZVP_Invoice_Line__r.ZVP_Order_Product_Discount_Promotion__c &lt;&gt; &apos;CCO&apos;,
+ISBLANK(ZVP_Related_Record__c)
+)</errorConditionFormula>
+    <errorMessage>Only a Paid Invoice can be set to Eligible for Approval</errorMessage>
+</ValidationRule>

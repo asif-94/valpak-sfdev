@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_FranchiseNTA_Lookup__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>FranchiseNTA Lookup</description>
+    <inlineHelpText>FranchiseNTA Lookup</inlineHelpText>
+    <label>FranchiseNTA Lookup</label>
+    <referenceTo>ZVP_FranchiseNTA__c</referenceTo>
+    <relationshipLabel>Job NTAs</relationshipLabel>
+    <relationshipName>Job_NTAs</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

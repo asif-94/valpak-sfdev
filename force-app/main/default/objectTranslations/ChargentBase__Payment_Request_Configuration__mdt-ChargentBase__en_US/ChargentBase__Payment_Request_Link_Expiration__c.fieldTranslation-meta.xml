@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The number of DAYS in which the payment link is valid. After this timeframe the links will no longer work and the user will be presented with an expired message --></help>
+    <label><!-- Payment Request Link Expiration --></label>
+    <name>ChargentBase__Payment_Request_Link_Expiration__c</name>
+</CustomFieldTranslation>

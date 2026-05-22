@@ -1,0 +1,26 @@
+/**
+ * Created by austinturner on 3/5/18.
+ */
+.THIS .show-selected {
+    background-color: rgb(250, 250, 249);
+}
+
+.THIS .pointer {
+    cursor: pointer;
+}
+
+.THIS .slds-pill_container {
+    border: none;
+}
+.THIS .pill-container {
+    max-height: 80px;
+    overflow-y: auto;
+}
+
+.THIS .pill-active {
+    border-color: rgb(94, 180, 255);
+    color: rgb(0, 112, 210);
+}
+.THIS .slds-pill__remove {
+    display: none;
+}

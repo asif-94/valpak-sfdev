@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used for Sovos tax calls --></help>
+    <label><!-- Tax Calculator Jurisdiction Counts --></label>
+    <name>ZVP_Tax_Calculator_Jurisdiction_Counts__c</name>
+</CustomFieldTranslation>

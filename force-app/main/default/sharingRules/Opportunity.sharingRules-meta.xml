@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>NS_Opp_of_Adi_to_NS_Team</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>These records are temporarily owned by Adi but they belong to NS</description>
+        <label>NS Opp of Adi to NS Team</label>
+        <sharedTo>
+            <group>NS_Only_Sales_Team</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>National Sales Opportunity</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>equals</operation>
+            <value>005d0000000f9Hf</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>All_of_NS_Opp_to_the_NS_Team</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>All of NS Opp to the NS Team</label>
+        <sharedTo>
+            <group>NS_Only_Sales_Team</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>NS_Only_Sales_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Oppty_Share_Selling_Fran_to_Selling_Fran</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Opportunity sharing Selling Franchise to Selling Franchise</description>
+        <label>Oppty Share: Selling Fran to Selling Fran</label>
+        <sharedTo>
+            <group>Selling_Franchises</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Selling_Franchises</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

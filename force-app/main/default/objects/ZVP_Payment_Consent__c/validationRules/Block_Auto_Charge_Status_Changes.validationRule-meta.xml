@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Auto_Charge_Status_Changes</fullName>
+    <active>true</active>
+    <description>Only automation and admins should be able to set auto charge statuses</description>
+    <errorConditionFormula>AND(
+NOT($Profile.Name = &apos;0001a - Valpak System Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Integration&apos;),
+ISCHANGED( ZVP_Consent_Status__c ),
+OR(
+ISPICKVAL(ZVP_Consent_Status__c , &quot;Auto Charge Pending&quot;),
+ISPICKVAL(ZVP_Consent_Status__c , &quot;Auto Charge Failed&quot;)
+)
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_Consent_Status__c</errorDisplayField>
+    <errorMessage>Only automation can set Auto Charge statuses.</errorMessage>
+</ValidationRule>

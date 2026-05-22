@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Promotion --></label>
+    <name>ZVP_Promotion__c</name>
+    <picklistValues>
+        <masterLabel>Business Booster</masterLabel>
+        <translation><!-- Business Booster --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business Builder</masterLabel>
+        <translation><!-- Business Builder --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Charity</masterLabel>
+        <translation><!-- Charity --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dining</masterLabel>
+        <translation><!-- Dining --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Entertainment/Retail</masterLabel>
+        <translation><!-- Entertainment/Retail --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Frequency Incentive</masterLabel>
+        <translation><!-- Frequency Incentive --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Neighborly Preferred Vendor Program</masterLabel>
+        <translation><!-- Neighborly Preferred Vendor Program --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Promotion</masterLabel>
+        <translation><!-- Promotion --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reactivation</masterLabel>
+        <translation><!-- Reactivation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seasonal</masterLabel>
+        <translation><!-- Seasonal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Special Client Agreement</masterLabel>
+        <translation><!-- Special Client Agreement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Standard</masterLabel>
+        <translation><!-- Standard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Piece</masterLabel>
+        <translation><!-- Valpak Piece --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

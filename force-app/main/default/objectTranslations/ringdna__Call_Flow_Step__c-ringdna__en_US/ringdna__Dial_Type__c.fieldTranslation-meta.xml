@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Dial Type --></label>
+    <name>ringdna__Dial_Type__c</name>
+    <picklistValues>
+        <masterLabel>Call Queue</masterLabel>
+        <translation><!-- Call Queue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Phone Number</masterLabel>
+        <translation><!-- Phone Number --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Skill</masterLabel>
+        <translation><!-- Skill --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>User</masterLabel>
+        <translation><!-- User --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Managers_Name__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>This should be the users Direct Report/Manager. If they do not have a Direct Report, put N/A</inlineHelpText>
+    <label>General Manager&apos;s Name</label>
+    <length>60</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

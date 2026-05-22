@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Copy_1_of_Email_Graphic_Link</name>
+        <label>E-repeat Email Graphic Link</label>
+        <locationX>242</locationX>
+        <locationY>492</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Owner:User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <formulaDataType>String</formulaDataType>
+                <formulaExpression>{!$Record.Account.Name} &amp; 
+&quot; [&quot; &amp; {!$Record.CaseNumber} &amp; &quot;] &quot; &amp;
+IF(
+    {!$Record.ZVP_Proof_Outs__c} &gt; 1,
+    &quot;Auto Proof &quot;,
+    &quot;Proof &quot;
+) &amp;
+TEXT(MONTH(TODAY())) &amp; &quot;/&quot; &amp;
+TEXT(DAY(TODAY())) &amp; &quot;/&quot; &amp;
+RIGHT(TEXT(YEAR(TODAY())),2)</formulaExpression>
+                <inputConfiguratorMode>Formula</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ttErepeatEmailBody</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Email_Graphic_Link</name>
+        <label>Email Graphic Link</label>
+        <locationX>506</locationX>
+        <locationY>492</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Owner:User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <formulaDataType>String</formulaDataType>
+                <formulaExpression>{!$Record.Account.Name} &amp; 
+&quot; [&quot; &amp; {!$Record.CaseNumber} &amp; &quot;] &quot; &amp;
+IF(
+    {!$Record.ZVP_Proof_Outs__c} &gt; 1,
+    &quot;Auto Proof &quot;,
+    &quot;Proof &quot;
+) &amp;
+TEXT(MONTH(TODAY())) &amp; &quot;/&quot; &amp;
+TEXT(DAY(TODAY())) &amp; &quot;/&quot; &amp;
+RIGHT(TEXT(YEAR(TODAY())),2)</formulaExpression>
+                <inputConfiguratorMode>Formula</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ttEmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>AutoErepeat</name>
+        <label>AutoErepeat?</label>
+        <locationX>374</locationX>
+        <locationY>384</locationY>
+        <defaultConnector>
+            <targetReference>Email_Graphic_Link</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Proof_Outs__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Email_Graphic_Link</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Ad request case gets graphic link set
+2026.03.23 contains
+2026.01.28 Hyperlink fix
+2025.06.23 owner check
+2024.12.11 typo fix</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CaseUrl</name>
+        <dataType>String</dataType>
+        <expression>LEFT($Api.Partner_Server_URL_260, FIND( &apos;/services&apos;, $Api.Partner_Server_URL_260))&amp;{!$Record.Id}</expression>
+    </formulas>
+    <formulas>
+        <name>fSubjectLIne</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Account.Name} &amp; 
+&quot; [&quot; &amp; {!$Record.CaseNumber} &amp; &quot;] &quot; &amp;
+IF(
+    {!$Record.ZVP_Proof_Outs__c} &gt; 1,
+    &quot;Auto Proof &quot;,
+    &quot;Proof &quot;
+) &amp;
+TEXT(MONTH(TODAY())) &amp; &quot;/&quot; &amp;
+TEXT(DAY(TODAY())) &amp; &quot;/&quot; &amp;
+RIGHT(TEXT(YEAR(TODAY())),2)</expression>
+    </formulas>
+    <interviewLabel>RTAS: Case {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS: Case Update Ad Request Links + Async</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Recent_Comment</name>
+        <label>Get Recent Comment</label>
+        <locationX>374</locationX>
+        <locationY>276</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>AutoErepeat</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>CommentBody</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Please review ad here</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CaseComment</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ZVP_Record_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>AD Request</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Graphic_Links__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>OwnerId</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>005</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Get_Recent_Comment</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>ttEmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Hello,&lt;/p&gt;&lt;p&gt;A new proof has been generated and is ready for your review. You can access the proof via the link below. Please take the time to carefully review the PDF in its entirety.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Account: {!$Record.Account.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Proof Link: &lt;a href=&quot;{!$Record.ZVP_Graphic_Links__c}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;{!$Record.ZVP_Graphic_Links__c}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Additional Notes or Action Required: &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!Get_Recent_Comment.CommentBody}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;For Clients: Please return any feedback, including approvals or requested changes, to your sales representative or sales support specialist.&lt;/p&gt;&lt;p&gt;For Internal Users: Submit any changes through the case comments in the Ad Request Case #{!$Record.CaseNumber} &lt;a href=&quot;{!CaseUrl}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;{!CaseUrl}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Quote: {!$Record.ZVP_Quote__r.Name}&lt;/p&gt;&lt;p&gt;Product: {!$Record.ZVP_Material_Codes__c}&lt;/p&gt;&lt;p&gt;Earliest Service Date: {!$Record.ZVP_Earliest_Service_Date__c}&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>ttErepeatEmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Hello,&lt;/p&gt;&lt;p&gt;A new proof has been generated and is ready for your review. You can access the proof via the link below. Please take the time to carefully review the PDF in its entirety.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Account: {!$Record.Account.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;This is an Auto e-Repeat Ad for Earliest Service Date: {!$Record.ZVP_Earliest_Service_Date__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Proof Link: &lt;a href=&quot;https://valpak--sfdev.sandbox.lightning.force.com/builder_platform_interaction/%7B!$Record.ZVP_Graphic_Links__c%7D&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(1, 118, 211);&quot;&gt;{!$Record.ZVP_Graphic_Links__c}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Additional Notes or Action Required: &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!Get_Recent_Comment.CommentBody}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;For Clients: Please return any feedback, including approvals or requested changes, to your sales representative or sales support specialist.&lt;/p&gt;&lt;p&gt;For Internal Users: Submit any changes through the case comments in the Ad Request Case #{!$Record.CaseNumber} &lt;a href=&quot;https://valpak--sfdev.sandbox.lightning.force.com/builder_platform_interaction/%7B!CaseUrl%7D&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(1, 118, 211);&quot;&gt;{!CaseUrl}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Quote: {!$Record.ZVP_Quote__r.Name}&lt;/p&gt;&lt;p&gt;Product: {!$Record.ZVP_Material_Codes__c}&lt;/p&gt;&lt;p&gt;Earliest Service Date: {!$Record.ZVP_Earliest_Service_Date__c}&lt;/p&gt;</text>
+    </textTemplates>
+</Flow>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>有効から無効に変更しても、既存のトランザクションまたは割り当ては影響されません。</help>
+    <label><!-- Active --></label>
+    <name>blng__Active__c</name>
+</CustomFieldTranslation>

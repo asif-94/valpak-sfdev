@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- National Sales Product Group --></help>
+    <label><!-- NS Product Group --></label>
+    <name>ZVP_NS_Product_Group__c</name>
+    <picklistValues>
+        <masterLabel>Digital</masterLabel>
+        <translation><!-- Digital --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Shared Mail</masterLabel>
+        <translation><!-- Shared Mail --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Social Media</masterLabel>
+        <translation><!-- Social Media --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Mail</masterLabel>
+        <translation><!-- Solo Mail --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

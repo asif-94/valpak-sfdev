@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Today Year/Month (YYYY-MM) is same as EDD Year/Month (YYYY-MM) then Current Month Order --></help>
+    <label><!-- Current Month Order --></label>
+    <name>ZVP_Current_Month_Order__c</name>
+</CustomFieldTranslation>

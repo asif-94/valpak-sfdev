@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Paiement</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Paiements</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c Payment Layout - Admin</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Allocations / Unallocations --></label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label><!-- Balance --></label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Refunds --></label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Payment Layout - Owner / Manager</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Allocations / Unallocations --></label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label><!-- Balance --></label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Refunds --></label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Payment Layout - Read Only</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Allocations / Unallocations --></label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label><!-- Balance --></label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Refunds --></label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Payment Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Allocations / Unallocations --></label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label><!-- Balance --></label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Refunds --></label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Numéro de paiement</nameFieldLabel>
+    <quickActions>
+        <label><!-- Debit Note Allocation --></label>
+        <name>Debit_Note_Allocation</name>
+    </quickActions>
+    <quickActions>
+        <aspect>Master</aspect>
+        <label>Rembourser</label>
+        <name>blng__Refund</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Can only request auto allocate to invoice or contract, not both. --></errorMessage>
+        <name>Auto_Allocate_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Not Allow Payment w/o Billing Functionality Activated --></errorMessage>
+        <name>NotAllow_PayNote_wo_Billing_Usage_Flag</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Allocate --></label>
+        <name>Allocate</name>
+    </webLinks>
+    <webLinks>
+        <label>Allocations</label>
+        <name>blng__Allocations</name>
+    </webLinks>
+</CustomObjectTranslation>

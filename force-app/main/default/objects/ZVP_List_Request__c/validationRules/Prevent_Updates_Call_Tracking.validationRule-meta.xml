@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Updates_Call_Tracking</fullName>
+    <active>true</active>
+    <description>Disallow any changes to unprivileged users for specific fields if call tracking number has been provisioned.</description>
+    <errorConditionFormula>RecordType.DeveloperName = &apos;ZVP_Call_Tracking_Request&apos; &amp;&amp;
+NOT($Profile.Name = &apos;0001a - Valpak System Administrator&apos;) &amp;&amp;
+NOT($Profile.Name = &apos;0001a - Valpak Administrator&apos;) &amp;&amp;
+NOT($Profile.Name = &apos;0001a - Valpak Integration&apos;) &amp;&amp;
+OR (
+( NOT($Permission.Call_Tracking_Extended_Access) &amp;&amp;
+NOT(ISNEW() ) ),
+( OR (ISCHANGED(ZVP_List_Type__c ), ISCHANGED( ZVP_Preferred_Area_Code__c )))&amp;&amp; ZVP_Call_Tracking_Line__c != null )</errorConditionFormula>
+    <errorMessage>Changes are not allowed. Please get in touch with a Call Tracking Coordinator / Support.</errorMessage>
+</ValidationRule>

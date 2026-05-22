@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used to give Solo Coordinators access to Ad and List Requests Permission Sets - List Request, Ad Request, Allow Postage Changes, and Order Prod Summary Maint. Perm Sets</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Solo Coordinator Extended Access</label>
+    <permissionSets>AD_Request_Permission</permissionSets>
+    <permissionSets>Allow_Case_Comments_After_Close</permissionSets>
+    <permissionSets>Allow_Completed_Ad_Request_Edits</permissionSets>
+    <permissionSets>Allow_Using_Client_Agreed</permissionSets>
+    <permissionSets>Bypass_Approval</permissionSets>
+    <permissionSets>Data_Requests_Extended_Access</permissionSets>
+    <permissionSets>Valpak_Order_Product_Summary_Maintenance</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

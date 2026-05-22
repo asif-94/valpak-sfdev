@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Displays the name of the AC Process that’s been triggered. --></help>
+    <label><!-- AC Process --></label>
+    <name>ChargentOrders__AC_Process__c</name>
+    <relationshipLabel><!-- Chargent Automated Collections --></relationshipLabel>
+</CustomFieldTranslation>

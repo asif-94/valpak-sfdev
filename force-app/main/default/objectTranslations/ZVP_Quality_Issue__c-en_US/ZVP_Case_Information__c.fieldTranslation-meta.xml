@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is read only information from the related Case. --></help>
+    <label><!-- Case Information --></label>
+    <name>ZVP_Case_Information__c</name>
+</CustomFieldTranslation>

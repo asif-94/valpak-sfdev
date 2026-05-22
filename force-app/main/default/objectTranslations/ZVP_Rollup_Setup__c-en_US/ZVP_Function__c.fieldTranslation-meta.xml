@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Roll-up Function --></help>
+    <label><!-- Function --></label>
+    <name>ZVP_Function__c</name>
+    <picklistValues>
+        <masterLabel>Avg</masterLabel>
+        <translation><!-- Avg --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Concatenate</masterLabel>
+        <translation><!-- Concatenate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Concatenate Unique</masterLabel>
+        <translation><!-- Concatenate Unique --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Count</masterLabel>
+        <translation><!-- Count --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Count Unique</masterLabel>
+        <translation><!-- Count Unique --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Max</masterLabel>
+        <translation><!-- Max --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Min</masterLabel>
+        <translation><!-- Min --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sum</masterLabel>
+        <translation><!-- Sum --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

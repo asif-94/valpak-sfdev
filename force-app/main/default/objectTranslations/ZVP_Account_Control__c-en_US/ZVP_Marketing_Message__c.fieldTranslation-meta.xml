@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Marketing message to appear on all invoices --></help>
+    <label><!-- Marketing Message --></label>
+    <name>ZVP_Marketing_Message__c</name>
+</CustomFieldTranslation>

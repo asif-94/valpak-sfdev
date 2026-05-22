@@ -1,0 +1,723 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Set finishing page as new payment request</description>
+        <name>Load_payment_request</name>
+        <label>Redirect to payment request</label>
+        <locationX>226</locationX>
+        <locationY>1958</locationY>
+        <actionName>c:navigateToRecord</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>varPayReqId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:navigateToRecord</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Set to selected payment request pending rep action</description>
+        <name>Update_recordId</name>
+        <label>Update recordId</label>
+        <locationX>138</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>recordId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Payment_Requests_Pending_Rep_Action</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varPayReqId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Payment_Requests_Pending_Rep_Action</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Active_Gateway_on_Chargent_Order</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>FixedAmountRecurringChoice</name>
+        <choiceText>Flat Amount Recurring</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Flat Amount Recurring</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Used for recurrence picklist</description>
+        <name>FixedRecurringChoice</name>
+        <choiceText>Fixed Recurring</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Fixed Recurring</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>IgnoreProceedtoCreateManualChoice</name>
+        <choiceText>Ignore - Proceed to Create Manual</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Ignore - Proceed to Create Manual</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Recurrence picklist option</description>
+        <name>OneTimeChoice</name>
+        <choiceText>One Time</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>One Time</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Recurrence picklist option</description>
+        <name>OneTimeFixedRecurringChoice</name>
+        <choiceText>One Time + Fixed Recurring</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>One Time + Fixed Recurring</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Active_Gateway_Found_for_Franchise</name>
+        <label>Active Gateway Found for Franchise</label>
+        <locationX>380</locationX>
+        <locationY>1166</locationY>
+        <defaultConnector>
+            <targetReference>MissingGatewaysScreen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Gateway_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varAssignNewGatewaytoChargentOrder</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Chargent_Order_with_Primary_Gateway</targetReference>
+            </connector>
+            <label>Gateway Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Active_Gateway_on_Chargent_Order</name>
+        <label>Active Gateway on Chargent Order</label>
+        <locationX>226</locationX>
+        <locationY>950</locationY>
+        <defaultConnector>
+            <targetReference>Get_Active_Gateway</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Missing or Inactive Gateway</defaultConnectorLabel>
+        <rules>
+            <name>Active_Gateway</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>sObjVarAccount.ChargentOrders__Gateway__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>sObjVarAccount.ZVP_Active_Gateway__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Payment_Request_Exists</targetReference>
+            </connector>
+            <label>Active Gateway</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Determine if update or insert</description>
+        <name>Payment_Request_Exists</name>
+        <label>Payment Request Exists?</label>
+        <locationX>226</locationX>
+        <locationY>1658</locationY>
+        <defaultConnector>
+            <targetReference>Create_Payment_Request_0</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Insert New</defaultConnectorLabel>
+        <rules>
+            <name>Update_Existing</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varPayReqId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Load_payment_request</targetReference>
+            </connector>
+            <label>Update Existing</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_Rep_PR_on_Account</name>
+        <label>Pending Rep PR on Account</label>
+        <locationX>226</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Active_Gateway_on_Chargent_Order</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Skip screen</defaultConnectorLabel>
+        <rules>
+            <name>Already_Pending_Rep</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varPayReqId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>firstPendingRepAction</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Payment_Request_Pending_Rep_Action_Screen</targetReference>
+            </connector>
+            <label>Already Pending Rep</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>PR_Selected</name>
+        <label>PR Selected</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>Update_recordId</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Redirect</defaultConnectorLabel>
+        <rules>
+            <name>Redirect_to_PR</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Payment_Requests_Pending_Rep_Action</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>IgnoreProceedtoCreateManualChoice</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Active_Gateway_on_Chargent_Order</targetReference>
+            </connector>
+            <label>IgnoreCreateManual</label>
+        </rules>
+    </decisions>
+    <description>Classic / Lightning Payment Request Flow that filters contacts to those associated with the Chargent Order&apos;s Account. 
+05.18.2026 Redirect to LWC
+10.16.2025 invoices
+03/12/2024 Fixed amount recurring
+12/27/23 one time warning screen
+8/30/2022 Added primary product
+4/19/2022 validate Amount decimal places
+10/29/2021 MANUALLY change Next button label to Submit
+09/27/21 additional mailings
+11/16/2020 Populate One Time Amount
+9/1/2020 Remove billing contact
+6/11/2020 Fix recurring amount default value
+5/7/2020 Check for pending rep action already
+4/29/2020 Fix mapping
+4/23/2020 Frequency
+4/23/2020 Set new values
+4/21/2020 Cleanup
+4/21/2020 single recurrence picklist
+4/17/2020 Rep complete recurrence
+4/15/2020 Set pay schedule with tool tip
+4/7/2020 Contract display
+2/17/2020 Fix grab active contracts take 2
+2/14/2020 Fix grab active contracts
+2/14/2020 Contact email logic update and missing field fix
+2/4/2020 Ignore security take 2
+2/3/2020 Action to pull fields ignoring security
+1/29/2020 Reps can check weekly
+1/14/2020 consolidated sep flows for setting weekly
+1/14/2020 NEW
+1/7/20 Added internal notes
+10/8/19 Updated for payment consent process
+4/16/19 - Added Email Validations, field label enhancements, display record names on finish screen.
+*If Gateway not assigned to Chargent Order, display all gateways for Franchise and continue.
+*If Gateway not found, alert user to contact FAST for access.
+12/17/18 - Added Option to Suppress Email Communication
+12/17/18 - Changed Search for Gateways to include all Activate Gateways for Franchise, not just primary.</description>
+    <dynamicChoiceSets>
+        <name>ActiveContracts</name>
+        <dataType>String</dataType>
+        <displayField>ZVP_Contract_Details__c</displayField>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>sObjVarAccount.ChargentOrders__Account__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>EndDate</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Activated</stringValue>
+            </value>
+        </filters>
+        <object>Contract</object>
+        <outputAssignments>
+            <assignToReference>ContractEnd</assignToReference>
+            <field>EndDate</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>contractId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>contractAmount</assignToReference>
+            <field>ZVP_Contract_Amount__c</field>
+        </outputAssignments>
+        <sortField>StartDate</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>ContractNumber</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <description>payment requests on account pending rep action</description>
+        <name>PendingRepActionRequests</name>
+        <dataType>String</dataType>
+        <displayField>ZVP_Request_Details__c</displayField>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>sObjVarAccount.ChargentOrders__Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Request_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pending Rep Action</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Request_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pending Client (Invoice)</stringValue>
+            </value>
+        </filters>
+        <object>ChargentOrders__Payment_Request__c</object>
+        <sortField>ZVP_Contract__c</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <name>consentConfigured</name>
+        <dataType>Boolean</dataType>
+        <expression>{!apexRecordOutput.ZVP_Account_Control__r.ZVP_Payment_Consent_Configured__c}</expression>
+    </formulas>
+    <interviewLabel>Payment Request {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Payment Request</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Payment_Request_0</name>
+        <label>Create Payment Request</label>
+        <locationX>314</locationX>
+        <locationY>1766</locationY>
+        <assignRecordIdToReference>varPayReqId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Load_payment_request</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Account__c</field>
+            <value>
+                <elementReference>sObjVarAccount.ChargentOrders__Account__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ChargentOrders__ChargentOrder__c</field>
+            <value>
+                <elementReference>sObjVarAccount.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ChargentOrders__Payment_Request_Transaction_Type__c</field>
+            <value>
+                <stringValue>Authorize Minimum Amount</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Contract__c</field>
+            <value>
+                <elementReference>contractId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ChargentOrders__Payment_Request__c</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Find_the_Chargent_Order_Record</name>
+        <label>Find the Chargent Order Record</label>
+        <locationX>226</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Pending_Rep_Action_PRs</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Failed_Lookup</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <object>ChargentOrders__ChargentOrder__c</object>
+        <outputReference>sObjVarAccount</outputReference>
+        <queriedFields>ChargentOrders__Account__c</queriedFields>
+        <queriedFields>ChargentOrders__Billing_Email__c</queriedFields>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ChargentOrders__Gateway__c</queriedFields>
+        <queriedFields>ZVP_Franchise_Id__c</queriedFields>
+        <queriedFields>ChargentOrders__Charge_Amount__c</queriedFields>
+        <queriedFields>ZVP_Active_Gateway__c</queriedFields>
+        <queriedFields>ZVP_Current_User_Profile_Name__c</queriedFields>
+        <queriedFields>ZVP_Company_Type__c</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <description>Default value onto Chargent Order as client will select via Payment Request/ can update directly on Chargent Order.  Just grab first one.</description>
+        <name>Get_Active_Gateway</name>
+        <label>Get Active Gateway</label>
+        <locationX>380</locationX>
+        <locationY>1058</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Active_Gateway_Found_for_Franchise</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>MissingGatewaysScreen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ChargentBase__Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Franchise__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>sObjVarAccount.ZVP_Franchise_Id__c</elementReference>
+            </value>
+        </filters>
+        <object>ChargentBase__Gateway__c</object>
+        <outputAssignments>
+            <assignToReference>varAssignNewGatewaytoChargentOrder</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <sortField>Is_Primary__c</sortField>
+        <sortOrder>Desc</sortOrder>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Pending_Rep_Action_PRs</name>
+        <label>Get Pending Rep Action PRs</label>
+        <locationX>226</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Pending_Rep_PR_on_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>sObjVarAccount.ChargentOrders__Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Request_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pending Rep Action</stringValue>
+            </value>
+        </filters>
+        <object>ChargentOrders__Payment_Request__c</object>
+        <outputAssignments>
+            <assignToReference>firstPendingRepAction</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Chargent_Order_with_Primary_Gateway</name>
+        <label>Update Chargent Order with Gateway</label>
+        <locationX>248</locationX>
+        <locationY>1274</locationY>
+        <connector>
+            <targetReference>Payment_Request_Exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ChargentOrders__Gateway__c</field>
+            <value>
+                <elementReference>varAssignNewGatewaytoChargentOrder</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ChargentOrders__ChargentOrder__c</object>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>Failed_Lookup</name>
+        <label>Failed Lookup</label>
+        <locationX>1040</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ErrorMessage1</name>
+            <fieldText>&lt;p&gt;Record lookup failed. Please try again or reach out to FAST for help.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>MissingGatewaysScreen</name>
+        <label>MissingGatewaysScreen</label>
+        <locationX>512</locationX>
+        <locationY>1274</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NoActiveGatewayError</name>
+            <fieldText>&lt;p&gt;No active gateways assigned to franchise.  Please contact FAST.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Payment_Request_Pending_Rep_Action_Screen</name>
+        <label>Payment Request Pending Rep Action Screen</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>PR_Selected</targetReference>
+        </connector>
+        <fields>
+            <name>WarnExistingText</name>
+            <fieldText>&lt;p&gt;Hey there!  It looks like you already have at least one payment request pending rep action on this account.  Select the request to be redirected.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Payment_Requests_Pending_Rep_Action</name>
+            <choiceReferences>PendingRepActionRequests</choiceReferences>
+            <choiceReferences>IgnoreProceedtoCreateManualChoice</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Payment Requests Pending Rep Action/ Pending (Client) Invoice</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>invRedirectText</name>
+            <fieldText>&lt;p&gt;Invoice related payment requests will navigate directly to the record where you can access Invoice (optionally resend invoice) and Payment Link (help client submit consent) hyperlinks. Invoice payment requests automatically update to invoice balance when client goes to pay.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>100</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Find_the_Chargent_Order_Record</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>apexRecordOutput</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>contractAmount</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <name>ContractEnd</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>contractId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>use to store first payment request record found with status pending rep action.  only used to check if any exist on account.</description>
+        <name>firstPendingRepAction</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>recordId from flow start</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>if already exists</description>
+        <name>sObjPaymentRequest</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ChargentOrders__Payment_Request__c</objectType>
+    </variables>
+    <variables>
+        <name>sObjVarAccount</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>ChargentOrders__ChargentOrder__c</objectType>
+    </variables>
+    <variables>
+        <description>Gateway not assigned on Chargent Order. This will lookup available gateways for Franchise andallow user to pick one to update it before creating the payment request.</description>
+        <name>varAssignNewGatewaytoChargentOrder</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varPayReqId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varPrimaryGatewayDetails</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>ChargentBase__Gateway__c</objectType>
+    </variables>
+</Flow>

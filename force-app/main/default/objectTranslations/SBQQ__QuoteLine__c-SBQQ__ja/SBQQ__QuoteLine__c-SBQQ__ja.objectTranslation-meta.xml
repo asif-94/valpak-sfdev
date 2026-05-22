@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>見積品目</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Approval Request --></label>
+        <name>Approval_Request</name>
+    </fieldSets>
+    <fieldSets>
+        <label>ConsumptionSchedule</label>
+        <name>SBQQ__ConsumptionSchedule</name>
+    </fieldSets>
+    <fieldSets>
+        <label>品目エディター</label>
+        <name>SBQQ__LineEditor</name>
+    </fieldSets>
+    <fieldSets>
+        <label>長期見積品目ロック済み項目</label>
+        <name>SBQQ__NonCurrentQuoteLineLockedFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label>セグメント化された品目エディター</label>
+        <name>SBQQ__SegmentedLineEditor</name>
+    </fieldSets>
+    <fieldSets>
+        <label>セグメント化された品目エディターの概要</label>
+        <name>SBQQ__SegmentedLineEditorSummary</name>
+    </fieldSets>
+    <fieldSets>
+        <label>標準品目ドロワー</label>
+        <name>SBQQ__StandardLineItemDrawer</name>
+    </fieldSets>
+    <fieldSets>
+        <label>集計項目</label>
+        <name>SBQQ__SummaryFields</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001c Franchise Quote Line Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description Information --></label>
+            <section>Description Information</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recalculating --></label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Tax and Other Charges --></label>
+            <section>Tax and Other Charges</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quote Line Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description Information --></label>
+            <section>Description Information</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Pricing Information --></label>
+            <section>Pricing Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recalculating --></label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Subscription Information --></label>
+            <section>Subscription Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>品目名</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- List Price changes not allowed on existing lines. Decommission line if needed. --></errorMessage>
+        <name>Amendment_List_Price_Change_Not_Allow</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Ad Request selected in one of your Solo Postcards doesn&apos;t match this Quote&apos;s Account.  Click the Wrench icon to edit your Solo Postcard product and select a different Ad Request. --></errorMessage>
+        <name>Case_Account_Equal_QL_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The List Request selected in one of your Solo Postcards doesn&apos;t match this Quote&apos;s Account. Click the Wrench icon to edit your Solo Postcard product and select a different List Request. --></errorMessage>
+        <name>List_Account_Equal_QL_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Clipper CSI Products can only be Sold by Clipper of National Sales [3072] --></errorMessage>
+        <name>Prevent_Clipper_CSI_Sold_by_NonNational</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>追加割引をパーセントと絶対金額の両方で指定することはできません。</errorMessage>
+        <name>SBQQ__Additional_discount_percent_or_amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>サブスクリプション期間は整数にする必要があります。</errorMessage>
+        <name>SBQQ__Invalid_Subscription_Term</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>マークアップをパーセントと絶対金額の両方で指定することはできません。</errorMessage>
+        <name>SBQQ__Markup_percent_or_amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>課金タイプが定期であるときは、請求種別を選択する必要があります。</errorMessage>
+        <name>SBQQ__RecurringChargeTypeMustHaveBillingType</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>課金タイプが 1 回であるときは、請求サイクルの値を選択できません。</errorMessage>
+        <name>SBQQ__Validate_billing_frequency</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>課金タイプが 1 回または利用状況であるときは、請求種別の値を選択できません。</errorMessage>
+        <name>SBQQ__Validate_billing_type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Estimated tax rate needs to be blank or between 0-100.  Tax exempt products cannot have a tax rate. --></errorMessage>
+        <name>Tax_Rate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Can’t update the quantity. Dynamic Invoicing only supports cancellation amendments. --></errorMessage>
+        <name>blng__Dynamic_Invoicing_Amendment</name>
+    </validationRules>
+    <webLinks>
+        <label>見積を計算</label>
+        <name>SBQQ__CalculateQuoteFromQuoteLine</name>
+    </webLinks>
+</CustomObjectTranslation>

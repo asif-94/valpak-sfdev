@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_List_Request__c</fullName>
+    <description>List Request</description>
+    <inlineHelpText>List Request</inlineHelpText>
+    <label>List Request</label>
+    <referenceTo>ZVP_List_Request__c</referenceTo>
+    <relationshipLabel>LR Zips</relationshipLabel>
+    <relationshipName>LR_Zips</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

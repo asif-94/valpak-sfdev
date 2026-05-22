@@ -1,0 +1,10 @@
+/**
+ * Created by pmelech on 6/27/2019.
+ */
+.THIS.customRadioCls .slds-form-element__control .slds-radio{
+    display : inline-block !important;
+}
+
+.THIS.uiLabel-Left .form-element__label .uiLabel{
+    margin-right: 5% !important;
+}

@@ -1,0 +1,144 @@
+<apex:page id="ConsentForm_ChooseMethod" showHeader="false" controller="ConsentFormController" standardStylesheets="false" sidebar="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0" action="{!methodLoad}" > <!--action="{!load}"-->
+
+        <!-- TO DO: nickname validation-->
+ <!--Useful code
+slds-col slds-size--1-of-1 slds-medium-size--2-of-3 slds-large-size--1-of-3
+console.log();
+slds-form-element_horizontal slds-form-element_1-col slds-text-align_center
+-->
+    
+  <html xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="en">
+    
+      <head>
+      <meta charset="utf-8" />
+      <meta http-equiv="x-ua-compatible" content="ie=edge" />
+      <title>Consent Form</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+       <!-- Import the Design System style sheet -->
+       <apex:slds />
+    </head>   
+    
+   <script>
+      	 window.onload = function() {
+             paymentMethodActions(document.getElementById('ConsentForm_ChooseMethod:j_id3:combobox-id-02').value); 
+         };
+      
+ 		function paymentMethodActions(selectedPaymentMethod) { 
+            document.getElementById('ConsentForm_ChooseMethod:j_id3:hiddenPaymentMethod').value = selectedPaymentMethod;  
+
+            if(selectedPaymentMethod=='New'){ 
+                document.getElementById('new_fields').classList.add('slds-show'); 
+                document.getElementById('new_fields').classList.remove('slds-hide');           
+
+            } else{ 
+                document.getElementById('new_fields').classList.add('slds-hide'); 
+                document.getElementById('new_fields').classList.remove('slds-show');                 
+			}  
+
+        }; 
+
+  
+
+        function passGateway(selectedGatewayType) { 
+            document.getElementById('ConsentForm_ChooseMethod:j_id3:hiddenGatewayType').value = selectedGatewayType; 
+        }; 
+
+      
+    </script>  
+<!--
+    <style>
+    	body {background-color:#ebebeb;}
+    </style> 
+-->
+      
+    <body>
+        
+      <!-- REQUIRED SLDS WRAPPER -->
+      <div class="slds-scope">
+                     
+          <apex:form > 
+               
+          <!-- PRIMARY CONTENT WRAPPER  -->
+ 
+          <!-- RESPONSIVE GRID EXAMPLE -->
+            <div class="slds-grid slds-wrap slds-grid_align-center">
+                
+                <!-- HEADING -->
+               	<div class="slds-size--1-of-1 slds-medium-size--8-of-12 slds-large-size--5-of-12">
+                   <div class="slds-align_absolute-center" style="padding:10px; "> <!--border-bottom:10px solid #82BC00;-->
+                    <!--   <img src="https://storage.pardot.com/50492/143411/Valpak_logo.png" style="width:30%; max-width:120px;"/> -->
+                        <apex:image id="logo" value="{!franLogoUrl}" style="width:30%;"/> <!--max-width:300px;-->
+                    </div>
+                 <!--   <div class="slds-align_absolute-center">
+                        <div id="triangle" style="position: absolute">
+                        <img src="https://storage.pardot.com/50492/203589/Triangle_Green.png" alt="triangle" width="40" />
+                    	</div> 
+                    </div>
+                -->
+               		<div id="contract" class="slds-text-heading_large slds-text-align_center slds-p-around_xx-large slds-text-color_inverse" style="background: url(https://storage.pardot.com/50492/205515/EmailBackground_ConractSigning.jpg) 50% 50% no-repeat; background-size: cover;">
+                        SELECT PAYMENT METHOD
+                    </div>
+
+                 
+                   
+                <!-- CONTENT --> 
+				  
+                   	<div class="slds-box slds-theme_shade">
+                   		<div class="slds-text-body_regular  slds-p-bottom_small">{!accountControl.ZVP_Payment_Consent_Notes__c}</div>
+                        
+                        <div class="slds-text-body_regular slds-p-bottom_small">{!payrequest.ChargentOrders__Notes__c}</div>
+                        
+                            <div class="slds-form" >
+                                <div class="slds-form-element slds-form-element_stacked">
+                                    <label class="slds-form-element__label" for="input-id-01">Account</label>
+                                    <div class="slds-form-element__control">
+                                        <input type="text" id="input-id-01" readonly="true" value="{!client.Name}" class="slds-input" />
+                                    </div>
+                                </div>
+
+                                <div class="slds-form-element slds-form-element_stacked">
+                                    <label class="slds-form-element__label" for="combobox-id-02">Existing Payment Method or New</label>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-select_container"> 
+                                            <apex:selectList id="combobox-id-02" size="1" value="{!selectedPaymentMethod}" multiselect="false" StyleClass="slds-select" onchange="paymentMethodActions(this.value)"> 
+                                                <apex:selectOptions value="{!availablePaymentMethodsPicklist}"/>
+                                            </apex:selectList>    
+                                        </div>
+                                    </div>
+                                </div> 
+                                
+                                <div id="new_fields" class="slds-form-element slds-form-element_stacked">
+                                    <label class="slds-form-element__label" for="combobox-id-04">Payment Method Type</label>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-select_container">
+                                            <apex:selectList id="combobox-id-04" size="1" value="{!selectedGatewayType}" multiselect="false" StyleClass="slds-select"  onchange="passGateway(this.value)">
+                                                <apex:selectOptions value="{!gatewayTypes}"/>
+                                            </apex:selectList>    
+                                        </div>
+                                    </div>
+                                </div>
+                           </div>
+
+                     <!-- BUTTONS -->     
+                    <div  class="slds-p-top_medium">
+                        <apex:commandButton styleclass="slds-button slds-button_neutral" value="Cancel" action="{!getCancel}" /> 
+                        <apex:commandButton styleclass="slds-button slds-button_brand" value="Next" action="{!getStep2}" /> 
+                    </div> 
+                </div> <!-- end box-->  
+             </div> <!-- end grid col -->
+          </div> <!-- end grid -->
+            
+          <!-- FOOTER -->  
+       <!--   <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center slds-p-top_xx-small">Valpak is a registered trademark of Valpak Direct Systems, Inc., its subsidiaries and affiliates.</div>
+             <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center">&copy; <script>document.write(new Date().getFullYear())</script> Valpak Direct Marketing Systems, Inc. All Rights Reserved.</div>
+        -->
+        <!-- PASS FIELD TO CONTROLLER inputHidden -->                 
+        <apex:inputHidden value="{!selectedPaymentMethod}" id="hiddenPaymentMethod" /> 
+		<apex:inputHidden value="{!selectedGatewayType}" id="hiddenGatewayType"/>  
+                     
+		</apex:form>    
+      </div>     
+    </body>
+  </html>
+</apex:page>

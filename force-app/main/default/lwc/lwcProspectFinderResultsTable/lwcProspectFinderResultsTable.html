@@ -1,0 +1,210 @@
+<template>
+  <div class="results-card">
+    <template if:true={isCreating}>
+      <div class="pf-loading-overlay" role="status" aria-live="polite">
+        <div class="pf-loading-card">
+          <lightning-spinner alternative-text="Creating Leads" size="medium"></lightning-spinner>
+          <div class="pf-loading-text">Leads are creating or updating...</div>
+        </div>
+      </div>
+    </template>
+
+    <div class="results-head">
+      <div class="head-left">
+        <div class="results-title">
+          Search Results
+          <span class="results-count">({companyCount} prospects found)</span>
+        </div>
+
+        <div class="results-actions">
+          <lightning-button
+            variant="neutral"
+            label="Expand All"
+            icon-name="utility:chevrondown"
+            onclick={handleExpandAll}
+          ></lightning-button>
+
+          <lightning-button
+            variant="neutral"
+            label="Collapse All"
+            icon-name="utility:chevronup"
+            onclick={handleCollapseAll}
+          ></lightning-button>
+        </div>
+      </div>
+
+      <!-- Create Leads button hidden entirely when disableCreate -->
+      <div class="head-right">
+        <template if:false={disableCreate}>
+          <template if:true={hasSelectedLeads}>
+            <lightning-button
+              variant="success"
+              label={createLeadsLabel}
+              icon-name="utility:user"
+              onclick={handleCreateLeads}
+              class="create-btn"
+              disabled={isCreating}
+            ></lightning-button>
+          </template>
+        </template>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <!-- Header row -->
+      <div class="grid header-row">
+        <div class="cell sel">
+          <template if:false={disableCreate}>
+            <lightning-input
+              class="hdrSelectAll"
+              type="checkbox"
+              variant="label-hidden"
+              checked={allCompaniesSelected}
+              indeterminate={headerIndeterminate}
+              onchange={toggleSelectAllCompanies}
+            ></lightning-input>
+          </template>
+          <template if:true={disableCreate}>
+            <span class="sel-placeholder"></span>
+          </template>
+        </div>
+
+        <div class="cell company">Company</div>
+        <div class="cell address">Address</div>
+        <div class="cell website">Website</div>
+        <div class="cell category">Category</div>
+        <div class="cell subcat">Sub-Category</div>
+      </div>
+
+      <!-- Company rows -->
+      <template for:each={vmCompanies} for:item="c">
+        <div key={c.id} class="company-block">
+          <div class={c.rowClass}>
+            <div class="cell sel">
+              <template if:false={disableCreate}>
+                <lightning-input
+                  type="checkbox"
+                  variant="label-hidden"
+                  data-id={c.id}
+                  checked={c.selected}
+                  onchange={toggleCompanySelection}
+                ></lightning-input>
+              </template>
+              <template if:true={disableCreate}>
+                <span class="sel-placeholder"></span>
+              </template>
+            </div>
+
+            <!-- Company -->
+            <div class="cell company" data-label="Company">
+              <div class="company-cell">
+                <button
+                  class="chev-btn"
+                  type="button"
+                  data-id={c.id}
+                  onclick={toggleCompanyExpand}
+                  title="Toggle"
+                >
+                  <lightning-icon
+                    icon-name={c.chevronIcon}
+                    size="x-small"
+                    class="chev-icn"
+                    alternative-text="Toggle"
+                  ></lightning-icon>
+                </button>
+
+                <div class="company-name">
+                  <div class="name">{c.name}</div>
+                  <div class="subnote">{c.leadsCount} leads</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="cell address" data-label="Address">
+              <lightning-icon
+                icon-name="utility:checkin"
+                size="x-small"
+                class="mini-icn"
+                alternative-text="Address"
+              ></lightning-icon>
+              <span class="muted">{c.address}</span>
+            </div>
+
+            <!-- Website -->
+            <div class="cell website" data-label="Website">
+              <a class="link" href={c.websiteHref} target="_blank" rel="noopener">
+                {c.website}
+              </a>
+            </div>
+
+            <div class="cell category" data-label="Category">{c.category}</div>
+            <div class="cell subcat" data-label="Sub-Category">{c.subCategory}</div>
+          </div>
+
+          <!-- Expanded Leads panel -->
+          <template if:true={c.expanded}>
+            <div class="leads-panel">
+              <div class="leads-head">
+                <lightning-icon
+                  icon-name="utility:user"
+                  size="x-small"
+                  class="lead-icn"
+                  alternative-text="Leads"
+                ></lightning-icon>
+                <span class="leads-title">Leads ({c.leadsCount})</span>
+              </div>
+
+              <div class="leads-list">
+                <template for:each={c.leads} for:item="l">
+                  <div key={l.id} class="lead-row">
+                    <!-- ALWAYS keep this column too -->
+                    <div class="lead-sel">
+                      <template if:false={disableCreate}>
+                        <lightning-input
+                          type="checkbox"
+                          variant="label-hidden"
+                          data-company-id={c.id}
+                          data-lead-id={l.id}
+                          checked={l.selected}
+                          onchange={toggleLeadSelection}
+                        ></lightning-input>
+                      </template>
+                      <template if:true={disableCreate}>
+                        <span class="sel-placeholder"></span>
+                      </template>
+                    </div>
+
+                    <div class="lead-name" data-label="Lead">
+                      <span>{l.name}</span>
+                    </div>
+
+                    <div class="lead-phone" data-label="Phone">
+                      <lightning-icon
+                        icon-name="utility:call"
+                        size="x-small"
+                        class="mini-icn"
+                        alternative-text="Phone"
+                      ></lightning-icon>
+                      <span>{l.phone}</span>
+                    </div>
+
+                    <div class="lead-email" data-label="Email">
+                      <lightning-icon
+                        icon-name="utility:email"
+                        size="x-small"
+                        class="mini-icn"
+                        alternative-text="Email"
+                      ></lightning-icon>
+                      <a class="link" href={l.emailHref}>{l.email}</a>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>

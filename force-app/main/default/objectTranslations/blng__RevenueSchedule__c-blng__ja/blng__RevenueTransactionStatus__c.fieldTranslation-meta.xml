@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- &quot;Calculation status of the Revenue Schedule. Can be:
+
+Pending
+Queued
+Active
+Complete&quot; -->
+    </help>
+    <label>収益トランザクション状況</label>
+    <name>blng__RevenueTransactionStatus__c</name>
+</CustomFieldTranslation>

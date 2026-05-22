@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SOLO_Need_Invoice_Owned</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Franchise_Name__c</columns>
+    <columns>ZVP_Contract__c</columns>
+    <columns>ZVP_Product_Code__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_Quantity__c</columns>
+    <columns>ZVP_Invoice_Status__c</columns>
+    <columns>ZVP_Invoice_Date__c</columns>
+    <columns>ZVP_Franchise_AR_Rep__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>startsWith</operation>
+        <value>SOLO_Postcard,SOLO_Cancel</value>
+    </filters>
+    <filters>
+        <field>ZVP_Invoice_Status__c</field>
+        <operation>equals</operation>
+        <value>Invoice Needed,Updated Invoice Needed</value>
+    </filters>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>notContain</operation>
+        <value>BLK</value>
+    </filters>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>notContain</operation>
+        <value>Life_Event</value>
+    </filters>
+    <filters>
+        <field>ZVP_Franchise_Status__c</field>
+        <operation>equals</operation>
+        <value>Owned &amp; Operated</value>
+    </filters>
+    <filters>
+        <field>ZVP_Franchise_Name__c</field>
+        <operation>notContain</operation>
+        <value>3151,3239,3273,3299,3343,3347,3411,3423,3435,3507,3730,3873,3886,4281,4343</value>
+    </filters>
+    <label>SOLO Need Invoice - Owned</label>
+    <sharedTo>
+        <group>Admin</group>
+        <group>Franchise_AR_Rep</group>
+        <group>Solo_Coordinator</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Renewed Sales Line Header when Subscription/Asset Renewed --></help>
+    <label><!-- Renewed SL Header --></label>
+    <name>ZVP_Renewed_SL_Header__c</name>
+    <relationshipLabel><!-- Sales Line Header --></relationshipLabel>
+</CustomFieldTranslation>

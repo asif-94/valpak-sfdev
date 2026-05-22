@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Skip Recalculate Existing Compensation records while changing the Plan --></help>
+    <label><!-- Skip Recalc --></label>
+    <name>ZVP_Skip_Recalc__c</name>
+</CustomFieldTranslation>

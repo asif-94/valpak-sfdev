@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Additional mailings/frequency been presented in current year --></help>
+    <label><!-- Additional Mailings Presented Date --></label>
+    <name>ZVP_Additional_Mailings_Presented_Date__c</name>
+</CustomFieldTranslation>

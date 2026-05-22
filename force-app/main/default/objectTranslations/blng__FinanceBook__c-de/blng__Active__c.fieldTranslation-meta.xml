@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Bei Inaktivität können neue Transaktionen in diesem Finanzbuch erfasst werden, die sich jedoch nicht auf die bereits im Buch enthaltenen Transaktionen auswirken.</help>
+    <label><!-- Active --></label>
+    <name>blng__Active__c</name>
+</CustomFieldTranslation>

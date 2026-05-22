@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCO_Prevent_Unauthorized_Updates</fullName>
+    <active>true</active>
+    <description>Only CCO perm set users can edit after create.</description>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName = &apos;ZVP_CCO_Request&apos;,
+NOT($Profile.Name = &apos;0001a - Valpak System Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Integration&apos;),
+NOT( $Permission.CCO_Extended_Access ),
+NOT(ISNEW())
+)</errorConditionFormula>
+    <errorMessage>Edits are not allowed.  Please reach out to a CCO coordinator.</errorMessage>
+</ValidationRule>

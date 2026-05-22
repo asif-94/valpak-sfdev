@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Payment Consent</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Payment Consents</value>
+    </caseValues>
+    <layouts>
+        <layout>DEP_Payment Authorization Form Layout</layout>
+        <sections>
+            <label><!-- Audit --></label>
+            <section>Audit</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Recurrence --></label>
+            <section>Recurrence</section>
+        </sections>
+        <sections>
+            <label><!-- Terms --></label>
+            <section>Terms</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Payment Consent Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Audit --></label>
+            <section>Audit</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Recurrence Details --></label>
+            <section>Recurrence Details</section>
+        </sections>
+        <sections>
+            <label><!-- Request Notes --></label>
+            <section>Request Notes</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+        <sections>
+            <label><!-- Terms --></label>
+            <section>Terms</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- AR Fields --></label>
+        <name>AR_Fields</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Put on Hold --></label>
+        <name>ZVP_Put_on_Hold</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Only automation can set Auto Charge statuses. --></errorMessage>
+        <name>Block_Auto_Charge_Status_Changes</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Hold End Date is required and must be between today and consent effective end date.  Use Put on Hold button to set missing date. --></errorMessage>
+        <name>Hold_End_Date_Between_Today_and_Eff_End</name>
+    </validationRules>
+</CustomObjectTranslation>

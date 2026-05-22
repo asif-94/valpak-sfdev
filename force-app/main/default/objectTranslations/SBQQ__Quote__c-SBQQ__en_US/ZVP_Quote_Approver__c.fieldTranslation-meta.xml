@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Advanced Approver User Id from User Staff Defaults of the Franchise/Sales Rep or Delegated User if Set. If No Approver then user Franchise Default Owner. --></help>
+    <label><!-- Quote Approver --></label>
+    <name>ZVP_Quote_Approver__c</name>
+</CustomFieldTranslation>

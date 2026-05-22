@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- is this Save Wrap onPage Product --></help>
+    <label><!-- is Save Wrap onPage --></label>
+    <name>ZVP_is_Save_Wrap_onPage__c</name>
+</CustomFieldTranslation>

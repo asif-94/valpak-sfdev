@@ -1,0 +1,595 @@
+<!--
+ - Created by pmelech on 10/17/2019.
+ -->
+<!--  <apex:outputPanel style="color: red; font-size: x-large; font-weight:bold" rendered="{!invoice.ZVP_Processing_Status__c = 'Processed'}"> THIS IS NOT AN ACTUAL INVOICE. PLEASE SEE FILES.  </apex:outputPanel> -->
+                
+
+<apex:page id="InvoiceDocument" controller="InvoiceDocumentController" renderAs="{!RenderType}" applyBodyTag="false" applyHtmlTag="false" showHeader="false">
+    <html>
+        <head>
+       		<style type="text/css">
+                .headerTable table, .headerTable tr, .headerTable td{
+                    width: 100%;
+                    height: 20%;
+                    font-size: 14px;
+                    border: none;
+                    vertical-align: text-top;
+                    text-align: left;
+                }
+
+                .headerTable td{
+                    overflow: hidden;
+                }
+
+                table, tr, th, td{
+                    border-collapse: collapse;
+                    padding: 1%;
+                }
+
+                table{
+                    width: 100% !important;
+                }
+
+                th{
+                    text-align: center;
+                }
+
+                h1{
+                    width: 100%;
+                    text-align: center;
+                    padding: 0%;
+                    font-size: 20px;
+                }
+
+                .commentsSection {
+                    font-size: 14px;
+                    margin-top: 2%;
+                }
+
+                .commentsSection p{
+                    margin: 0%;
+                }
+
+                .invoiceLinesTable{
+                    margin-top: 2%;
+                    margin-bottom: 8%;
+                    font-size: 14px;
+                    width: 90%;
+                }
+
+                .topLine{
+                    padding-top: 20px;
+                }
+
+                .product2{
+                    padding-left: 10px;
+                }
+
+                .product3{
+                    padding-left: 20px;
+                }
+
+                .invoiceLinesTable table, .invoiceLinesTable th, .invoiceLinesTable tr, .invoiceLinesTable td{
+                    //border: 1px solid #000;
+                }
+
+                .invoiceLinesTable th{
+                    padding-top: 3%;
+                    background-color: #cccccc;
+                }
+
+                .distribution {
+                    font-size: 8;
+                }
+
+                .counterReset {
+                    -fs-page-sequence: start;
+                }
+
+                .currencyCol{
+                    text-align: right;
+                    padding-right: 5px;
+                }
+
+                .remittanceTable table, .remittanceTable tr, .remittanceTable td{
+
+                }
+
+                .remittance{
+                    border: 1px solid #000;
+                    font-size: 12px;
+                    padding: 1.5%;
+                    page-break-inside: avoid;
+                    vertical-align: bottom;
+                    position: page;
+                    bottom: 0px;
+                }
+
+                .remittanceLeft{
+                    margin: 3%;
+                    margin-top: 0%;
+                }
+
+                .remittanceRight{
+                    margin: 3%;
+                }
+
+                .remittanceRight div{
+                    margin: 3%;
+                    //padding: 2%;
+                    padding-bottom: 4px;
+                }
+
+
+                @page
+                {
+                    
+                	@bottom-left
+                    {
+                        content: element(footer);
+                        font-size: 10px;
+                    }
+                    @bottom-right {
+                        content: "Page " counter(page) " of " counter(pages);
+                        font-size: 10px;
+                    }
+                }
+                
+
+                div.footer
+                {
+                    position: running(footer);
+                    page-break-inside: avoid;
+                    font-size: 10px;
+                }
+
+
+            </style>
+           
+        </head>
+        <body>
+            <apex:repeat value="{!Invoices}" var="invoice" rendered="true" >
+                <apex:variable var="ShowFinancialDetails" value="{!invoice.blng__Account__r.ZVP_Billing_Document_Lines_Display__c = 'Detailed'}"/>
+                <apex:variable var="ShowNTADescription" value="{!invoice.blng__Account__r.ZVP_NTA_Presentation_Type__c = 'Show Full NTA Name'}"/>
+
+                 
+                
+                <div class="accountsDiv counterReset">
+                    <div class="footer">{!invoice.blng__Account__r.ZVP_External_ID__c}</div>
+		
+                    <apex:outputPanel id="outputPanelId" >
+                        
+                        
+                        <div>
+                            <c:DocumentLetterhead account="{!invoice.blng__Account__r}" documentDate="{!invoice.blng__InvoiceDate__c}" showSalesRepInfo="true"
+                                                  documentTitle="{! IF(invoice.blng__InvoiceStatus__c = 'Posted', 'INVOICE', 'DRAFT INVOICE') }"
+                                                  paymentDueByDate="{!invoice.blng__DueDate__c}" documentName="{!invoice.Name}" 
+                                                  overridePaymentTermsWithDueDate="{!mapInvIsDigital[invoice.Id]}"
+                                                  />
+                        </div>
+
+                        <div class="commentsSection">
+                            <p><b>Comments: </b></p>
+                            
+                            <apex:outputText value="{!invoice.ZVP_Billing_Period_Comment__c}" rendered="{! NOT(ISBLANK(invoice.ZVP_Billing_Period_Comment__c))}"/>
+                            <apex:outputText value="{!invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Global_Invoice_Comment__c}" rendered="{! NOT(ISBLANK(invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Global_Invoice_Comment__c))}"/>
+                            <apex:outputText rendered="{! NOT(ISBLANK(invoice.ZVP_Invoice_Comment__c))}"><br/><br/>{!invoice.ZVP_Invoice_Comment__c}</apex:outputText>
+                            
+                        </div>
+
+                        <table class="invoiceLinesTable">
+                            <tr>
+                                <th style="width: 15%;">Date</th>
+                                <th style="width: 45%;">Product</th>
+                                <th style="width: 10%;">Quantity</th>
+                                <th style="width: 10%;">Subtotal</th>
+                                <th style="width: 10%;">Tax/Fees</th>
+                                <th style="width: 10%;">Total</th>
+                            </tr> 
+
+                            <apex:repeat value="{!InvoiceLineWrappersByInvoiceId[invoice.Id]}" var="lineWrapper1" >
+                                <tr>
+                                    <td class="topLine" style="text-align: center;">{!lineWrapper1.StartDateDisplay}</td>
+                                    <td class="topLine">{!lineWrapper1.ProductName}</td>
+                                    <td class="topLine" style="text-align: right; padding-right: 10px;">
+                                        <apex:outputText value="{0, Number, ###,###,##0}">
+                                            <apex:param value="{!lineWrapper1.Quantity}" />
+                                        </apex:outputText>
+                                    </td>
+                                    <td class="currencyCol topLine">
+                                        <apex:outputText value="{0, Number, Currency}" rendered="{! NOT(ShowFinancialDetails) || NOT(lineWrapper1.HasChildLines) || lineWrapper1.IsSurcharge || lineWrapper1.IsTradeBarter}">
+                                            <apex:param value="{!lineWrapper1.RolledUpSubTotal}" />
+                                        </apex:outputText>
+                                    </td>
+                                    <td class="currencyCol topLine">
+                                        <apex:outputText value="{0, Number, Currency}" rendered="{! NOT(ShowFinancialDetails) || NOT(lineWrapper1.HasChildLines)}">
+                                            <apex:param value="{!lineWrapper1.RolledUpTax}" />
+                                        </apex:outputText>
+                                    </td>
+                                    <td class="currencyCol topLine">
+                                        <apex:outputText value="{0, Number, Currency}" rendered="{! NOT(ShowFinancialDetails) || NOT(lineWrapper1.HasChildLines)}">
+                                            <apex:param value="{!lineWrapper1.RolledUpTotal}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <table>
+                                            <apex:repeat var="vers" value="{!lineWrapper1.Versions}">
+                                                <tr>
+                                                    <td style="font-size: 10pt;">
+                                                        <apex:outputText value="{!vers.VersionDisplayName}" rendered="{!lineWrapper1.Versions.size > 1}"/>
+                                                    </td>
+                                                </tr>
+                                                <apex:repeat var="job" value="{!vers.Jobs}" rendered="{!lineWrapper1.ShowAsDistribution}">
+                                                    <tr>
+                                                        <td style="padding-left: 10px; font-size: 10pt;">
+                                                            <apex:outputText value="• {0} ({2}): {1}" styleClass="distribution" rendered="{! NOT(invoice.blng__Account__r.ZVP_NTA_Presentation_Type__c = 'Show Full NTA Name')}">
+                                                                <apex:param value="{!job.Market}" />
+                                                                <apex:param value="{!job.NTAsDisplay}" />
+                                                                <apex:param value="{!job.InHomeDt1Display}" />
+                                                            </apex:outputText>
+                                                            <apex:outputText value="• {0} ({1}): " styleClass="distribution" rendered="{! invoice.blng__Account__r.ZVP_NTA_Presentation_Type__c = 'Show Full NTA Name'}">
+                                                                <apex:param value="{!job.Market}" />
+                                                                <apex:param value="{!job.InHomeDt1Display}" />
+                                                            </apex:outputText>
+                                                        </td>
+                                                    </tr>
+                                                    <apex:repeat var="nta" value="{!job.SelectedNTAs}" rendered="{! invoice.blng__Account__r.ZVP_NTA_Presentation_Type__c = 'Show Full NTA Name'}">
+                                                        <tr>
+                                                            <td style="padding-left: 18px; font-size: 10pt;">
+                                                                <apex:outputText value="{!nta.ZVP_JOBNTA__r.ZVP_NTA__c + ' - ' + nta.ZVP_JobNTA__r.ZVP_NTA_Desc__c}" rendered="{!NOT(nta.ZVP_Double_Insert__c)}"/>
+                                                                <apex:outputText value="{!nta.ZVP_JOBNTA__r.ZVP_NTA__c + ' - ' + nta.ZVP_JobNTA__r.ZVP_NTA_Desc__c + '(x2)'}" rendered="{!nta.ZVP_Double_Insert__c}"/>
+                                                            </td>
+                                                        </tr>
+                                                    </apex:repeat>
+                                                </apex:repeat>
+                                            </apex:repeat>
+                                        </table>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+
+                                <apex:repeat value="{!lineWrapper1.ChildLines}" var="lineWrapper2" >
+                                    <tr>
+                                        <td></td>
+                                        <td class="product2">{!lineWrapper2.InvoiceLine.Name}</td>
+                                        <td style="text-align: right; padding-right: 10px;">
+                                            <apex:outputText value="{0, Number, ###,###,##0}">
+                                                <apex:param value="{!lineWrapper2.Quantity}" />
+                                            </apex:outputText>
+                                        </td>
+                                        <td class="currencyCol">
+                                            <apex:outputText value="{0, Number, Currency}" rendered="{! (ShowFinancialDetails && NOT(lineWrapper2.HasChildLines)) || lineWrapper2.IsSurcharge || lineWrapper2.IsTradeBarter}">
+                                                <apex:param value="{!lineWrapper2.InvoiceLine.blng__Subtotal__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                        <td class="currencyCol">
+                                            <apex:outputText value="{0, Number, Currency}" rendered="{!ShowFinancialDetails && NOT(lineWrapper2.HasChildLines)}">
+                                                <apex:param value="{!lineWrapper2.InvoiceLine.blng__TaxAmount__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                        <td class="currencyCol">
+                                            <apex:outputText value="{0, Number, Currency}" rendered="{!ShowFinancialDetails && NOT(lineWrapper2.HasChildLines)}">
+                                                <apex:param value="{!lineWrapper2.InvoiceLine.blng__TotalAmount__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td class="product2">
+                                            <table>
+                                                <apex:repeat var="vers" value="{!lineWrapper2.Versions}">
+                                                    <tr>
+                                                        <td style="font-size: 10pt;">
+                                                            <apex:outputText value="{!vers.VersionDisplayName}" rendered="{!lineWrapper2.Versions.size > 1}"/>
+                                                        </td>
+                                                    </tr>
+                                                    <apex:repeat var="job" value="{!vers.Jobs}" rendered="{!lineWrapper2.ShowAsDistribution}">
+                                                        <tr>
+                                                            <td style="padding-left: 10px; font-size: 10pt;">
+                                                                <apex:outputText value="• {0} ({2}): {1}" styleClass="distribution" rendered="{! NOT(invoice.blng__Account__r.ZVP_NTA_Presentation_Type__c = 'Show Full NTA Name')}">
+                                                                    <apex:param value="{!job.Market}" />
+                                                                    <apex:param value="{!job.NTAsDisplay}" />
+                                                                    <apex:param value="{!job.InHomeDt1Display}" />
+                                                                </apex:outputText>
+                                                                <apex:outputText value="• {0} ({1}): " styleClass="distribution" rendered="{! invoice.blng__Account__r.ZVP_NTA_Presentation_Type__c = 'Show Full NTA Name'}">
+                                                                    <apex:param value="{!job.Market}" />
+                                                                    <apex:param value="{!job.InHomeDt1Display}" />
+                                                                </apex:outputText>
+                                                            </td>
+                                                        </tr>
+                                                        <apex:repeat var="nta" value="{!job.SelectedNTAs}" rendered="{! invoice.blng__Account__r.ZVP_NTA_Presentation_Type__c = 'Show Full NTA Name'}">
+                                                            <tr>
+                                                                <td style="padding-left: 18px; font-size: 10pt;">
+                                                                    <apex:outputText value="{!nta.ZVP_JOBNTA__r.ZVP_NTA__c + ' - ' + nta.ZVP_JobNTA__r.ZVP_NTA_Desc__c}" rendered="{!NOT(nta.ZVP_Double_Insert__c)}"/>
+                                                                    <apex:outputText value="{!nta.ZVP_JOBNTA__r.ZVP_NTA__c + ' - ' + nta.ZVP_JobNTA__r.ZVP_NTA_Desc__c + '(x2)'}" rendered="{!nta.ZVP_Double_Insert__c}"/>
+                                                                </td>
+                                                            </tr>
+                                                        </apex:repeat>
+                                                    </apex:repeat>
+                                                </apex:repeat>
+                                            </table>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <apex:repeat value="{!lineWrapper2.ChildLines}" var="lineWrapper3" >
+                                        <tr>
+                                            <td></td>
+                                            <td class="product3">{!lineWrapper3.InvoiceLine.Name}</td>
+                                            <td style="text-align: right; padding-right: 10px;">
+                                                <apex:outputText value="{0, Number, ###,###,##0}">
+                                                    <apex:param value="{!lineWrapper3.Quantity}" />
+                                                </apex:outputText>
+                                            </td>
+                                            <td class="currencyCol">
+                                                <apex:outputText value="{0, Number, Currency}" rendered="{! ShowFinancialDetails || lineWrapper3.IsSurcharge || lineWrapper3.IsTradeBarter}">
+                                                    <apex:param value="{!lineWrapper3.InvoiceLine.blng__Subtotal__c}" />
+                                                </apex:outputText>
+                                            </td>
+                                            <td class="currencyCol">
+                                                <apex:outputText value="{0, Number, Currency}" rendered="{!ShowFinancialDetails}">
+                                                    <apex:param value="{!lineWrapper3.InvoiceLine.blng__TaxAmount__c}" />
+                                                </apex:outputText>
+                                            </td>
+                                            <td class="currencyCol">
+                                                <apex:outputText value="{0, Number, Currency}" rendered="{!ShowFinancialDetails}">
+                                                    <apex:param value="{!lineWrapper3.InvoiceLine.blng__TotalAmount__c}" />
+                                                </apex:outputText>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </apex:repeat>
+                                </apex:repeat>
+                            </apex:repeat>
+
+                        </table>
+
+                        <div>
+                        </div>
+
+                        <div class="remittance">
+                            <table>
+                                <tr>
+                                    <td style="width: 60%;">
+                                        <div class="remittanceLeft">
+                                            <table>
+                                                <tr style="height: 40%;">
+                                                    <td>
+                                                        <div style="margin: 2%;padding-left: 2%;">
+                                                            <table>
+                                                                <tr>
+                                                                    <td>
+                                                                        <apex:outputText value="{!invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Client_Presentation_Name__c}"/>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>
+                                                                        <apex:outputText value="{!invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_Street__c}"/>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>
+                                                                        <apex:outputText value="{!invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_City__c}, {!invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_State__c}
+                                                                        {!invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_Zip_Postal_Code__c}"/>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>
+                                                                        <apex:outputText value="866-509-0021"/>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+
+                                                    </td>
+                                                    <td style="font-weight: bold; font-size: 16px; text-align: left; width: 40%; vertical-align: top;">Remittance Advice</td>
+                                                </tr>
+                                                <tr style="height: 40%">
+                                                    <td style="width: 60%;" >
+                                                        <div style="margin-bottom: 2%; margin-top: 2%;">
+                                                            <table>
+                                                                <tr>
+                                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 10%;">
+                                                                        <apex:outputText value="Invoice Number:"/>
+                                                                    </td>
+                                                                    <td style="text-align: left">
+                                                                        <apex:outputText value="{!invoice.Name}"/>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 10%;">
+                                                                        <apex:outputText value="Invoice Date:"/>
+                                                                    </td>
+                                                                    <td style="text-align: left">
+                                                                        <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                                                            <apex:param value="{!invoice.blng__InvoiceDate__c}"/>
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 10%;">
+                                                                        <apex:outputText value="Amount Due:"/>
+                                                                    </td>
+                                                                    <td style="text-align: left; width: 15%!important;">
+                                                                        <apex:outputText value="{0, Number, Currency}">
+                                                                            <apex:param value="{!invoice.blng__Balance__c}"/>
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 10%;">
+                                                                        <apex:outputText value="Due Date:" rendered="{!mapInvIsDigital[invoice.Id]}"/>
+                                                                    </td>
+                                                                    <td style="text-align: left">
+                                                                        <apex:outputText value="{0,date,MM/dd/yyyy}" rendered="{!mapInvIsDigital[invoice.Id]}">
+                                                                            <apex:param value="{!invoice.blng__DueDate__c}"/>
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 10%;">
+                                                                        <apex:outputText value="Payment Terms:" rendered="{!NOT(mapInvIsDigital[invoice.Id])}"/>
+                                                                    </td>
+                                                                    <td style="text-align: left;">
+                                                                        <apex:outputText value="{!invoice.blng__Account__r.ZVP_Payment_Term__c}" rendered="{!NOT(mapInvIsDigital[invoice.Id])}"/>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+
+                                                    </td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr style="height: 20%;">
+                                                    <td style="text-align: right; font-weight: bold; padding-right: 10px; width: 10%;">
+                                                        <apex:outputText value="Amount Enclosed:"/>
+                                                    </td>
+                                                    <td>
+                                                        <div style="border: 2px solid #000; width: 100px; height: 18px; margin-right: 1%"/>
+                                                    </td>
+                                                </tr>
+
+                                            </table>
+                                        </div>
+                                    </td>
+                                    <td style="width: 40%; height: 30%;">
+                                        <div class="remittanceRight">
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <div style="text-align: left; font-weight: bold;">
+                                                            <apex:outputText value="Subtotal"/>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div style="text-align: right; padding-right: 8px;">
+                                                            <apex:outputText value="{0, Number, Currency}">
+                                                                <apex:param value="{!invoice.blng__Subtotal__c}"/>
+                                                            </apex:outputText>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                           
+                                                <tr>
+                                                    <td>
+                                                        <div style="text-align: left; font-weight: bold;">
+                                                            <apex:outputText value="Tax/Fees"/>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div style="text-align: right; padding-right: 8px;">
+                                                            <apex:outputText value="{0, Number, Currency}">
+                                                                <apex:param value="{!invoice.blng__TaxAmount__c}"/>
+                                                            </apex:outputText>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                
+                                                <tr>
+                                                    <td>
+                                                        <div style="text-align: left; font-weight: bold;">
+                                                            <apex:outputText value="Debits"/>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div style="text-align: right; padding-right: 8px;">
+                                                            <apex:outputText value="{0, Number, Currency}">
+                                                                <apex:param value="{!invoice.blng__Debits__c}"/>
+                                                            </apex:outputText>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                
+                                                
+                                                <tr>
+                                                    <td>
+                                                        <div style="text-align: left; font-weight: bold; border-bottom: 2px solid #000;">
+                                                            <apex:outputText value="Invoice Deposits"/>
+                                                        </div>
+                                                    </td>
+                                                   
+                                                    <td>
+                                                        <div style="text-align: right; border-bottom: 2px solid #000; padding-right: 8px;">
+                                                            <apex:outputText value="{0, Number, Currency}">
+                                                                <apex:param value="{!InvoiceDepositsByInvoiceId[invoice.Id]}"/>
+                                                            </apex:outputText>
+                                                        </div> 
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div style="text-align: left; font-weight: bold;  margin-bottom: 0px;">
+                                                            <apex:outputText value="Invoice Amount Due"/>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div style="text-align: right; border: 2px solid #000; padding-right: 8px; margin-bottom: 0px;">
+                                                            <apex:outputText value="{0, Number, Currency}">
+                                                                <apex:param value="{!invoice.blng__Balance__c}"/>
+                                                            </apex:outputText>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                
+                            </table>
+                        </div>
+
+                        <!-- BUTTON START -->
+						<apex:outputPanel rendered="{!invoice.ZVP_Payment_Request__r.ZVP_Request_Status__c='Pending Client (Invoice)'}">
+    						<table>
+                                <tr>
+                                    <td style="padding: 10px 150px 10px 150px;">
+                                        <table  align="center" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed; margin:0 auto;">
+                                            <tr>
+                                                <td width="200" height="50" align="center" valign="middle" bgcolor="#82BC00" style="background-color:#82BC00; ">
+                                                    <a href="{!invoice.ZVP_Payment_Request__r.ChargentOrders__Pay_Link__c}" target="_blank" 
+                                                       style="font-size: 14px; width:200px; height:50px; line-height:50px; font-family:Arial, Helvetica Neue, Helvetica, sans-serif; color: #ffffff; display: inline-block; outline:none; text-decoration: none; text-transform: uppercase;">
+                                                        Set Up Payment</a></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+           					</table>
+                        </apex:outputPanel>
+                        <!-- BUTTON END -->
+                
+                        <div style="font-weight: bold; font-size: 16px; text-align: center; padding:25px;"> 
+                            {!invoice.blng__Account__r.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Marketing_Message__c}
+                        </div>
+                        
+                        <apex:outputPanel rendered="{! !(Invoices[(Invoices.size - 1)].Id = invoice.Id)}">
+                            <div style="page-break-after: always; padding-bottom: 0px; margin-bottom: 0px;" />
+                        </apex:outputPanel>
+
+                    </apex:outputPanel>
+				
+                </div>
+
+            </apex:repeat>
+
+        </body>
+        
+    </html>
+</apex:page>

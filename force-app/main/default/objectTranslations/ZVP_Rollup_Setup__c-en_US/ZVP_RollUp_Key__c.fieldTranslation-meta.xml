@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Roll-up Key -  Unique key to Use to Call in PB --></help>
+    <label><!-- RollUp Key --></label>
+    <name>ZVP_RollUp_Key__c</name>
+</CustomFieldTranslation>

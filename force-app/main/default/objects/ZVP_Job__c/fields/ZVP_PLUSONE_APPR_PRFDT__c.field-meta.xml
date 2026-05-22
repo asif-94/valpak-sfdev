@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_PLUSONE_APPR_PRFDT__c</fullName>
+    <description>Plusone APR Prf Dln DateTime:51	PlusOne Approval to Print (I)                        	PLUSONE APPR TO PRT 	OPP PAYMENT/CHANGES/DUE/ATP</description>
+    <inlineHelpText>Plusone, Magazine Off-Page, LDP Proof Approval Deadline Time</inlineHelpText>
+    <label>Final Art Approval Due</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Consent_Status__c</fullName>
+    <defaultValue>&quot;Created&quot;</defaultValue>
+    <inlineHelpText>Created - Pending office ops action to run/ set up charges
+Active - Recurring charges currently running
+Completed - All consented charges have been run
+Canceled - Error or client request to revoke consent
+Hold - Temporary wait to work consent
+Auto Charge Pending - System will process consent
+Auto Charge Failed - Transaction failed when attempted to process consent</inlineHelpText>
+    <label>Consent Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Created</fullName>
+                <default>false</default>
+                <label>Created</label>
+            </value>
+            <value>
+                <fullName>Active</fullName>
+                <default>false</default>
+                <label>Active</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Canceled</fullName>
+                <default>false</default>
+                <label>Canceled</label>
+            </value>
+            <value>
+                <fullName>Hold</fullName>
+                <default>false</default>
+                <label>Hold</label>
+            </value>
+            <value>
+                <fullName>Auto Charge Pending</fullName>
+                <default>false</default>
+                <label>Auto Charge Pending</label>
+            </value>
+            <value>
+                <fullName>Auto Charge Failed</fullName>
+                <default>false</default>
+                <label>Auto Charge Failed</label>
+            </value>
+            <value>
+                <fullName>Expired</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Expired</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

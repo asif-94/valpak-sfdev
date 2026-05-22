@@ -1,0 +1,97 @@
+.summary-text{
+    color: #0070d2; /* Keep it visible in blue */
+    min-height: 20px; /* Ensures space is always there */
+    font-weight: bold;
+    background-color: #f1f1f1; /* Light gray background to highlight the text */
+    padding: 5px;
+    border-radius: 5px; /* Optional: rounded corners */
+    margin-top: 20px;
+}
+
+.action-container-unallocatesave {
+
+    display: flex;
+    justify-content: flex-end; /* Aligns the button to the right */
+    margin-top: 10px;         /* Adds space between the datatable and the button */
+    padding-right: 20px;      /* Adds padding so the button doesn't touch the right edge */
+
+}
+
+.table-container {
+    height: 300px; /* Ensures scrolling */
+    overflow-y: auto;
+}
+.custom-spinner-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7); /* Transparent background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Adds space between spinner and text */
+    z-index: 9999;
+}
+
+.custom-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(0, 0, 255, 0.3); /* Light blue background */
+    border-top: 4px solid #0176D3; /* Solid blue spinner */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0176D3;
+    text-align: center;
+}
+
+.loading {
+    padding-left: 5px;
+    min-height: 20px; /* Ensures space is always there */
+    color: #0070d2; /* Soft blue color for the text */
+    font-weight: 600;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease-in-out;
+}
+
+.loading.visible {
+    color: #0070d2; /* Keep it visible in blue */
+    opacity: 1; /* Becomes visible when loading */
+}
+
+.loading-background {
+    background-color: #f1f1f1; /* Light gray background to highlight the text */
+    padding: 5px;
+    border-radius: 5px; /* Optional: rounded corners */
+    display: inline-block; /* Ensures the background only applies to the text, not the entire row */
+}
+
+.search-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+}
+
+.summary-text {
+    font-weight: 600;
+}
+
+.search-box {
+    min-width: 250px;
+}

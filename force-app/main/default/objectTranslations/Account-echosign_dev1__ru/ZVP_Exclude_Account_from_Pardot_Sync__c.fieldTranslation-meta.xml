@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This Accounts Contact record should not be synced with Pardot. If this box is checked, the Pardot Integration connection will not sync this record and its Contacts to Pardot. --></help>
+    <label><!-- Exclude Account from Pardot Sync --></label>
+    <name>ZVP_Exclude_Account_from_Pardot_Sync__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- &lt;Batch&gt; Batch Owner User ID --></label>
+    <name>RDNACadence__batch_batchOwnerUserId__c</name>
+</CustomFieldTranslation>

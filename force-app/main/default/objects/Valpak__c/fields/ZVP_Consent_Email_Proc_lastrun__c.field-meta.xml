@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Consent_Email_Proc_lastrun__c</fullName>
+    <description>Keep Last Success Run of Payment Consent Email Process Class: bkgjob_Batch_Consent_Email_Process</description>
+    <inlineHelpText>Last Success Run of Payment Consent Email Process</inlineHelpText>
+    <label>Consent_Email_Proc_lastrun</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

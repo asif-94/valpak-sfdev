@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Minimum List Cost based on List Type Ordered --></help>
+    <label><!-- List Min Cost --></label>
+    <name>ZVP_List_Min_Cost__c</name>
+</CustomFieldTranslation>

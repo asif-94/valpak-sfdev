@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Please note that the agent and caller talk rate will not always equal 100% due to conversation silence and overtalk interruptions. --></help>
+    <label><!-- Agent Talk Ratio --></label>
+    <name>ringdna__Agent_Talk_Ratio2__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>garden_stateeast@valpak.com.invalid</email>
+    <name>4071-Elizabeth NJ</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>X4071_Elizabeth_NJ_Owner</publicGroup>
+        </publicGroups>
+        <users>
+            <user>lisa_manos@valpak.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>RDNACadence__Sequence_Action__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

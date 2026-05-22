@@ -1,0 +1,15 @@
+{
+  "required" : [ "Input:Product" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:Product" : {
+      "title" : "Product",
+      "description" : "Product Name, Product Code, or Product Description",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

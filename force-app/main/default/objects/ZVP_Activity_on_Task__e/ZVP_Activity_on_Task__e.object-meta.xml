@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Activity on Task Object</description>
+    <eventType>StandardVolume</eventType>
+    <label>Activity_on_Task</label>
+    <pluralLabel>Activity_on_Task</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

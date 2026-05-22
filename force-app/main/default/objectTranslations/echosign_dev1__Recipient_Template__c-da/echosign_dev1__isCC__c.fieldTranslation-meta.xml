@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Checked when this template recipient is a CC (Carbon Copy) recipient. --></help>
+    <label><!-- Is CC --></label>
+    <name>echosign_dev1__isCC__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Mag/Rep Card/Imp ATP Deadline Date Time --></label>
+    <name>ZVP_MRCIMP_ATPDT__c</name>
+</CustomFieldTranslation>

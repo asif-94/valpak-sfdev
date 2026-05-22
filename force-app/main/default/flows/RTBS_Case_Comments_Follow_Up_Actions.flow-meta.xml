@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Character_limit_exceeded</name>
+        <label>Character limit exceeded</label>
+        <locationX>710</locationX>
+        <locationY>611</locationY>
+        <customErrorMessages>
+            <errorMessage>The maximum number of characters has been reached. The limit is 3073 characters.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Closed_Case_Raise_Error</name>
+        <label>Closed Case Raise Error</label>
+        <locationX>182</locationX>
+        <locationY>611</locationY>
+        <customErrorMessages>
+            <errorMessage>Case {!$Record.Parent.CaseNumber} is Closed. Adding comments is not allowed. Submit support case to re-open.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Not_Art_Concerige</name>
+        <label>Not Art Concerige</label>
+        <locationX>446</locationX>
+        <locationY>611</locationY>
+        <customErrorMessages>
+            <errorMessage>Case comment not allowed. Premium cases are worked by Art Concierge team.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>is_Case_Closed</name>
+        <label>is Case Closed</label>
+        <locationX>380</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Open_Case_Errors</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Case Open</defaultConnectorLabel>
+        <rules>
+            <name>Case_Closed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.IsClosed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>is_Comments_Allowed</targetReference>
+            </connector>
+            <label>Case Closed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>SFINT can comment on all Case Types.  User with Custom Permission &apos;Allow_Case_Comments_After_Close&apos; can comment on Close SOLO cases.</description>
+        <name>is_Comments_Allowed</name>
+        <label>is Comments Allowed</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Closed_Case_Raise_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Allowed</defaultConnectorLabel>
+        <rules>
+            <name>Comments_Allowed</name>
+            <conditionLogic>1 OR (2 AND 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Allow_Case_Comments_After_Close</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Parent.ZVP_Material_Codes__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>SOLO</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Comments Allowed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>is_New</name>
+        <label>is New</label>
+        <locationX>809</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>is_Case_Closed</targetReference>
+            </connector>
+            <label>New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>IS the character limit exceeding 3073</description>
+        <name>Open_Case_Errors</name>
+        <label>Open Case Errors</label>
+        <locationX>710</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Premium_Case_Not_Art_Concierge</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.ZVP_Support_Level__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Premium</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.Art_Concierge</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Not_Art_Concerige</targetReference>
+            </connector>
+            <label>Premium Case Not Art Concierge</label>
+        </rules>
+        <rules>
+            <name>Limit_exceeded</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Characterlength</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>3073.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Character_limit_exceeded</targetReference>
+            </connector>
+            <label>Limit exceeded</label>
+        </rules>
+    </decisions>
+    <description>06.23.2025 art concierge check</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Limit exceed</description>
+        <name>Characterlength</name>
+        <dataType>Number</dataType>
+        <expression>LEN({!$Record.CommentBody})</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>RTBS Case Comments Follow-Up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS Case Comments Follow-Up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>683</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>is_New</targetReference>
+        </connector>
+        <object>CaseComment</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

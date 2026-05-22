@@ -1,0 +1,1380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Franchise_Lead_Read_FAST</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>FAST to read all Franchise Type Leads not converted</description>
+        <label>Franchise Lead Read FAST</label>
+        <sharedTo>
+            <group>FAST_TEAM</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Status</field>
+            <operation>notEqual</operation>
+            <value>Out Of Business</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Franchise_Lead_Read_Marketing</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Marketing to read all Franchise Type Leads not converted</description>
+        <label>Franchise Lead Read Marketing</label>
+        <sharedTo>
+            <group>Marketing_DigitalSales_NS_Support</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Status</field>
+            <operation>notEqual</operation>
+            <value>Out Of Business</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Franchise_Lead_Read_Sales_Coach</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Sales Coach to read all Franchise Type Leads</description>
+        <label>Franchise Lead Read Sales Coach</label>
+        <sharedTo>
+            <group>Sales_Coach_Team</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Franchise_Lead_Read_Write_Marketing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Franchise Lead Read Write Marketing</label>
+        <sharedTo>
+            <group>Marketing_Pardot_Team</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share</label>
+        <sharedTo>
+            <group>X3131_Atlanta_GA_Manager</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID__c</field>
+            <operation>equals</operation>
+            <value>3131</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_3103_Maryland_to_Reps</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3103-Maryland to Reps</description>
+        <label>Lead Share 3103-Maryland to Reps</label>
+        <sharedTo>
+            <group>X3103_Maryland_Rep</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID__c</field>
+            <operation>equals</operation>
+            <value>3103</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_3121_Virginia_to_Manager</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3121-Virginia to Manager</description>
+        <label>Lead Share 3121-Virginia to Manager</label>
+        <sharedTo>
+            <group>X3121_Virginia_Manager</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID__c</field>
+            <operation>equals</operation>
+            <value>3121</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_3121_Virginia_to_Reps</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3121-Virginia to Reps</description>
+        <label>Lead Share 3121-Virginia to Reps</label>
+        <sharedTo>
+            <group>X3121_Virginia_Rep</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID__c</field>
+            <operation>equals</operation>
+            <value>3121</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_3259_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM218467 requests sharing</description>
+        <label>Lead Share 3259 Rep to Rep</label>
+        <sharedTo>
+            <group>X3529_White_Plains_NY_Rep</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID__c</field>
+            <operation>equals</operation>
+            <value>3529</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_4355_3297_All_to_Mngr</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 4355_3297 All to Mngr</label>
+        <sharedTo>
+            <group>X4355_3297_Lexington_Manager</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID_Text__c</field>
+            <operation>equals</operation>
+            <value>4355,3297</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_Franch_for_Pardot</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Franchise and National Sales Leads without &quot;Exclude from Pardot&quot; are shared. Plus Selling Franchise Leads with only one source are also shared.</description>
+        <label>Lead Share Franch for Pardot</label>
+        <sharedTo>
+            <group>Pardot_Integration</group>
+        </sharedTo>
+        <booleanFilter>(1 AND 2) OR (3 AND 4)</booleanFilter>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead,National Sales Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Exclude_Lead_from_Pardot_Sync__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Selling Franchises Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>LeadSource</field>
+            <operation>equals</operation>
+            <value>Valpakfranchising.com</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_Guaranteed_to_VPS</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share Guaranteed to VPS</label>
+        <sharedTo>
+            <group>X3929_Valpak_Solutions_Owner</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Data_Load_ID__c</field>
+            <operation>startsWith</operation>
+            <value>VPS</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lead_Share_NS_to_Appover</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share NS to Appover</label>
+        <sharedTo>
+            <group>NS_Clearing</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>National Sales Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Clearance_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending,Approved,Rejected</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Lynne_Goldberg_to_Kevin_Ford_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Allowing Lynne Access to Kevin Ford&apos;s Leads per UR-05368</description>
+        <label>Lynne Goldberg to Kevin Ford Access</label>
+        <sharedTo>
+            <group>Lynne_Goldberg_Record_Access</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>equals</operation>
+            <value>005d0000003HAiBAAW</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>NS_Sales_Only_Team_Lead_Sharing</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>NS Sales Only Team Lead Sharing</label>
+        <sharedTo>
+            <group>NS_Only_Sales_Team</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>National Sales Lead</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>X3167_Lead_Share_to_Steve_B</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM253525</description>
+        <label>3167 Lead Share to Steve B</label>
+        <sharedTo>
+            <role>Franchise_Rep_4355_3167</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>franchise lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID__c</field>
+            <operation>equals</operation>
+            <value>3167</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>X3445_3567_4334_Lead_Share_to_All</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Mike wants access opened up to all users</description>
+        <label>3445_3567_4334 Lead Share to All</label>
+        <sharedTo>
+            <group>X3445_3567_4334_All_Users</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>franchise lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID_Text__c</field>
+            <operation>equals</operation>
+            <value>3445,3567,4334</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>startsWith</operation>
+            <value>005</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingGuestRules>
+        <fullName>Client_Support_Guest_User_Access</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Share leads for site guest user</description>
+        <label>Client Support Guest User Access</label>
+        <sharedTo>
+            <guestUser>Client_Support</guestUser>
+        </sharedTo>
+        <criteriaItems>
+            <field>ZVP_Franchise_ID__c</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </criteriaItems>
+        <includeHVUOwnedRecords>false</includeHVUOwnedRecords>
+    </sharingGuestRules>
+    <sharingOwnerRules>
+        <fullName>Alaska_Owner_to_Owner_Acct_Share</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Alaska Owner to Owner Acct Share</label>
+        <sharedTo>
+            <role>Franchise_Owner_3581</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3581</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Chris_Access_to_Benjy_Uhl_Leads</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Per Mandy</description>
+        <label>Chris Access to Benjy Uhl Leads</label>
+        <sharedTo>
+            <group>Chris_Cate_Group</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Benjy_Uhl_Group</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Clipp_NS_to_Clipp_NS</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Clipp NS to Clipp NS</label>
+        <sharedTo>
+            <group>X3072_Programmatic_Share</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3072_Programmatic_Share</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Franchise_3227_Manager_to_Manager</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM233595</description>
+        <label>Franchise 3227 Manager to Manager</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Franchise_3227_Manager_to_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM233595</description>
+        <label>Franchise 3227 Manager to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Franchise_3227_Owner_to_Manager</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM233595</description>
+        <label>Franchise 3227 Owner to Manager</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Franchise_3227_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM233534</description>
+        <label>Franchise 3227 Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Franchise_Owner_3321_to_Queue_3321</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM232561 Allow Deanna Goodman and all owners access to Leads in 3321-N. Colorado &amp; S. Wyoming queue</description>
+        <label>Franchise Owner 3321 to Queue 3321</label>
+        <sharedTo>
+            <role>Franchise_Owner_3321</role>
+        </sharedTo>
+        <sharedFrom>
+            <queue>X3321_N_Colorado_S_Wyoming</queue>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3103_Maryland_owner_to_owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3103-Maryland owner to owner</description>
+        <label>Lead Share 3103-Maryland owner to owner</label>
+        <sharedTo>
+            <group>X3103_Maryland_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3103_Maryland_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3121_Virginia_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3121-Virginia Owner to Owner</description>
+        <label>Lead Share 3121-Virginia Owner to Owner</label>
+        <sharedTo>
+            <group>X3121_Virginia_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3121_Virginia_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3155_Central_Virginia_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM201629 Corrine requests open read/write sharing</description>
+        <label>Lead Share - 3155 Central Virginia Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_3155</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3155</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3155_Central_Virginia_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM201629 Corrine requests read-only access from owner to reps</description>
+        <label>Lead Share - 3155 Central Virginia Owner to Rep</label>
+        <sharedTo>
+            <group>X3155_Central_Virginia_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Franchise_Owner_3155</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3163_Southeast_Wisconsin_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>3163-Southeast Wisconsin owner shares leads with owner</description>
+        <label>Lead Share 3163-Southeast Wisconsin Owner to Owner</label>
+        <sharedTo>
+            <group>X3163_Southeast_Wisconsin_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3163_Southeast_Wisconsin_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3167_Cincinnati_Dayton_Manager_to_Manager</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3167-Cincinnati/Dayton Manager to Manager</label>
+        <sharedTo>
+            <group>X3167_Cincinnati_Dayton_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3167_Cincinnati_Dayton_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3167_Mgr_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM204611 requests read/write to Arnold Kalti who has unique concatenated role above Kathy</description>
+        <label>Lead Share 3167 Mgr to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_3167</role>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3167_Cincinnati_Dayton_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3199_Indianapolis_Mgr_to_Mgr</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3199- Indianapolis Mgr to Mgr</label>
+        <sharedTo>
+            <group>X3199_Indianapolis_Managers</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3199_Indianapolis_Managers</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3199_Indianapolis_Owner_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Lead Share 3199-Indianapolis Owner to Owner</label>
+        <sharedTo>
+            <group>X3199_Indianapolis_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3199_Indianapolis_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3227_Owner_to_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM222930</description>
+        <label>Lead Share 3227 Owner to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3253_Southwest_Florida_Sales_Rep_to_Sales_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share - 3253 Southwest Florida Sales Rep to Sales Rep</description>
+        <label>Lead Share - 3253 Southwest Florida Sales Rep to Sales Rep</label>
+        <sharedTo>
+            <group>X3253_Southwest_Florida_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3253_Southwest_Florida_Rep</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3259_San_Antonio_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share 3259 San Antonio Owner to Rep</description>
+        <label>Lead Share 3259 San Antonio Owner to Rep</label>
+        <sharedTo>
+            <group>X3259_San_Antonio_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3259_San_Antonio_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3259_San_Antonio_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share 3259 San Antonio Rep to Rep</description>
+        <label>Lead Share 3259 San Antonio Rep to Rep</label>
+        <sharedTo>
+            <group>X3259_San_Antonio_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3259_San_Antonio_Rep</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3271_Mngr_to_Mngr</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM214532 Nunzio requests sharing update</description>
+        <label>Lead Share 3271 Mngr to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3271</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3271</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3271_Owner_Mngr_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM214532 Nunzio requests sharing changes</description>
+        <label>Lead Share 3271 Owner Mngr to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3271</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Franchise_Owner_3271</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3271_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM214532 Nunzio requests sharing update</description>
+        <label>Lead Share 3271 Rep to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3271</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Rep_3271</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3295_Kentucky_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share - 3295 Kentucky Owner to Rep</description>
+        <label>Lead Share - 3295 Kentucky Owner to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3295</role>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3295_Kentucky_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3295_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Per UR-03532  (Open Lead sharing)</description>
+        <label>Lead Share - 3295 Rep to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3295</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Rep_3295</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3297_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Lead Share 3297 Owner to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3297</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3297_4355_3295_3199_3167_3185</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3297_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Lead Share 3297 Rep to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_3297</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Rep_3297</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3321_Mngr_to_Mngr</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3321 Mngr to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3321</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3321</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3321_Mngr_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Lead Share 3321 Mngr to Rep</label>
+        <sharedTo>
+            <group>X3321_N_Colorado_S_Wyoming_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3321</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3321_N_Colorado_S_Wyoming_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share 3321-N. Colorado &amp; S. Wyoming Owner to Rep</description>
+        <label>Lead Share 3321-N. Colorado &amp; S. Wyoming Owner to Rep</label>
+        <sharedTo>
+            <group>X3321_N_Colorado_S_Wyoming_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3321_N_Colorado_S_Wyoming_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3321_N_Colorado_S_Wyoming_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share 3321-N. Colorado &amp; S. Wyoming Rep to Rep</description>
+        <label>Lead Share 3321-N. Colorado &amp; S. Wyoming Rep to Rep</label>
+        <sharedTo>
+            <group>X3321_N_Colorado_S_Wyoming_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3321_N_Colorado_S_Wyoming_Rep</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3321_Owner_to_Mngr</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Lead Share 3321 Owner to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3321</role>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3321_N_Colorado_S_Wyoming_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3329_Southern_Utah_Manager_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share 3329-Southern Utah Manager to Rep</description>
+        <label>Lead Share 3329-Southern Utah Manager to Rep</label>
+        <sharedTo>
+            <group>X3329_Southern_Utah_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3329_Southern_Utah_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3329_Southern_Utah_Owner_to_Manager</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3329-Southern Utah Owner to Manager</description>
+        <label>Lead Share 3329-Southern Utah Owner to Manager</label>
+        <sharedTo>
+            <group>X3329_Southern_Utah_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3329_Southern_Utah_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3329_Southern_Utah_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share 3329-Southern Utah Owner to Rep</description>
+        <label>Lead Share 3329-Southern Utah Owner to Rep</label>
+        <sharedTo>
+            <group>X3329_Southern_Utah_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3329_Southern_Utah_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3329_Southern_Utah_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share 3329-Southern Utah Rep to Rep</description>
+        <label>Lead Share 3329-Southern Utah Rep to Rep</label>
+        <sharedTo>
+            <group>X3329_Southern_Utah_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3329_Southern_Utah_Rep</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3345_Coastal_Carolina_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3345-Coastal Carolina Owner to Owner</label>
+        <sharedTo>
+            <group>X3345_Coastal_Carolina_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3345_Coastal_Carolina_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3379_Western_Washington_MGR_to_James_Premo</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3379 - Western Washington MGR to James Premo</description>
+        <label>Lead Share 3379 - Western Washington MGR to James Premo</label>
+        <sharedTo>
+            <group>X3379_James_Premo</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3379_Tacoma_WA_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3379_Western_Washington_REP_to_James_Premo</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3379 - Western Washington REP to James Premo</description>
+        <label>Lead Share 3379 - Western Washington REP to James Premo</label>
+        <sharedTo>
+            <group>X3379_James_Premo</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3379_Tacoma_WA_Rep</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3441_Mgnr_to_Mngr</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3441 Mgnr to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3441</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3441</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3441_West_Michigan_Manager_to_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3441-West Michigan Manager to Rep</description>
+        <label>Lead Share 3441-West Michigan Manager to Rep</label>
+        <sharedTo>
+            <group>X3441_West_Michigan_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3441_Grand_Rapids_MI_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3441_West_Michigan_Owner_to_Manager</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3441-West Michigan Owner to Manager</description>
+        <label>Lead Share 3441-West Michigan Owner to Manager</label>
+        <sharedTo>
+            <group>X3441_Grand_Rapids_MI_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3441_Grand_Rapids_MI_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3441_West_Michigan_Owner_to_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3441-West Michigan Owner to Rep</description>
+        <label>Lead Share 3441-West Michigan Owner to Rep</label>
+        <sharedTo>
+            <group>X3441_West_Michigan_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3441_Grand_Rapids_MI_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3441_West_Michigan_Queue_to_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3441-West Michigan Queue to Rep</description>
+        <label>Lead Share 3441-West Michigan Queue to Rep</label>
+        <sharedTo>
+            <group>X3441_West_Michigan_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <queue>X3441_Grand_Rapids_MI</queue>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3441_West_Michigan_Rep_to_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share 3441-West Michigan Rep to Rep</description>
+        <label>Lead Share 3441-West Michigan Rep to Rep</label>
+        <sharedTo>
+            <group>X3441_West_Michigan_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3441_West_Michigan_Rep</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3445_4334_3567_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3445_4334_3567 Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_3445_3567_4334</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3445_3567_4334</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3449_Northwest_Washington_Manager_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share - 3449 Northwest Washington Manager to Rep</description>
+        <label>Lead Share - 3449 Northwest Washington Manager to Rep</label>
+        <sharedTo>
+            <group>X3449_Northwest_Washington_Sales_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3449_Northwest_Washington_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3449_Northwest_Washington_Owner_to_Manager</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share - 3449 Northwest Washington Owner to Manager</description>
+        <label>Lead Share - 3449 Northwest Washington Owner to Manager</label>
+        <sharedTo>
+            <group>X3449_Northwest_Washington_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3449_Northwest_Washington_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3449_Northwest_Washington_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share - 3449 Northwest Washington Owner to Rep</description>
+        <label>Lead Share - 3449 Northwest Washington Owner to Rep</label>
+        <sharedTo>
+            <group>X3449_Northwest_Washington_Sales_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3449_Northwest_Washington_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3477_Staten_Isl_Gr_Brooklyn_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3477 Staten Isl Gr Brooklyn Owner to Owner</label>
+        <sharedTo>
+            <group>X3477_Staten_Island_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3477_Staten_Island_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3601_Owner_to_Mngr</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3601 Owner to Mngr</label>
+        <sharedTo>
+            <group>X3601_Hawaii_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3601_Hawaii_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3601_Owner_to_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 3601 Owner to Rep</label>
+        <sharedTo>
+            <group>X3601_Hawaii_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3601_Hawaii_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_3738_All_to_All</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>UR-05012 requests read-write access for everyone</description>
+        <label>Lead Share 3738 All to All</label>
+        <sharedTo>
+            <group>X3738_Northern_Utah_All</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3738_Northern_Utah_All</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_4272_Owner_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM209132</description>
+        <label>Lead Share 4272 Owner to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_4272</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_4272</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_4272_Rep_to_Rep</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM209132</description>
+        <label>Lead Share 4272 Rep to Rep</label>
+        <sharedTo>
+            <role>Franchise_Rep_4272</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Rep_4272</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_4378_Long_Island_East_End_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share 4378-Long Island East End Owner to Owner</label>
+        <sharedTo>
+            <group>X4378_Long_Island_East_End_NY_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X4378_Long_Island_East_End_NY_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_Benjy_to_Josie</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM239752</description>
+        <label>Lead Share Benjy to Josie</label>
+        <sharedTo>
+            <group>Josie_Brown_Group</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Benjy_Uhl_Group</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_Inside_Sales_to_Cami</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share Inside Sales to Cami</label>
+        <sharedTo>
+            <group>Cami_Piitz</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Inside_Sales</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_Inside_Sales_to_Inside_Sales</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share Inside Sales to Inside Sales</label>
+        <sharedTo>
+            <group>Inside_Sales</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Inside_Sales</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_Key_Account_to_Appover</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Lead Share Key Account to Appover</label>
+        <sharedTo>
+            <group>NS_Clearing</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Key_Accounts_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_Key_Accounts_Team_to_NS_Only_SalesTeam</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Lead Share - Key Accounts Team to NS Only SalesTeam</description>
+        <label>Lead Share - Key Accounts Team to NS Only SalesTeam</label>
+        <sharedTo>
+            <group>NS_Only_Sales_Team</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Key_Accounts_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_Owner_to_Mngr</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM214532 Nunzio requests sharing update</description>
+        <label>Lead Share Owner to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3271</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3271</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Share_Rep_3199_to_Rep_3199</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Lead Share Rep 3199 to Rep 3199</description>
+        <label>Lead Share Rep 3199 to Rep 3199</label>
+        <sharedTo>
+            <role>Franchise_Rep_3199</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Rep_3199</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_share_3329_Open_sharing_for_3329_Mngr_public_group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>See UR-04005</description>
+        <label>Lead share 3329 Open sharing for 3329 Mngr public group</label>
+        <sharedTo>
+            <group>X3329_Southern_Utah_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3329_Southern_Utah_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lynn_G_Access_to_Owner_Leads</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM240598</description>
+        <label>Lynn G Access to Owner Leads</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3163</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3163</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Marketing_NS_Lead_Read</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Marketing NS Lead Read</label>
+        <sharedTo>
+            <group>Franch_and_NS_Marketing</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>NS_Management</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>NS_Open_Lead_Sharing</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>The purpose of this public group is to provide National Sales with a open sharing type of access amount their records.</description>
+        <label>NS Open Lead Sharing</label>
+        <sharedTo>
+            <group>NS_Only_Group</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>NS_Only_Group</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Market_Managers_role_to_Owned_Market_Managers</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Owned Market Managers role to Owned Market Managers</description>
+        <label>Owned Market Managers role to Owned Market Managers</label>
+        <sharedTo>
+            <role>Owned_Market_Managers</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Managers</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Market_Managers_role_to_Owned_Market_Reps</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Owned Market Managers role to Owned Market Reps</description>
+        <label>Owned Market Managers role to Owned Market Reps</label>
+        <sharedTo>
+            <role>Owned_Market_Reps</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Managers</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Market_Owners_RSA_Access_to_Sales_Op_Support</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Giving access to users in Owned Market Owners and RSAs role to users in Sales Operations &amp; Support</description>
+        <label>Owned Market Owners &amp; RSA Access to Sales Op &amp; Support</label>
+        <sharedTo>
+            <role>Owned_Market_Owners_and_RSAs</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Sales_Operations_Support</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Market_Owners_and_RSAs_role_to_Owned_Market_Managers</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Owned Market Owners and RSAs role to Owned Market Managers</description>
+        <label>Owned Market Owners and RSAs role to Owned Market Managers</label>
+        <sharedTo>
+            <role>Owned_Market_Managers</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Owners_and_RSAs</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Market_Owners_and_RSAs_role_to_Owned_Market_Owners_and_RSAs</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Owned Market Owners and RSAs role to Owned Market Owners and RSAs</description>
+        <label>Owned Market Owners and RSAs role to Owned Market Owners and RSAs</label>
+        <sharedTo>
+            <role>Owned_Market_Owners_and_RSAs</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Owners_and_RSAs</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Market_Owners_and_RSAs_role_to_Owned_Market_Reps</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Owned Market Owners and RSAs role to Owned Market Reps</description>
+        <label>Owned Market Owners and RSAs role to Owned Market Reps</label>
+        <sharedTo>
+            <role>Owned_Market_Reps</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Owners_and_RSAs</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Markets_to_Owned_Markets_Lead_Share</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Owned Markets to Owned Markets Lead Share</label>
+        <sharedTo>
+            <role>Owned_Market_Reps</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Reps</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owners_Managers_RSA_s_Read_Write_to_Leads_for_Owned</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Owners, Managers &amp; RSA&apos;s Read Write to Leads for Owned</label>
+        <sharedTo>
+            <group>Owners_Managers_RSA_s</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Reps</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Rep_to_Owner_Lead_Access_3549</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>UR-06064</description>
+        <label>Rep to Owner Lead Access 3549</label>
+        <sharedTo>
+            <role>Franchise_Rep_3549</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3549</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Selling_Franchises_Team</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Selling Franchises</description>
+        <label>Selling Franchises Team</label>
+        <sharedTo>
+            <group>Selling_Franchises</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Selling_Franchises</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Share_Franchise_Rep_3227_with_Franchise_Rep_3227</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Franchise Reps can see each others Leads. See Ticket IM193271 by Matthew Goodman.</description>
+        <label>Share Franchise Rep 3227 with Franchise Rep 3227</label>
+        <sharedTo>
+            <role>Franchise_Rep_3227</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Rep_3227</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3525_Owner_to_3525_Owner_share</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>3525 Owner to 3525 Owner share</label>
+        <sharedTo>
+            <role>Franchise_Owner_3525</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3525</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X4079_Owner_to_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM234563</description>
+        <label>4079 Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_4079</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_4079</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X4270_Manager_to_Rep_Lead_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM252809</description>
+        <label>4270 Manager to Rep Lead Access</label>
+        <sharedTo>
+            <role>Franchise_Rep_4270</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_4270</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X4277_Owner_to_Mngr_Lead_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM242225</description>
+        <label>4277 Owner to Mngr Lead Access</label>
+        <sharedTo>
+            <role>Franchise_Mngr_4277</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_4277</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- User that voided the transaction. --></help>
+    <label><!-- Voided By --></label>
+    <name>ZVP_Voided_By__c</name>
+</CustomFieldTranslation>

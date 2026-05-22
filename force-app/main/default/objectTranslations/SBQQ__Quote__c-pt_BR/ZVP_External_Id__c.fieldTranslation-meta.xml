@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- External ID to Create Parent Child and Quote and Ref External Business Data --></help>
+    <label><!-- Ext Id --></label>
+    <name>ZVP_External_Id__c</name>
+</CustomFieldTranslation>

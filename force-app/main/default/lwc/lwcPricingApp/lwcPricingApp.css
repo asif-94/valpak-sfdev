@@ -1,0 +1,42 @@
+.pricing-console-header {
+    background: linear-gradient(
+        180deg,
+        #b9e6f2 0%,
+        #9fd6e6 100%
+    );
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+ 
+.pricing-console-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #014486; /* Salesforce dark blue */
+    line-height: 1.3;
+}
+ 
+.pricing-console-subtitle {
+    font-size: 0.75rem;
+    color: #0B5CAB; /* Salesforce core blue */
+    margin-top: 2px;
+    opacity: 0.85;
+}
+ 
+.pricing-console-header lightning-icon {
+    --slds-c-icon-color-foreground-default: #014486;
+}
+ 
+/* Hide icon only on screens narrower than 480px (typical mobile) */
+@media (max-width: 480px) {
+    .pricing-console-icon {
+        display: none;
+    }
+ 
+    .pricing-console-title {
+        font-size: 1.2rem; /* optional smaller font */
+    }
+ 
+    .pricing-console-subtitle {
+        font-size: 0.85rem;
+    }
+}

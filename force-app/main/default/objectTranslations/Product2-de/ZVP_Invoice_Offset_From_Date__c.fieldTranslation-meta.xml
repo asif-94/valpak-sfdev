@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Relative date used to offset invoice generation --></help>
+    <label><!-- Invoice Offset From Date --></label>
+    <name>ZVP_Invoice_Offset_From_Date__c</name>
+    <picklistValues>
+        <masterLabel>Mail Date</masterLabel>
+        <translation><!-- Mail Date --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Start Date</masterLabel>
+        <translation><!-- Start Date --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Today</masterLabel>
+        <translation><!-- Today --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,20 @@
+/**
+ * Created by aturner on 2019-02-22.
+ */
+.THIS {
+}
+
+.THIS .inactive-user {
+    color: #c23934;
+}
+
+.THIS .table-container {
+}
+
+.THIS.staff-assignment-card {
+    z-index: 2;
+}
+
+.THIS.staff-history-card {
+    z-index: 1;
+}

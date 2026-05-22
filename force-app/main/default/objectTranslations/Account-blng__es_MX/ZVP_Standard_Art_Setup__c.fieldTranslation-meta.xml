@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Standard Art Setup Will put Ad Request Cases to Standard Art Process (Not Premium/Art Concierge Support) --></help>
+    <label><!-- Standard Art Setup --></label>
+    <name>ZVP_Standard_Art_Setup__c</name>
+</CustomFieldTranslation>

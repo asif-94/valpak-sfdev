@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- set localHostUrl to facilitate integration with the Revnue.io server. --></help>
+    <label><!-- &lt;Test&gt; Localhost URL --></label>
+    <name>RDNACadence__test_localHostURL__c</name>
+</CustomFieldTranslation>

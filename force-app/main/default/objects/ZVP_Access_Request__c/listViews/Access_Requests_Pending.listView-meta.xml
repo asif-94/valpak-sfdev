@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_Requests_Pending</fullName>
+    <columns>ZVP_Assigned_To__c</columns>
+    <columns>NAME</columns>
+    <columns>ZVP_Action__c</columns>
+    <columns>ZVP_Franchise__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>ZVP_First_Name__c</columns>
+    <columns>ZVP_Last_Name__c</columns>
+    <columns>ZVP_Role__c</columns>
+    <columns>ZVP_Profile__c</columns>
+    <columns>ZVP_Managers_Name__c</columns>
+    <columns>ZVP_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Status__c</field>
+        <operation>equals</operation>
+        <value>Pending,In Process,User Account Creation,Permission_Sets,Data Access,Pardot,QA Verification</value>
+    </filters>
+    <label>Access Requests Pending</label>
+</ListView>

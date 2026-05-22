@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates how the payment was collected. --></help>
+    <label><!-- Payment Collected Via --></label>
+    <name>ChargentOrders__Payment_Collected_Via__c</name>
+    <picklistValues>
+        <masterLabel>AC Auto Retry</masterLabel>
+        <translation><!-- AC Auto Retry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>AC PR Link</masterLabel>
+        <translation><!-- AC PR Link --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payment Not Collected</masterLabel>
+        <translation><!-- Payment Not Collected --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

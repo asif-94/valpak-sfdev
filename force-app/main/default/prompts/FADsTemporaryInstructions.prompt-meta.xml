@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>FADs Temporary Instructions</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;Moving forward FAD orders can be used for customers who want to build up credit towards future buys.&amp;nbsp; Click the following link for step-by-step instructions on how to enter FADs in Salesforce.&lt;a href=&quot;about:blank&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt; FAD Instructions&lt;/a&gt;&lt;/p&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2024-11-11</endDate>
+        <experience>Lightning</experience>
+        <header>FADs (Future Ads)</header>
+        <imageAltText>Image of first page of PowerPoint</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>FADs Temporary Instructions</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>false</shouldIgnoreGlobalDelay>
+        <startDate>2024-10-31</startDate>
+        <targetPageKey1>home</targetPageKey1>
+        <targetPageType>standard__namedPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>Expand your Print Sales with FADs!</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

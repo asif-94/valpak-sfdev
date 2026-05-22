@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If you have an expected count, please enter it here --></help>
+    <label><!-- Expected Count --></label>
+    <name>ZVP_Expected_Count__c</name>
+</CustomFieldTranslation>

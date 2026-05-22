@@ -1,0 +1,183 @@
+/* Remove all default SLDS table borders */
+/*.custom-table, 
+.custom-table th, 
+.custom-table td, 
+.custom-table tr {
+    border: none !important;
+    table-layout: auto !important;
+}*/
+
+.bundle-root {
+    /*border-bottom: 2px solid #d8dde6;*/
+    background-color: #ffffff;
+}
+
+.bundle-row {
+    background-color: #fcfcfc;
+}
+
+/*.custom-table td, .custom-table th {
+    padding: 0.5rem 0.75rem;
+}*/
+
+.bundle-row:hover {
+    background-color: #f4f6f9;
+    transition: background-color 0.2s;
+}
+
+/* Stack each badge vertically */
+.consent-pill-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+lightning-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* Individual pill container */
+.consent-pill-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.consent-popover {
+    z-index: 9999;
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+/* Rich popover styling */
+.rich-popover {
+    background-color: #ffffff;
+    border: 1px solid #d8dde6;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    padding: 0.5rem;
+    min-width: 200px;
+    max-width: 250px;
+}
+
+/* Each record inside the popover */
+.consent-record {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+}
+
+/* Icon for each record */
+.consent-record-icon {
+    flex-shrink: 0;
+}
+
+/* Record details container */
+.consent-record-details {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Record status styling */
+.consent-record-status {
+    font-size: 10px;
+    color: #555;
+}
+/* Popover record status colors */
+.status-one-time {
+    background-color: #e0f7fa;
+    color: #006064;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.status-fixed-recurring {
+    background-color: #ffe0b2;
+    color: #e65100;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.status-flat-recurring {
+    background-color: #c8e6c9;
+    color: #256029;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.status-one-fixed {
+    background-color: #d1c4e9;
+    color: #4a148c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+
+.table-container {
+    overflow-x: auto;    /* allow horizontal scroll */
+    max-width: 100%;     /* respect parent layout (2/3 width) */
+}
+
+.custom-table {
+    table-layout: auto !important; /* let content decide column widths */
+    min-width: 1000px;             /* prevent columns from shrinking too much */
+}
+
+.billing-date-col {
+    min-width: 150px;       /* ensures enough width to show full date */
+    max-width: 150px;       /* prevents shrinking */
+    width: 150px;           /* fixes the column width */
+    white-space: nowrap;    /* prevents the date from breaking into multiple lines */
+    text-align: center;     /* optional: center the date in the cell */
+}
+
+/* Totals row styling */
+.totals-row td {
+    border-bottom: 2px solid #000;  /* solid black line after totals */
+    font-weight: bold;
+    background-color: #ffffff;       /* optional: keep white or choose a light gray */
+}
+/*
+
+
+/*
+.totals-row td:nth-child(4),
+.totals-row td:nth-child(5) {
+    text-align: right;
+}*/
+
+.label-indent {
+    padding-left: 1.5rem; /* aligns text with chevroned items */
+}
+
+.totals-label {
+    font-weight: bold;
+    padding-left: 0; /* aligned like root */
+}
+.billing-date-col.override-orange { 
+    background-color: #fff4e5; color: #d35400; transition: background-color 0.3s ease;
+     min-width: 150px;       /* ensures enough width to show full date */
+    max-width: 150px;       /* prevents shrinking */
+    width: 150px;           /* fixes the column width */
+    white-space: nowrap;    /* prevents the date from breaking into multiple lines */
+    text-align: center;     /* optional: center the date in the cell */
+}
+
+.date-wrapper {
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+}
+.date-wrapper lightning-input {
+    width: 100%;
+    white-space: nowrap;    /* prevents the date from breaking into multiple lines */
+    text-align: center;
+}

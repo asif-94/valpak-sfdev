@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Choose the type of time frame for this stage. --></help>
+    <label><!-- Time frame --></label>
+    <name>ChargentOrders__Time_frame__c</name>
+    <picklistValues>
+        <masterLabel># Days After</masterLabel>
+        <translation><!-- # Days After --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel># Months After</masterLabel>
+        <translation><!-- # Months After --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel># Weeks After</masterLabel>
+        <translation><!-- # Weeks After --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Day of The Month</masterLabel>
+        <translation><!-- Day of The Month --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Day of The Week</masterLabel>
+        <translation><!-- Day of The Week --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Immediately</masterLabel>
+        <translation><!-- Immediately --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

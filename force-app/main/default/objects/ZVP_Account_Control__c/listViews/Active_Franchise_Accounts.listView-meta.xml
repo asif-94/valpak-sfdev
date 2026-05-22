@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Franchise_Accounts</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account_Name__c</columns>
+    <columns>ZVP_Account_Number__c</columns>
+    <columns>ZVP_Deadline_Offset_Hours__c</columns>
+    <columns>ZVP_Interest_Rate__c</columns>
+    <columns>ZVP_Opt_in_Approval_Process__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Account_Name__c</field>
+        <operation>notContain</operation>
+        <value>inactive,CLE,Deal,Solutions</value>
+    </filters>
+    <label>Active Franchise Accounts</label>
+</ListView>

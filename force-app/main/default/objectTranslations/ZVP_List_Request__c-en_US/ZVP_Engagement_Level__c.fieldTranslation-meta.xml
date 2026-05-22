@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Engagement Level --></label>
+    <name>ZVP_Engagement_Level__c</name>
+    <picklistValues>
+        <masterLabel>Current Client</masterLabel>
+        <translation><!-- Current Client --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lapsed Client</masterLabel>
+        <translation><!-- Lapsed Client --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prospect</masterLabel>
+        <translation><!-- Prospect --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ready to Commit</masterLabel>
+        <translation><!-- Ready to Commit --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

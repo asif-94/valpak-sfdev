@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Advisor Business Unit Id at Market Level --></help>
+    <label><!-- Advisor Business Unit Id --></label>
+    <name>ZVP_Advisor_Business_Unit_Id__c</name>
+</CustomFieldTranslation>

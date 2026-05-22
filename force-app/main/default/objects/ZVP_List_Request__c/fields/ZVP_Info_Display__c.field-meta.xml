@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Info_Display__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE( RecordType.DeveloperName, 
+
+&quot;ZVP_Call_Tracking_Request&quot;,  
+  &quot;CT Line: &quot; &amp; ZVP_Call_Tracking_Line__c &amp; &quot; | &quot; &amp; ZVP_Call_Tracking_Line_Status__c,
+
+&quot;ZVP_List_Request&quot;, &quot;Ord Qty: &quot; &amp; TEXT(ZVP_Order_Quantity__c) ,
+
+&quot;ZVP_Research_Request&quot;, &quot;&quot;,
+
+&quot;ZVP_CCO_Request&quot;, &quot;Deal Title: &quot; &amp; ZVP_Deal_Title__c,
+
+ NULL)</formula>
+    <label>Info Display</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

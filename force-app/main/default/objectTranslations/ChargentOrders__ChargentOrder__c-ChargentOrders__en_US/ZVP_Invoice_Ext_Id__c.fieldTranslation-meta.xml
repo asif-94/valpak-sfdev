@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field used so invoices can be associated to this record without knowing the record Id.  This field is set to the invoice Id --></help>
+    <label><!-- Invoice Ext Id --></label>
+    <name>ZVP_Invoice_Ext_Id__c</name>
+</CustomFieldTranslation>

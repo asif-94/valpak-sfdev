@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Dwelling_Additional_Info__c</fullName>
+    <label>Dwelling Additional Info</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>​SFDUs (Single Family Dwellings)</fullName>
+                <default>false</default>
+                <label>​SFDUs (Single Family Dwellings)</label>
+            </value>
+            <value>
+                <fullName>MFDUs (Multi-Family Dwellings)</fullName>
+                <default>false</default>
+                <label>MFDUs (Multi-Family Dwellings)</label>
+            </value>
+            <value>
+                <fullName>PO Boxes</fullName>
+                <default>false</default>
+                <label>PO Boxes</label>
+            </value>
+            <value>
+                <fullName>Trailers</fullName>
+                <default>false</default>
+                <label>Trailers</label>
+            </value>
+            <value>
+                <fullName>Businesses</fullName>
+                <default>false</default>
+                <label>Businesses</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>7</visibleLines>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- J655446 --></help>
+    <label><!-- is Address Filled --></label>
+    <name>ZVP_is_Address_Filled__c</name>
+</CustomFieldTranslation>

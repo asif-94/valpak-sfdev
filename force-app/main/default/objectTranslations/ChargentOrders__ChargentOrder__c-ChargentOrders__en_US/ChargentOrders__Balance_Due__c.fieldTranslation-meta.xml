@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field subtracts the total of all transactions (both manual and recurring) from the Total field.  The Payment Stop option of Balance Due uses this field to determine when to stop recurring charges. --></help>
+    <label><!-- Balance Due --></label>
+    <name>ChargentOrders__Balance_Due__c</name>
+</CustomFieldTranslation>

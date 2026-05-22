@@ -1,0 +1,29 @@
+/* ================= MAILING ACCORDION HEADER ================= */
+
+:host {
+    --slds-c-accordion-summary-color-background: #b9e6f2;
+    --slds-c-accordion-summary-color-background-hover: #9fd6e6;
+}
+
+/* ================= MAILING SECTION BORDER ================= */
+
+.mailing-section {
+    border: 1px solid #d8dde6;
+    border-radius: 0.4rem;
+    margin-bottom: 0.5rem;
+    background: white;
+   /* overflow: visible;*/
+}
+
+.mailing-distribution-container {
+    padding-top: 0;
+    padding-right: 0.75rem;
+    padding-bottom: 0.5rem;
+    padding-left: 0.75rem;
+}
+
+lightning-accordion-section .slds-accordion__content {
+    padding-top: 0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}

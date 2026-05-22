@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Use_Valid_State_Abbreviation</fullName>
+    <active>true</active>
+    <description>The zip code must contain a valid State abbreviation.  Also, included - American Samoa-AS; Federated States of Micronesia-FM;
+Guam-GU; Palau-PW; Northern Mariana Isl-MP; Marshall Islands-MH</description>
+    <errorConditionFormula>OR(
+LEN( ZVP_State__c ) &lt; 2,
+NOT(
+CONTAINS(&quot;AL:AK:AZ:AR:CA:CO:CT:DE:DC:FL:GA:HI:ID:&quot; &amp;
+&quot;IL:IN:IA:KS:KY:LA:ME:MD:MA:MI:MN:MS:MO:MT:NE:NV:NH:&quot; &amp;
+&quot;NJ:NM:NY:NC:ND:OH:OK:OR:PA:RI:SC:SD:TN:TX:UT:VT:VA:&quot; &amp;
+&quot;WA:WV:WI:WY&quot; &amp;
+&quot;AS:FM:GU:PW:MP:MH&quot;, ZVP_State__c
+)
+))</errorConditionFormula>
+    <errorMessage>Please use the two character State Abbreviation</errorMessage>
+</ValidationRule>

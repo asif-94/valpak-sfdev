@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used in the Permission Set &apos;Compensation Management Reject Negative&apos;</description>
+    <isLicensed>false</isLicensed>
+    <label>Compensation Management Reject Negative</label>
+</CustomPermission>

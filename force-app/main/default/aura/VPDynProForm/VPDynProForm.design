@@ -1,0 +1,38 @@
+<design:component label="VP DynPro Form">
+
+    <design:attribute name="title" label="01.Label"
+                      description="Label of you Component and is same as vpDynPro Setup meta data Label "/>
+    <design:attribute name="icon" label="02.Icon Name"
+                      description="See SLDS/icons with format 'category:Icon name'"/>
+    <design:attribute name="numberOfColumns" label="03. #Columns to show"
+                      description="#Colums should display in Tab, Stack, Accordion Style"/>
+    <design:attribute name="mode" label="04. Mode to show your data"
+                      datasource="view, edit, readonly"/>
+    <design:attribute name="lookupField" label="05. Lookup Field Name for Target Object"
+                      description="Lookup relation id Field name or Formula field to Grand parent Id. Ex. Formula:Account.Parent.Id "/>
+    <design:attribute name="ChildRelationshipName"
+                      label="06. Child Relationship Name(s) "
+                      description="Child Relationship Name, if Child Records of Target Object wants to display. Use Semicolon(;) sepetrated for multi-level. Ex. ChildAccounts;Contacts;Cases. For Custom Relations add __r. Ex. NameSpace__ChildRelation__r"/>
+    <design:attribute name="fieldsToDisplay"
+                      label="07. Field Names of Target Object or Child Object"
+                      description="Comma seperated field List of Target Object or Child Object. All Fieldnames are Case Sensitive, so copy from Object manager."/>
+    <design:attribute name="ChildRecordTitleField"
+                      label="08. Child Record Title field Name"
+                      description="Enter Technical Field name of the Child Object to show as Title on Tab"/>
+    <design:attribute name="ChildRecordFilter"
+                      label="09. Filter criteria of Child Records, If any"
+                      description="Enter Filter Condition with and/or combinations which will allow in SOQL Query. Use Semicolon(;) sepetrated for multi-level. Use : in Front of Dynamic Binding of Current Object Field. Ex. Status != 'Closed' and Birthdate = today and Priority >= :current_oppt_priority "/>
+    <design:attribute name="ChildRecordsOrderBy"
+                      label="10.Sort Order of Child Records, If any"
+                      description="Enter Comma seperated Fields of Sort child records. Ex. Name,Birthdate "/>
+    <design:attribute name="Style" label="11. Data View Style"
+                      datasource="Tab, Stack, Accordion, Grid, Map, Carousel, Pdf"/>
+    <design:attribute name="compDescription"
+                      label="12. Description"
+                      description="Enter Component Detail Description, so Admins can Understand the Usage. "/>
+
+    <design:attribute name="paramrecordId"
+                      label="13. Record Id Param"
+                      description="Pass Record Id Parameter in Communities or Flow( ex. {!recordid} )"/>
+    <design:attribute name="newRecordObject" label="Obsolete"/>
+</design:component>

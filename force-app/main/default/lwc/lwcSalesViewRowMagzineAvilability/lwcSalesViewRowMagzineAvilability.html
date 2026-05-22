@@ -1,0 +1,38 @@
+<template>
+
+    <td class="slds-cell-shrink"  data-label="Book Name">
+        <div class="slds-truncate" title={item.issueCode}>{item.issueName}</div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Market">
+        <div class="slds-truncate" title={item.Mailer}>{item.Mailer}</div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Mail Date">
+        <lightning-formatted-date-time value={item.MailDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+    </td>
+      
+
+    <td class="slds-cell-shrink"  data-label="Job NTA">
+        <div class="slds-truncate" title={item.jobNTA}>{item.jobNTA}</div>
+    </td>
+
+    <td class="slds-cell-shrink" data-label="Mail Qty">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.projecetdQty}  >  </lightning-formatted-number>
+        </div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="Front Covet">
+        <div class="slds-truncate">     {item.frontCover}    </div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="Back Cover">
+        <div class="slds-truncate">     {item.backCover}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Cover Wrap Card">
+        <div class="slds-truncate">     {item.coverWrapCard}    </div>
+    </td>
+
+   
+</template>

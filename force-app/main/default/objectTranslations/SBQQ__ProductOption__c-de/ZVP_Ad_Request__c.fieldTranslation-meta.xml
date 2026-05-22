@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Ad Request --></label>
+    <lookupFilter>
+        <errorMessage><!-- Ad Request must be for a SOLO material and have been modified in the last 90 days --></errorMessage>
+    </lookupFilter>
+    <name>ZVP_Ad_Request__c</name>
+    <relationshipLabel><!-- Product Options (Ad Request) --></relationshipLabel>
+</CustomFieldTranslation>

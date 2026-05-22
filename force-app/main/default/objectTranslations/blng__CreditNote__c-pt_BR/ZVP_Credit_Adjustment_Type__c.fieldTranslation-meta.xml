@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Credit Adjustment Type --></label>
+    <name>ZVP_Credit_Adjustment_Type__c</name>
+    <picklistValues>
+        <masterLabel>Add Payment</masterLabel>
+        <translation><!-- Add Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bad Debt Write-Off</masterLabel>
+        <translation><!-- Bad Debt Write-Off --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Barter/Direct Trade</masterLabel>
+        <translation><!-- Barter/Direct Trade --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Collection Agency Fee Removed</masterLabel>
+        <translation><!-- Collection Agency Fee Removed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Courtesy Adjustment</masterLabel>
+        <translation><!-- Courtesy Adjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FAD Proceeds</masterLabel>
+        <translation><!-- FAD Proceeds --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finance Charge (CR)</masterLabel>
+        <translation><!-- Finance Charge (CR) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Go-Live Balance Reduction</masterLabel>
+        <translation><!-- Go-Live Balance Reduction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LF Site Discount</masterLabel>
+        <translation><!-- LF Site Discount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Misc Credit</masterLabel>
+        <translation><!-- Misc Credit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NSF Add Payment</masterLabel>
+        <translation><!-- NSF Add Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Production/ Art Issue</masterLabel>
+        <translation><!-- Production/ Art Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote Entry Error</masterLabel>
+        <translation><!-- Quote Entry Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Price Decrease</masterLabel>
+        <translation><!-- Sales Price Decrease --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Tax Adjustment</masterLabel>
+        <translation><!-- Sales Tax Adjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Small Balance Adjustment</masterLabel>
+        <translation><!-- Small Balance Adjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unsold Certs Adjustment</masterLabel>
+        <translation><!-- Unsold Certs Adjustment --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

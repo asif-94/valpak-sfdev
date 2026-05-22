@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- INVALID: VPO/Acct Status is Out of Business, Bad Debt, No Forwarding Address, Inactive Status
+REACTIVATION:  External Id exists, has Latest Order Date &gt;13 Months Old, and VPO Status is Active
+BLANK: None of the Above -->
+    </help>
+    <label><!-- Reactivation Status --></label>
+    <name>ZVP_Reactivation_Status__c</name>
+</CustomFieldTranslation>

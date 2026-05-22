@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Plan_Type__c</fullName>
+    <inlineHelpText>Indicates whether this is for Flat Commission Rate, a Mark Up/Down modifier or an Aging modifier for commission calculations.</inlineHelpText>
+    <label>Plan Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>ZVP_Commission_Plan_Type</valueSetName>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Balances 31 days to 60 days old --></help>
+    <label><!-- 31-60 Days Balance --></label>
+    <name>ZVP_31_60_Days_Balance__c</name>
+</CustomFieldTranslation>

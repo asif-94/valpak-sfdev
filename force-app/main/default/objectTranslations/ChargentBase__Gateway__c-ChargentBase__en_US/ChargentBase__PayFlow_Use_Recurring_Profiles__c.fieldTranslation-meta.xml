@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This checkbox is only applicable to the PayFlow Pro gateway.  When checked Chargent will create Recurring Profiles to be used in payment transactions. When unchecked Chargent will use the PayFlow Reference Transaction features for tokenization. --></help>
+    <label><!-- PayFlow Use Recurring Profiles --></label>
+    <name>ChargentBase__PayFlow_Use_Recurring_Profiles__c</name>
+</CustomFieldTranslation>

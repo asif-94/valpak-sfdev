@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enter value that client or O&amp;O billing will remember which card or bank account is tokenized --></help>
+    <label><!-- Payment Method Nickname --></label>
+    <name>ZVP_Payment_Method_Nickname__c</name>
+</CustomFieldTranslation>

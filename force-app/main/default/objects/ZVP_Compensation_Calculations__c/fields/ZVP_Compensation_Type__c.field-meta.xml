@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Compensation_Type__c</fullName>
+    <inlineHelpText>Blank for Estimated/Earned records.  For Actual: Aging = Aging modifier amounts, Bonus = a bonus, Mark Up/Down is for Mark Up/Down modifier amounts, Sales = Flat/Override Commission amounts</inlineHelpText>
+    <label>Compensation Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales</fullName>
+                <default>false</default>
+                <label>Sales</label>
+            </value>
+            <value>
+                <fullName>Aging</fullName>
+                <default>false</default>
+                <label>Aging</label>
+            </value>
+            <value>
+                <fullName>Mark Up/Down</fullName>
+                <default>false</default>
+                <label>Mark Up/Down</label>
+            </value>
+            <value>
+                <fullName>Bonus</fullName>
+                <default>false</default>
+                <label>Bonus</label>
+            </value>
+            <value>
+                <fullName>Commission % Incentive</fullName>
+                <default>false</default>
+                <label>Commission % Incentive</label>
+            </value>
+            <value>
+                <fullName>Milestone</fullName>
+                <default>false</default>
+                <label>Milestone</label>
+            </value>
+            <value>
+                <fullName>Regional Incentive</fullName>
+                <default>false</default>
+                <label>Regional Incentive</label>
+            </value>
+            <value>
+                <fullName>PlusOne Incentive</fullName>
+                <default>false</default>
+                <label>PlusOne Incentive</label>
+            </value>
+            <value>
+                <fullName>Correction</fullName>
+                <default>false</default>
+                <label>Correction</label>
+            </value>
+            <value>
+                <fullName>Achievement</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Achievement</label>
+            </value>
+            <value>
+                <fullName>Performance</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Performance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

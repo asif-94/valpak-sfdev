@@ -1,0 +1,48 @@
+<!--CPQ_ViewDistributionModel-->
+<!--This is used on the QLE as a modal to show the CPQ_ViewDistribution lightning component-->
+
+<apex:page id="CPQ_ViewDistributionModal" showHeader="false" sideBar="false">
+
+    <style>
+        .system-alert {
+            background: -webkit-repeating-linear-gradient(45deg, rgb(84,105,141), rgb(84,105,141) 20px, rgba(84,105,141,.97) 20px, rgba(84,105,141,.97) 40px);
+            background: repeating-linear-gradient(45deg, rgb(84,105,141), rgb(84,105,141) 20px, rgba(84,105,141,.97) 20px, rgba(84,105,141,.97) 40px);
+            width: 100%;
+            text-align: center;
+            font-weight: 400;
+            font-size: .8125rem;
+            color: rgb(255, 255, 255);
+            background-color: #ffffff;
+            padding: .75rem;
+        }
+        .hide {
+            display: none;
+        }
+    </style>
+
+    <apex:includeLightning />
+    <!--including lightning stylesheets did not work, manually added styles from SLDS for alert-->
+    <div class="system-alert" id="warning-message">
+        <!--warning message added if skip is not specifically set-->
+        If some of your monthly investments do not show here, close this popup and press quick save to avoid losing un-saved work.
+    </div>
+
+    <div id="lightning" />
+
+    <script>
+
+        $Lightning.use("c:CPQ_ViewDistributionApp", function() {
+          $Lightning.createComponent(
+               "c:CPQ_ViewDistribution",
+               {
+                   recordId: '{!JSENCODE($CurrentPage.parameters.id)}',
+                   sObjectName: 'SBQQ__Quote__c',
+                   isClassicUi: true
+               },
+               "lightning",
+               function(cmp) { }
+          );
+        });
+    </script>
+
+</apex:page>

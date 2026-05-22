@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The time that the attributable event took place --></help>
+    <label><!-- Attributed Event Date --></label>
+    <name>RDNACadence__Attributed_Event_Date__c</name>
+</CustomFieldTranslation>

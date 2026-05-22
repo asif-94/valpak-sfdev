@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Client_Support_Case_Created</fullName>
+        <description>Send client support case create success to client</description>
+        <protected>false</protected>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Case_Related_Templates/Client_Support_Case_Created</template>
+    </alerts>
+    <alerts>
+        <fullName>Credit_Request_Case_Assignment</fullName>
+        <ccEmails>franchise_credits@valpak.com.invalid</ccEmails>
+        <description>Credit Request Case Assignment</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>james_maxwell@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>tommy_gladney@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Credits/Credit_Request_Case_Assignment</template>
+    </alerts>
+    <alerts>
+        <fullName>Franchise_Exception_Auto_Response</fullName>
+        <description>Franchise Exception Auto Response</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Suppport/Franchise_Exception_Auto_Response</template>
+    </alerts>
+    <alerts>
+        <fullName>Franchise_Exception_Case_Closed_Notification</fullName>
+        <description>Franchise Exception Case Closed Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Suppport/Franchise_Exception_Case_Closed_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Franchise_Exception_Case_Notification</fullName>
+        <description>Franchise Exception Case Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Suppport/Franchise_Exception_Case_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Job_Extension_Request_Approval</fullName>
+        <ccEmails>Supplements_Contact_Supply_Chain@valpak.com.invalid, marketops@valpak.com.invalid, billing@valpak.com.invalid</ccEmails>
+        <description>Job Extension Request - Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>valpak_case_management@h-qnwcxuyrheam2dmwlbphj4xozyeeitsab2990ddi6mk2yjtuu.d-clcaeau.na76.apex.salesforce.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Franchise_Suppport/Job_Extension_Request_Approval</template>
+    </alerts>
+    <alerts>
+        <fullName>Job_Not_Release_To_Production_Approval</fullName>
+        <ccEmails>VMCPlanning&amp;Scheduling@valpak.com.invalid, marketops@valpak.com.invalid</ccEmails>
+        <description>Job Not Release To Production - Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>valpak_case_management@h-qnwcxuyrheam2dmwlbphj4xozyeeitsab2990ddi6mk2yjtuu.d-clcaeau.na76.apex.salesforce.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Franchise_Suppport/Job_Not_Release_To_Production_Approval</template>
+    </alerts>
+    <alerts>
+        <fullName>Late_Critical_Change_VMC_Exception_Approval</fullName>
+        <ccEmails>VMCPlanning&amp;Scheduling@valpak.com.invalid, marketops@valpak.com.invalid</ccEmails>
+        <description>Late Critical Change VMC Exception - Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>valpak_case_management@h-qnwcxuyrheam2dmwlbphj4xozyeeitsab2990ddi6mk2yjtuu.d-clcaeau.na76.apex.salesforce.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Franchise_Suppport/Late_Critical_Change_VMC_Exception_Approval</template>
+    </alerts>
+    <alerts>
+        <fullName>Manual_Supplements_Processing</fullName>
+        <ccEmails>Supplements_Contact_Supply_Chain@valpak.com.invalid, marketops@valpak.com.invalid, billing@valpak.com.invalid</ccEmails>
+        <description>Manual Supplements - Processing</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <recipient>james_maxwell@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>tommy_gladney@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>valpak_case_management@h-qnwcxuyrheam2dmwlbphj4xozyeeitsab2990ddi6mk2yjtuu.d-clcaeau.na76.apex.salesforce.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Franchise_Suppport/Manual_Supplements</template>
+    </alerts>
+    <alerts>
+        <fullName>Missing_Sample_Paks_Approval</fullName>
+        <ccEmails>vmcwarehouseleadership@valpak.com.invalid, SupplyChainOutbound@valpak.com.invalid, marketops@valpak.com.invalid</ccEmails>
+        <description>Missing Sample Paks Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>valpak_case_management@h-qnwcxuyrheam2dmwlbphj4xozyeeitsab2990ddi6mk2yjtuu.d-clcaeau.na76.apex.salesforce.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Franchise_Suppport/Missing_Sample_Paks</template>
+    </alerts>
+    <alerts>
+        <fullName>New_Credit_Request_Case</fullName>
+        <ccEmails>salesforcecrm@valpak.com</ccEmails>
+        <description>New Credit Request Case</description>
+        <protected>false</protected>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Credits/New_Credit_Case_Requester_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Non_Core_Non_Sig_ATP_CORRECTION_Approval</fullName>
+        <ccEmails>VMCPlanning&amp;Scheduling@valpak.com.invalid, marketops@valpak.com.invalid</ccEmails>
+        <description>Non Core - Non Sig ATP - CORRECTION - Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>valpak_case_management@h-qnwcxuyrheam2dmwlbphj4xozyeeitsab2990ddi6mk2yjtuu.d-clcaeau.na76.apex.salesforce.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Franchise_Suppport/Non_Core_Non_Sig_ATP_CORRECTION_Approval</template>
+    </alerts>
+    <alerts>
+        <fullName>Un_Release_MSO_NTAs_for_Job_Approval</fullName>
+        <ccEmails>VMCPlanning&amp;Scheduling@valpak.com.invalid, marketops@valpak.com.invalid</ccEmails>
+        <description>Un-Release MSO-NTAs for Job - Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <recipient>valpak_case_management@valpak.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>valpak_case_management@h-qnwcxuyrheam2dmwlbphj4xozyeeitsab2990ddi6mk2yjtuu.d-clcaeau.na76.apex.salesforce.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Franchise_Suppport/UN_RELEASE_MSO_NTAs_Approval</template>
+    </alerts>
+</Workflow>

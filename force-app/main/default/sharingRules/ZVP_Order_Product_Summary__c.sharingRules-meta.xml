@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Franchise_AR_Rep</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share with Franchise AR Reps</description>
+        <label>Franchise AR Rep</label>
+        <sharedTo>
+            <group>Franchise_AR_Rep</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Franchise_Operations</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Franchise_Support_Operations</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share with Group - Franchise Support &amp; Operations</description>
+        <label>Franchise Support &amp; Operations</label>
+        <sharedTo>
+            <group>Franchise_Support_Operations</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Franchise_Operations</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>OPS_Share_3321_to_Designated_Reps</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>OPS Share 3321 to Designated Reps</description>
+        <label>OPS Share 3321 to Designated Reps</label>
+        <sharedTo>
+            <group>X3321_AR_Reps</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Franchise_Owner_3321</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Solo_Coordinators_Edit_All</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Edit All by Solo Coordinators</description>
+        <label>Solo Coordinators Edit All</label>
+        <sharedTo>
+            <group>Solo_Coordinator</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Franchise_Operations</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X4079_OPS_Share_with_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM238823</description>
+        <label>4079 OPS Share with Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_4079</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_4079</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

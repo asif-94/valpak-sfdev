@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Owner_Type__c</fullName>
+    <description>New Values CRM-63729 - new value added for logged in user</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Drives case owner assignment. Exact match queue name</inlineHelpText>
+    <label>Owner Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Franchise AR Rep</fullName>
+                <default>false</default>
+                <label>Franchise AR Rep</label>
+            </value>
+            <value>
+                <fullName>Franchise Ops Rep</fullName>
+                <default>false</default>
+                <label>Franchise Ops Rep</label>
+            </value>
+            <value>
+                <fullName>Franchise POA</fullName>
+                <default>false</default>
+                <label>Franchise POA</label>
+            </value>
+            <value>
+                <fullName>Franchise SSS</fullName>
+                <default>false</default>
+                <label>Franchise SSS</label>
+            </value>
+            <value>
+                <fullName>Franchise RSA</fullName>
+                <default>false</default>
+                <label>Franchise RSA</label>
+            </value>
+            <value>
+                <fullName>Franchise Solo Coord</fullName>
+                <default>false</default>
+                <label>Franchise Solo Coord</label>
+            </value>
+            <value>
+                <fullName>CCO</fullName>
+                <default>false</default>
+                <label>CCO</label>
+            </value>
+            <value>
+                <fullName>Call Tracking</fullName>
+                <default>false</default>
+                <label>Call Tracking</label>
+            </value>
+            <value>
+                <fullName>Save Wrap</fullName>
+                <default>false</default>
+                <label>Save Wrap</label>
+            </value>
+            <value>
+                <fullName>Franchise Operations - Gray</fullName>
+                <default>false</default>
+                <label>Franchise Operations - Gray</label>
+            </value>
+            <value>
+                <fullName>CPQ Quote Request</fullName>
+                <default>false</default>
+                <label>CPQ Quote Request</label>
+            </value>
+            <value>
+                <fullName>Account Owner</fullName>
+                <default>false</default>
+                <label>Account Owner</label>
+            </value>
+            <value>
+                <fullName>Agency Assist</fullName>
+                <default>false</default>
+                <label>Agency Assist</label>
+            </value>
+            <value>
+                <fullName>Franchise Support - Postal Increase</fullName>
+                <default>false</default>
+                <label>Franchise Support - Postal Increase</label>
+            </value>
+            <value>
+                <fullName>Tax Support</fullName>
+                <default>false</default>
+                <label>Tax Support</label>
+            </value>
+            <value>
+                <fullName>CCO/FAD Billing and Payments</fullName>
+                <default>false</default>
+                <label>CCO/FAD Billing and Payments</label>
+            </value>
+            <value>
+                <fullName>Advisor Support</fullName>
+                <default>false</default>
+                <label>Advisor Support</label>
+            </value>
+            <value>
+                <fullName>Art Ops Management</fullName>
+                <default>false</default>
+                <label>Art Ops Management</label>
+            </value>
+            <value>
+                <fullName>Bad Debt Team</fullName>
+                <default>false</default>
+                <label>Bad Debt Team</label>
+            </value>
+            <value>
+                <fullName>Billing Team</fullName>
+                <default>false</default>
+                <label>Billing Team</label>
+            </value>
+            <value>
+                <fullName>Deposit Operations</fullName>
+                <default>false</default>
+                <label>Deposit Operations</label>
+            </value>
+            <value>
+                <fullName>Collections Team</fullName>
+                <default>false</default>
+                <label>Collections Team</label>
+            </value>
+            <value>
+                <fullName>Art Concierge</fullName>
+                <default>false</default>
+                <label>Art Concierge</label>
+            </value>
+            <value>
+                <fullName>CCO Onboarding</fullName>
+                <default>false</default>
+                <label>CCO Onboarding</label>
+            </value>
+            <value>
+                <fullName>Deal Issues Team</fullName>
+                <default>false</default>
+                <label>Deal Issues Team</label>
+            </value>
+            <value>
+                <fullName>Digital Support</fullName>
+                <default>false</default>
+                <label>Digital Support</label>
+            </value>
+            <value>
+                <fullName>Solo Team</fullName>
+                <default>false</default>
+                <label>Solo Team</label>
+            </value>
+            <value>
+                <fullName>Creator</fullName>
+                <default>false</default>
+                <label>Creator</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

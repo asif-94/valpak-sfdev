@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Read-write object-level security permission set with licenses for CPQ &amp; Advanced Approval.  NOTE: DO NOT RENAME API NAME.  RENAMING WILL BREAK THE AUTO ASSIGNMENT JOB</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Valpak CPQ and Advanced Approval License - RW</label>
+    <permissionSets>SBQQ__SalesforceCPQUserAccess</permissionSets>
+    <permissionSets>Valpak_Advanced_Approval_License</permissionSets>
+    <permissionSets>Valpak_Advanced_Approvals_User</permissionSets>
+    <permissionSets>Valpak_CPQ_License</permissionSets>
+    <permissionSets>Valpak_CPQ_User_Read_Write</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

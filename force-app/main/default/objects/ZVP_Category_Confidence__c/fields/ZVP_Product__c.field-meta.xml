@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Default Product  when New Quote Create</description>
+    <inlineHelpText>Default Product  when New Quote Create</inlineHelpText>
+    <label>Product</label>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Category Confidence</relationshipLabel>
+    <relationshipName>Category_Confidence</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

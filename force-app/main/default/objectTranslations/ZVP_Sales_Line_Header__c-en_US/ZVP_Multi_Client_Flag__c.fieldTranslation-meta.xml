@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Multi Client Flag --></help>
+    <label><!-- Multi Client Flag --></label>
+    <name>ZVP_Multi_Client_Flag__c</name>
+</CustomFieldTranslation>

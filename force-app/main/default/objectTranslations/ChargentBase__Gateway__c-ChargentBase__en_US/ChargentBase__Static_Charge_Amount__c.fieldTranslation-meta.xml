@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- In Payment Console this field defines the static amount used, if the Charge Amount Behavior is set to Use Chargent Gateway Amount (Fixed). --></help>
+    <label><!-- Static Charge Amount --></label>
+    <name>ChargentBase__Static_Charge_Amount__c</name>
+</CustomFieldTranslation>

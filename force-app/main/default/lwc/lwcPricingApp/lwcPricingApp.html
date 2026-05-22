@@ -1,0 +1,69 @@
+<template>
+    <div class="slds-size_1-of-1 slds-theme_shade">
+        
+        <template if:false={showQuoteBuilder}>
+            <!-- Heading -->
+            <header class="pricing-console-header slds-p-horizontal_large slds-p-vertical_medium">
+                <div class="slds-grid slds-grid_vertical-align-center slds-gap_small">
+                    <lightning-icon
+                        icon-name="utility:connected_apps" 
+                        size="large"
+                        class="pricing-console-icon"
+                    ></lightning-icon>
+
+                    <div>
+                        <h1 class="pricing-console-title">
+                            Valpak Clipp Pricing Estimator
+                        </h1>
+
+                    </div>
+                </div>
+            </header> 
+
+        
+            <div class="slds-p-around_medium">
+
+                <div class="slds-grid slds-wrap slds-grid_pull-padded">
+
+                    <!-- Product Selector -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-horizontal_small slds-p-bottom_medium">
+                        <c-lwc-pricing-app-product-selector
+                            session-id={sessionId}
+                            isloading={isloading}
+                            onaddproduct={handleAddProduct}>
+                        </c-lwc-pricing-app-product-selector>
+                    </div>
+
+                    <!-- Estimate Builder/ Cart -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-horizontal_small">
+                        <c-lwc-pricing-app-estimate-builder
+                            session-id={sessionId}
+                            engine={engine}
+                            isloading={isloading}
+                            items={estimateItems}
+                            onremoveitem={handleRemoveItem}
+                            onupdatequantity={handleUpdateQuantity}
+                            onclearestimate={handleClearEstimate}
+                            onupdateestimate={handleUpdateEstimate}
+                            onstartquote={handleStartQuote}>
+                        </c-lwc-pricing-app-estimate-builder>
+                    </div>
+
+                </div>
+            </div>
+        </template>
+         
+        <template if:true={showQuoteBuilder}> 
+            <div class="slds-p-around_medium">
+                <c-lwc-pricing-app-quote-builder
+                    session-id={sessionId}    
+                    engine={engine}
+                    items={estimateItems}
+                    onrecalculatefromengine={handleRecalculateFromEngine}
+                    oncancel={handleCloseQuoteBuilder}>
+                </c-lwc-pricing-app-quote-builder>
+            </div>
+        </template>
+   
+    </div>
+</template>

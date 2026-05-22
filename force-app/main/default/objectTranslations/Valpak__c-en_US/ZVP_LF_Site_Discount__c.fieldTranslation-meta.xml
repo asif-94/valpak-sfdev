@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Credit adjustment type product --></help>
+    <label><!-- LF Site Discount --></label>
+    <name>ZVP_LF_Site_Discount__c</name>
+</CustomFieldTranslation>

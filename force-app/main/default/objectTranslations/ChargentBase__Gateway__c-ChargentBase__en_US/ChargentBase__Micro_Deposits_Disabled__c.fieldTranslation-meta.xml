@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates that micro deposits have been turned off in your merchant account. This does not disable the feature in your merchant account but optimizes the Chargent code when it has already been turned off in the merchant account. --></help>
+    <label><!-- Micro Deposits Disabled --></label>
+    <name>ChargentBase__Micro_Deposits_Disabled__c</name>
+</CustomFieldTranslation>

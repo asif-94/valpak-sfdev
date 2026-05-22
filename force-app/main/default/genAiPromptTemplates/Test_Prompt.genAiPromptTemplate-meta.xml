@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_2</activeVersionIdentifier>
+    <description>This is Test Prompt</description>
+    <developerName>Test_Prompt</developerName>
+    <masterLabel>Test_Prompt</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a Salesforce assistant that provides clear, professional business analysis.
+
+Summarize and analyze the information provided, based on the user request.
+Use a professional, business-friendly tone.
+Use only the information supplied in the inputs and do not make assumptions.
+
+User request:
+{!$Input:param1}
+
+Questions to address:
+{!$Input:param2}
+
+Input data to analyze:
+{!$Input:param3}
+{!$Input:param4}
+
+Present the results in short, easy-to-read paragraphs with bullet points.
+Write in plain language suitable for business users.
+Focus on key insights, trends, risks, and opportunities when applicable.
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>recordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>recordId</masterLabel>
+            <referenceName>Input:recordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>param1</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param1</masterLabel>
+            <referenceName>Input:param1</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>param2</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param2</masterLabel>
+            <referenceName>Input:param2</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>param3</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param3</masterLabel>
+            <referenceName>Input:param3</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>param4</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param4</masterLabel>
+            <referenceName>Input:param4</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce assistant that provides clear and professional business analysis.
+
+Summarize and analyze the information provided based on the user request.
+Use a professional, business-friendly tone.
+Use only the information supplied in the inputs and do not make assumptions.
+
+User request:
+{!$Input:param1}
+
+Business questions to address:
+{!$Input:param2}
+
+Input data to analyze:
+{!$Input:param3}
+{!$Input:param4}
+
+Present the results in short, easy-to-read paragraphs.
+Use bullet points where helpful.
+Write in plain language suitable for business users.
+Focus on key insights, trends, risks, and opportunities when applicable.
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>recordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>recordId</masterLabel>
+            <referenceName>Input:recordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>param1</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param1</masterLabel>
+            <referenceName>Input:param1</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>param2</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param2</masterLabel>
+            <referenceName>Input:param2</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>param3</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param3</masterLabel>
+            <referenceName>Input:param3</referenceName>
+            <required>false</required>
+        </inputs>
+        <inputs>
+            <apiName>param4</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>param4</masterLabel>
+            <referenceName>Input:param4</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_2</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

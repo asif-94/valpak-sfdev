@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Created for Lightning App used in NTA Distribution and the Profile Tab must be set to Default Off or Default On ONLY. If hidden it will not display for the user.</description>
+    <flexiPage>Quote_Line_NTA_Selection</flexiPage>
+    <label>NTA Selection</label>
+    <motif>Custom78: Map</motif>
+</CustomTab>

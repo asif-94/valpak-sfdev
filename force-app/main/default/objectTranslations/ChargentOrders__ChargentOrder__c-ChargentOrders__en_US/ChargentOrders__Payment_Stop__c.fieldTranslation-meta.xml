@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Choose whether you will be stopping recurring on a specific date or after a certain count of recurring payments has occurred. --></help>
+    <label><!-- Payment Stop --></label>
+    <name>ChargentOrders__Payment_Stop__c</name>
+    <picklistValues>
+        <masterLabel>Balance Due</masterLabel>
+        <translation><!-- Balance Due --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Count</masterLabel>
+        <translation><!-- Count --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Date</masterLabel>
+        <translation><!-- Date --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unending</masterLabel>
+        <translation><!-- Unending --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

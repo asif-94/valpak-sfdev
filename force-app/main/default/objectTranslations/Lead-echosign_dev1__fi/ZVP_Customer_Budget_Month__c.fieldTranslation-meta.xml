@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Customer Budget Month --></label>
+    <name>ZVP_Customer_Budget_Month__c</name>
+    <picklistValues>
+        <masterLabel>April [4]</masterLabel>
+        <translation><!-- April [4] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>August [8]</masterLabel>
+        <translation><!-- August [8] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>December [12]</masterLabel>
+        <translation><!-- December [12] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>February [2]</masterLabel>
+        <translation><!-- February [2] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>January [1]</masterLabel>
+        <translation><!-- January [1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>July [7]</masterLabel>
+        <translation><!-- July [7] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>June [6]</masterLabel>
+        <translation><!-- June [6] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>March [3]</masterLabel>
+        <translation><!-- March [3] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>May [5]</masterLabel>
+        <translation><!-- May [5] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>November [11]</masterLabel>
+        <translation><!-- November [11] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>October [10]</masterLabel>
+        <translation><!-- October [10] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>September [9]</masterLabel>
+        <translation><!-- September [9] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

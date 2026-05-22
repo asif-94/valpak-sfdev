@@ -1,0 +1,81 @@
+<apex:page id="ConsentForm_Fail" showHeader="false" controller="ConsentFormController" standardStylesheets="false" sidebar="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0" action="{!failLoad}" > 
+
+  <html xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="en">
+    
+    <head>
+      <meta charset="utf-8" />
+      <meta http-equiv="x-ua-compatible" content="ie=edge" />
+      <title>Error</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+       <!-- Import the Design System style sheet -->
+       <apex:slds />
+    </head>   
+    
+<!--
+    <style>
+    	body {background-color:#ebebeb;}
+    </style> 
+-->
+      
+           
+      
+    <body>
+        
+      <!-- REQUIRED SLDS WRAPPER -->
+      <div class="slds-scope">
+
+          <!-- RESPONSIVE GRID EXAMPLE -->
+            <div class="slds-grid slds-wrap slds-grid_align-center">
+                
+                <!-- HEADING -->
+               	<div class="slds-size--1-of-1 slds-medium-size--8-of-12 slds-large-size--5-of-12">
+                  <div class="slds-align_absolute-center" style="padding:10px; "> <!--border-bottom:10px solid #82BC00;-->
+                    <!--   <img src="https://storage.pardot.com/50492/143411/Valpak_logo.png" style="width:30%; max-width:120px;"/> -->
+                        <apex:image id="logo" value="{!franLogoUrl}"  style="width:30%;"/> 
+                    </div>
+                 <!--   <div class="slds-align_absolute-center">
+                        <div id="triangle" style="position: absolute">
+                        <img src="https://storage.pardot.com/50492/203589/Triangle_Green.png" alt="triangle" width="40" />
+                    	</div> 
+                    </div>
+                -->
+               		<div id="contract" class="slds-text-heading_large slds-text-align_center slds-p-around_xx-large slds-text-color_inverse slds-theme_inverse"> <!---->
+                        OOPS! SOMETHING WENT WRONG
+                    </div>
+
+                <!-- CONTENT --> 
+				  
+                   	<div class="slds-box slds-theme_shade">
+                   		<div class="slds-align_absolute-center slds-p-top_large">
+	                        <apex:image url="{!URLFOR($Resource.chargentpayments, '/payment/images/PaymendFailed_Image.png')}" style="width: 100%; max-width: 350px;" alt="payment failed"/>
+                        </div>
+
+                        <div class="slds-text-body_regular slds-text-align_center slds-p-top_xx-large slds-p-bottom_large" style="font-size:17px;line-height: 1.6;"> 
+                            {!failMessage}<br/>
+                            <br/> 
+                            Please click the retry button and resubmit your payment information <br/>
+                    		to Valpak<sup>&reg;</sup> using our secure online platform <br/>
+                      		or contact your sales representative for help.
+                    	</div> 
+                        
+                        <apex:form >
+                   	<div  class="slds-p-top_medium">
+                        	<apex:commandButton value="Retry" action="{!getStep1}" styleclass="slds-button slds-button_outline-brand slds-button_stretch"  /> <!--slds-button_outline-brand-->
+                        
+                            </div>
+                       
+                   </apex:form> 
+                        
+                	</div> <!-- end box-->  
+             	</div> <!-- end grid col -->
+          	</div> <!-- end grid -->
+            
+          	<!-- FOOTER -->  
+       <!--   	<div class="slds-text-body_regular slds-text-color_weak slds-text-align_center slds-p-top_xx-small">Valpak is a registered trademark of Valpak Direct Systems, Inc., its subsidiaries and affiliates.</div>
+             <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center">&copy; <script>document.write(new Date().getFullYear())</script> Valpak Direct Marketing Systems, Inc. All Rights Reserved.</div>
+          -->
+      </div>     
+    </body>
+  </html>
+</apex:page>

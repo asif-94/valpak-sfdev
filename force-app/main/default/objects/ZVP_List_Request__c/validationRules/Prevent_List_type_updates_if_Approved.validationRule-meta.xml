@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_List_type_updates_if_Approved</fullName>
+    <active>true</active>
+    <description>Prevent users from changing Life Event Requests after &quot;Coordinator Approved.&quot;  This excludes users with the custom permission List Requests Extended Access.</description>
+    <errorConditionFormula>AND(
+TEXT(ZVP_List_Type__c) &lt;&gt; &apos;Life Event&apos;,
+ISCHANGED (ZVP_List_Type__c),
+ISPICKVAL(ZVP_Coordinator_Approved__c, &apos;Approved&apos;),
+NOT ($Permission.List_Requests_Extended_Access )
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_List_Type__c</errorDisplayField>
+    <errorMessage>Changes to a Life Event request are not allowed after &quot;Coordinator Approved.&quot;  Please get in touch with your Solo Coordinator.</errorMessage>
+</ValidationRule>

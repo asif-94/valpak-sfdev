@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sub Lead Source --></label>
+    <name>ZVP_Sub_Lead_Source__c</name>
+    <picklistValues>
+        <masterLabel>Bing Organic</masterLabel>
+        <translation><!-- Bing Organic --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bing PPC</masterLabel>
+        <translation><!-- Bing PPC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Facebook Organic</masterLabel>
+        <translation><!-- Facebook Organic --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Facebook PPC</masterLabel>
+        <translation><!-- Facebook PPC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Generic Organic</masterLabel>
+        <translation><!-- Generic Organic --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Generic Paid</masterLabel>
+        <translation><!-- Generic Paid --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Google Organic</masterLabel>
+        <translation><!-- Google Organic --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Google PPC</masterLabel>
+        <translation><!-- Google PPC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Linkedin Organic</masterLabel>
+        <translation><!-- Linkedin Organic --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Linkedin PPC</masterLabel>
+        <translation><!-- Linkedin PPC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Campaign</masterLabel>
+        <translation><!-- Other Campaign --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sprout</masterLabel>
+        <translation><!-- Sprout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Twitter</masterLabel>
+        <translation><!-- Twitter --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

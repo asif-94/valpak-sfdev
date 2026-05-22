@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_NTA_Distribution_Debug_Logging__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set to true for system admin and false globally</description>
+    <label>ZVP NTA Distribution Debug Logging</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

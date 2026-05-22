@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicator for price rule to for Supplement and Bulk Products --></help>
+    <label><!-- Supplement and Bulk Price --></label>
+    <name>ZVP_Supplement_and_Bulk_Price__c</name>
+</CustomFieldTranslation>

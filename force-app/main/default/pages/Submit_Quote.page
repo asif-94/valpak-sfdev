@@ -1,0 +1,13 @@
+<apex:page standardController="SBQQ__Quote__c" 
+    extensions="QuoteExtController"  
+    action="{!onSubmit}"
+    lightningStylesheets="true">
+
+        
+<apex:slds />
+
+<div class="slds-scope"> 
+<apex:pageMessages />
+</div>
+
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Chargent Order Next Scheduled Payment Date --></help>
+    <label><!-- Chargent Order Next Payment Date --></label>
+    <name>ZVP_Chargent_Order_Next_Payment_Date__c</name>
+</CustomFieldTranslation>

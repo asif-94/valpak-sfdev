@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Provide a comma delimited list of S-Docs Template IDs that will be created for this Job. --></help>
+    <label><!-- Doclist --></label>
+    <name>SDOC__Doclist__c</name>
+</CustomFieldTranslation>

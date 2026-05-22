@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- In Payment Console you can control how the Charge Amount field is populated. --></help>
+    <label><!-- Charge Amount Behavior --></label>
+    <name>ChargentBase__Charge_Amount_Behavior__c</name>
+    <picklistValues>
+        <masterLabel>Allow User to Edit in Console</masterLabel>
+        <translation><!-- Allow User to Edit in Console --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Use Gateway Charge    Amount (Fixed)</masterLabel>
+        <translation><!-- Use Gateway Charge    Amount (Fixed) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Use Opportunity/Order/Case Charge Amount</masterLabel>
+        <translation><!-- Use Opportunity/Order/Case Charge Amount --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

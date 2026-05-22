@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Graphic_Status__c</fullName>
+    <label>Graphic Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>LOF</fullName>
+                <default>false</default>
+                <label>LOF</label>
+            </value>
+            <value>
+                <fullName>PFO</fullName>
+                <default>false</default>
+                <label>PFO</label>
+            </value>
+            <value>
+                <fullName>PFI</fullName>
+                <default>false</default>
+                <label>PFI</label>
+            </value>
+            <value>
+                <fullName>RFO</fullName>
+                <default>false</default>
+                <label>RFO</label>
+            </value>
+            <value>
+                <fullName>CAN</fullName>
+                <default>false</default>
+                <label>CAN</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

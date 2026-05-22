@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- DB GL account associated with revenue transaction. Typically the deferred revenue account. --></help>
+    <label><!-- DB GL Account Name --></label>
+    <name>ZVP_DebitGLAccountName__c</name>
+</CustomFieldTranslation>

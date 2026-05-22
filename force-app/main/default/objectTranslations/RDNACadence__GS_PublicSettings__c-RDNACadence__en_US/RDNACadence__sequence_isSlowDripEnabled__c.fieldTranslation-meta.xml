@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When checked, the UI will allow Sequence Admins to configure a maximum number of participants per owner per day to be added to a Sequence. All future participants will be added during the nightly schedule runs until there are no more participants to add. --></help>
+    <label><!-- &lt;Sequence&gt; Enable slow drip --></label>
+    <name>RDNACadence__sequence_isSlowDripEnabled__c</name>
+</CustomFieldTranslation>

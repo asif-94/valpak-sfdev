@@ -1,0 +1,10 @@
+<aura:documentation>
+	<aura:description>Documentation</aura:description>
+	<aura:example name="ExampleName" ref="exampleComponentName" label="Label">
+		This Order Distrubution Coponent is Record based to find the List of 
+        Mialing Job, NTAs for the Order from VP Office System.
+        This Component Shows Summary of NTAs by Maildate, Franchsie, Job.
+        This Component shows Order NTA for Valpak Blue Envelope Print Orders and On-pak Orders.
+        This will now Show any Details for Digital Orders.
+	</aura:example>
+</aura:documentation>

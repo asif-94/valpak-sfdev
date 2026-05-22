@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Nutzungszusammenfassung</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Nutzungszusammenfassungen</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Nutzungszusammenfassung</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Nutzungszusammenfassungen</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Nutzungszusammenfassung</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Nutzungszusammenfassungen</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Nutzungszusammenfassung</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Nutzungszusammenfassungen</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>0001c Usage Summary Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Run Info --></label>
+            <section>Invoice Run Info</section>
+        </sections>
+        <sections>
+            <label><!-- Usage Summary Date Information --></label>
+            <section>Usage Summary Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Usage Summary Price Information --></label>
+            <section>Usage Summary Price Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Usage Summary Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Run Info --></label>
+            <section>Invoice Run Info</section>
+        </sections>
+        <sections>
+            <label><!-- Usage Summary Date Information --></label>
+            <section>Usage Summary Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Usage Summary Price Information --></label>
+            <section>Usage Summary Price Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Usage Summary Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Run Info --></label>
+            <section>Invoice Run Info</section>
+        </sections>
+        <sections>
+            <label><!-- Usage Summary Date Information --></label>
+            <section>Usage Summary Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Usage Summary Price Information --></label>
+            <section>Usage Summary Price Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nutzungszusammenfassung</nameFieldLabel>
+</CustomObjectTranslation>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>ISC MarkUpDown-Misc</label>
+    <protected>false</protected>
+    <values>
+        <field>ZVP_Active__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ZVP_Assignment_Type__c</field>
+        <value xsi:type="xsd:string">Inside Sales Consultant</value>
+    </values>
+    <values>
+        <field>ZVP_Comm_Plan_Detail_Records__c</field>
+        <value xsi:type="xsd:string">[
+  {
+    &quot;Markupdown_From&quot;: -100,
+    &quot;Markupdown_To&quot;: -50,
+    &quot;Commission_Percentage&quot;: 0
+  },
+  {
+    &quot;Markupdown_From&quot;: -50,
+    &quot;Markupdown_To&quot;: -35,
+    &quot;Commission_Percentage&quot;:0
+  },
+  {
+    &quot;Markupdown_From&quot;: -35,
+    &quot;Markupdown_To&quot;: -25,
+    &quot;Commission_Percentage&quot;: 0
+  },
+  {
+    &quot;Markupdown_From&quot;: -25,
+    &quot;Markupdown_To&quot;: -10,
+    &quot;Commission_Percentage&quot;: 0
+  },
+  {
+    &quot;Markupdown_From&quot;: -10,
+    &quot;Markupdown_To&quot;: 0,
+    &quot;Commission_Percentage&quot;: 0
+  }
+]</value>
+    </values>
+    <values>
+        <field>ZVP_Commission_Group__c</field>
+        <value xsi:type="xsd:string">Misc</value>
+    </values>
+    <values>
+        <field>ZVP_Commission_Percentage__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ZVP_End_Date__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ZVP_Plan_Type__c</field>
+        <value xsi:type="xsd:string">Mark Up/Down</value>
+    </values>
+    <values>
+        <field>ZVP_Plan_Version__c</field>
+        <value xsi:type="xsd:string">Default</value>
+    </values>
+    <values>
+        <field>ZVP_Start_Date__c</field>
+        <value xsi:type="xsd:date">2025-01-01</value>
+    </values>
+</CustomMetadata>

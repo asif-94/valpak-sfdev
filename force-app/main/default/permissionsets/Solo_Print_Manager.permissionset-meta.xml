@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Solo_Print_Manager</name>
+    </customPermissions>
+    <description>Gives Solo Print Manager extended access - see CRM-25181</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Contract.ZVP_Rerun_OrdProdSummary__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_List_Request__c.ZVP_Coordinator_Assigned__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ZVP_Order_Product_Summary__c.ZVP_Assigned_To__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Solo Print Manager</label>
+</PermissionSet>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Clearance_required_on_Key_Account_Lead</fullName>
+        <description>Clearance required on Key Account Lead</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>NS_Clearing</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Related_Templates/Key_Acct_Clearance_REQUEST_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Clearance_response_for_Key_Account_Lead</fullName>
+        <description>Clearance response for Key Account Lead</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Related_Templates/Key_Acct_Clearance_RESPONSE_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_for_new_Lead_from_Valpak_Solutions_market</fullName>
+        <description>Send thank you Email to new Lead from Valpak Solutions market.</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Email</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Leads_and_Prospecting_Templates/Email_new_lead_from_Valpak_Solutions</template>
+    </alerts>
+    <alerts>
+        <fullName>Notify_record_owner_of_Lead_that_the_Lead_wants_to_be_contacted</fullName>
+        <description>Notify record owner of Lead that the Lead wants to be contacted</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Workflow_ONLY/Leads_Existing_Lead_filled_out_a_form_notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Selling_Franchise_Lead_Notification</fullName>
+        <ccEmails>franchise_information@valpak.com.invalid</ccEmails>
+        <description>Selling Franchise Lead Notification</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Leads_Selling_Franchise_New_lead_notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_a_thank_you_email_to_new_web_Lead_for_Franchise_not_from_the_Valpak_Solutio</fullName>
+        <description>Send a thank you email to new web Lead for Franchise, not from the Valpak Solutions market</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Email</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Leads_and_Prospecting_Templates/Email_Web_Lead_Auto_Acknowledgment</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_appt_email_to_lead</fullName>
+        <description>Send appt email to lead</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Email</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Leads_and_Prospecting_Templates/Email_Lead_of_appointment_set</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_literature_email_to_lead</fullName>
+        <description>Send literature email to lead</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Email</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Leads_and_Prospecting_Templates/Email_of_requested_info</template>
+    </alerts>
+    <alerts>
+        <fullName>ZVP_Final_Approved_Clearance_Response</fullName>
+        <description>Final Approved Clearance Response</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Related_Templates/NS_Clearance_RESPONSE_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>ZVP_Final_Rejection_Clearance_Response</fullName>
+        <description>Final Rejection Clearance Response</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Related_Templates/NS_Clearance_RESPONSE_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>ZVP_Recalled_Clearance_Request</fullName>
+        <description>Recalled Clearance Request</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>NS_Clearance</recipient>
+            <type>role</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Related_Templates/NS_Clearance_RECALLED_Notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>ZVP_NS_Clearance_Requested</fullName>
+        <field>ZVP_Clearance_Status__c</field>
+        <literalValue>Pending</literalValue>
+        <name>NS Clearance Requested</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ZVP_Update_Clearance_to_Approved</fullName>
+        <field>ZVP_Clearance_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Update Clearance to Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ZVP_Update_Clearance_to_Null</fullName>
+        <field>ZVP_Clearance_Status__c</field>
+        <name>Update Clearance to Null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ZVP_Update_Clearance_to_Rejected</fullName>
+        <field>ZVP_Clearance_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Update Clearance to Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ringdna100__Unset_Lead_RingDNA_Context</fullName>
+        <field>ringdna100__RingDNA_Context__c</field>
+        <literalValue>0</literalValue>
+        <name>Unset Lead RingDNA Context</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>ringdna100__Unset Lead RingDNA Context</fullName>
+        <actions>
+            <name>ringdna100__Unset_Lead_RingDNA_Context</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Lead.ringdna100__RingDNA_Context__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

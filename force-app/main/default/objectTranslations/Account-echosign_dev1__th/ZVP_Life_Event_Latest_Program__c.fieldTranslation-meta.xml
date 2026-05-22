@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Program of the most recent mailed Life Event Postcard --></help>
+    <label><!-- Life Event Latest Program --></label>
+    <name>ZVP_Life_Event_Latest_Program__c</name>
+</CustomFieldTranslation>

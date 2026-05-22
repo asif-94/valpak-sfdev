@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- New Homeowners - 1 Touch Last Mo $300K+ --></label>
+    <name>ZVP_NewHomeowners1TouchLastMo300K__c</name>
+</CustomFieldTranslation>

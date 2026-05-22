@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Create_Status_Manual_Record</fullName>
+    <active>true</active>
+    <description>For a Record Type of Manual Comp Calculation, new records Can have only Status Eligible for Approval as New Record.</description>
+    <errorConditionFormula>AND (
+  RecordType.DeveloperName = &apos;ZVP_Manual_Comp_Calculation&apos;, 
+  $Profile.Name &lt;&gt; &apos;0001a - Valpak System Administrator&apos;,
+  ISNEW() ,
+  !ISPICKVAL(ZVP_Compensation_Status__c, &apos;Eligible for Approval&apos;)  
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_Compensation_Status__c</errorDisplayField>
+    <errorMessage>For a Manual Compensation Calculation record, New records can start with &apos;Eligible for Approval&apos;</errorMessage>
+</ValidationRule>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Vendor_Information_Concur</fullName>
+        <description>Vendor Information Concur</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ZVP_Vendor_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Workflow_ONLY/Vendor_Information_Concur</template>
+    </alerts>
+    <alerts>
+        <fullName>Vendor_Information_IC</fullName>
+        <description>Vendor Information IC</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ZVP_Vendor_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Workflow_ONLY/Vendor_Information_IC</template>
+    </alerts>
+    <alerts>
+        <fullName>Vendor_Information_Request</fullName>
+        <description>Vendor Information Request</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ZVP_Vendor_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Workflow_ONLY/Vendor_Information_Request</template>
+    </alerts>
+    <alerts>
+        <fullName>Vendor_Information_Update</fullName>
+        <description>Vendor Information Update</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ZVP_Vendor_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Workflow_ONLY/Vendor_Information_Existing</template>
+    </alerts>
+</Workflow>

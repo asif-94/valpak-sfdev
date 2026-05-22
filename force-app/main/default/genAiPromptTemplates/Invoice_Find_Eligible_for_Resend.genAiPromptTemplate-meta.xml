@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</activeVersionIdentifier>
+    <description>When given an account name, finds all invoices eligible for resend and returns the results to the user for selection.</description>
+    <developerName>Invoice_Find_Eligible_for_Resend</developerName>
+    <masterLabel>Invoice - Find Eligible for Resend</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are helping to find invoices that are eligible to be resent. 
+
+The flow returns multiple invoices eligible for resend in this format:{!$Flow:AI_Invoice_Find_Eligible_for_Resend.Prompt}
+
+Instructions:
+&quot;&quot;&quot;
+You must:
+- - Take the provided input:
+Account Name = {!$Input:Account_Name.Name} and pass this into the flow.  
+- Use the results above returned from the flow to show the user. 
+- Look at the user’s input for any mention of a month (e.g., “October”, “Jan”, “December 2024”) or a day (e.g., “the 15th”, “March 2”).
+- If a month or day is mentioned, only show invoices from the flow output where the Earliest Order Product Service Date (!Loop_Found_Invoices.ZVP_Earliest_Order_Product_Service_Date__c) matches that time reference.
+- If no date is mentioned, show all invoices from the flow output.
+- Return all matching invoices as a numbered list with the number then a period.
+- Do not reword, summarize, deduplicate, or alter the invoice details.
+- If at least one invoice is shown, include this text under the list: Enter the number for the invoice you’d like to resend. If you don’t see the correct invoice, adjust your search and try again.  
+- Only if no eligible invoice are found please include this text: No eligible invoices were found to resend. Please try a new search. 
+- The response must be in rich text.
+&quot;&quot;&quot;
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>SOBJECT://Account</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Invoice_Find_Eligible_for_Resend</definition>
+            <parameters>
+                <definition>SOBJECT://Account</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Invoice_Find_Eligible_for_Resend</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

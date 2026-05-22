@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Gives permission to use Solo Life Event Program &quot;Custom&quot;</description>
+    <isLicensed>false</isLicensed>
+    <label>Solo Custom List</label>
+</CustomPermission>

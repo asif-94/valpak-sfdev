@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If Order Quantity &lt; Min Qty, and you are not Ignoring Minimums, then use Min Cost, else Order Quantity * List CPM / 1000 --></help>
+    <label><!-- Calculated List Cost --></label>
+    <name>ZVP_Calculated_List_Cost__c</name>
+</CustomFieldTranslation>

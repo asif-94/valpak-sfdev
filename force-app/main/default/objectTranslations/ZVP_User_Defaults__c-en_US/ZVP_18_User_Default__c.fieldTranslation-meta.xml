@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 18 Digit CaseSafe ID --></help>
+    <label><!-- 18 User Default --></label>
+    <name>ZVP_18_User_Default__c</name>
+</CustomFieldTranslation>

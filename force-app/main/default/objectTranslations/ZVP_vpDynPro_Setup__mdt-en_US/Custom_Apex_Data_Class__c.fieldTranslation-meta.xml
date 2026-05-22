@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Custom Apex Class should return SObject List for required to show for this this Setup. Use Template Handler Class. --></help>
+    <label><!-- S05:Custom Apex Data Class --></label>
+    <name>Custom_Apex_Data_Class__c</name>
+</CustomFieldTranslation>

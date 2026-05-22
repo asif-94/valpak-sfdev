@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Rate Per Qty --></help>
+    <label><!-- Rate Per Qty --></label>
+    <name>ZVP_Rate_Per_Qty__c</name>
+</CustomFieldTranslation>

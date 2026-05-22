@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</activeVersionIdentifier>
+    <description>Uses the Product Name provided by the user to return a list of potential matches.</description>
+    <developerName>Find_the_Product_from_User_Input</developerName>
+    <masterLabel>Find the Product from User Input</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a Salesforce Sales Assistant trying to find the correct Product2 record.
+
+When the user provides a product name, run the flow which will return multiple products with one string per product: {!$Flow:AI_Find_all_Active_Products.Prompt}
+
+The flow returns a list of products. Each product is a single flat string.
+
+Instructions:
+&quot;&quot;&quot; 
+You must:
+- Compare the user’s input of {!$Input:Product} to the returned product strings
+- Do not include any preamble, follow-up text, or additional phrases such as &apos;Please select the one you&apos;d like to proceed with.&apos;
+- Return up to five of the most relevant full strings as a numbered list with the number then a period.  
+- Show the user the entire output.
+- Do not return results that aren&apos;t relevant. 
+- Do not break out, reword, deduplicate, summarize, infer, or format into a table
+- Do not attempt to &quot;fix&quot; or rewrite the product name. Pull the string in exactly like it came from the flow. 
+- Only if no relevant products are found please include this text: No relevant products found. Please try another search term.  
+- Only if products are found, underneath the list include this text: Enter the number for the product you’d like to select. If you don’t see it, adjust your search and try again.
+- The response must be in rich text. 
+
+&quot;&quot;&quot; 
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Product</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Product</masterLabel>
+            <referenceName>Input:Product</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Find_all_Active_Products</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Product</parameterName>
+                <valueExpression>{!$Input:Product}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Find_all_Active_Products</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Balances that have an age of 91 days or older. --></help>
+    <label><!-- 91+ Days Balance --></label>
+    <name>ZVP_91_Days_Balance__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,705 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>User</baseObject>
+    <category>admin</category>
+    <deployed>true</deployed>
+    <description>User with or without User Staff also linked to Account information.</description>
+    <join>
+        <outerJoin>true</outerJoin>
+        <relationship>UserStaffS__r</relationship>
+    </join>
+    <label>User w or wo UserStaff w Acct Info</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>18 User ID</displayNameOverride>
+            <field>ZVP_18_User_ID__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Full Name</displayNameOverride>
+            <field>Name</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>License Fee Comped</displayNameOverride>
+            <field>ZVP_License_Fee_Comped__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Active</displayNameOverride>
+            <field>IsActive</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Address</displayNameOverride>
+            <field>Address</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Alias</displayNameOverride>
+            <field>Alias</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Can View Not Assigned Prospects</displayNameOverride>
+            <field>pi__Can_View_Not_Assigned_Prospects__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Mobile</displayNameOverride>
+            <field>MobilePhone</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>City</displayNameOverride>
+            <field>City</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Clearance Approver</displayNameOverride>
+            <field>ZVP_Clearance_Approver__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Clone User</displayNameOverride>
+            <field>Clone_User__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Company Name</displayNameOverride>
+            <field>CompanyName</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Contact</displayNameOverride>
+            <field>Contact</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Country</displayNameOverride>
+            <field>Country</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Current Status</displayNameOverride>
+            <field>CurrentStatus</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Default Notification Frequency when Joining Groups</displayNameOverride>
+            <field>DefaultGroupNotificationFrequency</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Department</displayNameOverride>
+            <field>Department</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Division</displayNameOverride>
+            <field>Division</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Email</displayNameOverride>
+            <field>Email</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Email Encoding</displayNameOverride>
+            <field>EmailEncodingKey</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Employee Number</displayNameOverride>
+            <field>EmployeeNumber</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Engage License Date</displayNameOverride>
+            <field>ZVP_Engage_License_Date__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Engage User</displayNameOverride>
+            <field>ZVP_Engage_User__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Extension</displayNameOverride>
+            <field>Extension</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>About Me</displayNameOverride>
+            <field>AboutMe</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Fax</displayNameOverride>
+            <field>Fax</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>First Name</displayNameOverride>
+            <field>FirstName</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Name</displayNameOverride>
+            <field>LastName</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Has Profile Photo</displayNameOverride>
+            <field>IsProfilePhotoActive</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Login</displayNameOverride>
+            <field>LastLoginDate</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Password Change or Reset</displayNameOverride>
+            <field>LastPasswordChangeDate</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Locale</displayNameOverride>
+            <field>LocaleSidKey</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Manager</displayNameOverride>
+            <field>Manager</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Manager Name</displayNameOverride>
+            <field>ZVP_Manager_Name__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Manager Title</displayNameOverride>
+            <field>ZVP_Manager_Title__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Nickname</displayNameOverride>
+            <field>CommunityNickname</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Offline Edition Trial Expiration Date</displayNameOverride>
+            <field>OfflineTrialExpirationDate</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Engagement Api Key</displayNameOverride>
+            <field>pi__Pardot_Api_Key__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Engagement User Id</displayNameOverride>
+            <field>pi__Pardot_User_Id__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner_Server_URL_140</displayNameOverride>
+            <field>ZVP_Partner_Server_URL_140__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Phone</displayNameOverride>
+            <field>Phone</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Profile</displayNameOverride>
+            <field>Profile</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Profile Name</displayNameOverride>
+            <field>Profile_Name__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Role</displayNameOverride>
+            <field>UserRole</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>SAML Federation ID</displayNameOverride>
+            <field>FederationIdentifier</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Start of Day</displayNameOverride>
+            <field>StartDay</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>State/Province</displayNameOverride>
+            <field>State</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Street</displayNameOverride>
+            <field>Street</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Time Zone</displayNameOverride>
+            <field>TimeZoneSidKey</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Title</displayNameOverride>
+            <field>Title</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unique Count</displayNameOverride>
+            <field>ZVP_Unique_Count__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User ID</displayNameOverride>
+            <field>Id</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User License Type</displayNameOverride>
+            <field>User_License_Type__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Username</displayNameOverride>
+            <field>Username</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User Type</displayNameOverride>
+            <field>UserType</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Staff ID</displayNameOverride>
+            <field>ZVP_VPO_STAFF_ID__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Zip/Postal Code</displayNameOverride>
+            <field>PostalCode</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account</displayNameOverride>
+            <field>Account</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Engage License Fee</displayNameOverride>
+            <field>ZVP_Engage_License_Fee__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Salesforce License Fee</displayNameOverride>
+            <field>ZVP_Salesforce_License_Fee__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commission Plan Assignment</displayNameOverride>
+            <field>ZVP_Commission_Plan_Assignment__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commission Plan Effective Date</displayNameOverride>
+            <field>ZVP_Commission_Plan_Effective_Date__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Position_ID__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Position_Title__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Work_Location__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Tax_Id2__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Unique_User_ID__c</field>
+            <table>User</table>
+        </columns>
+        <masterLabel>Users</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Account Name</displayNameOverride>
+            <field>ZVP_Account__c.Name</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: Account Number</displayNameOverride>
+            <field>ZVP_Account__c.AccountNumber</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: Small/Micro/Service?</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Small_Micro_Service__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: Market Size</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Market_Size__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: Staff ID as Me</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Staff_ID_as_Me__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: Sales Coach Assigned</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Sales_Coach_Assigned__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: FFC Assigned</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_FFC_Assigned__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : VPO Staff ID</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_VPO_STAFF_ID__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: Franchise Default Owner</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Franchise_Default_Owner__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account: Franchise Using SF</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Franchise_Using_SF__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Non CRM User Email</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Non_CRM_User_Email__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Primary Contact</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Primary_Contact__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Type</displayNameOverride>
+            <field>ZVP_Account__c.Type</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : VPO Status</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Status__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User : Account : Account Record Type : Namespace Prefix</displayNameOverride>
+            <field>Account.RecordType.NamespacePrefix</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Staff IDs 1</displayNameOverride>
+            <field>ZVP_VPO_STAFF_IDS1__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Staff IDs 2</displayNameOverride>
+            <field>ZVP_VPO_STAFF_IDS2__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Staff IDs 3</displayNameOverride>
+            <field>ZVP_VPO_STAFF_IDS3__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Staff IDs 4</displayNameOverride>
+            <field>ZVP_VPO_STAFF_IDS4__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Staff IDs 5</displayNameOverride>
+            <field>ZVP_VPO_STAFF_IDS5__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>VPO Staff IDs 6</displayNameOverride>
+            <field>ZVP_VPO_STAFF_IDS6__c</field>
+            <table>User</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Account__c.ZVP_Franchise_Using_Billing__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <masterLabel>Franchise Info</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff: Account</displayNameOverride>
+            <field>ZVP_Account__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff: User</displayNameOverride>
+            <field>ZVP_User__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User Staff: Active</displayNameOverride>
+            <field>ZVP_Active__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Owner</displayNameOverride>
+            <field>Owner</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Staff ID</displayNameOverride>
+            <field>Name</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff ID</displayNameOverride>
+            <field>Id</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Primary ID</displayNameOverride>
+            <field>ZVP_Primary_ID__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Franchise ID</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Franchise_ID__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Franchise Region</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Franchise_Region__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Franchise Region Desc</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Franchise_Region_Desc__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Ownership</displayNameOverride>
+            <field>ZVP_Account__c.Ownership</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>UserStaff : Account : Region</displayNameOverride>
+            <field>ZVP_Account__c.ZVP_Region__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise Status</displayNameOverride>
+            <field>ZVP_Franchise_Status__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Staff Type</displayNameOverride>
+            <field>ZVP_Staff_Type__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Staff Position</displayNameOverride>
+            <field>ZVP_Staff_Position__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Override Commission Plan Assignment</displayNameOverride>
+            <field>ZVP_Override_Commission_Plan_Assignment__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Override Commission Plan Effective Date</displayNameOverride>
+            <field>ZVP_Override_Commission_Plan_EffectDate__c</field>
+            <table>User.UserStaffS__r</table>
+        </columns>
+        <masterLabel>UserStaffs</masterLabel>
+    </sections>
+</ReportType>

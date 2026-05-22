@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is Checked when Account/Contact Cloned Flow Run --></help>
+    <label><!-- Cloned Contact --></label>
+    <name>ZVP_Cloned_Contact__c</name>
+</CustomFieldTranslation>

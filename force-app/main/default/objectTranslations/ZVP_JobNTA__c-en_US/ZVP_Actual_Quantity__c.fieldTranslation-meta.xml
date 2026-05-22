@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Actual Quantity --></help>
+    <label><!-- Actual Quantity --></label>
+    <name>ZVP_Actual_Quantity__c</name>
+</CustomFieldTranslation>

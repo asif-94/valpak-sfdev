@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- First Approval Date Time to Keep Sending Updates to ERP System --></help>
+    <label><!-- First Approval --></label>
+    <name>ZVP_First_Approval__c</name>
+</CustomFieldTranslation>

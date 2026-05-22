@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>asdf</description>
+        <name>Chatter_Post_Call_Tracking2</name>
+        <label>Chatter Post Call Tracking</label>
+        <locationX>1150</locationX>
+        <locationY>647</locationY>
+        <actionName>chatterPost</actionName>
+        <actionType>chatterPost</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>text</name>
+            <value>
+                <elementReference>tt_chatter_call_tracking_complete</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subjectNameOrId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>chatterPost</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_Zips_to_collection</name>
+        <label>Add Zips to collection</label>
+        <locationX>446</locationX>
+        <locationY>1655</locationY>
+        <assignmentItems>
+            <assignToReference>LR_zips_collection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_LR_Zips.ZVP_Zip__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LR_Zip_Count</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_LR_Zips</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Formula field compares Avg vs Last field values and keeps the larger value.  Adds to the rolling total.</description>
+        <name>Aggregate_Qty</name>
+        <label>Aggregate Qty</label>
+        <locationX>446</locationX>
+        <locationY>2063</locationY>
+        <assignmentItems>
+            <assignToReference>total_zip_qty</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>f_larger_of_avg_and_las</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Zip_Count</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Zip_Codes</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Verify Min Qty entered by user</description>
+        <name>Check_Min_Qty</name>
+        <label>Check Min Qty</label>
+        <locationX>534</locationX>
+        <locationY>1331</locationY>
+        <defaultConnector>
+            <targetReference>Bypass_Validation_Rules</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Invalid Min Qty</defaultConnectorLabel>
+        <rules>
+            <name>Valid_Min_Qty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>f_get_min_qty</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <numberValue>-1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_LR_Zips</targetReference>
+            </connector>
+            <label>Valid Min Qty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verify LR Zip Count = Zip Count</description>
+        <name>Counts_Match</name>
+        <label>Counts Match</label>
+        <locationX>358</locationX>
+        <locationY>2255</locationY>
+        <defaultConnector>
+            <targetReference>Bypass_Validation_Rules</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No_Match</defaultConnectorLabel>
+        <rules>
+            <name>Zip_Match</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Zip_Count</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>LR_Zip_Count</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Zip_Qty_below_Min_Expected</targetReference>
+            </connector>
+            <label>Zip_Match</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DR_Status</name>
+        <label>DR Status</label>
+        <locationX>1282</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_List_Request_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.ZVP_List_Request_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Smartsheet_Job_Id__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Call_Tracking_Line__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Chatter_Post_Call_Tracking2</targetReference>
+            </connector>
+            <label>Completed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Co</name>
+        <label>Is Coordinator Assigned?</label>
+        <locationX>182</locationX>
+        <locationY>815</locationY>
+        <defaultConnector>
+            <targetReference>Program</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.ZVP_Coordinator_Assigned__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Coordinator_Assigned__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Records_3</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_New_CT</name>
+        <label>Is New CT?</label>
+        <locationX>1084</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>DR_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update CT</defaultConnectorLabel>
+        <rules>
+            <name>New_CT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>f_isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>New CT</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_New_LE</name>
+        <label>Is New LE?</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Zip_Code_Selection_Review</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update LE</defaultConnectorLabel>
+        <rules>
+            <name>Create_LE</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>f_isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Co</targetReference>
+            </connector>
+            <label>Create LE</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Zip_Qty_below_Min_Expected</name>
+        <label>Is Zip Qty below Min Expected</label>
+        <locationX>182</locationX>
+        <locationY>2363</locationY>
+        <defaultConnector>
+            <targetReference>Bypass_Validation_Rules_2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Above or Equal to Min</defaultConnectorLabel>
+        <rules>
+            <name>Below_Min</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>total_zip_qty</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>f_get_min_qty</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Bypass_Validation_Rules</targetReference>
+            </connector>
+            <label>Below Min</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>List_Type</name>
+        <label>List Type</label>
+        <locationX>930</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Life_Event</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_List_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Life Event</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_New_LE</targetReference>
+            </connector>
+            <label>Life Event</label>
+        </rules>
+        <rules>
+            <name>Call_Tracking</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Call_Tracking_Request</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_New_CT</targetReference>
+            </connector>
+            <label>Call Tracking</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Program</name>
+        <label>Program</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Check_Min_Qty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Custom</defaultConnectorLabel>
+        <rules>
+            <name>Custom</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Program__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Custom</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Custom</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Fields are updated which trigger a Zip Code Selection review</description>
+        <name>Zip_Code_Selection_Review</name>
+        <label>Zip Code Selection Review</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Is_Co</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Updated</defaultConnectorLabel>
+        <rules>
+            <name>Review_Zip_Code_Selection</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>reveiw_zips_calc_fields_changed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Co</targetReference>
+            </connector>
+            <label>Review Zip Code Selection</label>
+        </rules>
+    </decisions>
+    <description>345.30 Call Tracking chatter post
+290.17 add Bypass Validation Rule check flag
+288.29 new flow</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>f_current_zip_avg</name>
+        <dataType>Number</dataType>
+        <expression>CASE( TEXT({!$Record.ZVP_Program__c}) + TEXT({!$Record.ZVP_Program_Option__c}) , 
+&apos;BirthdaysMen&apos;, {!Loop_Zip_Codes.ZVP_BirthdayMenAvgPerMo__c}, 
+&apos;BirthdaysWomen&apos;, {!Loop_Zip_Codes.ZVP_BirthdayWomenAvgPerMo__c},
+&apos;New HomeownersLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_NewHomeowners1TouchAvg__c},
+&apos;New HomeownersLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_NewHomeowners2TouchAvg__c},
+&apos;New MoversNew to Zip Code&apos;, {!Loop_Zip_Codes.ZVP_NewMoversNewAvgPerMo__c},
+&apos;New MoversAll Zip Codes&apos;, {!Loop_Zip_Codes.ZVP_NewMoversAllAvgPerMo__c},
+&apos;Pre-Medicare64 yrs and 6 months old&apos;, {!Loop_Zip_Codes.ZVP_Medicare1Touch_64Yr7Mo__c},
+&apos;Pre-Medicare64 yrs and 6-8 months old&apos;, {!Loop_Zip_Codes.ZVP_Medicare3Touch_Avg__c},
+&apos;Pre-Medicare64 yrs and 5-9 months old&apos;, {!Loop_Zip_Codes.ZVP_Medicare5Touch_Avg__c},
+&apos;1-Year Home AnniversaryLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeAnniversary1TouchAvg__c},
+&apos;1-Year Home AnniversaryLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeAnniversary2TouchAvg__c},
+&apos;Insurance and WarrantyLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeInsWarranty1TouchAvg__c},
+&apos;Insurance and WarrantyLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeInsWarranty2TouchAvg__c},
+&apos;Retirement FundsLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_RetirementFunds1TouchAvg__c},
+&apos;Retirement FundsLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_RetirementFunds2TouchAvg__c},
+-1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>f_current_zip_last</name>
+        <dataType>Number</dataType>
+        <expression>CASE( TEXT({!$Record.ZVP_Program__c}) + TEXT({!$Record.ZVP_Program_Option__c}) , 
+&apos;BirthdaysMen&apos;, {!Loop_Zip_Codes.ZVP_BirthdayMenLastMo__c}, 
+&apos;BirthdaysWomen&apos;, {!Loop_Zip_Codes.ZVP_BirthdayWomenLastMo__c},
+&apos;New HomeownersLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_NewHomeowners1TouchLastMailing__c},
+&apos;New HomeownersLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_NewHomeowners2TouchLastMailing__c},
+&apos;New MoversNew to Zip Code&apos;, {!Loop_Zip_Codes.ZVP_NewMoversNewLastMo__c},
+&apos;New MoversAll Zip Codes&apos;, {!Loop_Zip_Codes.ZVP_NewMoversAllLastMo__c},
+&apos;Pre-Medicare64 yrs and 6 months old&apos;, {!Loop_Zip_Codes.ZVP_Medicare1Touch_64Yr7Mo__c},
+&apos;Pre-Medicare64 yrs and 6-8 months old&apos;, {!Loop_Zip_Codes.ZVP_Medicare3Touch_LastMailing__c},
+&apos;Pre-Medicare64 yrs and 5-9 months old&apos;, {!Loop_Zip_Codes.ZVP_Medicare5Touch_LastMailing__c},
+&apos;1-Year Home AnniversaryLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeAnniversary1TouchLastMailing__c},
+&apos;1-Year Home AnniversaryLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeAnniversary2TouchLastMailing__c},
+&apos;Insurance and WarrantyLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeInsWarranty1TouchLastMailing__c},
+&apos;Insurance and WarrantyLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_HomeInsWarranty2TouchLastMailing__c},
+&apos;Retirement FundsLast 30 Days (1 Touch)&apos;, {!Loop_Zip_Codes.ZVP_RetirementFunds1TouchLastMailing__c},
+&apos;Retirement FundsLast 60 Days (2 Touch)&apos;, {!Loop_Zip_Codes.ZVP_RetirementFunds2TouchLastMailing__c},
+-1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>Check if CT Requestor and Account Owner are the same user so that don&apos;t @mention twice</description>
+        <name>f_dup_chatter_users</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.ZVP_Account__r.OwnerId} = {!$Record.ZVP_Requestor_User__c}, 
+&apos;@[&apos; + {!$Record.ZVP_Account__r.OwnerId} + &apos;]&apos; ,
+&apos;@[&apos; + {!$Record.ZVP_Account__r.OwnerId} + &apos;], @[&apos; + {!$Record.ZVP_Requestor_User__c} + &apos;]&apos; )</expression>
+    </formulas>
+    <formulas>
+        <name>f_get_min_qty</name>
+        <dataType>Number</dataType>
+        <expression>IF ( ISNUMBER( MID( {!$Record.ZVP_Expected_Count__c}, 10, FIND( &apos;,&apos; , {!$Record.ZVP_Expected_Count__c}, 10) - 10)),
+VALUE( MID( {!$Record.ZVP_Expected_Count__c}, 10, FIND( &apos;,&apos; , {!$Record.ZVP_Expected_Count__c}, 10) - 10)), -1
+)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>f_isNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>f_larger_of_avg_and_las</name>
+        <dataType>Number</dataType>
+        <expression>IF({!f_current_zip_avg}&gt;{!f_current_zip_last}, {!f_current_zip_avg}, {!f_current_zip_last})</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>f_seed_City</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!Get_Records_3.City})</expression>
+    </formulas>
+    <formulas>
+        <name>f_seed_FirstName</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!Get_Records_3.FirstName})</expression>
+    </formulas>
+    <formulas>
+        <name>f_seed_LastName</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!Get_Records_3.LastName})</expression>
+    </formulas>
+    <formulas>
+        <name>f_seed_State</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!Get_Records_3.State})</expression>
+    </formulas>
+    <formulas>
+        <name>f_seed_Street</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!Get_Records_3.Street})</expression>
+    </formulas>
+    <formulas>
+        <name>f_seed_ZIP</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!Get_Records_3.PostalCode})</expression>
+    </formulas>
+    <formulas>
+        <description>Fields changed which trigger a Zip Code Selections recalculation</description>
+        <name>reveiw_zips_calc_fields_changed</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(ISCHANGED({!$Record.ZVP_Zip_Code_Selections__c}),
+ISCHANGED({!$Record.ZVP_Expected_Count__c}),
+ISCHANGED({!$Record.ZVP_Program_Option__c}),
+ISCHANGED({!$Record.ZVP_Program__c}) )</expression>
+    </formulas>
+    <interviewLabel>RTAS Data Request Follow Up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS Data Request Follow Up Actions</label>
+    <loops>
+        <name>Loop_LR_Zips</name>
+        <label>Loop LR Zips</label>
+        <locationX>358</locationX>
+        <locationY>1547</locationY>
+        <collectionReference>Get_LR_Zips</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_Zips_to_collection</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Zip_Codes</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Zip_Codes</name>
+        <label>Loop Zip Codes</label>
+        <locationX>358</locationX>
+        <locationY>1955</locationY>
+        <collectionReference>Get_Zip_Codes</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Aggregate_Qty</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Counts_Match</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_seed_for_coordinator</name>
+        <label>Create seed for coordinator</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Program</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_Country__c</field>
+            <value>
+                <stringValue>US</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_First_Name__c</field>
+            <value>
+                <elementReference>f_seed_FirstName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Last_Name__c</field>
+            <value>
+                <elementReference>f_seed_LastName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_List_Request__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Seed_Address_City__c</field>
+            <value>
+                <elementReference>f_seed_City</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Seed_Address_State__c</field>
+            <value>
+                <elementReference>f_seed_State</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Seed_Address_Street_1__c</field>
+            <value>
+                <elementReference>f_seed_Street</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Seed_Address_Zip__c</field>
+            <value>
+                <elementReference>f_seed_ZIP</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ZVP_Seed_Address__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>Get the list of linked LR Zips on the Data Request</description>
+        <name>Get_LR_Zips</name>
+        <label>Get LR Zips</label>
+        <locationX>358</locationX>
+        <locationY>1439</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_LR_Zips</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ZVP_List_Request__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ZVP_LR_Zip__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Records_3</name>
+        <label>Get Address</label>
+        <locationX>50</locationX>
+        <locationY>923</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_seed_for_coordinator</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ZVP_Coordinator_Assigned__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Get data from ZVP_Zip_Code__c records which match to list of LR Zips</description>
+        <name>Get_Zip_Codes</name>
+        <label>Get Zip Codes</label>
+        <locationX>358</locationX>
+        <locationY>1847</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Zip_Codes</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>LR_zips_collection</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ZVP_Zip_Code__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Set flag to bypass VRs which target this field</description>
+        <name>Bypass_Validation_Rules</name>
+        <label>Bypass Validation Rules</label>
+        <locationX>534</locationX>
+        <locationY>2939</locationY>
+        <connector>
+            <targetReference>Set_Review_Zips_Flag</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_Validation_Bypass_DateTime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Set flag to bypass VRs which target this field</description>
+        <name>Bypass_Validation_Rules_2</name>
+        <label>Bypass Validation Rules</label>
+        <locationX>270</locationX>
+        <locationY>2471</locationY>
+        <connector>
+            <targetReference>Clear_Review_Flag</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_Validation_Bypass_DateTime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Clear_Review_Flag</name>
+        <label>Clear Review Flag</label>
+        <locationX>270</locationX>
+        <locationY>2579</locationY>
+        <connector>
+            <targetReference>Bypass_Validation_Rules</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_Review_Zip_Codes__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Review Zips set to True</description>
+        <name>Set_Review_Zips_Flag</name>
+        <label>Set Review Zips Flag</label>
+        <locationX>534</locationX>
+        <locationY>3047</locationY>
+        <inputAssignments>
+            <field>ZVP_Review_Zip_Codes__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>804</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>List_Type</targetReference>
+        </connector>
+        <object>ZVP_List_Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <description>CT Status is Completed.  Post to Account Owner and Requestor about details.</description>
+        <name>tt_chatter_call_tracking_complete</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!f_dup_chatter_users} - New Call Tracking Phone Number provisioned: {!$Record.ZVP_Call_Tracking_Line__c}</text>
+    </textTemplates>
+    <variables>
+        <name>LR_Zip_Count</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>LR_zips_collection</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>total_zip_qty</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Zip_Count</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+</Flow>

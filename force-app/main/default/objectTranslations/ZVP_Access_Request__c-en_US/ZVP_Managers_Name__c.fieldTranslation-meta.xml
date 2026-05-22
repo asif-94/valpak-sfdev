@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This should be the users Direct Report/Manager. If they do not have a Direct Report, put N/A --></help>
+    <label><!-- General Manager&apos;s Name --></label>
+    <name>ZVP_Managers_Name__c</name>
+</CustomFieldTranslation>

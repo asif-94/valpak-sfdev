@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commission_Plan_Valid_Values</fullName>
+    <active>true</active>
+    <description>If commission plan fields are changed, they must both be set and effective date must be after previous value. SFINT can override but potential issue on plan create so use care.</description>
+    <errorConditionFormula>AND(
+ NOT($Profile.Name = &apos;0001a - Valpak Integration&apos;),
+ OR(
+  ISCHANGED( ZVP_Override_Commission_Plan_Assignment__c ),
+  ISCHANGED( ZVP_Override_Commission_Plan_EffectDate__c )
+ ),
+ OR(
+  TEXT(ZVP_Override_Commission_Plan_Assignment__c ) = null,
+  ISNULL(ZVP_Override_Commission_Plan_EffectDate__c ),
+  IF(ISNULL(PRIORVALUE(ZVP_Override_Commission_Plan_EffectDate__c )), false, ZVP_Override_Commission_Plan_EffectDate__c &lt;= PRIORVALUE(ZVP_Override_Commission_Plan_EffectDate__c ))
+ )
+)</errorConditionFormula>
+    <errorMessage>If Commission Plan Assignment or Effective Date fields are changed, they must both be set and effective date must be after prior value.</errorMessage>
+</ValidationRule>

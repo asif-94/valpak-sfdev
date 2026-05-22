@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If checked, business is classified as not for profit --></help>
+    <label><!-- Non Profit Indicator --></label>
+    <name>ZVP_Non_Profit_Indicator__c</name>
+</CustomFieldTranslation>

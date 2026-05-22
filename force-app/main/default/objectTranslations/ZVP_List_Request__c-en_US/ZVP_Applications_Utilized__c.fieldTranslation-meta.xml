@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Applications Utilized --></label>
+    <name>ZVP_Applications_Utilized__c</name>
+    <picklistValues>
+        <masterLabel>ACCESS DATABASE TABLES</masterLabel>
+        <translation><!-- ACCESS DATABASE TABLES --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ACCUDATA</masterLabel>
+        <translation><!-- ACCUDATA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>AGGDATA PORTAL</masterLabel>
+        <translation><!-- AGGDATA PORTAL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ALCHEMER</masterLabel>
+        <translation><!-- ALCHEMER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ARCMAP</masterLabel>
+        <translation><!-- ARCMAP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BCC</masterLabel>
+        <translation><!-- BCC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EXPERIAN</masterLabel>
+        <translation><!-- EXPERIAN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INSIGHTS-BUSINESS</masterLabel>
+        <translation><!-- INSIGHTS-BUSINESS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INSIGHTS-NEW BUSINESS</masterLabel>
+        <translation><!-- INSIGHTS-NEW BUSINESS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INSIGHTS-NEW MOVER</masterLabel>
+        <translation><!-- INSIGHTS-NEW MOVER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INSIGHTS-POSTAL</masterLabel>
+        <translation><!-- INSIGHTS-POSTAL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INSIGHTS-PREMOVER</masterLabel>
+        <translation><!-- INSIGHTS-PREMOVER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INSIGHTS-SMART DATA</masterLabel>
+        <translation><!-- INSIGHTS-SMART DATA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INTERACTIVE MAPS</masterLabel>
+        <translation><!-- INTERACTIVE MAPS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MICROSTRATEGY</masterLabel>
+        <translation><!-- MICROSTRATEGY --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MMA</masterLabel>
+        <translation><!-- MMA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MYBLUEINSIGHTS</masterLabel>
+        <translation><!-- MYBLUEINSIGHTS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NONE</masterLabel>
+        <translation><!-- NONE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTHER</masterLabel>
+        <translation><!-- OTHER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RESQUE</masterLabel>
+        <translation><!-- RESQUE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SALESFORCE</masterLabel>
+        <translation><!-- SALESFORCE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SAP</masterLabel>
+        <translation><!-- SAP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SQL</masterLabel>
+        <translation><!-- SQL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>V12 CUSTOM REQUEST (VIA EMAIL)</masterLabel>
+        <translation><!-- V12 CUSTOM REQUEST (VIA EMAIL) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>V12 PORTAL</masterLabel>
+        <translation><!-- V12 PORTAL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VALPAKDATA.COM</masterLabel>
+        <translation><!-- VALPAKDATA.COM --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

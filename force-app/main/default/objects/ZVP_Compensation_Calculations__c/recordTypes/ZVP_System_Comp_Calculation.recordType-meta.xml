@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_System_Comp_Calculation</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Compensation_Calculations_Compact</compactLayoutAssignment>
+    <description>System Generated Calculation record</description>
+    <label>System Comp Calculation</label>
+    <picklistValues>
+        <picklist>ZVP_Calculation_Type__c</picklist>
+        <values>
+            <fullName>Actual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Estimated%2FEarned</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Compensation_Status__c</picklist>
+        <values>
+            <fullName>Draft</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Earned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eligible for Approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Paid Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ready for Submission</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Compensation_Type__c</picklist>
+        <values>
+            <fullName>Aging</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bonus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mark Up%2FDown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Latest_Rejected_Reason__c</picklist>
+        <values>
+            <fullName>At Management%27s Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paid in the Previous System</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Rep Terminated</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

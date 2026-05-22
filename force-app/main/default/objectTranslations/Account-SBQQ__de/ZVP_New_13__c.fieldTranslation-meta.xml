@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This client is considered new as of the Month/Year listed below. This client may have mailed previously, but has not placed an order in the past 13 months. --></help>
+    <label><!-- New 13 --></label>
+    <name>ZVP_New_13__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Next_Invoice_Billing_Date__c</fullName>
+    <description>Next Invoice Billing Date is Calculated by VP Roll-up to put Next Billing Date from VP Billing Schedule</description>
+    <inlineHelpText>Next Invoice Billing Date</inlineHelpText>
+    <label>Next Invoice Billing Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

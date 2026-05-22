@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Postal Increase Process Flag --></help>
+    <label><!-- Postal Increase Process --></label>
+    <name>ZVP_Postal_Increase_Process__c</name>
+    <picklistValues>
+        <masterLabel>Amended</masterLabel>
+        <translation><!-- Amended --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Approved</masterLabel>
+        <translation><!-- Approved --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Agreed</masterLabel>
+        <translation><!-- Client Agreed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Decommissioned</masterLabel>
+        <translation><!-- Decommissioned --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finish</masterLabel>
+        <translation><!-- Finish --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Start</masterLabel>
+        <translation><!-- Start --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

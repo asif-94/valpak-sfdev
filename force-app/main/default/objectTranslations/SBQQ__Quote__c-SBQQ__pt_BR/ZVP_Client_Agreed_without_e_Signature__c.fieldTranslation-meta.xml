@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Client Agreed without providing an electronic Signature --></help>
+    <label><!-- Client Agreed without e-Signature --></label>
+    <name>ZVP_Client_Agreed_without_e_Signature__c</name>
+</CustomFieldTranslation>

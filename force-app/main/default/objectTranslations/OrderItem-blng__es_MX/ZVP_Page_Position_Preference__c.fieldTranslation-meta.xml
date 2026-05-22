@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Page Position Preference --></help>
+    <label><!-- Page Position Preference --></label>
+    <name>ZVP_Page_Position_Preference__c</name>
+</CustomFieldTranslation>

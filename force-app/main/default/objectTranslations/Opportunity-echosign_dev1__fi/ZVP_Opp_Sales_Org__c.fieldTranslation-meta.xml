@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- 470-US
+480-Canada -->
+    </help>
+    <label><!-- Sales Org --></label>
+    <name>ZVP_Opp_Sales_Org__c</name>
+    <picklistValues>
+        <masterLabel>470</masterLabel>
+        <translation><!-- 470 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>480</masterLabel>
+        <translation><!-- 480 --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

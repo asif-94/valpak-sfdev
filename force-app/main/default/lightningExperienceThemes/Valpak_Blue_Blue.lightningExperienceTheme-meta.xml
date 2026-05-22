@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningExperienceTheme xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultBrandingSet>LEXTHEMINGValpak_Blue_Blue</defaultBrandingSet>
+    <description>use this file for Logo Branding
+Z:\2010+  Documentation\Project Documentation\Salesforce (2510952)\Design\Marketing\Branding Logos
+used file - valpak logo h 4c reversed 600 centered - Use in SF Theme and branding.png</description>
+    <isDarkModeEnabled>false</isDarkModeEnabled>
+    <masterLabel>Valpak - Blue / Blue</masterLabel>
+    <shouldOverrideLoadingImage>false</shouldOverrideLoadingImage>
+</LightningExperienceTheme>

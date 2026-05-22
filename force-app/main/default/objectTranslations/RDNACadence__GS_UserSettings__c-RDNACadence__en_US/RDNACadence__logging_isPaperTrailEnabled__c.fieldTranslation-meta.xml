@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Set to TRUE to enable Guided Selling third party logging --></help>
+    <label><!-- &lt;Logging&gt; Enable Papertrail --></label>
+    <name>RDNACadence__logging_isPaperTrailEnabled__c</name>
+</CustomFieldTranslation>

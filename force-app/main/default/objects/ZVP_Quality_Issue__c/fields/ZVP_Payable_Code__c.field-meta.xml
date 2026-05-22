@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Payable_Code__c</fullName>
+    <label>Payable Code</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>ZVP_Department__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>ZVP_Payable_Code</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Print</controllingFieldValue>
+            <controllingFieldValue>Vendor - Print</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Print</controllingFieldValue>
+            <valueName>ZPC Printing Color Wrong/Off</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Print</controllingFieldValue>
+            <controllingFieldValue>Vendor - Print</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Print</controllingFieldValue>
+            <valueName>ZPE Printing Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Print</controllingFieldValue>
+            <controllingFieldValue>Vendor - Print</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Print</controllingFieldValue>
+            <valueName>ZPI Printing Ink Reversed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Print</controllingFieldValue>
+            <controllingFieldValue>Vendor - Print</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Print</controllingFieldValue>
+            <valueName>ZPP Printing Paper Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Print</controllingFieldValue>
+            <controllingFieldValue>Vendor - Print</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Print</controllingFieldValue>
+            <valueName>ZPQ Printing Quality Issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Print</controllingFieldValue>
+            <controllingFieldValue>Vendor - Print</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Print</controllingFieldValue>
+            <valueName>ZPR Printing Registration Off</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Print</controllingFieldValue>
+            <controllingFieldValue>Vendor - Print</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Print</controllingFieldValue>
+            <valueName>ZPZ Printing Miscellaneous</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Slit</controllingFieldValue>
+            <controllingFieldValue>Vendor - Slit</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Slit</controllingFieldValue>
+            <valueName>ZQS Slit Quality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Supplied Insert</controllingFieldValue>
+            <controllingFieldValue>Vendor - Supplied Insert</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Supplied Insert</controllingFieldValue>
+            <valueName>ZSI Supplied Insert Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Technical/System</controllingFieldValue>
+            <controllingFieldValue>Content and Design - Technical/System</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Technical/System</controllingFieldValue>
+            <valueName>ZGT Technical/System</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Trim</controllingFieldValue>
+            <controllingFieldValue>Vendor - Trim</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Trim</controllingFieldValue>
+            <valueName>ZQT Trim Quality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Production - VMC - Warehouse</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Warehouse</controllingFieldValue>
+            <valueName>ZWE Warehouse Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Bindery</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Bindery</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Bindery</controllingFieldValue>
+            <valueName>ZBC Bindery Cutting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Bindery</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Bindery</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Bindery</controllingFieldValue>
+            <valueName>ZBF Bindery Folded Incorrectly</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Bindery</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Bindery</controllingFieldValue>
+            <valueName>ZBH Bindery Hole Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Bindery</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Bindery</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Bindery</controllingFieldValue>
+            <valueName>ZBI Bindery Inkjetting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Bindery</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Bindery</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Bindery</controllingFieldValue>
+            <valueName>ZBZ Bindery Miscellaneous</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Delivery</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Delivery</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Delivery</controllingFieldValue>
+            <valueName>ZDL Delivery Late</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Delivery</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Delivery</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Delivery</controllingFieldValue>
+            <valueName>ZDN Delivery None</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Folder</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Folder</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Folder</controllingFieldValue>
+            <valueName>ZQF Folder Quality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Glue</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Glue</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Glue</controllingFieldValue>
+            <valueName>ZQG Glue Quality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Technical/System</controllingFieldValue>
+            <valueName>ZSY System Error Not Caught</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Misc</controllingFieldValue>
+            <controllingFieldValue>Franchise - Misc</controllingFieldValue>
+            <controllingFieldValue>List Data - Misc</controllingFieldValue>
+            <controllingFieldValue>National Sales - Misc</controllingFieldValue>
+            <controllingFieldValue>Content and Design - Misc</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Misc</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Misc</controllingFieldValue>
+            <valueName>ZCC Courtesy Credit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Misc</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Misc</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Misc</controllingFieldValue>
+            <valueName>ZM4 Misc. 4-color Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Misc</controllingFieldValue>
+            <controllingFieldValue>Digital - Misc</controllingFieldValue>
+            <controllingFieldValue>Franchise - Misc</controllingFieldValue>
+            <controllingFieldValue>ITSS - Misc</controllingFieldValue>
+            <controllingFieldValue>List Data - Misc</controllingFieldValue>
+            <controllingFieldValue>National Sales - Misc</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Misc</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Misc</controllingFieldValue>
+            <valueName>ZMC Misc. Credit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Valpak.Com</controllingFieldValue>
+            <valueName>ZCM Valpak.Com</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vendor - Platemaking</controllingFieldValue>
+            <controllingFieldValue>Other Dept - Platemaking</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Platemaking</controllingFieldValue>
+            <valueName>ZPM Platemaking Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>List Data - List Data</controllingFieldValue>
+            <valueName>ZAA Addressing (List Data) Adjustment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>List Data - List Data</controllingFieldValue>
+            <valueName>ZLD List Data Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>National Sales - Addendum</controllingFieldValue>
+            <valueName>ZAD Addendum NS Credit Adj.</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>National Sales - Solo</controllingFieldValue>
+            <valueName>ZNS National Solo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>National Sales - Solo</controllingFieldValue>
+            <valueName>ZSV Solo Values</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Composing</controllingFieldValue>
+            <valueName>ZGC Graphics Composing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - CSR</controllingFieldValue>
+            <valueName>ZAE CSR Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Franchise</controllingFieldValue>
+            <valueName>ZGF Franchise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Misc</controllingFieldValue>
+            <valueName>ZCG Chgs Not Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Misc</controllingFieldValue>
+            <valueName>ZCZ Customer Service Miscellaneous</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - OQC</controllingFieldValue>
+            <controllingFieldValue>Content and Design - PPA/OQC</controllingFieldValue>
+            <valueName>ZGD Design PPA/OQC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Platemaking</controllingFieldValue>
+            <valueName>ZGP Platemaking</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - PPA</controllingFieldValue>
+            <valueName>ZGA PPA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Preflight</controllingFieldValue>
+            <valueName>ZGO Output</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Content and Design - Preflight</controllingFieldValue>
+            <valueName>ZGW Preflight</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Marketing</controllingFieldValue>
+            <valueName>3504501</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>National Sales</controllingFieldValue>
+            <valueName>3034501</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Franchise Ops</controllingFieldValue>
+            <valueName>4307001</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Envelope</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Envelope</controllingFieldValue>
+            <valueName>ZQE Envelope Quality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZIA Insertion Wrong Area Mailed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZID Insertion Sequencing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZIE Inserting Extra/Doubles</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZIF Insertion Franchise Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZIM Insertion Missing Coupon</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZIU Insertion Upside Down/Backwards</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZIW Insertion Wrong Piece Inserted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Insertion</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Insertion</controllingFieldValue>
+            <valueName>ZIZ Insertion Miscellaneous</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Misc</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Misc</controllingFieldValue>
+            <valueName>ZMP Misc. Production Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Dept - Planning</controllingFieldValue>
+            <controllingFieldValue>Production - VMC - Planning</controllingFieldValue>
+            <valueName>ZEP Engineering Production Planning</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

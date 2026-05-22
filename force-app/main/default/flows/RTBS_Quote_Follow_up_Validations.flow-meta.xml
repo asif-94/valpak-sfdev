@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Concatenate_Products_Code</name>
+        <label>Concatenate Products Code</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varProductsWithAutoRenewFalse</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>formulaAppendProduct</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LoopQuoteLine</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <name>Account_is_blocked</name>
+        <label>Account is blocked</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Account is blocked.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Custom_Error_Message_3</name>
+        <label>Not Qualified to Set Auto Renew</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Products Not Allowed Auto Renew: {!varProductsWithAutoRenewFalse}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Not_Participating_in_Auto_Renewal_Process</name>
+        <label>Not Participating in Auto Renewal Process</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Market {!Get_Account.ZVP_Franchise__r.Name} is Not Participating in Auto Renewal Process.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Up Draft Status Changed For Auto Renew Quotes - Validate Products</description>
+        <name>Validate_Quote</name>
+        <label>Validate Quote</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Franchise_not_participating</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Auto_Renew__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Franchise__r.ZVP_Franchise_Auto_Renew__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Not_Participating_in_Auto_Renewal_Process</targetReference>
+            </connector>
+            <label>Franchise not participating</label>
+        </rules>
+        <rules>
+            <name>Is_Blocked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Auto_Renew__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.ZVP_Is_Blocked__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Account_is_blocked</targetReference>
+            </connector>
+            <label>Is Account Blocked</label>
+        </rules>
+        <rules>
+            <name>Quote_Auto_Renew_Draft</name>
+            <conditionLogic>(1 OR (4 AND 5)) AND 2 AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Auto_Renew__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.SBQQ__Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.SBQQ__Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Draft</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__MasterContract__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__MasterContract__r.ZVP_Auto_Renew__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Non_Auto_Renew_Quote_Lines</targetReference>
+            </connector>
+            <label>Quote Auto Renew - Draft</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validate_Renewable_Products</name>
+        <label>Validate Renewable Products</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>without_Renewable</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varProductsWithAutoRenewFalse</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Custom_Error_Message_3</targetReference>
+            </connector>
+            <label>without Renewable</label>
+        </rules>
+    </decisions>
+    <description>04.16.2026 check contract on amendments
+333.07. Auto Renewal for Select Markets</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CleanProductName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+   LEFT({!LoopQuoteLine.ZVP_Product_Display__c}, 1) = &quot;-&quot;,
+   RIGHT({!LoopQuoteLine.ZVP_Product_Display__c}, LEN({!LoopQuoteLine.ZVP_Product_Display__c}) - 1),
+   {!LoopQuoteLine.ZVP_Product_Display__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formulaAppendProduct</name>
+        <dataType>String</dataType>
+        <expression>IF(
+   CONTAINS(
+      &quot;,&quot; &amp; SUBSTITUTE({!varProductsWithAutoRenewFalse},&quot; &quot;,&quot;&quot;) &amp; &quot;,&quot;,
+      &quot;,&quot; &amp; SUBSTITUTE({!CleanProductName},&quot; &quot;,&quot;&quot;) &amp; &quot;,&quot;
+   ),
+   {!varProductsWithAutoRenewFalse},
+   IF(
+      ISBLANK({!varProductsWithAutoRenewFalse}),
+      {!CleanProductName},
+      {!varProductsWithAutoRenewFalse} &amp; &quot;, &quot; &amp; {!CleanProductName}
+   )
+)</expression>
+    </formulas>
+    <interviewLabel>RTBS: Quote Follow-up Validations {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS: Quote Follow-up Validations</label>
+    <loops>
+        <name>LoopQuoteLine</name>
+        <label>LoopQuoteLine</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Non_Auto_Renew_Quote_Lines</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Concatenate_Products_Code</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Validate_Renewable_Products</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Validate_Quote</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Non_Auto_Renew_Quote_Lines</name>
+        <label>Get NON Auto Renew Quote Lines</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LoopQuoteLine</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SBQQ__Quote__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Product_Auto_Renew__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>SBQQ__QuoteLine__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Account</targetReference>
+        </connector>
+        <object>SBQQ__Quote__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>ProductIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varProductsWithAutoRenewFalse</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

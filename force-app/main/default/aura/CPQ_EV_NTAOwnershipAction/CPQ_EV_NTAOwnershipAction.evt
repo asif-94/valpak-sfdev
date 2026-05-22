@@ -1,0 +1,10 @@
+<!--
+ - Created by austin.turner on 2019-05-14.
+ -->
+
+<aura:event type="APPLICATION" description="CPQ_EV_NTAOwnershipAction">
+
+    <aura:attribute name="action" type="string" description="opened" required="true"/>
+    <aura:attribute name="id" type="string" description="id of the ownership that fired the event" required="true"/>
+
+</aura:event>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If checked this indicates that an Automated Voicemail was left during the outbound call --></help>
+    <label><!-- Automated Voicemail? --></label>
+    <name>ringdna__Automated_Voicemail__c</name>
+</CustomFieldTranslation>

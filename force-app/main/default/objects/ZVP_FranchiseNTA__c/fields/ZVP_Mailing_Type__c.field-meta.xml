@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Mailing_Type__c</fullName>
+    <description>Mailing Type</description>
+    <inlineHelpText>A picklist value for Mailing Type</inlineHelpText>
+    <label>Mailing Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Undefined [0]</fullName>
+                <default>true</default>
+                <label>Undefined [0]</label>
+            </value>
+            <value>
+                <fullName>Residential [1]</fullName>
+                <default>false</default>
+                <label>Residential [1]</label>
+            </value>
+            <value>
+                <fullName>Business [2]</fullName>
+                <default>false</default>
+                <label>Business [2]</label>
+            </value>
+            <value>
+                <fullName>Mixed Residential &amp; Business [3]</fullName>
+                <default>false</default>
+                <label>Mixed Residential &amp; Business [3]</label>
+            </value>
+            <value>
+                <fullName>Preferred [4]</fullName>
+                <default>false</default>
+                <label>Preferred [4]</label>
+            </value>
+            <value>
+                <fullName>Non-Mailing [5]</fullName>
+                <default>false</default>
+                <label>Non-Mailing [5]</label>
+            </value>
+            <value>
+                <fullName>Internet Only [6]</fullName>
+                <default>false</default>
+                <label>Internet Only [6]</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

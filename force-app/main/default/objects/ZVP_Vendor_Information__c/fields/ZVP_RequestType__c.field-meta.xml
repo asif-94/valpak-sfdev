@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_RequestType__c</fullName>
+    <label>Request Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>Update</fullName>
+                <default>false</default>
+                <label>Update</label>
+            </value>
+            <value>
+                <fullName>Independent Contractor</fullName>
+                <default>false</default>
+                <label>Independent Contractor</label>
+            </value>
+            <value>
+                <fullName>Employee Concur T&amp;E Expense Reimbursement - New</fullName>
+                <default>false</default>
+                <label>Employee Concur T&amp;E Expense Reimbursement - New</label>
+            </value>
+            <value>
+                <fullName>Employee Concur T&amp;E Expense Reimbursement - Update</fullName>
+                <default>false</default>
+                <label>Employee Concur T&amp;E Expense Reimbursement - Update</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

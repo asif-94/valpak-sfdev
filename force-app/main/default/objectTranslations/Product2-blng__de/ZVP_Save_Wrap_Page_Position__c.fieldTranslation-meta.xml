@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Save Wrap Page Position --></help>
+    <label><!-- Save Wrap Page Position --></label>
+    <name>ZVP_Save_Wrap_Page_Position__c</name>
+</CustomFieldTranslation>

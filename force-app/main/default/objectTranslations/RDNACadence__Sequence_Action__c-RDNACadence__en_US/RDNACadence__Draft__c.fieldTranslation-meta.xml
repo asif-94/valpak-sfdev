@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If true, custom email content is in draft mode and not saved; the original email template will be sent. If false, new email content has been saved and is ready to send. --></help>
+    <label><!-- Draft --></label>
+    <name>RDNACadence__Draft__c</name>
+</CustomFieldTranslation>

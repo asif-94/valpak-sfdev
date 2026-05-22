@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Latest Clipp Print Date comes from SF Orders --></help>
+    <label><!-- Latest Clipp Print Date --></label>
+    <name>ZVP_Latest_Clipp_Print_Date__c</name>
+</CustomFieldTranslation>

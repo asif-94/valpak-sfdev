@@ -1,0 +1,314 @@
+<!--
+ - Created by austinturner on 2/26/18.
+ -->
+
+<aura:component description="CPQ_NTASelection" controller="CPQ_NTALightningController">
+
+    <aura:attribute name="loading" type="boolean" default="true" />
+    <aura:attribute name="errorMessage" type="string" />
+    <aura:attribute name="initStartDate" type="string" />
+    <aura:attribute name="disabled" type="boolean" default="false" description="If tru, no nta selections will be available for selection" />
+
+    <!--local | outbound-->
+    <aura:attribute name="type" type="string" />
+    <aura:attribute name="quoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="bundleAccountId" type="string" />
+    <aura:attribute name="markets" type="Object" />
+    <aura:attribute name="selectedNTAs" type="Object" />
+
+
+    <aura:attribute name="earliestSelectedJob" type="ZVP_Job__c" />
+    <aura:attribute name="latestSelectedJob" type="ZVP_Job__c" />
+    <aura:attribute name="prevEarliestSelectedJob" type="string" />
+    <aura:attribute name="prevLatestSelectedJob" type="string" />
+    <aura:attribute name="mailingPeriods" type="Map" />
+
+<!--    Multi-Client NTA Ownership -->
+    <aura:attribute name="isMultiClient" type="boolean" default="false" description="Will be initially set from SLH record" />
+    <aura:attribute name="multiClientOptions" type="CPQ_NTALightningController.NtaOwnershipOption[]" description="List of NTA Ownership Options - this is reset each time the query is initialized, which happens on NTA selection change" />
+    <aura:attribute name="openNtaOwnershipPopoverId" type="string" description="When changes happen to NTA Ownership this was causing the popover to close when it was re-rendered, this allows remembering the active popover" />
+
+    <aura:attribute name="skipNextSelectedNTAsEvent" type="boolean" default="false" access="private" description="Used to ensure that onSelectedNtasChanged() is not fired after onSelectionChange() runs, as it is reduntant" />
+
+    <aura:attribute name="tableData" type="Object[]" access="private" />
+    <aura:attribute name="visibleTableData" type="Object[]" access="private" />
+    <aura:attribute name="selectedNtaData" type="Object" default="{}" access="private" />
+
+    <aura:attribute name="showInitMessage" type="boolean" default="false" access="private" />
+    <aura:attribute name="showNoJobsErrorMsg" type="boolean" default="false" access="private" />
+
+    <!--FILTERS-->
+    <aura:attribute name="jobNtaFilter" type="string" access="private" />
+    <aura:attribute name="mailFromFilter" type="string" access="private" />
+    <aura:attribute name="mailToFilter" type="string" access="private" />
+    <aura:attribute name="showSelected" type="boolean" access="private" />
+
+    <aura:attribute name="jobNtaEntry" type="string" access="private" />
+
+    <!--Events-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="change" value="{!v.markets}" action="{!c.onMarketChanged}"/>
+    <aura:handler name="change" value="{!v.earliestSelectedJob}" action="{!c.onEarliestSelectedJob}"/>
+    <aura:handler name="change" value="{!v.latestSelectedJob}" action="{!c.onLatestSelectedJob}"/>
+    <aura:handler name="change" value="{!v.selectedNTAs}" action="{!c.onSelectedNtasChanged}"/>
+    <aura:handler name="CPQ_EV_NTAFilterChange" event="c:CPQ_EV_NTAFilterChange" action="{!c.onFilterChange}"/>
+
+    <aura:handler event="c:CPQ_EV_NTASelectionRemoved" action="{!c.removeOutboundMarket}" />
+
+    <aura:registerEvent name="CPQ_EV_NTASelectionChange" type="c:CPQ_EV_NTASelectionChange" />
+    <!--<aura:registerEvent name="CPQ_EV_NTASelectionChange" type="c:CPQ_EV_NTASelectionChange" />-->
+
+
+    <!--MESSAGES-->
+    <div class="slds-is-relative">
+        <aura:if isTrue="{!v.disabled}">
+            <div class="disabled-div" />
+        </aura:if>
+        <aura:if isTrue="{!v.showInitMessage}">
+            <div class="slds-notify_container slds-is-relative" style="z-index: 100;">
+                <div class="slds-notify slds-notify_toast slds-theme_info" role="alert">
+                    <span class="slds-assistive-text">info</span>
+                    <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top">
+                        <lightning:icon variant="bare" alternativeText="close" iconName="utility:info" size="small" />
+                    </span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small ">To continue, search for a market.</h2>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+
+
+        <!--SEARCH FILTERS-->
+        <aura:if isTrue="{! and(v.tableData, v.tableData.length > 0) }">
+            <lightning:layout verticalAlign="stretch" >
+                <lightning:layoutItem padding="around-small">
+                <div class="show-selected slds-p-left--medium slds-p-bottom--xx-small">
+
+                    <c:CPQ_NTASearchFilter jobNtaFilter="{!v.jobNtaFilter}"
+                            mailFromFilter="{!v.mailFromFilter}"
+                            mailToFilter="{!v.mailToFilter}"
+                            showSelected="{!v.showSelected}"
+                    />
+                 </div>
+                </lightning:layoutItem>
+                <lightning:layoutItem padding="around-small">
+
+                    <lightning:textarea name="inputjnEntry" value="{!v.jobNtaEntry}"
+                                        label="Select NTAs one Job at a time to an expanded Job"
+                                        placeholder="Enter Comma or Space Separated NTA(s) here...and Tab to Apply"
+                                        onblur="{!c.changejobNtaEntry}" />
+
+                </lightning:layoutItem>
+            </lightning:layout>
+        </aura:if>
+
+
+        <!--TABLE-->
+        <aura:if isTrue="{! and(v.tableData, v.tableData.length > 0) }">
+            <table class="slds-table slds-table_bordered slds-tree slds-table_tree slds-table_fixed-layout" role="treegrid" aria-readonly="true">
+                <thead>
+                <tr class="slds-text-title_caps">
+                    <th class="slds-text-align_right" scope="col" style="width: 3.25rem;">
+                        <div class="slds-th__action slds-th__action_form">
+                        </div>
+                    </th>
+                    <th scope="slds-cell-buffer_left col" style="width: 300px;">
+                        <div class="slds-truncate">NTA's</div>
+                    </th>
+                    <th scope="slds-cell-buffer_left col" style="width: 110px;">
+                        <div class="slds-truncate">Mail Date</div>
+                    </th>
+                    <th scope="slds-cell-buffer_left col" style="width: 125px;">
+                        <div class="slds-truncate">In Home Date</div>
+                    </th>
+                    <th scope="slds-cell-buffer_left col" style="width: 225px;">
+                        <div class="slds-truncate">NTA Quantity</div>
+                    </th>
+                    <th scope="slds-text-align_left" style="width: 150px;">
+                        <div class="slds-truncate">Double Insert</div>
+                    </th>
+                    <th scope="slds-text-align_left">
+                        <div class="slds-truncate">MC</div>
+                    </th>
+                    <th scope="slds-text-align_left">
+                        <div class="slds-truncate">Brand</div>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <aura:if isTrue="{!v.visibleTableData}">
+                    <aura:iteration items="{!v.visibleTableData}" var="market" indexVar="marketIndex">
+                        <!--START MARKET-->
+                        <tr
+                            aria-expanded="{#market.expanded}"
+                            aria-level="1"
+                            aria-posinset="{#marketIndex + 1}"
+                            aria-setsize="{#v.visibleTableData.length}"
+                            class="{# market.selected ? 'slds-hint-parent slds-is-selected' : 'slds-hint-parent' }"
+                            tabindex="0"
+                        >
+                            <td class="slds-text-align_right" role="gridcell">
+                                <!--<ui:inputCheckbox />-->
+                            </td>
+                            <th class="slds-tree__item" data-label="Job NTA" scope="row">
+                                <lightning:buttonIcon iconName="utility:chevronright" variant="bare" class="slds-m-right_x-small" onclick="{!c.onToggleExpand}" name="{!market.name}" alternativeText="Toggle Expand"/>
+                                <div class="slds-truncate" title="{!market.label}">
+                                    <a href="javascript:void(0);" tabindex="-1" onclick="{!c.onToggleExpand}" name="{!market.name}">
+                                        {# market.label} {# market.children ? ' (' + market.children.length + ' jobs found)' : ' (0 jobs found)' }
+                                    </a>
+                                </div>
+                            </th>
+                            <td class="" role="gridcell" data-label="Mail Date"></td>
+                            <td class="" role="gridcell" data-label="In Home Date"></td>
+                            <td class="" role="gridcell" data-label="NTA Quantity"></td>
+                            <td class="" role="gridcell" data-label="Double Insert"></td>
+                            <td class="" role="gridcell" data-label="MC"></td>
+                            <td class="" role="gridcell" data-label="Brand"></td>
+
+                        </tr>
+
+                        <!--START JOB-->
+                        <aura:if isTrue="{#market.expanded}">
+                            <aura:iteration items="{!market.children}" var="job" indexVar="jobIndex">
+                                <tr
+                                    aria-expanded="{#job.expanded}"
+                                    aria-level="2"
+                                    aria-posinset="{#jobIndex + 1}"
+                                    aria-setsize="{#market.children.length}"
+                                    class="{# job.childrenSelected ? 'slds-hint-parent slds-is-selected' : 'slds-hint-parent' }"
+                                    tabindex="0"
+                                >
+                                    <td class="slds-text-align_right" role="gridcell">
+                                        <ui:inputCheckbox value="{# job.selected ? true : false}" click="{!c.onSelectionChange}" name="{#job.name}" disabled="{#job.disabled}"/>
+                                    </td>
+                                    <th class="slds-tree__item" data-label="Job NTA" scope="row">
+                                        <lightning:buttonIcon iconName="utility:chevronright" variant="bare" class="slds-m-right_x-small" onclick="{!c.onToggleExpand}" name="{#job.name}" alternativeText="Toggle Expand"/>
+                                        <div class="slds-truncate" title="{!job.label}">
+                                            <a href="javascript:void(0);" tabindex="-1" onclick="{!c.onToggleExpand}" name="{!job.name}">
+                                                {#job.label} ({#job.numChildrenSelected} / {#job.numChildren})
+                                            </a>
+                                        </div>
+                                    </th>
+                                    <td class="" role="gridcell" data-label="Mail Date">
+                                        <div class="slds-truncate" title="{# job.data.ZVP_MailDate__c}">
+                                            <ui:outputDate value="{# job.data.ZVP_MailDate__c}" />
+                                        </div>
+                                    </td>
+                                    <td class="" role="gridcell" data-label="In Home Date">
+                                        <div class="slds-truncate" title="{# job.data.ZVP_InhomeDt1__c}">
+                                            <ui:outputDate value="{# job.data.ZVP_InhomeDt1__c}" />
+                                            
+                                        </div>
+                                    </td>
+                                    <td class="" role="gridcell" data-label="NTA Quantity"></td>
+                                    <td class="" role="gridcell" data-label="Double Insert"></td>
+                                    <td class="" role="gridcell" data-label="MC"></td>
+                                    <td class="" role="gridcell" data-label="Brand">
+                                        <div class="slds-truncate" title="{# job.data.ZVP_Brand__c}">
+                                            <ui:outputText value="{# job.data.ZVP_Brand__c}" />
+                                        </div>
+                                    </td>
+                                    
+                                </tr>
+
+
+                                <!--START NTA-->
+                                <aura:if isTrue="{!job.expanded}">
+                                    <aura:iteration items="{!job.children}" var="nta" indexVar="ntaIndex">
+                                        <tr
+                                            aria-expanded="{#nta.expanded}"
+                                            aria-level="3"
+                                            aria-posinset="{#ntaIndex + 1}"
+                                            aria-setsize="{#job.children.length}"
+                                            class="{# nta.selected ? 'slds-hint-parent slds-is-selected' : 'slds-hint-parent' }"
+                                            tabindex="0"
+                                        >
+                                            <td class="slds-text-align_right" role="gridcell">
+                                                <ui:inputCheckbox value="{#nta.selected}" click="{!c.onSelectionChange}" name="{#nta.name}" disabled="{#job.disabled}" />
+                                            </td>
+                                            <th class="slds-tree__item" data-label="Job NTA" scope="row">
+                                                <!--<lightning:buttonIcon iconName="utility:chevronright" variant="bare" class="slds-m-right_x-small" />-->
+                                                <div title="{#nta.label}" class="{!nta.isDeleted ? 'slds-truncate nta-deleted' : 'slds-truncate'}">
+                                                    <a href="javascript:void(0);" tabindex="-1" onclick="{!c.onSelectionChange}" name="{#nta.name}">
+                                                        <span class="{!nta.isDeleted ? 'nta-deleted' : ''}">{#nta.label}</span>
+                                                    </a>
+                                                    <aura:if isTrue="{!nta.isDeleted}"><small><strong class="slds-m-left--small">(Not Mailing)</strong></small></aura:if>
+                                                </div>
+                                            </th>
+                                            <td class="" role="gridcell" data-label="Mail Date">
+                                                <!--<div class="slds-truncate" title="{!job.data.ZVP_MailDate__c}">-->
+                                                <!--<ui:outputDate value="{!job.data.ZVP_MailDate__c}"/>-->
+                                                <!--</div>-->
+                                            </td>
+                                            <td class="" role="gridcell" data-label="In Home Date">
+                                                <!--<div class="slds-truncate" title="{!job.data.ZVP_InhomeDt1__c}">-->
+                                                <!--<ui:outputDate value="{!job.data.ZVP_InhomeDt1__c}"/>-->
+                                                <!--</div>-->
+                                            </td>
+                                            <td class="" role="gridcell" data-label="NTA Quantity">
+                                                <div class="slds-truncate" title="{#nta.data.ZVP_NTA_Qty__c}">
+                                                    <lightning:formattedNumber value="{#nta.data.ZVP_NTA_Qty__c}" />
+                                                </div>
+                                            </td>
+                                            <td class="" role="gridcell" data-label="NTA Quantity">
+                                                <div class="slds-truncate" title="{#nta.data.ZVP_Double_Insert__c}">
+                                                    <ui:inputCheckbox name="{#nta.name}" value="{!nta.isDoubleInsert}" click="{!c.onDoubleInsertChange}" disabled="{# or ( or(!nta.selected , job.disabled), job.data.ZVP_is_Clipper_Magazine__c ) }" />
+                                                </div>
+                                            </td>
+                                            <td class="" role="gridcell" data-label="MC">
+                                                <aura:if isTrue="{!and(nta.selected, v.isMultiClient)}">
+                                                    <c:CPQ_MultiClientNTAOwnership
+                                                        id="{#nta.name}"
+                                                        ntalabel="{#nta.label}"
+                                                        values="{!nta.ntaOwnership}"
+                                                        multiClientOptions="{#v.multiClientOptions}"
+                                                        openNtaOwnershipPopoverId="{!v.openNtaOwnershipPopoverId}"
+                                                        onchange="{!c.onNtaOwnershipChange}"
+                                                        bundleAccountId="{!v.bundleAccountId}"
+
+                                                    />
+
+                                                </aura:if>
+                                            </td>
+                                            <td class="" role="gridcell" data-label="Status">
+                                                <div class="slds-truncate" title="{#nta.data.ZVP_Job_NTA_Info_Display__c }">
+                                                    <ui:OutputText value="{!nta.data.ZVP_Job_NTA_Info_Display__c }" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </aura:iteration>
+                                </aura:if>
+                                <!--END NTA-->
+
+
+                            </aura:iteration>
+                        </aura:if>
+                        <!--END JOB-->
+
+                    </aura:iteration>
+                    <!--END MARKET-->
+                </aura:if>
+                </tbody>
+
+            </table>
+        </aura:if>
+
+
+        <aura:if isTrue="{!v.showNoJobsErrorMsg}">
+            <div class="slds-notify_container slds-is-relative" style="z-index: 100;">
+                <div class="slds-notify slds-notify_toast slds-theme_warning" role="alert">
+                    <span class="slds-assistive-text">warning</span>
+                    <span class="slds-icon_container slds-icon-utility-warning slds-m-right_small slds-no-flex slds-align-top">
+                        <lightning:icon variant="bare" alternativeText="close" iconName="utility:warning" size="small" />
+                    </span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small ">There are no jobs available for the selected market based on the filter criteria selected.Change Filters or Click on Market already choosen.</h2>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+
+    </div>
+
+</aura:component>

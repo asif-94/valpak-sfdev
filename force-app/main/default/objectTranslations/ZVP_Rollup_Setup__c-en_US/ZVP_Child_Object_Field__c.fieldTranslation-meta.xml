@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Child Object Field, which will be used to Aggregate this Field all Records.Comma Separated fields for multiple Fields. --></help>
+    <label><!-- Child Object Field --></label>
+    <name>ZVP_Child_Object_Field__c</name>
+</CustomFieldTranslation>

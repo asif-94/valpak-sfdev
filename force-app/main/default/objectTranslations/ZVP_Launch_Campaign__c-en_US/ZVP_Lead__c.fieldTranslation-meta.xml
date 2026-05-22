@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Lead Id Lookup --></help>
+    <label><!-- Lead --></label>
+    <name>ZVP_Lead__c</name>
+    <relationshipLabel><!-- Launch Campaigns --></relationshipLabel>
+</CustomFieldTranslation>

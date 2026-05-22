@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used to determine which Commission Percentage Mark Up/Down modifier rate to use.  This is based on the Mark Up/Down percentage from the Rate Card rate. --></help>
+    <label><!-- Mark Up/Down From % --></label>
+    <name>ZVP_MarkUpDown_From_Percentage__c</name>
+</CustomFieldTranslation>

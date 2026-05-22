@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- My DynPro Component Title with This Object gives Additional Control --></help>
+    <label><!-- ObjectName --></label>
+    <name>ObjectName__c</name>
+</CustomFieldTranslation>

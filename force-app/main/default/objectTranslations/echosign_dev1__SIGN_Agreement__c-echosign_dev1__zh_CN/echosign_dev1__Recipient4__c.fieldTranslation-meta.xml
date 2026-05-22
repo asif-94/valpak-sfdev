@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>其他收件人 3（联系人）</label>
+    <name>echosign_dev1__Recipient4__c</name>
+    <relationshipLabel>相关协议 (3)</relationshipLabel>
+</CustomFieldTranslation>

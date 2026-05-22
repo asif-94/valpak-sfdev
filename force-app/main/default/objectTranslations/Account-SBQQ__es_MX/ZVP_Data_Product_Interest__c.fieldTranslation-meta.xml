@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Data Product Interest --></label>
+    <name>ZVP_Data_Product_Interest__c</name>
+    <picklistValues>
+        <masterLabel>Audience Targeting</masterLabel>
+        <translation><!-- Audience Targeting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer Insights</masterLabel>
+        <translation><!-- Consumer Insights --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data Enrichment</masterLabel>
+        <translation><!-- Data Enrichment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data Licensing</masterLabel>
+        <translation><!-- Data Licensing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Identity Graph</masterLabel>
+        <translation><!-- Identity Graph --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Local Insights</masterLabel>
+        <translation><!-- Local Insights --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Marketplace Distribution</masterLabel>
+        <translation><!-- Marketplace Distribution --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Platform Integrations</masterLabel>
+        <translation><!-- Platform Integrations --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail Media Data</masterLabel>
+        <translation><!-- Retail Media Data --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

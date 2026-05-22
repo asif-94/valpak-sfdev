@@ -1,0 +1,40 @@
+{
+  "BusinessListingVOs": [
+    {
+      "googlePlaceId": "ChIJeQoHVh77wogRZhU0ne6Dxbk",
+      "firstName": "",
+      "lastName": "",
+      "businessName": "Nature's Table Bardmoor",
+      "phoneNumber": "(727) 394-5137",
+      "singleLineAddress": "8787 Bryan Dairy Rd, Largo",
+      "addressLine1": "8787 Bryan Dairy Rd",
+      "addressLine2": "",
+      "city": "Largo",
+      "state": "FL",
+      "country": "US",
+      "latitude": 27.873552,
+      "longitude": -82.76067,
+      "emailAddress": "",
+      "website": "www.naturestable.com",
+      "postalCode": "33777"
+    },
+    {
+      "googlePlaceId": "ChIJeQoHVh77wogRZhU0ne6Dxb1",
+      "firstName": "",
+      "lastName": "",
+      "businessName": "Adi test2",
+      "phoneNumber": "",
+      "singleLineAddress": "8787 Bryan Dairy Rd, Largo",
+      "addressLine1": "",
+      "addressLine2": "",
+      "city": "Largo",
+      "state": "FL",
+      "country": "US",
+      "latitude": 27.873552,
+      "longitude": -82.76067,
+      "emailAddress": "",
+      "website": "www.naturestable.com",
+      "postalCode": "33777"
+    }
+  ]
+}

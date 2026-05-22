@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Requires 2FA --></label>
+    <name>SDOC__Requires_2FA__c</name>
+</CustomFieldTranslation>

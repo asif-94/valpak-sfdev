@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>active</label>
+    <protected>false</protected>
+    <values>
+        <field>ChargentBase__Background_url__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ChargentBase__Billing_Section__c</field>
+        <value xsi:type="xsd:string">Billing Address</value>
+    </values>
+    <values>
+        <field>ChargentBase__Cancel_Message__c</field>
+        <value xsi:type="xsd:string">Your payment was canceled. Click the &quot;Back&quot; button to return to the Payment Request page.</value>
+    </values>
+    <values>
+        <field>ChargentBase__Color__c</field>
+        <value xsi:type="xsd:string">#0F8FE4</value>
+    </values>
+    <values>
+        <field>ChargentBase__Company_Logo__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ChargentBase__Create_Payment_Request__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Default_Payment__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>ChargentBase__Description__c</field>
+        <value xsi:type="xsd:string">Payment Request Legacy</value>
+    </values>
+    <values>
+        <field>ChargentBase__Failure_Message__c</field>
+        <value xsi:type="xsd:string">Your payment could not be completed. Please click the &quot;Back&quot; button to try again.</value>
+    </values>
+    <values>
+        <field>ChargentBase__Feature_Activation_Request_Was_Sent__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Hide_Country_Field__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Hide_Email_Field__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Name__c</field>
+        <value xsi:type="xsd:string">Payment Request Legacy</value>
+    </values>
+    <values>
+        <field>ChargentBase__Page_Footer__c</field>
+        <value xsi:type="xsd:string">Valpak || (727) 399-3000 || 805 Executive Center Drive West || St. Petersburg || FL</value>
+    </values>
+    <values>
+        <field>ChargentBase__PayForm_Location__c</field>
+        <value xsi:type="xsd:string">Center</value>
+    </values>
+    <values>
+        <field>ChargentBase__Payment_Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>ChargentBase__Payment_Button__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ChargentBase__Payment_Logo__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ChargentBase__Payment_Method__c</field>
+        <value xsi:type="xsd:string">Credit Card And Bank Account</value>
+    </values>
+    <values>
+        <field>ChargentBase__Payment_Request_Link_Expiration__c</field>
+        <value xsi:type="xsd:double">365.0</value>
+    </values>
+    <values>
+        <field>ChargentBase__Payment_Section__c</field>
+        <value xsi:type="xsd:string">Payment Info</value>
+    </values>
+    <values>
+        <field>ChargentBase__Salesforce_Sites_Page_URL__c</field>
+        <value xsi:type="xsd:string">https://valpak--sfdev.sandbox.my.salesforce-sites.com/</value>
+    </values>
+    <values>
+        <field>ChargentBase__Show_Country_Field__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Show_Debug__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Show_Email_Field__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Show_Phone_Field__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Show_Use_These_Payment_Details_on_Future__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Site_Id__c</field>
+        <value xsi:type="xsd:string">0DM0V000001LvC2WAK</value>
+    </values>
+    <values>
+        <field>ChargentBase__Site_Label__c</field>
+        <value xsi:type="xsd:string">Payment Request</value>
+    </values>
+    <values>
+        <field>ChargentBase__Site_Status__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ChargentBase__Success_Message__c</field>
+        <value xsi:type="xsd:string">Your payment was successful!</value>
+    </values>
+    <values>
+        <field>ChargentBase__Use_Default_Pages__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>ChargentBase__Welcome_Text__c</field>
+        <value xsi:type="xsd:string">Welcome! &lt;br/&gt; Complete the fields and click the &quot;Pay&quot; button to submit your payment. &lt;br/&gt;Valpak</value>
+    </values>
+</CustomMetadata>

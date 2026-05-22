@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Valpak Payment Consent wo AutoPay</label>
+    <protected>false</protected>
+    <values>
+        <field>ZVP_ACH_Authorization_Help_Text__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ZVP_CC_Authorization_Help_Text__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ZVP_Fixed_Recurring_Monthly_Dynamic_Term__c</field>
+        <value xsi:type="xsd:string">You hereby authorize Valpak to charge the credit card or ACH account you provided on a recurring monthly schedule to pay for ongoing advertising fees. You understand that the amount noted is a monthly charge estimate only based on the current amount contracted in the Participation Agreement. You understand that a final amount will be calculated and charged monthly to the credit card or ACH account you provided, with such amount charged on or about the preferred date you have specified until end of contract, and that you will receive a receipt from Valpak that reflects the amount charged. You hereby authorize additional charges where the Participation Agreement has been extended or amended, or where Valpak has agreed to provide additional services not currently listed in the Participation Agreement.&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;</value>
+    </values>
+    <values>
+        <field>ZVP_Fixed_Recurring_Monthly_Help_Text__c</field>
+        <value xsi:type="xsd:string">The account will be charged each month on the specified preferred date for the agreed upon amount.</value>
+    </values>
+    <values>
+        <field>ZVP_Fixed_Recurring_Other_Dynamic_Terms__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ZVP_Fixed_Recurring_Other_Help_Text__c</field>
+        <value xsi:type="xsd:string">??</value>
+    </values>
+    <values>
+        <field>ZVP_Fixed_Recurring_Weekly_Dynamic_Terms__c</field>
+        <value xsi:type="xsd:string">You hereby authorize Valpak to charge the credit card or ACH account you provided on a recurring weekly schedule to pay for ongoing advertising fees. You understand that the amount noted is an estimate based on the current amount contracted in the Participation Agreement.  You understand that a final amount will be calculated and charged weekly to the credit card or ACH account you provided, with such amount charged on or about the preferred day you have specified until end of contract, and that you will receive a receipt from Valpak that reflects the amount charged. You hereby authorize additional charges where the Participation Agreement has been extended or amended, or where Valpak has agreed to provide additional services not currently listed in the Participation Agreement.&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;</value>
+    </values>
+    <values>
+        <field>ZVP_Fixed_Recurring_Weekly_Help_Text__c</field>
+        <value xsi:type="xsd:string">The account will be charged each week on the specified preferred day for the agreed upon amount.</value>
+    </values>
+    <values>
+        <field>ZVP_Flat_Amount_Recurring_Dynamic_Terms__c</field>
+        <value xsi:type="xsd:string">You hereby authorize Valpak to charge the credit card or ACH account you provided on a recurring schedule to pay for ongoing advertising fees. You understand that you will receive a receipt from Valpak when the payment is processed and that the related charge will appear on your credit card bill or be posted to your ACH account, as the case may be.&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;</value>
+    </values>
+    <values>
+        <field>ZVP_One_Time_Dynamic_Terms__c</field>
+        <value xsi:type="xsd:string">You hereby authorize Valpak to charge the credit card or ACH account you provided on a one-time basis to pay for advertising fees. You understand that the above amount is an estimate based on the current contracted amount, and that a final amount will be calculated and charged to the credit card or ACH account you provided, with such amount charged on or about the preferred date you have specified.  You will receive a receipt from Valpak that reflects the amount charged. You hereby authorize additional charges where the Participation Agreement has been extended or amended, or where Valpak has agreed to provide additional services not currently listed in the Participation Agreement.&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;</value>
+    </values>
+    <values>
+        <field>ZVP_One_Time_Help_Text__c</field>
+        <value xsi:type="xsd:string">The account will be charged one time for the current balance estimated above.  If you have signed an agreement covering multiple months and wish to set up matching consent, please select recurring.</value>
+    </values>
+    <values>
+        <field>ZVP_Terms_of_Use_Section_1__c</field>
+        <value xsi:type="xsd:string">All payments of Valpak invoices using Valpak’s online payments services are subject to the following Terms, so please read these Terms carefully.  You may either accept or decline these Terms, but to make a payment using Valpak’s online payments services you must accept these Terms.  To accept these Terms check “I Accept” at the bottom of this page, and to decline these Terms click “Cancel”.&lt;br/&gt;
+&lt;br/&gt;
+When you accept these Terms, you agree and represent to Valpak that:&lt;br/&gt;
+- You are 18 years of age or older.&lt;br/&gt; 
+- You have the appropriate authority to validly accept these Terms and will perform the obligations as provided in these Terms.&lt;br/&gt; 
+- The credit card or ACH bank account you provide to Valpak in connection with online payments to Valpak is issued in your name, or the Business Name appearing on the face of your Participation Agreement, or that you are otherwise authorized to submit the credit card or ACH bank account in order to pay for Valpak services.&lt;br/&gt; 
+- You will promptly advise Valpak if the credit card or ACH bank account you have submitted changes, and in all cases provide such notice at least 15 days prior to your selected preferred billing date for the upcoming month.&lt;br/&gt; 
+- You will ensure payment is made to the credit card issuer or ACH bank for all charges incurred through use of Valpak’s online payments services.&lt;br/&gt;
+- The information supplied by you is true and correct at the time of submission.&lt;br/&gt;
+- You will not dispute the payment transactions contemplated herein so long as the transactions correspond to the terms indicated in this authorization form.&lt;br/&gt;
+- ARBITRATION NOTICE.  TO THE FULLEST EXTENT PERMITTED BY GOVERNING LAW, YOU AGREE THAT ANY CLAIM WHICH ARISES OUT OF OUR RELATES TO THESE TERMS WILL BE EXCLUSIVELY ASSERTED AS AN INDIVIDUAL ARBITRATION GOVERNED BY THE JAMS STREAMLINED RULES WHICH CAN BE ACCESSED AT HTTPS://WWW.JAMSADR.COM/RULES-STREAMLINED-ARBITRATION/.  TO THE FULLEST EXTENT ALLOWED UNDER GOVERNING LAW, YOU AGREE THAT SUCH ARBITRATION WILL ONLY BE ON AN INDIVIDUAL BASIS, AND NOT ON A CLASS OR COLLECTIVE BASIS.  NO WARRANTY.  TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, YOU EXPRESSLY UNDERSTAND AND AGREE THAT ACCESS TO AND USE OF VALPAK’S ONLINE PAYMENTS SERVICES AND ALL INFORMATION, PRODUCTS, AND OTHER CONTENT (INCLUDING THAT OF THIRD PARTIES) INCLUDED IN OR ACCESSIBLE THROUGH THE ONLINE PAYMENTS SERVICES ARE AT YOUR OWN RISK. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE ONLINE PAYMENTS SERVICES ARE PROVIDED ON AN “AS IS” AND “AS AVAILABLE” BASIS WITHOUT ANY WARRANTIES OF ANY KIND, AND WE EXPRESSLY DISCLAIM ANY AND ALL CONDITIONS, REPRESENTATIONS, WARRANTIES, EXPRESS OR IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTY OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.&lt;br/&gt;
+- WITHOUT LIMITING THE FOREGOING, VALPAK MAKES NO WARRANTY THAT (A) THE ONLINE PAYMENTS SERVICES WILL MEET YOUR REQUIREMENTS; (B) THE ONLINE PAYMENTS SERVICES WILL BE UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE; (C) THE RESULTS THAT MAY BE OBTAINED FROM THE USE OF THE ONLINE PAYMENTS SERVICES WILL BE ACCURATE OR RELIABLE; (D) THE QUALITY OF ANY PRODUCTS, SERVICES, INFORMATION, OR OTHER MATERIAL PURCHASED OR OBTAINED BY YOU THROUGH THE ONLINE PAYMENTS SERVICES WILL MEET YOUR EXPECTATIONS; OR (E) ANY ERRORS IN THE ONLINE PAYMENTS SERVICES WILL BE CORRECTED. NO ORAL OR WRITTEN INFORMATION OR ADVICE GIVEN BY VALPAK OR ANY OF OUR AUTHORIZED REPRESENTATIVES WILL CREATE ANY WARRANTY.&lt;br/&gt;
+- SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF OR LIMITATIONS OF IMPLIED WARRANTIES, SO THE ABOVE EXCLUSIONS AND LIMITATIONS MAY NOT APPLY TO YOU. HOWEVER, ANY LIMITATION WILL BE CONSTRUED TO MAXIMUM EXTENT PERMITTED UNDER APPLICABLE LAW.&lt;br/&gt;
+- LIMITATION OF LIABILITY.  TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, VALPAK AND OUR PARENTS AND AFFILIATES, AND OUR AND THEIR RESPECTIVE EMPLOYEES, OFFICERS, DIRECTORS, AGENTS, AND CONTRACTORS WILL NOT BE LIABLE FOR DAMAGES OF ANY KIND, UNDER ANY LEGAL THEORY, ARISING OUT OF OR IN CONNECTION WITH YOUR ACCESS TO OR USE OF THE VALPAK ONLINE PAYMENTS SERVICES OR ANY INFORMATION, PRODUCTS, OR OTHER CONTENT (INCLUDING THAT OF THIRD PARTIES) INCLUDED IN OR ACCESSIBLE THROUGH THE DIRECT PAYMENTS SERVICE, INCLUDING, BUT NOT LIMITED TO, ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES OF ANY KIND, INCLUDING, BUT NOT LIMITED TO, PERSONAL INJURY, PAIN AND SUFFERING, EMOTIONAL DISTRESS, LOSS OF REVENUE, LOSS OF PROFITS, LOSS OF BUSINESS OR ANTICIPATED SAVINGS, LOSS OF USE, LOSS OF GOODWILL, LOSS OF DATA, AND WHETHER CAUSED BY TORT (INCLUDING NEGLIGENCE), BREACH OF CONTRACT, OR OTHERWISE, EVEN IF FORESEEABLE. WITHOUT LIMITING THE FOREGOING AND TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN THE EVENT YOU OR ANY OTHER PERSON OR ENTITY IS ENTITLED TO DIRECT DAMAGES ARISING OUT OF OR IN CONNECTION WITH YOUR ACCESS, USE, OR INABILITY TO ACCESS OR USE, THE ONLINE PAYMENTS SERVICES OR ANY INFORMATION, PRODUCTS, OR OTHER CONTENT (INCLUDING THAT OF THIRD PARTIES) INCLUDED IN OR ACCESSIBLE THROUGH THE ONLINE PAYMENTS SERVICES, THE COLLECTIVE LIABILITY OF VALPAK AND ANY PROGRAM MANAGER, ISSUER, AND DEPOSITORY, OUR AND THEIR AFFILIATES and PARENT COMPANIES, AND OUR AND THEIR RESPECTIVE EMPLOYEES, OFFICERS, DIRECTORS, AGENTS, AND CONTRACTORS (REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, OR OTHERWISE) WILL NOT EXCEED $100.&lt;br/&gt;
+- IN ADDITION TO AND WITHOUT LIMITING ANY OF THE FOREGOING, WE WILL HAVE NO LIABILITY FOR ANY FAILURE OR DELAY RESULTING FROM ANY CONDITION BEYOND OUR REASONABLE CONTROL, INCLUDING, WITHOUT LIMITATION, ACTS OF GOD, ACTS OF TERRORISM, LABOR CONDITIONS, POWER FAILURES, INTERNET DISTURBANCES, OR ANY SERVICES OR SYSTEMS CONTROLLED BY THIRD PARTIES.&lt;br/&gt;
+- THE LIMITATIONS IN THIS SECTION DO NOT AFFECT ANY LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;</value>
+    </values>
+    <values>
+        <field>ZVP_Terms_of_Use_Section_2__c</field>
+        <value xsi:type="xsd:string">Funds collected through use of Valpak’s online payment services will be in U.S. dollars.  Due to the way transactions are processed by third parties like credit card issuers and banks, there may be delays of 1-3 days in posting your payment to Valpak’s records.  The payment information you provide through use of Valpak’s online payments services is encrypted when transmitted through the Internet.  Additionally, the payment information submitted is immediately tokenized and is not stored by Valpak in its original form.&lt;br/&gt;   
+&lt;br/&gt;
+By using Valpak’s online payments services, you understand that the data submitted to us, including any personally identifiable information, may be used by Valpak and shared with payment processors  if necessary and for the sole purpose of offering and administering the online payment(s), and you consent to such use.&lt;br/&gt;
+&lt;br/&gt;  
+You understand that this authorization will be in effect until Valpak is notified in writing that Valpak’s online payments services are no longer desired, and Valpak is allowed a reasonable time to act on the notification.&lt;br/&gt; 
+&lt;br/&gt;   
+You understand that the consents, the agreements contained in these Terms, and the information you provide through use of Valpak’s online payments services may be assigned or transferred by Valpak to a successor-in-interest that purchases substantially all of the assets or equity of Valpak, or where Valpak is not the surviving entity by way of merger or other consolidation, and you consent to such transfer.&lt;br/&gt;   
+&lt;br/&gt;   
+If you have any questions or concerns, please contact your Valpak sales representative.</value>
+    </values>
+    <values>
+        <field>ZVP_Variable_Recurring_Dynamic_Terms__c</field>
+        <value xsi:type="xsd:string">You hereby authorize Valpak to charge the credit card or ACH account you provided on a recurring monthly schedule to pay for ongoing advertising fees.  You understand that you will receive a receipt from Valpak when the payment is processed and that the related charge will appear on your credit card bill or be posted to your ACH account, as the case may be. You understand that you are authorizing a variable amount to be charged to the credit card or ACH account you provide, and that that you, at your option, may require advanced notice of such variable charges.  Notwithstanding the foregoing, you have agreed that prior notice of a variable charge will not be required if such charge does not amount to more than 150% of the estimated amount.&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;</value>
+    </values>
+    <values>
+        <field>ZVP_Variable_Recurring_Help_Text__c</field>
+        <value xsi:type="xsd:string">The account will be charged for the invoice amount plus past due balances on the specified preferred date.</value>
+    </values>
+</CustomMetadata>

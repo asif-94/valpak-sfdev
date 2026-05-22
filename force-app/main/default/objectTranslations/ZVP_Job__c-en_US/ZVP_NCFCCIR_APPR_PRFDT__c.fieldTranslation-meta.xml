@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- NonCore Fly/Card/Circ  Proof Approval Deadline --></help>
+    <label><!-- Fly/Card/Circ Final Art Approval  Due --></label>
+    <name>ZVP_NCFCCIR_APPR_PRFDT__c</name>
+</CustomFieldTranslation>

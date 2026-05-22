@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The amount to be authorized or charged by the next transaction. If there are multiple charges, this field will automatically reflect the Amount of the order minus the total amount of successful charges. --></help>
+    <label><!-- Charge Amount --></label>
+    <name>ChargentOrders__Charge_Amount__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Delete_Flag__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set Delete Flag for Record instead of Delete Id, so the Follow-on Actions can be done later</description>
+    <inlineHelpText>Set Delete Flag for Record instead of Delete Id, so the Follow-on Actions can be done later</inlineHelpText>
+    <label>Delete Flag</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

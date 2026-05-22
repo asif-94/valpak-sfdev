@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assign Type to Custom Type, so it will be Used to Reports/Score Card</description>
+        <name>Assign_Type_to_Custom_Type</name>
+        <label>Assign Type to Custom Type</label>
+        <locationX>402</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Activity_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Type</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>New</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Customer_Type</name>
+        <label>Set Customer Type</label>
+        <locationX>226</locationX>
+        <locationY>1403</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Customer_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fCustomerType</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Related_Contact_ID__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>for Customer type</description>
+        <name>Temp_Set_Contact</name>
+        <label>Temp Set Contact</label>
+        <locationX>50</locationX>
+        <locationY>1103</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Related_Contact_ID__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Customer_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Task Type as &apos;Email&apos;</description>
+        <name>Type_Assign</name>
+        <label>Type Assign</label>
+        <locationX>402</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>When_Type_Change</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Store Id as check record returned</description>
+        <name>WhatId_GetAccount</name>
+        <label>WhatId GetAccount</label>
+        <locationX>314</locationX>
+        <locationY>1211</locationY>
+        <assignmentItems>
+            <assignToReference>vDirectAccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Customer_Type</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Non-Coach Record Types Start with Lead/Queue has Subject Starts with Engage Campaign:/Email:Pardot</description>
+        <name>is_Email_Type</name>
+        <label>is Email Type</label>
+        <locationX>534</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>When_Type_Change</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Email_Type</name>
+            <conditionLogic>(1 or  2 or 3 ) AND 4 AND 5 AND (6 or 7 )</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Engage Campaign:</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Email:</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pardot</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Coach_Task_Record_Type</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>003</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00Q</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Type_Assign</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Email Type</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>New</name>
+        <label>New</label>
+        <locationX>534</locationX>
+        <locationY>887</locationY>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>NewOutcome</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fisNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Relat</targetReference>
+            </connector>
+            <label>New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Relat</name>
+        <label>Related To</label>
+        <locationX>226</locationX>
+        <locationY>995</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Lead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00Q</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Customer_Type</targetReference>
+            </connector>
+            <label>Lead</label>
+        </rules>
+        <rules>
+            <name>Contact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>003</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Temp_Set_Contact</targetReference>
+            </connector>
+            <label>Contact</label>
+        </rules>
+        <rules>
+            <name>Direct_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhatId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhatId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>001</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Account</targetReference>
+            </connector>
+            <label>Direct Account</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>New Task/Type Changed</description>
+        <name>When_Type_Change</name>
+        <label>When Type Change</label>
+        <locationX>534</locationX>
+        <locationY>587</locationY>
+        <defaultConnector>
+            <targetReference>New</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Type_Changed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Type_to_Custom_Type</targetReference>
+            </connector>
+            <label>Type Changed</label>
+        </rules>
+    </decisions>
+    <description>RTBS Task Follow-up
+07.02.2025 Customer Type</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fCustomerType</name>
+        <dataType>String</dataType>
+        <expression>IF({!fLatestPrintOrderDatePlus13Months} = DATE(1901,02,01), &apos;New&apos;,
+IF({!fLatestPrintOrderDatePlus13Months} &lt; BLANKVALUE({!$Record.ActivityDate}, TODAY()), &apos;New 13&apos;,
+&apos;Existing&apos;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>fisNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <description>Temp convert dates to numbers for MAX to work</description>
+        <name>fLatestPrintOrderDatePlus13Months</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS(
+	IF(NOT(ISBLANK({!vDirectAccountId})),
+	DATE(1900,01,01) +
+	MAX(
+		BLANKVALUE({!Get_Account.ZVP_Latest_Clipp_Print_Date__c}, DATE(1900,1,1)) - DATE(1900,01,01),
+		BLANKVALUE({!Get_Account.ZVP_Latest_Solo_Order_Date__c}, DATE(1900,1,1)) - DATE(1900,01,01),
+		BLANKVALUE({!Get_Account.ZVP_Latest_Print_Order_Date__c}, DATE(1900,1,1)) - DATE(1900,01,01)
+	),
+	IF(ISBLANK({!$Record.ZVP_Related_Contact_ID__c}), DATE(1900,1,1),
+	DATE(1900,01,01) +
+	MAX(
+		BLANKVALUE({!$Record.ZVP_Related_Contact_ID__r.Account.ZVP_Latest_Clipp_Print_Date__c}, DATE(1900,1,1)) - DATE(1900,01,01),
+		BLANKVALUE({!$Record.ZVP_Related_Contact_ID__r.Account.ZVP_Latest_Solo_Order_Date__c}, DATE(1900,1,1)) - DATE(1900,01,01),
+		BLANKVALUE({!$Record.ZVP_Related_Contact_ID__r.Account.ZVP_Latest_Print_Order_Date__c}, DATE(1900,1,1)) - DATE(1900,01,01)
+	))),
+13)</expression>
+    </formulas>
+    <interviewLabel>RTBS: Task Follow-up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS: Task Follow-up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>314</locationX>
+        <locationY>1103</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>WhatId_GetAccount</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>408</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>is_Email_Type</targetReference>
+        </connector>
+        <object>Task</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>vDirectAccountId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

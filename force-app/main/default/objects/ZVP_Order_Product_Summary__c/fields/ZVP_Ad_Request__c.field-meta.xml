@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Ad_Request__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Ad Request</description>
+    <inlineHelpText>Ad Request Case</inlineHelpText>
+    <label>Ad Request</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Account did Not Match to Case Account</errorMessage>
+        <filterItems>
+            <field>$Source.ZVP_Account__c</field>
+            <operation>equals</operation>
+            <valueField>Case.AccountId</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Case.ZVP_Record_Type__c</field>
+            <operation>startsWith</operation>
+            <value>AD Request</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Case</referenceTo>
+    <relationshipLabel>Order Product Summaries</relationshipLabel>
+    <relationshipName>Order_Product_Summaries</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

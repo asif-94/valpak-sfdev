@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Reason request no longer needed --></help>
+    <label><!-- Cancel Reason --></label>
+    <name>ZVP_Cancel_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Contract Canceled</masterLabel>
+        <translation><!-- Contract Canceled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Contract Paid in Full</masterLabel>
+        <translation><!-- Contract Paid in Full --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Error</masterLabel>
+        <translation><!-- Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pay with Cash</masterLabel>
+        <translation><!-- Pay with Cash --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pay with Paper Check</masterLabel>
+        <translation><!-- Pay with Paper Check --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unlinked Consent on File</masterLabel>
+        <translation><!-- Unlinked Consent on File --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wrong Amount</masterLabel>
+        <translation><!-- Wrong Amount --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

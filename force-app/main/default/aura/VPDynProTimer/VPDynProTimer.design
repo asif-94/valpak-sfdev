@@ -1,0 +1,33 @@
+<!--
+ - Created by akantipu on 1/21/2020.
+ -->
+
+<design:component>
+    <design:attribute name="title" label="Label" description="Label of you Component and is same as myDynPro Setup meta data Label "/>
+    <design:attribute name="DisplayFormat" label="Choose Dispplay Format"
+                      datasource="Day, Hour, Minute, Second"/>
+    <design:attribute   name="hidewhenFinish" label="hide when Finish" description="Don't Show Timer when Timer sets to Zero "/>
+    <design:attribute   name="showCounterUp" label="Show Upward Counter" description="Keep Showing Timer Upwards also"/>
+    <design:attribute   name="FinishMessage" label="Finish Message" description="Show this Text when Finish "/>
+    <design:attribute name="lookupField" label="Lookup Field Name for Target Object"
+                      description="Lookup relation id Field name or Formula field to Grand parent Id. Ex. Formula:Account.Parent.Id "/>
+    <design:attribute name="ChildRelationshipName"
+                      label="Child Relationship Name(s) "
+                      description="Child Relationship Name, if Child Records of Target Object wants to display. Use Semicolon(;) sepetrated for multi-level. Ex. ChildAccounts;Contacts;Cases. For Custom Relations add __r. Ex. NameSpace__ChildRelation__r"/>
+    <design:attribute name="fieldsToDisplay"
+                      label="Field Name of Target Object or Child Object"
+                      description="Date / DateTime Field of Target Object or Child Object. All Fieldnames are Case Sensitive, so copy from Object manager." />
+    <design:attribute name="ChildRecordTitleField"
+                      label="Child Record Title field Name"
+                      description="Enter Technical Field name of the Child Object to show as Title on Tab" />
+    <design:attribute name="ChildRecordFilter"
+                      label="Filter criteria of Child Records, If any"
+                      description="Enter Filter Condition with and/or combinations which will allow in SOQL Query. Use Semicolon(;) sepetrated for multi-level. Use : in Front of Dynamic Binding of Current Object Field. Ex. Status != 'Closed' and Birthdate = today and Priority >= :current_oppt_priority " />
+    <design:attribute name="ChildRecordsOrderBy"
+                      label="Sort Order of Child Records, If any"
+                      description="Enter Comma seperated Fields of Sort child records. Ex. Name,Birthdate " />
+
+    <design:attribute name="compDescription"
+                      label="Description"
+                      description="Enter Component Detail Description, so Admins can Understand the Usage. " />
+</design:component>

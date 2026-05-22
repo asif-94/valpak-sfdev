@@ -1,0 +1,30 @@
+/**
+ * Created by austinturner on 5/22/18.
+ */
+.THIS {
+}
+
+.THIS .qty-under {
+    color: #ffb75d;
+}
+
+.THIS .qty-over {
+    color: #c23934;
+}
+
+.THIS .qty-match {
+    color: #04844b;
+}
+
+.THIS .bundle-wrapper-row{
+    /* background-color: rgb(243, 242, 242); */
+    border-top: 1px solid #dddbda;
+}
+
+.THIS .disabled-dist-icon {
+    fill: rgba(112, 110, 107, 0.23);
+}
+
+.THIS .disabled-dist-icon svg {
+    fill: rgba(112, 110, 107, 0.23);
+}

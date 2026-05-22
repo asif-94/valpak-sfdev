@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Valpak is for Valpak only non-owned markets.  Otherwise consent terms will include Clipper. --></help>
+    <label><!-- Payment Consent Template --></label>
+    <name>ZVP_Payment_Consent_Template__c</name>
+    <picklistValues>
+        <masterLabel>Clipper Payment Consent wo AutoPay</masterLabel>
+        <translation><!-- Clipper Payment Consent wo AutoPay --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payment Consent w AutoPay</masterLabel>
+        <translation><!-- Payment Consent w AutoPay --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payment Consent wo AutoPay</masterLabel>
+        <translation><!-- Payment Consent wo AutoPay --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Payment Consent wo AutoPay</masterLabel>
+        <translation><!-- Valpak Payment Consent wo AutoPay --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

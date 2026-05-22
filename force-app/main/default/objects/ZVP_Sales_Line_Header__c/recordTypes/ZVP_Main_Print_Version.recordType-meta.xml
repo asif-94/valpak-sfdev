@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Main_Print_Version</fullName>
+    <active>true</active>
+    <description>Main Print Version</description>
+    <label>Main Print Version</label>
+    <picklistValues>
+        <picklist>ZVP_Type__c</picklist>
+        <values>
+            <fullName>Desoto</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 12/15/17 - displays Cloudingo merged information from Specific field Master overrides.  Only a few fields are set as Master field overrides - .e.g in some cases most recent Phone will override the phone on Master record. --></help>
+    <label><!-- Cloudingo Contact Merge Overrides --></label>
+    <name>ZVP_Cloudingo_Contact_Merge_Overrides__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Accept Capital One Virtual Credit Card? --></label>
+    <name>ZVP_Accept_Capital_One_Virtual_CC__c</name>
+</CustomFieldTranslation>

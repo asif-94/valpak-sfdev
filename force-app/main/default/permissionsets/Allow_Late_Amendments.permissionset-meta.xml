@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>ZVP_Allow_Late_Amendments</name>
+    </customPermissions>
+    <description>For Non-System Admins allow Late Amendments (Used in Lock Amendment Record, Skip Inventory Val, Skip Deadline Checks)</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Late Amendments</label>
+</PermissionSet>

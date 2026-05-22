@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The date/time when the invoice finished processing generation and sending --></help>
+    <label><!-- Processed Timestamp --></label>
+    <name>ZVP_Processed_Timestamp__c</name>
+</CustomFieldTranslation>

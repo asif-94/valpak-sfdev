@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Route_Geo_Location__c</fullName>
+    <description>Route Geo Location</description>
+    <displayLocationInDecimal>true</displayLocationInDecimal>
+    <inlineHelpText>Route Geo Location</inlineHelpText>
+    <label>Route Geo Location</label>
+    <required>false</required>
+    <scale>15</scale>
+    <trackTrending>false</trackTrending>
+    <type>Location</type>
+</CustomField>

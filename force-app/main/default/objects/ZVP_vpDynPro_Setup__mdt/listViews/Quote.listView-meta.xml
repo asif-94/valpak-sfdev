@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote</fullName>
+    <columns>MasterLabel</columns>
+    <columns>DeveloperName</columns>
+    <columns>Show_Pdf_Button__c</columns>
+    <columns>Lazy_View__c</columns>
+    <columns>New_Button_Object__c</columns>
+    <columns>Grid_Fields_Editable_Control__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ObjectName__c</field>
+        <operation>contains</operation>
+        <value>Quote</value>
+    </filters>
+    <label>Quote</label>
+</ListView>

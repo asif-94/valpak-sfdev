@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Earliest Service Date Job&apos;s-&gt;Default Exp Date --></help>
+    <label><!-- Earliest Exp Date --></label>
+    <name>ZVP_Earliest_Exp_Date__c</name>
+</CustomFieldTranslation>

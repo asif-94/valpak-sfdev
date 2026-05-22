@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- JSON representation of the Lead Core Flow Test --></help>
+    <label><!-- Lead Test Results (Deprecated) --></label>
+    <name>RDNACadence__Lead_Test_Results__c</name>
+</CustomFieldTranslation>

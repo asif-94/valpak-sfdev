@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Order Source field defines the order entry source for this transaction. --></help>
+    <label><!-- Order Source --></label>
+    <name>ChargentOrders__OrderSource__c</name>
+    <picklistValues>
+        <masterLabel>Corporate Cash Disbursement</masterLabel>
+        <translation><!-- Corporate Cash Disbursement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>E-commerce</masterLabel>
+        <translation><!-- E-commerce --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Installment</masterLabel>
+        <translation><!-- Installment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mail</masterLabel>
+        <translation><!-- Mail --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prearranged Payment and Deposit</masterLabel>
+        <translation><!-- Prearranged Payment and Deposit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recurring</masterLabel>
+        <translation><!-- Recurring --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recurring Mail</masterLabel>
+        <translation><!-- Recurring Mail --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recurring Telephone</masterLabel>
+        <translation><!-- Recurring Telephone --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail</masterLabel>
+        <translation><!-- Retail --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Telephone</masterLabel>
+        <translation><!-- Telephone --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

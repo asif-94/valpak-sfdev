@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Designates if an action is skipped manually by a rep or via automation --></help>
+    <label><!-- Is Skipped --></label>
+    <name>RDNACadence__Is_Skipped__c</name>
+</CustomFieldTranslation>

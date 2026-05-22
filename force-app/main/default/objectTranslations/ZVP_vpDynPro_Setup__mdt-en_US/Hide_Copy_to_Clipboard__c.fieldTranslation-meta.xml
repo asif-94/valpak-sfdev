@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Hide Copy to Clipboard --></help>
+    <label><!-- S15. Hide Copy to Clipboard --></label>
+    <name>Hide_Copy_to_Clipboard__c</name>
+</CustomFieldTranslation>

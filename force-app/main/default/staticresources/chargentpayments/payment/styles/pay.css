@@ -1,0 +1,132 @@
+@charset "UTF-8";
+/* CSS Document */
+
+body {
+		font-family: 'HurmeGeometricSans4-Regular', Gotham, "Helvetica Neue", Helvetica, Arial, "sans-serif";
+	}
+	h1, h2, h3, h4, h5, h6 {
+		font-family: 'HurmeGeometricSans4-SemiBold', Gotham, "Helvetica Neue", Helvetica, Arial, "sans-serif";
+		color: rgba(18,40,59, 1);
+		margin-top:10px;
+		margin-bottom:20px;
+		font-weight:600;
+	}
+	p, li {
+		font-family: 'HurmeGeometricSans4-Regular', Gotham, "Helvetica Neue", Helvetica, Arial, "sans-serif";
+		font-size:17px;
+		line-height: 1.6;
+		margin-top:10px;
+		margin-bottom: 25px;
+		font-weight: 200;
+	}
+	ul, ol {
+		margin-bottom: 30px;
+	}
+	
+	li {
+		margin-top:10px;
+		margin-bottom: 10px;
+	}
+	.bold {
+		font-family: 'HurmeGeometricSans4-Black', Gotham, "Helvetica Neue", Helvetica, Arial, "sans-serif";
+		font-weight:900;
+	}
+.container-fluid {
+	width:100%;
+	max-width:960px;
+}
+	.master-header-container {
+		background-color:#13283b;
+	}	
+	.master-header {
+			position: relative;
+		}
+	.logo {
+		padding:20px;
+	}
+	.logo img {
+		width:100%;
+		max-width: 120px;
+	}
+	
+
+	.green-bar {
+		width:100%;
+		height:20px;
+		background-color: rgba(130,188,0, 1);
+		position:relative;
+		
+	}
+	.green-bar:after {
+		content:"";
+		display:block;
+		width: 0; 
+  		height: 0; 
+		position:absolute;
+		left: 50%;
+		top: 20px;
+		margin-left:-20px;
+  		border-left: 20px solid transparent;
+  		border-right: 20px solid transparent;
+  		border-top: 20px solid rgba(130,188,0, 1);
+	}
+	
+	.main-content {
+		padding: 40px 0 30px 0;
+	}
+	.light-blue {
+		background-color: rgba(18,40,59, 0.1);
+	}
+	blockquote {
+		border-left-color:#00A0DF;
+	}
+	blockquote footer {
+		background-color: transparent;
+		padding:0;
+	}
+	footer {
+		padding: 20px;
+		background-color: #fff;;
+		color: #fff;
+	}
+
+	.btn-primary {
+		background-color: rgba(18,40,59, 0.9);
+	}
+	.btn-primary:hover {
+		background-color: rgba(18,40,59, 1);
+	}
+	.btn-success {
+		background-color: rgba(130,188,0, 0.9);
+	}
+	.btn-success:hover {
+		background-color: rgba(130,188,0, 1);
+	}
+	.btn-info {
+		background-color: rgba(0,160,223, 0.9);
+	}
+	.btn-info:hover {
+		background-color: rgba(0,160,223, 1);
+	}
+		.carousel-indicators li {
+			border-color: rgba(18,40,59, 0.9);
+		}
+		.carousel-indicators .active {
+			background-color: rgba(18,40,59, 0.9);
+		}
+
+	.cta {
+			display:none;
+		}
+	.embed-responsive-16by9 {
+		padding-bottom: 56%;
+	}
+	
+	/*  Mobile Styles  */
+	
+	@media all and (max-width: 767px){
+		br {display:none;}		
+
+	}
+
+

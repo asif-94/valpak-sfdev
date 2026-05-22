@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>選取主要物件中的來源欄位</label>
+    <name>echosign_dev1__Recipient_Field__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,210 @@
+<template>
+
+    <div class={flexipageRegionWidth}>
+       
+        
+    <template lwc:if={message}>
+        <lightning-card title="Quick Quote 2.0 Error(s)" icon-name="standard:account">     
+            <p><b style="color: red;">&emsp; {message}</b></p>
+        </lightning-card>
+    </template>
+
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+    <template if:false={isLoading}> 
+        <!-- Page 1 -->
+    <template lwc:if={isProductPage}> 
+    <template lwc:if={data}>
+        <lightning-card title="Quick Quote 2.0" icon-name="standard:account">
+        
+        <!-- Product Groups and Prducts -->
+
+        <lightning-layout horizontal-align='left' vertical-align='start' multiple-rows>
+            <lightning-layout-item flexibility="auto" padding='around-small'>
+                <lightning-radio-group 
+                    name="SelectProductGroup"
+                    type="radio"
+                    label="Select Product Group"
+                    options={productGroupOptions}
+                    value={selectedProductGroup}
+                    onchange={handleproductGroupChange} >
+                </lightning-radio-group>
+                
+            </lightning-layout-item>
+            
+            <lightning-layout-item flexibility="auto" padding='around-small'>
+                <lightning-radio-group 
+                name="SelectProduct"
+                type="radio"
+                label="Select Product"
+                options={ProductOptions}
+                value={selectedProduct}
+                onchange={handleProductChange} >
+            </lightning-radio-group>
+
+            </lightning-layout-item>
+            <!-- CCO Details -->
+            <lightning-layout-item flexibility="auto" padding='around-small'>
+                <template lwc:if={CCOAllowed}>
+                    <p> <b>Enter Deal Price & Value, for CCO Promo</b> </p>
+                    
+                    <p>***Leave Blank if not CCO Deal***</p>
+                    <p></p>
+                    <lightning-input type="number" label="CCO Deal Price" title="Enter CCO Deal Price $" value={CCODealPrice} step="0.01" formatter="currency"  onchange={handleCCODealPriceChange} ></lightning-input> 
+                    <lightning-input type="number" label="CCO Deal Value" title="Enter CCO Deal Value $" value={CCODealValue} step="0.01" formatter="currency" onchange={handleCCODealValueChange} ></lightning-input> 
+                </template>
+
+            </lightning-layout-item>
+            
+
+        </lightning-layout>
+        <!-- Frequency -->
+         <template lwc:if={noshowfrequency}>
+        <lightning-layout   class="slds-p-around_small" horizontal-align='left' vertical-align='start' multiple-rows >
+            <lightning-layout-item padding='around-small'>
+                <lightning-input type="number" label="Frequency" disabled={frequecydisable} title="Enter Frequency of Sale (1-99)" value={frequency} min = "1" max = "99" step = "1" required onchange={handleFrequencyChange} ></lightning-input> 
+            </lightning-layout-item>
+        </lightning-layout>
+        </template>
+        <p slot="footer">
+            <template lwc:if={isfrequencyFound}>
+                <lightning-button variant="brand" label="Next: Mailing Area" title="Click to Continue to Select Mailing Area Job/NTAs" onclick={handleMailingArea} class="slds-m-right_x-small"></lightning-button>
+            </template>
+        </p>
+ 
+        </lightning-card>
+    
+    </template>
+</template>
+
+<!-- Page 2 -->
+    <template lwc:if={isMailingPage}> 
+
+    <template lwc:if={mailingJobs}>
+        <lightning-card  title={combinedTitle2} icon-name="standard:account">
+      
+           
+        <!-- Version & Mailing Market -->
+        <lightning-layout horizontal-align='left' vertical-align='start' multiple-rows>
+             
+            <lightning-layout-item padding='around-small'>
+                <lightning-input  label="Version Name" value={versionName} disabled={isversionsDisabled} onchange={handleVersionChange} ></lightning-input> 
+            </lightning-layout-item>
+            
+            
+            <lightning-layout-item flexibility="auto" padding='around-small'>
+                <lightning-select
+                    value={selectedMailingMarket}
+                    label="Select a Mailing Market"
+                    name="SelectMailingMarket"
+                    placeholder="Select Mailing Market"
+                    options={marketOptions}
+                    onchange={handleMarketChange}
+                    required
+                     >
+                </lightning-select>
+                
+            </lightning-layout-item>
+            
+        </lightning-layout>
+        <!-- Job NTA Fileter and Job NTA Entry -->
+       
+        <lightning-layout horizontal-align="center" vertical-align="center" multiple-rows>
+            <lightning-layout-item flexibility="auto" padding="around-small" size="12" small-device-size="4" medium-device-size="3" large-device-size="4">
+                <lightning-input label="Job NTA Filter" type="text" value={searchNTA} 
+                    placeholder="Filter NTA, Book or Zip" onchange={handleNtasearch}>
+                </lightning-input>
+            </lightning-layout-item>
+        
+            <lightning-layout-item flexibility="auto" padding="around-small" size="12" small-device-size="8" medium-device-size="9" large-device-size="8">
+                <lightning-input label="Job NTA Entry" type="text" value={jobNtaEntry} 
+                    placeholder="Enter Comma or Space Separated NTA(s) ...and Tab to Apply"
+                    onchange={handlejobNtaEntry} onblur={handlejobNtaEntryblur}>
+                </lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+        
+        <!-- Jobs and NTA Grids -->
+        <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-center">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_5-of-12 slds-p-around_small" style="height: 500px">
+                    <p><b>Select Mailing Job(s) from Same Mailing Month</b></p>
+                <lightning-datatable
+                    title="Select Mailing Job(s) from Same Mailing Month"
+                    key-field='Id'
+                    data={jobdata}
+                    columns={jobcolumns}
+                    max-row-selection="1"
+                    selected-rows={jobselectedrows}
+                    onrowselection={handlejobrowSelected} ></lightning-datatable>
+                </div>
+        
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 slds-large-size_7-of-12 slds-p-around_small" style="height: 500px">  
+                   <p><b>Mailing Job NTA(s)</b></p>  
+                <lightning-datatable
+                    title="Mailing Job NTA(s) "
+                    key-field='Id'
+                    data={jobNTAdata}
+                    columns={jobNTAcolumns}
+                    selected-rows={ntaselectedrows}
+                    onrowselection={handlejobNTArowSelected} ></lightning-datatable>
+            </div>
+        </div> 
+       
+        
+        <!-- Footer Summary on Page 2 -->
+
+
+                <p slot="footer" class="slds-text-align_center">
+                    <b>Total NTAs Selected: &emsp; {selectedDistribution.length} &emsp;</b>
+                    <lightning-button variant="brand" label="Clear Selection" title="Clear All Job NTAs Selected" 
+                        onclick={handleClearJobNTAs} class="slds-m-right_x-small">
+                    </lightning-button>
+        
+                    <lightning-button variant="brand" label="Save Distribution" title="Click to Continue to Add Selected Job/NTAs to Quote 1st Bundle" 
+                        onclick={handleSaveDistribution} class="slds-m-right_x-small">
+                    </lightning-button>
+                    
+                    <b>&emsp; Total Quantity: &emsp;</b>
+                    <lightning-formatted-number
+                        value={totalDistQty}
+                        format-style="decimal"
+                        maximum-fraction-digits="0"
+                        class="slds-m-right_x-small">
+                    </lightning-formatted-number>
+                </p>
+            
+       
+        
+
+        </lightning-card>
+    </template>
+    </template>
+
+    <!-- Page 3 -->
+    <template lwc:if={isQuotePage}> 
+
+        <lightning-card  title={combinedTitle2} icon-name="standard:account">
+
+                <lightning-layout horizontal-align='left' vertical-align='start' multiple-rows> 
+                    <lightning-layout-item padding='around-small'>
+                        <lightning-formatted-url value={quoteIdUrl} label={quoteRecord.Name} title={quoteRecord.Name} target="_blank"></lightning-formatted-url>
+                        <p>Saving Data and Processing happening in the background and may take up to 2 minutes.</p>
+                        <p>Go to your Quote Line Editor and refresh the latest Quote Data before any changes.</p>
+                        <p>Current Bundle/Distribution under Process. Add New Bundle to this Quote allowed in 30 Seconds...Please Wait. </p>
+                        
+                    </lightning-layout-item>
+                </lightning-layout>
+        <p slot="footer">
+            <lightning-button variant="brand" label="Add New Bundle" title="Current Bundle Under Process. Add New Bundle to this Quote allowed in 30 Seconds... " onclick={handleAddnewBundle} class="slds-m-right_x-small" disabled={isAddBundleDisabled} ></lightning-button>
+            <lightning-button variant="brand" label="Finish" title="Completed Quoting Process. Go to Quote" onclick={handleFinish} class="slds-m-right_x-small"></lightning-button>
+        </p>
+        </lightning-card>   
+
+    </template>
+
+</template>
+ 
+</div>
+
+</template>

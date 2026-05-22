@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Processed_Time_Dist_to_SAP__c</fullName>
+    <description>Date Time when Clipp Dist Processed to SAP &amp; Insert to Out Queue. Up on Dist Changes/Cancel this Value will Reset to Resend the Data to SAP.</description>
+    <inlineHelpText>Date Time when Clipp Dist Processed to SAP &amp; Insert to Out Queue. Up on Dist Changes/Cancel this Value will Reset to Resend the Data to SAP.</inlineHelpText>
+    <label>Processed Time Dist to SAP</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

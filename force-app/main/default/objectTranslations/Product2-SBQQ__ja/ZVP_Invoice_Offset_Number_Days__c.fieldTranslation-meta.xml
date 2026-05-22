@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of days invoice should generate for product from Invoice Offset Date --></help>
+    <label><!-- Invoice Offset Number Days --></label>
+    <name>ZVP_Invoice_Offset_Number_Days__c</name>
+</CustomFieldTranslation>

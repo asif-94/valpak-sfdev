@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Activate Automated Collections --></label>
+    <name>ChargentBase__Activate_Automated_Collections__c</name>
+</CustomFieldTranslation>

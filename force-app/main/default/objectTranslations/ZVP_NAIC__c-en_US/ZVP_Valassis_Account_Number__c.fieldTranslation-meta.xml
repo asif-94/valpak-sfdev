@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Valassis Acct # is Mapping from NAIC to Valassis Save Wrap Order Process --></help>
+    <label><!-- Valassis Account Number --></label>
+    <name>ZVP_Valassis_Account_Number__c</name>
+</CustomFieldTranslation>

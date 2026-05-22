@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Franchise short name. This is used to avoid a database query when creating Sales Line Header records. --></help>
+    <label><!-- Franchise Name --></label>
+    <name>ZVP_Franchise_Name__c</name>
+</CustomFieldTranslation>

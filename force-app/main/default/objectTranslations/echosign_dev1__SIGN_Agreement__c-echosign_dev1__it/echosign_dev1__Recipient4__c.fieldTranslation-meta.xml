@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Destinatario aggiuntivo 3 (Referente)</label>
+    <name>echosign_dev1__Recipient4__c</name>
+    <relationshipLabel>Accordi correlati (3)</relationshipLabel>
+</CustomFieldTranslation>

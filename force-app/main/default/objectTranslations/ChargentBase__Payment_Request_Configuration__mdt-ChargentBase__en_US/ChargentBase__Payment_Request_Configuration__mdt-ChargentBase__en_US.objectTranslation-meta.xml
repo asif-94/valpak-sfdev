@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Payment Request Configuration</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Payment Request Configurations</value>
+    </caseValues>
+    <layouts>
+        <layout>Payment Request Configuration Layout</layout>
+        <sections>
+            <label><!-- Boolean Values --></label>
+            <section>Boolean Values</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Footer Section --></label>
+            <section>Footer Section</section>
+        </sections>
+        <sections>
+            <label><!-- Other Settings --></label>
+            <section>Other Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Short Messages --></label>
+            <section>Short Messages</section>
+        </sections>
+        <sections>
+            <label><!-- Sites Details --></label>
+            <section>Sites Details</section>
+        </sections>
+        <sections>
+            <label><!-- Welcome Section --></label>
+            <section>Welcome Section</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

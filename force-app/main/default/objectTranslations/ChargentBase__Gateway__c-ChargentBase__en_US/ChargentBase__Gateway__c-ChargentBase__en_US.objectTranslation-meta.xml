@@ -1,0 +1,987 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Gateway</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Gateways</value>
+    </caseValues>
+    <layouts>
+        <layout>Adyen</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Astropay</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Astropay Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Authorize.net Layout</layout>
+        <sections>
+            <label><!-- Charge Settings --></label>
+            <section>Charge Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Settings --></label>
+            <section>Gateway Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Method Settings --></label>
+            <section>Payment Method Settings</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Barclays ePDQ</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>BlueSnap</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Braintree</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Cybersource Layout</layout>
+        <sections>
+            <label><!-- Charge Settings --></label>
+            <section>Charge Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Settings --></label>
+            <section>Gateway Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Key --></label>
+            <section>Key</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Method Settings --></label>
+            <section>Payment Method Settings</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>EPX</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Ezidebit</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>FatZebra</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Forte</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Gateway Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Forced Failures --></label>
+            <section>Forced Failures</section>
+        </sections>
+        <sections>
+            <label><!-- Key (Cybersource) --></label>
+            <section>Key (Cybersource)</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Linked2Pay</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Litle Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>MeS Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>MerchantWarrior</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>ModusLink</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Moneris</layout>
+        <sections>
+            <label><!-- Advanced tokenization Setup --></label>
+            <section>Advanced tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>NMI Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Netbanx</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Network Merchants Incorporated (NMI) Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Orbital Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>PayPal</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Method Behavior --></label>
+            <section>Payment Method Behavior</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>PayTrace</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>PayU</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Paya Direct Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Payflow Pro Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Paysafe</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>PlanetPayment</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Realex</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Rectangle Health Layout</layout>
+        <sections>
+            <label><!-- Allowed Actions --></label>
+            <section>Allowed Actions</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Setup Details --></label>
+            <section>Gateway Setup Details</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction Directives --></label>
+            <section>Transaction Directives</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>SecureCo</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Stripe</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>TransactPro</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>USAePay</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>VeriPay</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>eProcessingNet Layout</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>eWay</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>iATS</layout>
+        <sections>
+            <label><!-- Advanced Tokenization Setup --></label>
+            <section>Advanced Tokenization Setup</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Record type for Adyen Gateway --></description>
+        <label><!-- Adyen --></label>
+        <name>ChargentBase__Adyen</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the AstroPay gateway. --></description>
+        <label><!-- AstroPay --></label>
+        <name>ChargentBase__Astropay</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Authorize.net gateway. --></description>
+        <label><!-- Authorize.net --></label>
+        <name>ChargentBase__Authorizenet</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Barclaycard ePDQ Gateway (UK / EU) --></description>
+        <label><!-- Barclaycard ePDQ --></label>
+        <name>ChargentBase__Barclays_ePDQ</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the BlueSnap Gateway. --></description>
+        <label><!-- BlueSnap --></label>
+        <name>ChargentBase__BlueSnap</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Braintree Gateway. --></description>
+        <label><!-- Braintree --></label>
+        <name>ChargentBase__Braintree</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Cybersource Gateway. --></description>
+        <label><!-- Cybersource --></label>
+        <name>ChargentBase__Cybersource</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the EPX Gateway. --></description>
+        <label><!-- EPX payments --></label>
+        <name>ChargentBase__EPX_payments</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Ezidebit Gateway --></description>
+        <label><!-- Ezidebit --></label>
+        <name>ChargentBase__Ezidebit</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the FatZebra Gateway. --></description>
+        <label><!-- FatZebra --></label>
+        <name>ChargentBase__FatZebra</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Forte Gateway. --></description>
+        <label><!-- Forte --></label>
+        <name>ChargentBase__Forte</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Linked2Pay Gateway. --></description>
+        <label><!-- Linked2Pay --></label>
+        <name>ChargentBase__Linked2Pay</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Vantiv Gateway and Payment Processsing network. --></description>
+        <label><!-- Vantiv --></label>
+        <name>ChargentBase__Litle</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Merchant Warrior Gateway --></description>
+        <label><!-- Merchant Warrior --></label>
+        <name>ChargentBase__MerchantWarrior</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the ModusLink Gateway --></description>
+        <label><!-- ModusLink --></label>
+        <name>ChargentBase__ModusLink</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Moneris eSELECT Plus Gateway (Canada) --></description>
+        <label><!-- Moneris (CA) --></label>
+        <name>ChargentBase__Moneris_CA</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Moneris eSELECT Plus Gateway (United States) --></description>
+        <label><!-- Moneris (US) --></label>
+        <name>ChargentBase__Moneris_US</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Paysafe (aka Netbanx) --></description>
+        <label><!-- Paysafe --></label>
+        <name>ChargentBase__Netbanx</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Network Merchants Gateway --></description>
+        <label><!-- Network Merchants Incorporated (NMI) --></label>
+        <name>ChargentBase__Network_Merchants_Incorporated_NMI</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Network Merchants Gateway (Authorize.net Emulator) --></description>
+        <label><!-- Network Merchants (NMI) - Auth.net emulator --></label>
+        <name>ChargentBase__Network_Merchants_NMI</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Chase Orbital Gateway (for Chase Paymentech). --></description>
+        <label><!-- Orbital (Chase Paymentech) --></label>
+        <name>ChargentBase__Orbital</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- PayPal Gateway --></description>
+        <label><!-- PayPal --></label>
+        <name>ChargentBase__PayPal</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the PayTrace Gateway. --></description>
+        <label><!-- PayTrace --></label>
+        <name>ChargentBase__PayTrace</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the PayU Gateway. --></description>
+        <label><!-- PayU --></label>
+        <name>ChargentBase__PayU</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Paya Direct API Connection Gateway --></description>
+        <label><!-- Paya Direct --></label>
+        <name>ChargentBase__Paya_Direct</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Payflow Pro (Paypal) Gateway. --></description>
+        <label><!-- Payflow Pro (PayPal) --></label>
+        <name>ChargentBase__PayflowProPayPal</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Paymentus Gateway. --></description>
+        <label><!-- Paymentus --></label>
+        <name>ChargentBase__Paymentus</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Planet Payment Gateway. --></description>
+        <label><!-- PlanetPayment --></label>
+        <name>ChargentBase__PlanetPayment</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Platinum Payments Gateway (Authorize.net Emulator) --></description>
+        <label><!-- Platinum Payments --></label>
+        <name>ChargentBase__Platinum_Payments</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Realex payment gateway. (UK/IE/EU) --></description>
+        <label><!-- Realex Payments --></label>
+        <name>ChargentBase__Realex_Payment</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Rectangle Health --></label>
+        <name>ChargentBase__Rectangle_Health</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the SecureCo Gateway. --></description>
+        <label><!-- SecureCo --></label>
+        <name>ChargentBase__SecureCo</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Stripe Gateway --></description>
+        <label><!-- Stripe --></label>
+        <name>ChargentBase__Stripe</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Transact Pro (1st Payments) Gateway. --></description>
+        <label><!-- TransactPro --></label>
+        <name>ChargentBase__TransactPro</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the Merchant eSolutions Gateway --></description>
+        <label><!-- Merchant e-Solutions --></label>
+        <name>ChargentBase__Trident_Gateway_MeS</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the USAePay Gateway --></description>
+        <label><!-- USAePay --></label>
+        <name>ChargentBase__USAePay</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the VeriPay Gateway. --></description>
+        <label><!-- VeriPay --></label>
+        <name>ChargentBase__VeriPay</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the eProcessingNetwork Gateway. --></description>
+        <label><!-- eProcessingNetwork --></label>
+        <name>ChargentBase__eProcessingNetwork</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the eWay gateway --></description>
+        <label><!-- eWay --></label>
+        <name>ChargentBase__eWay</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Choose this to connect to the iATS Payments Gateway. --></description>
+        <label><!-- iATS Payments --></label>
+        <name>ChargentBase__iATS</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Default Payment Method for Payment Console must be available. --></errorMessage>
+        <name>ChargentBase__Check_Default_Payment_Method_for_PC</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Default Payment Method for Payment Request must be available. --></errorMessage>
+        <name>ChargentBase__Check_Default_Payment_Method_for_PR</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Error! “PayFlow Use Recurring Profiles” can be used with Payflow Pro (PayPal) gateway only. --></errorMessage>
+        <name>ChargentBase__Recurring_Profiles_Record_Type_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Error! “PayFlow Use Recurring Profiles” can be used with Tokenization enabled only. --></errorMessage>
+        <name>ChargentBase__Recurring_Profiles_Tokenization_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Static Charge Amount is NULL or has a negative amount. Please review the record making the value positive. --></errorMessage>
+        <name>ChargentBase__Static_Charge_Amount_Check</name>
+    </validationRules>
+</CustomObjectTranslation>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Blank for Estimated/Earned records.  For Actual: Aging = Aging modifier amounts, Bonus = a bonus, Mark Up/Down is for Mark Up/Down modifier amounts, Sales = Flat/Override Commission amounts --></help>
+    <label><!-- Compensation Type --></label>
+    <name>ZVP_Compensation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Aging</masterLabel>
+        <translation><!-- Aging --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bonus</masterLabel>
+        <translation><!-- Bonus --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Commission % Incentive</masterLabel>
+        <translation><!-- Commission % Incentive --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Correction</masterLabel>
+        <translation><!-- Correction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mark Up/Down</masterLabel>
+        <translation><!-- Mark Up/Down --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Milestone</masterLabel>
+        <translation><!-- Milestone --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne Incentive</masterLabel>
+        <translation><!-- PlusOne Incentive --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Regional Incentive</masterLabel>
+        <translation><!-- Regional Incentive --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales</masterLabel>
+        <translation><!-- Sales --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

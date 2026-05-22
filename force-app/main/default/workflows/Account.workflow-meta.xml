@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Franchise_Account_Created</fullName>
+        <description>Franchise Account Created</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Admin</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Franchise_Account_Created</template>
+    </alerts>
+    <alerts>
+        <fullName>Franchise_Account_Name_Changed</fullName>
+        <description>Franchise Account Name Changed</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Admin</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Franchise_Name_Change</template>
+    </alerts>
+    <alerts>
+        <fullName>Notification_of_Enabled_Franchise_in_Salesforce_com</fullName>
+        <description>Notification of Enabled Franchise in Salesforce.com</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Admin</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Related/Notification_of_Enabled_Franchise_in_Salesforce_com2</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>ringdna100__Unset_Account_RingDNA_Context</fullName>
+        <field>ringdna100__RingDNA_Context__c</field>
+        <literalValue>0</literalValue>
+        <name>Unset Account RingDNA Context</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>ringdna100__Unset Account RingDNA Context</fullName>
+        <actions>
+            <name>ringdna100__Unset_Account_RingDNA_Context</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Account.ringdna100__RingDNA_Context__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Summary</fullName>
+        <default>true</default>
+        <label>Monthly Investment Summary</label>
+    </customValue>
+    <customValue>
+        <fullName>Detailed</fullName>
+        <default>false</default>
+        <label>Line Item Details</label>
+    </customValue>
+    <masterLabel>Billing Document Lines Display</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

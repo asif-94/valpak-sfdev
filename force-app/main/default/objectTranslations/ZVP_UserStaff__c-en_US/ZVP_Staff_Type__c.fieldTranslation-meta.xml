@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Staff Type --></label>
+    <name>ZVP_Staff_Type__c</name>
+    <picklistValues>
+        <masterLabel>Contractor[C]</masterLabel>
+        <translation><!-- Contractor[C] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise[FR]</masterLabel>
+        <translation><!-- Franchise[FR] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full Time[FT]</masterLabel>
+        <translation><!-- Full Time[FT] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Part Time[PT]</masterLabel>
+        <translation><!-- Part Time[PT] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Temporary[TMP]</masterLabel>
+        <translation><!-- Temporary[TMP] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

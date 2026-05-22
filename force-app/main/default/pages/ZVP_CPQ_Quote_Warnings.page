@@ -1,0 +1,10 @@
+<apex:page id="QuoteSave" standardController="SBQQ__Quote__c" extensions="ZVP_CPQ_Quote_WarningsController" lightningStyleSheets="true">
+<apex:slds />
+<div class="slds-scope">
+   <apex:outputText style="font-style:italic" value="Please select a primary contact for your Account." rendered="{!primaryContactmiss}">
+    </apex:outputText>
+    <apex:outputText style="font-style:italic" value="Email address missing for your Primary Contact." rendered="{!primaryContactEmailmiss}">
+    </apex:outputText>
+     
+</div>
+</apex:page>

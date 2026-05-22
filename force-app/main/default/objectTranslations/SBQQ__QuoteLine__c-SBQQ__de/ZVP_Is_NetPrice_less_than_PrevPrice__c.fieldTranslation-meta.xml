@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Check if Net Monthly Unit Price (List Unit Price after all discounts) is less than the Previous List Unit Sale Price --></help>
+    <label><!-- Is NetPrice less than PrevPrice --></label>
+    <name>ZVP_Is_NetPrice_less_than_PrevPrice__c</name>
+</CustomFieldTranslation>

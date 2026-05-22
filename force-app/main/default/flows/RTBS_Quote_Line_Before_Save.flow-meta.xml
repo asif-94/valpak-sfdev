@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Ad_Req_Num</name>
+        <label>Ad Req Num</label>
+        <locationX>754</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Ad_Request_Case_Num_Entry__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.ZVP_Ad_Request__r.CaseNumber</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>is_Renewal</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Set Bundled Qty to be same as Option Qty as Original Qty, so that Renewal/Amend will not be blank</description>
+        <name>Bundled_Qty</name>
+        <label>Bundled Qty</label>
+        <locationX>94</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.SBQQ__BundledQuantity__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.SBQQ__ProductOption__r.SBQQ__Quantity__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>is_Renewal</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>For Renewal Lines Clear: List Id, List Request, Ad Request</description>
+        <name>Clear_QL_Fields</name>
+        <label>Clear QL Fields</label>
+        <locationX>424</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_List_ID__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>is_Misc_Charge_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Set Print &amp; Hold is False All the Time</description>
+        <name>Defaults</name>
+        <label>Defaults</label>
+        <locationX>226</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Print_and_Hold__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Ad_Request_Case_Num_Entry__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.ZVP_Ad_Request__r.CaseNumber</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Data_Request_Case_Num_Entry__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.ZVP_List_Request__r.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Versioning__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.SBQQ__Product__r.ZVP_Versioning__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Product</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Default Estimated Tax Rate from Account Control + Discount Promo is Standard</description>
+        <name>Dig_Prod_Assign_Defaults</name>
+        <label>Dig Prod Assign Defaults</label>
+        <locationX>314</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Discount_Promotion__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Standard</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Option_Req</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Clear Misc Charge Type That is Invalid Picklist</description>
+        <name>Misc_Charge_Type_Blank</name>
+        <label>Misc Charge Type Blank</label>
+        <locationX>424</locationX>
+        <locationY>1595</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Misc_Charge_Type__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Assign Default Estimated Tax Rate from Account Control + Discount Promo is Standard</description>
+        <name>PlusOne_Assign_Defaults</name>
+        <label>PlusOne Assign Defaults</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Discount_Promotion__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Standard</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Option_Req</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Ad Req Look up Exists and Ad Req Entry Num misssed</description>
+        <name>is_Ad_Req_Found</name>
+        <label>is Ad Req Found</label>
+        <locationX>886</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>is_Renewal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Ad_Req_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Ad_Request__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Ad_Request_Case_Num_Entry__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Ad_Req_Num</targetReference>
+            </connector>
+            <label>Ad Req Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Misc Charge Type Invalid Pick list then Clear Value. Check any Charge Type matches to given List then it is Invalid.</description>
+        <name>is_Misc_Charge_Type</name>
+        <label>is Misc Charge Type</label>
+        <locationX>556</locationX>
+        <locationY>1487</locationY>
+        <defaultConnectorLabel>Valid Misc</defaultConnectorLabel>
+        <rules>
+            <name>Invalid_Misc</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SGK Donation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SGK Donation with Graphic</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>United Way Donation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>United Way Donation w/ Graphic</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Local Claiming</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>DISPLAY AD</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Facebook Ad Spend</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Facebook Management</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MOBILE AD</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SEM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SEM Pay Per Click Adv Pkg - Setup</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SEM Pay Per Click Adv Pkg - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SEO w/Local Claiming Pkg - One Time</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Soc Media FB Mgmt Pkg - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Soc Media FB Tabs (Opt) - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Soc Media Google+ Mgmt Pkg - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Soc Media Presence Pkg - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SOCIAL AD</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Web 10 Page Custom - Setup</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Web 3 Page Custom - Setup</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Web 5 Page Custom - Setup</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Web 5 Page Template Based - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Web Addl Page(s) - Setup</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Web Mgmt Fee for Custom - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Web Mgmt Fee Mobile  - Monthly</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Misc_Charge_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>WEBSITE</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Misc_Charge_Type_Blank</targetReference>
+            </connector>
+            <label>Invalid Misc</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>is_Renewal</name>
+        <label>is Renewal</label>
+        <locationX>556</locationX>
+        <locationY>1187</locationY>
+        <defaultConnector>
+            <targetReference>is_Misc_Charge_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Others</defaultConnectorLabel>
+        <rules>
+            <name>Renewal</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__RenewedSubscription__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__RenewedAsset__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_QL_Fields</targetReference>
+            </connector>
+            <label>Renewal</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>isNew</name>
+        <label>isNew</label>
+        <locationX>556</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>is_Ad_Req_Found</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Defaults</targetReference>
+            </connector>
+            <label>New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Option_Req</name>
+        <label>Option Req</label>
+        <locationX>226</locationX>
+        <locationY>803</locationY>
+        <defaultConnector>
+            <targetReference>is_Renewal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Req</defaultConnectorLabel>
+        <rules>
+            <name>Required</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__ProductOption__r.SBQQ__Required__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Bundled_Qty</targetReference>
+            </connector>
+            <label>Required</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Is Product is Surcharge?</description>
+        <name>Product</name>
+        <label>Product</label>
+        <locationX>226</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Option_Req</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Other Product</defaultConnectorLabel>
+        <rules>
+            <name>Surcharge</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Product__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Surcharge</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Option_Req</targetReference>
+            </connector>
+            <label>Surcharge</label>
+        </rules>
+        <rules>
+            <name>PlusOne</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Product__r.ProductCode</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>DAP44</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PlusOne_Assign_Defaults</targetReference>
+            </connector>
+            <label>PlusOne</label>
+        </rules>
+        <rules>
+            <name>Digital_Product</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Product__r.ZVP_Product_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>DigitalProducts[6]</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Dig_Prod_Assign_Defaults</targetReference>
+            </connector>
+            <label>Digital Product</label>
+        </rules>
+    </decisions>
+    <description>12.31.2024 remove CCO commission
+10.14.2024 CCO commission
+07.06.2023 remove freq incentive check
+01.05.2022 Surcharge not taxed</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fIsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>RTBS Quote Line Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS Quote Line Before Save Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>430</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>isNew</targetReference>
+        </connector>
+        <object>SBQQ__QuoteLine__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

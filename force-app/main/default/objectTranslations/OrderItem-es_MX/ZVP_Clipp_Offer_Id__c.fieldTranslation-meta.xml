@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Clipper Offer Id (Deal Id) for Carry forward Balances --></help>
+    <label><!-- Clipp Offer Id --></label>
+    <name>ZVP_Clipp_Offer_Id__c</name>
+</CustomFieldTranslation>

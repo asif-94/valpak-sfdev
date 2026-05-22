@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The total number of times a stage has been executed within this AC Process. --></help>
+    <label><!-- AC Process Total Stages Executed --></label>
+    <name>ChargentBase__AC_Process_Total_Stages_Executed__c</name>
+</CustomFieldTranslation>

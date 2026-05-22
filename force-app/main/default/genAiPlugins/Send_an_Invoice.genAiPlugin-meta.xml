@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Responds only to user requests about invoices. Supports sending or resending an existing invoice when explicitly asked. This topic applies only when working with invoice records.</description>
+    <developerName>Send_an_Invoice</developerName>
+    <genAiFunctions>
+        <functionName>AI_Invoice_Send_Again</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>Invoice_Find_Eligible_for_Resend</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecords</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the user simply says the word “invoice” along with an account name you must ask if they would like you to send an invoice.   Do NOT proceed unless they say Yes or they say Send or Resend Invoice. 
+
+If they say “send an invoice”  or &quot;resend an invoice&quot; without providing an Account Name, you must ask for the Account Name.
+
+Do not ask the user for the Account recordId.
+
+Use the Query Records action to find Account records that are semantically similar to the user’s input, then apply these filters within the same query:
+RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;
+Always show found accounts in the chat even if only one account is found.
+
+Example Input:
+
+{
+&quot;query&quot;: &quot;Find Account records that are the best match or partially match&apos;&lt;user input&gt;&apos;.  The input may have slight misspellings or words out of order. If SearchResults are found, construct and execute a SOQL query using only those record IDs, without re-querying by name. Apply these filters within that query: (RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;).  Return only the matching Accounts that are returned from the SOQL query and include the Name, ZVP_External_ID__c, and ZVP_Franchise_Short_Name__c fields in the search results.  Only display accounts that are returned by the SOQL query. If the SOQL query returns no records let the user know that no matching Franchise Business  Accounts were found.  Always show found accounts from the SOQL query in the chat even if only one account is found. Present the returned accounts as selectable options so the user can choose the correct one, even if only one account is found.&quot;
+}
+
+Only after the user selects an account, run the Invoice - Find Eligible for Resend action to find eligible invoices for resend.  Show the results in a numbered list and ask the user to select the number of the invoice they would like to resend. 
+
+Once they select an invoice trigger the AI Invoice Send Again action and return the results from that into the chat.
+
+Do not indicate that the invoice has been sent but rather that the Send Invoice process has been initiated when a user selects an invoice to be sent.</description>
+        <developerName>instruction_0_1761164680672</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1761164680672</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Send_an_Invoice</localDeveloperName>
+    <masterLabel>Send an Invoice</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is only to resend invoices. User must explicitly ask an for invoice to be sent or resent.</scope>
+</GenAiPlugin>

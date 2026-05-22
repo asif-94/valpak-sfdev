@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Call Status --></label>
+    <name>ringdna__Call_Status__c</name>
+    <picklistValues>
+        <masterLabel>Busy</masterLabel>
+        <translation><!-- Busy --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Connected</masterLabel>
+        <translation><!-- Connected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Failed</masterLabel>
+        <translation><!-- Failed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Missed</masterLabel>
+        <translation><!-- Missed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>No Answer</masterLabel>
+        <translation><!-- No Answer --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,21 @@
+{
+  "required" : [ "Input:startDateTimeText", "Input:RecordId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:startDateTimeText" : {
+      "title" : "startDateTimeText",
+      "description" : "The start date and time of the event passed in the format \"YYYY-MM-DD HH:MM:SS\"",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "Input:RecordId" : {
+      "title" : "RecordId",
+      "description" : "The record ID of the Lead or Contact.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

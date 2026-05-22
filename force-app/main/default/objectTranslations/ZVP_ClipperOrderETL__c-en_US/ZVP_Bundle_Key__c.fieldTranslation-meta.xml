@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- ETL Order Bundle Key Cust + Ord + Mail Date + Product Code --></help>
+    <label><!-- Bundle Key --></label>
+    <name>ZVP_Bundle_Key__c</name>
+</CustomFieldTranslation>

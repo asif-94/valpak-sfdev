@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_is_Already_Send_to_SAP__c</fullName>
+    <description>is this Clipper and Job NTA Send to SAP</description>
+    <formula>IF(  ZVP_JobNTA__r.ZVP_Job__r.ZVP_is_Clipper_Magazine__c  &amp;&amp;    ISNULL(ZVP_JobNTA__r.ZVP_Processed_Time_Dist_to_SAP__c) = false , True, False)</formula>
+    <inlineHelpText>is this Clipper and Job NTA Send to SAP</inlineHelpText>
+    <label>is Already Send to SAP</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Applications_Utilized__c</fullName>
+    <label>Applications Utilized</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ACCESS DATABASE TABLES</fullName>
+                <default>false</default>
+                <label>ACCESS DATABASE TABLES</label>
+            </value>
+            <value>
+                <fullName>ACCUDATA</fullName>
+                <default>false</default>
+                <label>ACCUDATA</label>
+            </value>
+            <value>
+                <fullName>AGGDATA PORTAL</fullName>
+                <default>false</default>
+                <label>AGGDATA PORTAL</label>
+            </value>
+            <value>
+                <fullName>ALCHEMER</fullName>
+                <default>false</default>
+                <label>ALCHEMER</label>
+            </value>
+            <value>
+                <fullName>ARCMAP</fullName>
+                <default>false</default>
+                <label>ARCMAP</label>
+            </value>
+            <value>
+                <fullName>BCC</fullName>
+                <default>false</default>
+                <label>BCC</label>
+            </value>
+            <value>
+                <fullName>EXPERIAN</fullName>
+                <default>false</default>
+                <label>EXPERIAN</label>
+            </value>
+            <value>
+                <fullName>INSIGHTS-BUSINESS</fullName>
+                <default>false</default>
+                <label>INSIGHTS-BUSINESS</label>
+            </value>
+            <value>
+                <fullName>INSIGHTS-NEW BUSINESS</fullName>
+                <default>false</default>
+                <label>INSIGHTS-NEW BUSINESS</label>
+            </value>
+            <value>
+                <fullName>INSIGHTS-NEW MOVER</fullName>
+                <default>false</default>
+                <label>INSIGHTS-NEW MOVER</label>
+            </value>
+            <value>
+                <fullName>INSIGHTS-POSTAL</fullName>
+                <default>false</default>
+                <label>INSIGHTS-POSTAL</label>
+            </value>
+            <value>
+                <fullName>INSIGHTS-PREMOVER</fullName>
+                <default>false</default>
+                <label>INSIGHTS-PREMOVER</label>
+            </value>
+            <value>
+                <fullName>INSIGHTS-SMART DATA</fullName>
+                <default>false</default>
+                <label>INSIGHTS-SMART DATA</label>
+            </value>
+            <value>
+                <fullName>INTERACTIVE MAPS</fullName>
+                <default>false</default>
+                <label>INTERACTIVE MAPS</label>
+            </value>
+            <value>
+                <fullName>MICROSTRATEGY</fullName>
+                <default>false</default>
+                <label>MICROSTRATEGY</label>
+            </value>
+            <value>
+                <fullName>MMA</fullName>
+                <default>false</default>
+                <label>MMA</label>
+            </value>
+            <value>
+                <fullName>MYBLUEINSIGHTS</fullName>
+                <default>false</default>
+                <label>MYBLUEINSIGHTS</label>
+            </value>
+            <value>
+                <fullName>NONE</fullName>
+                <default>false</default>
+                <label>NONE</label>
+            </value>
+            <value>
+                <fullName>OTHER</fullName>
+                <default>false</default>
+                <label>OTHER</label>
+            </value>
+            <value>
+                <fullName>RESQUE</fullName>
+                <default>false</default>
+                <label>RESQUE</label>
+            </value>
+            <value>
+                <fullName>SALESFORCE</fullName>
+                <default>false</default>
+                <label>SALESFORCE</label>
+            </value>
+            <value>
+                <fullName>SAP</fullName>
+                <default>false</default>
+                <label>SAP</label>
+            </value>
+            <value>
+                <fullName>SQL</fullName>
+                <default>false</default>
+                <label>SQL</label>
+            </value>
+            <value>
+                <fullName>V12 CUSTOM REQUEST (VIA EMAIL)</fullName>
+                <default>false</default>
+                <label>V12 CUSTOM REQUEST (VIA EMAIL)</label>
+            </value>
+            <value>
+                <fullName>V12 PORTAL</fullName>
+                <default>false</default>
+                <label>V12 PORTAL</label>
+            </value>
+            <value>
+                <fullName>VALPAKDATA.COM</fullName>
+                <default>false</default>
+                <label>VALPAKDATA.COM</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

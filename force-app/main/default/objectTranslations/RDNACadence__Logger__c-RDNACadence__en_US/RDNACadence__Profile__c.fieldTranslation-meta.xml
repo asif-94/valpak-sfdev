@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Profile Id of the logged in user who encountered this exception. --></help>
+    <label><!-- Profile --></label>
+    <name>RDNACadence__Profile__c</name>
+</CustomFieldTranslation>

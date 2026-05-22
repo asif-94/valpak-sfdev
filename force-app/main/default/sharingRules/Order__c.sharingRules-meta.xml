@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Order_Share_All_Franchise_Orders_to_Franchise_Support</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Share VPO Orders with Franchise Support</description>
+        <label>Order Share - All Franchise Orders to Franchise Support</label>
+        <sharedTo>
+            <group>Franchise_Support</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Order</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Order_Share_All_Franchise_Orders_to_Home_Office_Support_Teams</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Order Share - All Franchise Orders to Home Office Support Teams</description>
+        <label>Order Share - All Franchise Orders to Home Office Support Teams</label>
+        <sharedTo>
+            <group>Franchise_Order_Read_Only_Access</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Franchise Order</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>VPO_Order_Share_4355_All_to_Mngr</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>UR-04818 requires special sharing because Jim Slattery owns records across multiple markets</description>
+        <label>VPO Order Share 4355 All to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3167_4355</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>ZVP_Account__c</field>
+            <operation>startsWith</operation>
+            <value>4355</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Order_Share_3167_Cincinnati_Dayton_Manager_to_Manager</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Order Share 3167-Cincinnati/Dayton Manager to Manager</label>
+        <sharedTo>
+            <group>X3167_Cincinnati_Dayton_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3167_Cincinnati_Dayton_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Market_Owners_and_RSAs_role_to_Owned_Market_Owners_and_RSAs</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Owned Market Owners and RSAs role to Owned Market Owners and RSAs</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>Owned_Market_Owners_and_RSAs</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Owners_and_RSAs</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Owned_Markets_role_to_Owner_Manager_and_RSA_s_public_group</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Owned Markets role to Owner, Manager and RSA&apos;s public group</label>
+        <sharedTo>
+            <group>Owners_Managers_RSA_s</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>Owned_Market_Reps</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Share_Orders_From_Franchise_Owner_3199_to_Franchise_Owner_3199</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Share Orders From Franchise Owner 3199 to Franchise Owner 3199, see IM197296</description>
+        <label>Share Orders From Franchise Owner 3199 to Franchise Owner 3199</label>
+        <sharedTo>
+            <group>X3199_Indianapolis_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3199_Indianapolis_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3155_Owner_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>VPO Order Share 3155 Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_3155</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3155</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3163_Owner_to_Mngr</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM222859</description>
+        <label>VPO Order Share 3163 Owner to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3163</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3163</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3163_Owner_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>VPO Order Share 3163 Owner to Owner</label>
+        <sharedTo>
+            <group>X3163_Southeast_Wisconsin_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3163_Southeast_Wisconsin_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3271_Mngr_to_Mngr</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM214532 Nunzio requests sharing update</description>
+        <label>VPO Order Share 3271 Mngr to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3271</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3271</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3271_Owner_to_Mngr</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM214532 Nunzio requests sharing update</description>
+        <label>VPO Order Share 3271 Owner to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3271</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3271</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3321_Mngr_to_Mngr</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>VPO Order Share 3321 Mngr to Mngr</label>
+        <sharedTo>
+            <role>Franchise_Mngr_3321</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Mngr_3321</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3329_Mgr_to_Mgr</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM206267 requests sharing between &quot;owners&quot; the two people, Gary and Stephanie are in a Manger group</description>
+        <label>VPO Order Share 3329 Mgr to Mgr</label>
+        <sharedTo>
+            <group>X3329_Southern_Utah_Manager</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3329_Southern_Utah_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3445_4334_3567_Owner_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>VPO Order Share 3445_4334_3567 Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_3445_3567_4334</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3445_3567_4334</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_3585_4277_Owner_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM206481</description>
+        <label>VPO Order Share 3585_4277 Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_4277</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_4277</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_4079_Owner_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Share VPO Orders with other Franchise Owners</description>
+        <label>VPO Order Share 4079 Owner to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_4079</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_4079</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Order_Share_Inside_Sales_to_Cami</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>VPO Order Share Inside Sales to Cami</label>
+        <sharedTo>
+            <group>Cami_Piitz</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Inside_Sales</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VPO_Share_3167_Mgr_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM204611 requests read/write to Arnold Kalti who has unique concatenated role above Kathy</description>
+        <label>VPO Share 3167 Mgr to Owner</label>
+        <sharedTo>
+            <role>Franchise_Owner_3167</role>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3167_Cincinnati_Dayton_Manager</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>VP_Order_Share_3345_Owner_to_Owner</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>IM202656 requesting vpo order sharing</description>
+        <label>VP Order Share 3345 Owner to Owner</label>
+        <sharedTo>
+            <group>X3345_Coastal_Carolina_Owner</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X3345_Coastal_Carolina_Owner</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>X3155_Rep_Access_to_Owner_VPO</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM253370</description>
+        <label>3155 Rep Access to Owner VPO</label>
+        <sharedTo>
+            <role>Franchise_Rep_3155</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Owner_3155</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

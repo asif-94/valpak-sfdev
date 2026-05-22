@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Type of Data/ List/ Call Tracking Requested NOTE Business Listings are for Solo Values mail only. Multiple radius counts cannot be deduped --></help>
+    <label><!-- Type Requested --></label>
+    <name>ZVP_List_Type__c</name>
+    <picklistValues>
+        <masterLabel>Business</masterLabel>
+        <translation><!-- Business --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CCO</masterLabel>
+        <translation><!-- CCO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>I’m not sure what is needed. Please contact me to discuss.</masterLabel>
+        <translation><!-- I’m not sure what is needed. Please contact me to discuss. --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Life Event</masterLabel>
+        <translation><!-- Life Event --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Local</masterLabel>
+        <translation><!-- Local --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mailed/Not Mailed</masterLabel>
+        <translation><!-- Mailed/Not Mailed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other or Custom Request</masterLabel>
+        <translation><!-- Other or Custom Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saturated</masterLabel>
+        <translation><!-- Saturated --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Branch ZIP Match</masterLabel>
+        <translation><!-- Solo Branch ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Market Analysis</masterLabel>
+        <translation><!-- Solo Market Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Site Analysis</masterLabel>
+        <translation><!-- Solo Site Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo ZIP Match</masterLabel>
+        <translation><!-- Solo ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Targeted</masterLabel>
+        <translation><!-- Targeted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Toll Free</masterLabel>
+        <translation><!-- Toll Free --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Audience Overview</masterLabel>
+        <translation><!-- Valpak Audience Overview --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Branch ZIP Match</masterLabel>
+        <translation><!-- Valpak Branch ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Market Analysis</masterLabel>
+        <translation><!-- Valpak Market Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Site Analysis</masterLabel>
+        <translation><!-- Valpak Site Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak ZIP Match</masterLabel>
+        <translation><!-- Valpak ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak with Solo Fill Site Analysis</masterLabel>
+        <translation><!-- Valpak with Solo Fill Site Analysis --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

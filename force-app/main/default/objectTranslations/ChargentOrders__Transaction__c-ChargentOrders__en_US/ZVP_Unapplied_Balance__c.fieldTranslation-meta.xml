@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is the amount of the payment that is available to be applied to an invoice. --></help>
+    <label><!-- Unapplied Balance --></label>
+    <name>ZVP_Unapplied_Balance__c</name>
+</CustomFieldTranslation>

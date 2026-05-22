@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field on Quote, Quote Line or Product Option object that is evaluated by this query. Required if Match Type = Field Value. --></help>
+    <label>テスト対象項目</label>
+    <name>SBQQ__TestedField__c</name>
+    <picklistValues>
+        <masterLabel>Product Code</masterLabel>
+        <translation><!-- Product Code --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__EffectiveQuantity__c</masterLabel>
+        <translation><!-- SBQQ__EffectiveQuantity__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__PricebookEntryId__c</masterLabel>
+        <translation><!-- SBQQ__PricebookEntryId__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__ProductCode__c</masterLabel>
+        <translation><!-- SBQQ__ProductCode__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__StartDate__c</masterLabel>
+        <translation><!-- SBQQ__StartDate__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Account_External_ID__c</masterLabel>
+        <translation><!-- ZVP_Account_External_ID__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Aggregated_Quantity__c</masterLabel>
+        <translation><!-- ZVP_Aggregated_Quantity__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Discount_Promotion__c</masterLabel>
+        <translation><!-- ZVP_Discount_Promotion__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Frequency__c</masterLabel>
+        <translation><!-- ZVP_Frequency__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Parent_Discount_Promotion__c</masterLabel>
+        <translation><!-- ZVP_Parent_Discount_Promotion__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Promo_Discount__c</masterLabel>
+        <translation><!-- ZVP_Promo_Discount__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Rate_Card_Franchise_Num__c</masterLabel>
+        <translation><!-- ZVP_Rate_Card_Franchise_Num__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Rate_Card_Lookup_Date__c</masterLabel>
+        <translation><!-- ZVP_Rate_Card_Lookup_Date__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Rate_Card_Lookup_Promotion__c</masterLabel>
+        <translation><!-- ZVP_Rate_Card_Lookup_Promotion__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Rate_Card_Product_Code__c</masterLabel>
+        <translation><!-- ZVP_Rate_Card_Product_Code__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Sales_Campaign_Formula__c</masterLabel>
+        <translation><!-- ZVP_Sales_Campaign_Formula__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Sales_Campaign_Lookup_Formula__c</masterLabel>
+        <translation><!-- ZVP_Sales_Campaign_Lookup_Formula__c --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

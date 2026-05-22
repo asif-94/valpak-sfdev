@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Renew Sub/Renew Asset -&gt; Renewal
+Qty &lt;&gt; Eff Qty &amp; Eff Qty &lt; 0 -&gt; Decommission
+Qty &lt;&gt; Eff Qty &amp; Eff Qty &gt; 0 -&gt; Add-On
+Qty &lt;&gt; Eff Qty &amp; Eff Qty = 0 -&gt; Amendment
+Qty = Eff Qty -&gt; New -->
+    </help>
+    <label><!-- Quote Line Type --></label>
+    <name>ZVP_Quote_Line_Type__c</name>
+</CustomFieldTranslation>

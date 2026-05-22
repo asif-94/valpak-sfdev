@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Valpak_CRM_Analytics_Einstein_Prediction</name>
+    </customPermissions>
+    <description>gives users access to the Einstein Prediction component and access to Download CRM Analytics Data</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Valpak CRM Analytics Einstein Prediction W Analytic Download</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>WaveTabularDownload</name>
+    </userPermissions>
+</PermissionSet>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>northwestern_ohio@valpak.com.invalid</email>
+    <name>3297-Northwestern Ohio</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>X3297_Northwestern_Ohio_Owner</publicGroup>
+        </publicGroups>
+        <users>
+            <user>brenda_mclaughlin@valpak.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>RDNACadence__Sequence_Action__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

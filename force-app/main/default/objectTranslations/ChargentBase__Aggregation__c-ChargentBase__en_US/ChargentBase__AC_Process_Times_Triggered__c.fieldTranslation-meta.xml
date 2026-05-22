@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The total number of times this AC Process has been triggered. --></help>
+    <label><!-- AC Process Times Triggered --></label>
+    <name>ChargentBase__AC_Process_Times_Triggered__c</name>
+</CustomFieldTranslation>

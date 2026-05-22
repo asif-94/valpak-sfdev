@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SP11_Sub_Comp_Style__c</fullName>
+    <defaultValue>&apos;Grid&apos;</defaultValue>
+    <description>Sub Component Data Style</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Sub Component Data Style</inlineHelpText>
+    <label>SP11. Sub Comp Style</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Tab</fullName>
+                <default>true</default>
+                <label>Tab</label>
+            </value>
+            <value>
+                <fullName>Stack</fullName>
+                <default>false</default>
+                <label>Stack</label>
+            </value>
+            <value>
+                <fullName>Accordion</fullName>
+                <default>false</default>
+                <label>Accordion</label>
+            </value>
+            <value>
+                <fullName>Grid</fullName>
+                <default>false</default>
+                <label>Grid</label>
+            </value>
+            <value>
+                <fullName>Map</fullName>
+                <default>false</default>
+                <label>Map</label>
+            </value>
+            <value>
+                <fullName>Carousel</fullName>
+                <default>false</default>
+                <label>Carousel</label>
+            </value>
+            <value>
+                <fullName>Pdf</fullName>
+                <default>false</default>
+                <label>Pdf</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

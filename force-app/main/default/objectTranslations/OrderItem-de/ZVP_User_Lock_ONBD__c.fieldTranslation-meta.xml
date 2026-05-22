@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- User set ONBD.  Block automated updates except for decommissions. --></help>
+    <label><!-- User Lock ONBD --></label>
+    <name>ZVP_User_Lock_ONBD__c</name>
+</CustomFieldTranslation>

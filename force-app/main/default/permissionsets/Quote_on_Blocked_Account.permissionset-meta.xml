@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Quote_on_Blocked_Account</name>
+    </customPermissions>
+    <description>https://valpakitss.atlassian.net/browse/CRM-60631</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Quote on Blocked Account</label>
+</PermissionSet>

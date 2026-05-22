@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consent_Expiring_Soon</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Consent_Status__c</columns>
+    <columns>ZVP_Effective_Start_Date__c</columns>
+    <columns>ZVP_Effective_End_Date__c</columns>
+    <columns>ZVP_Chargent_Order__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Effective_End_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>NEXT_N_DAYS:30</value>
+    </filters>
+    <filters>
+        <field>ZVP_Effective_End_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>Consent Expiring Next 30 Days</label>
+</ListView>

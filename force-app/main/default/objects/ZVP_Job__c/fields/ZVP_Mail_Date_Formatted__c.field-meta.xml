@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Mail_Date_Formatted__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE( MOD( ZVP_MailDate__c - DATE(1900, 1, 7), 7), 0, &quot;Sun&quot;, 1, &quot;Mon&quot;, 2, &quot;Tue&quot;, 3, &quot;Wed&quot;, 4, &quot;Thu&quot;, 5, &quot;Fri&quot;, 6, &quot;Sat&quot;, &quot;Err&quot;) &amp; &quot;, &quot; 
+&amp;
+CASE(MONTH(  ZVP_MailDate__c ),
+1, &quot;Jan&quot;,
+2, &quot;Feb&quot;,
+3, &quot;Mar&quot;,
+4, &quot;Apr&quot;,
+5, &quot;May&quot;,
+6, &quot;Jun&quot;,
+7, &quot;Jul&quot;,
+8, &quot;Aug&quot;,
+9, &quot;Sep&quot;,
+10, &quot;Oct&quot;,
+11, &quot;Nov&quot;,
+12, &quot;Dec&quot;,
+&quot;None&quot;)
+&amp; &quot; &quot; 
+&amp; TEXT(DAY( ZVP_MailDate__c )) 
+&amp;  IF( MONTH(  ZVP_MailDate__c ) = 1, &apos;-&apos; + TEXT(Year( ZVP_MailDate__c )) , &apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Mail Date Formatted</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

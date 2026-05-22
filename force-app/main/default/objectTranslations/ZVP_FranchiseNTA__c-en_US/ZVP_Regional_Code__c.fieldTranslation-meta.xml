@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Regional Code is Flag to Indicate NTA is Part of Region Book --></help>
+    <label><!-- Regional Code --></label>
+    <name>ZVP_Regional_Code__c</name>
+</CustomFieldTranslation>

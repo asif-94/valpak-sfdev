@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Choose the Direct Debit network would you like to use for this gateway record? --></help>
+    <label><!-- Bank Account Type --></label>
+    <name>ChargentBase__Bank_Account_Type__c</name>
+    <picklistValues>
+        <masterLabel>ACH - US</masterLabel>
+        <translation><!-- ACH - US --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BECS - Australia</masterLabel>
+        <translation><!-- BECS - Australia --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EFT (ACSS) - Canada</masterLabel>
+        <translation><!-- EFT (ACSS) - Canada --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SEPA - Europe</masterLabel>
+        <translation><!-- SEPA - Europe --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

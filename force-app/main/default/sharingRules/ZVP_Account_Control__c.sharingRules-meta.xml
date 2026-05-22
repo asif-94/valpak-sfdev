@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Edit_by_Account_Control_Admin</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>All Account Controls can be edited by the Account Control Admin public group</description>
+        <label>Edit by Account Control Admin</label>
+        <sharedTo>
+            <group>Account_Control_Admin</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Name</field>
+            <operation>startsWith</operation>
+            <value>AC</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

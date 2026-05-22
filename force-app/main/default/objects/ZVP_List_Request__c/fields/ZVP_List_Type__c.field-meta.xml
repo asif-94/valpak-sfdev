@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_List_Type__c</fullName>
+    <description>277.20 5/2023 - Research Request values added.   Type of Data Requested</description>
+    <inlineHelpText>Type of Data/ List/ Call Tracking Requested NOTE Business Listings are for Solo Values mail only. Multiple radius counts cannot be deduped</inlineHelpText>
+    <label>Type Requested</label>
+    <required>true</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Saturated</fullName>
+                <default>false</default>
+                <label>Saturated</label>
+            </value>
+            <value>
+                <fullName>Targeted</fullName>
+                <default>false</default>
+                <label>Targeted</label>
+            </value>
+            <value>
+                <fullName>Business</fullName>
+                <default>false</default>
+                <label>Business</label>
+            </value>
+            <value>
+                <fullName>Life Event</fullName>
+                <default>false</default>
+                <label>Life Event</label>
+            </value>
+            <value>
+                <fullName>Valpak Market Analysis</fullName>
+                <default>false</default>
+                <label>Valpak Market Analysis</label>
+            </value>
+            <value>
+                <fullName>Valpak ZIP Match</fullName>
+                <default>false</default>
+                <label>Valpak ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Valpak Branch ZIP Match</fullName>
+                <default>false</default>
+                <label>Valpak Branch ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Valpak Site Analysis</fullName>
+                <default>false</default>
+                <label>Valpak Site Analysis</label>
+            </value>
+            <value>
+                <fullName>Valpak Audience Overview</fullName>
+                <default>false</default>
+                <label>Valpak Audience Overview</label>
+            </value>
+            <value>
+                <fullName>Valpak with Solo Fill Site Analysis</fullName>
+                <default>false</default>
+                <label>Valpak with Solo Fill Site Analysis</label>
+            </value>
+            <value>
+                <fullName>Solo Market Analysis</fullName>
+                <default>false</default>
+                <label>Solo Market Analysis</label>
+            </value>
+            <value>
+                <fullName>Solo ZIP Match</fullName>
+                <default>false</default>
+                <label>Solo ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Solo Branch ZIP Match</fullName>
+                <default>false</default>
+                <label>Solo Branch ZIP Match</label>
+            </value>
+            <value>
+                <fullName>Solo Site Analysis</fullName>
+                <default>false</default>
+                <label>Solo Site Analysis</label>
+            </value>
+            <value>
+                <fullName>Mailed/Not Mailed</fullName>
+                <default>false</default>
+                <label>Mailed/Not Mailed</label>
+            </value>
+            <value>
+                <fullName>Other or Custom Request</fullName>
+                <default>false</default>
+                <label>Other or Custom Request</label>
+            </value>
+            <value>
+                <fullName>I’m not sure what is needed. Please contact me to discuss.</fullName>
+                <default>false</default>
+                <label>I’m not sure what is needed. Please contact me to discuss.</label>
+            </value>
+            <value>
+                <fullName>Local</fullName>
+                <default>false</default>
+                <label>Local</label>
+            </value>
+            <value>
+                <fullName>Toll Free</fullName>
+                <default>false</default>
+                <label>Toll Free</label>
+            </value>
+            <value>
+                <fullName>CCO</fullName>
+                <default>false</default>
+                <label>CCO</label>
+            </value>
+            <value>
+                <fullName>New Mover</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>New Mover</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

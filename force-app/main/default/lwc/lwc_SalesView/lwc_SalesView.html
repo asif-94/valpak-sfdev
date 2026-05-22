@@ -1,0 +1,988 @@
+<template>
+    
+    <div class="slds-theme_default">
+    <div class={flexipageRegionWidth}>
+        <template if:false={callfromUrlParameters}>
+        <lightning-accordion active-section-name={showControlPanel} allow-multiple-sections-open class="slds-theme--default" >
+        <lightning-accordion-section label="Control Panel"  name="1">
+
+        <div class="slds-box_border">
+            <s7>
+            <lightning-layout vertical-align="end"  >
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="viewType" class="slds-form-element__label slds-no-flex">
+                        Data View  
+                    </label>
+                    <lightning-helptext content="Ad Request - Ad Req Cases, Quote - Non-Accepted Sales, Contract-Accepted/Contracted Sales, Mailing - Mailing Distribution of Accepted/Contracted Sales, Magazine Summary , Magazine Allocation  "></lightning-helptext>
+                    <select class="slds-select" id="viewType" 
+                                onchange={handleviewType}>
+                    <template for:each={viewTypeOptions} for:item="viewType">
+                        <option key={viewType.value} value={viewType.value}>
+                            {viewType.label}
+                        </option>
+                    </template>
+                    </select>
+
+                </lightning-layout-item>
+                <template if:true={showmyOption}>
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="myOption" class="slds-form-element__label slds-no-flex">
+                        Show Me  
+                    </label>
+                    <lightning-helptext content="My Own Accounts Data"></lightning-helptext>
+                    <select class="slds-select" id="myOption"
+                                onchange={handleChangemyOption}>
+                    <template for:each={myOptions} for:item="myOption">
+                        <option key={myOption.value} value={myOption.value}>
+                            {myOption.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+                </template>
+
+                <template if:true={showFromDate}>
+                <lightning-layout-item  flexibility="auto" padding="around-small"> 
+                    <lightning-input type="date" name="FromDate" required="true" value={fromDate} onchange={handleFromDateChange} label={FromLabel} title="Bundle Start Date of Quote/Contract, Deadline Date for Ad Request, Mail Date for Mailing"></lightning-input>
+                </lightning-layout-item>
+                </template>
+                
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <lightning-input data-id="toDate" type="date" name="ToDate" required="true" value={toDate} onchange={handleToDateChange} label="To" title="Bundle Start Date of Quote/Contract, Deadline Date for Ad Request, Mail Date for Mailing"> </lightning-input>
+                </lightning-layout-item>
+
+                <template if:true={showopRegion}>
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="opRegion" class="slds-form-element__label slds-no-flex">
+                        Region  
+                    </label>
+                    
+                    <select class="slds-select" id="opRegion"
+                                onchange={handleChangeopRegion}>
+                    <template for:each={opRegionOptions} for:item="opreg">
+                        <option key={opreg.value} value={opreg.value}>
+                            {opreg.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+                </template>
+
+                <template if:true={showSellingMarket}>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <c-lwc-franchise-combo
+                        complabel="Selling Market"
+                        additionalfilter="SELLERS"
+                        onfranchisechange={handlefranchisechange}>
+                    </c-lwc-franchise-combo>
+                </lightning-layout-item>
+                </template>
+
+                <template if:true={showuser}>
+                <template if:true={UserOptions}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleUserChange} options={UserOptions}  label="User/GM/SVP" help-text="Allow multiple user selection"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+                </template> 
+                </template>
+
+                <template if:true={showprodGroup}>
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="prodGroup" class="slds-form-element__label slds-no-flex">
+                        Product Group  
+                    </label>
+                    <lightning-helptext content="Product Group "></lightning-helptext>
+                    <select class="slds-select" id="prodGroup"
+                                onchange={handleChangeprodGroup}>
+                    <template for:each={prodGroupOptions} for:item="pgrp">
+                        <option key={pgrp.value} value={pgrp.value}>
+                            {pgrp.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+                </template>
+
+                <template if:true={showpromo}>
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="promo" class="slds-form-element__label slds-no-flex">
+                        Promo  
+                    </label>
+                    <lightning-helptext content="Promotion filter for Quote, Contract, Mailing Views"></lightning-helptext>
+                    <select class="slds-select" id="promo"
+                                onchange={handleChangepromo}>
+                    <template for:each={promoOptions} for:item="promo">
+                        <option key={promo.value} value={promo.value}>
+                            {promo.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+                </template>
+
+
+                
+                <!-- Add the "showCompleted" checkbox -->
+                <template if:true={showshowCompleted}>
+               <!-- <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <lightning-helptext content="This Applies to Ad Req View. When Checked it will show Completed Ad Req Cases."></lightning-helptext>
+                    
+                    <lightning-input type="checkbox" value={showCompleted} label="showCompleted" name="showCompleted" onchange={handleShowCompletedChange} ></lightning-input>
+                </lightning-layout-item>-->
+ <!-- commented above checkbox and reused the same handler to adjust the status filter functionality as per the story https://valpakitss.atlassian.net/browse/CRM-60278-->
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="AdStatus" class="slds-form-element__label slds-no-flex">
+                        AdReq Status 
+                    </label>
+                    <lightning-helptext content="Ad status filter"></lightning-helptext>
+                    <select class="slds-select" id="adStatus"
+                                onchange={handleShowCompletedChange}>
+                    <template for:each={adRequestStatusOptions} for:item="adStatus">
+                        <option key={adStatus.value} value={adStatus.value}>
+                            {adStatus.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+               
+
+                </template>
+
+                <!-- Show Mailing Markets-->
+                <template if:true={showMailingMarket}>
+                    <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="Mailing Market" class="slds-form-element__label slds-no-flex">
+                        Mailing Market  
+                    </label>
+                    <lightning-helptext content="Mailing market filter"></lightning-helptext>
+                    <select class="slds-select" id="mailingMarket"
+                                onchange={handleMailingMarketChange}>
+                    <template for:each={mailingMarketOptions} for:item="mailing">
+                        <option key={mailing.value} value={mailing.value}>
+                            {mailing.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+                </template>
+
+                
+                <!-- Book Status for Only have Closing Permission -->
+                <template if:true={userHasBookclosingPermission}>
+                <template if:true={showbookStatus}>
+                    <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="Book Status" class="slds-form-element__label slds-no-flex">
+                        Book Status  
+                    </label>
+                    <lightning-helptext content="Book status filter"></lightning-helptext>
+                    <select class="slds-select" id="bookStatus"
+                                onchange={handleBookStatusChange}>
+                    <template for:each={bookStatusOptions} for:item="bookStatus">
+                        <option key={bookStatus.value} value={bookStatus.value}>
+                            {bookStatus.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+
+                </template>
+                </template>
+
+                <!--Search-->
+                <template if:true={showSearch}>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-input type="search" label="Search" onchange={handleSearch} title={searchTitle} placeholder={searchTitle} ></lightning-input>
+                </lightning-layout-item>
+                </template>
+
+                  <template if:true={isShowbyJob}>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-input type="checkbox"
+                    label="Show by Job"
+                    onchange={handleGroupChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+                </template>
+
+                           <!-- Show Cover Type-->
+                 <template if:true={showCoverAvilability}>
+                <lightning-layout-item  flexibility="auto" padding="around-small">
+                    <label for="Cover" class="slds-form-element__label slds-no-flex">
+                        Cover Availability  
+                    </label>
+                    <lightning-helptext content="Cover availability filter"></lightning-helptext>
+                    <select class="slds-select" id="cover"
+                                onchange={handleChangeCoverType}>
+                    <template for:each={coverTypes} for:item="cover">
+                        <option key={cover.value} value={cover.value}>
+                            {cover.label}
+                        </option>
+                    </template>
+                    </select>
+                </lightning-layout-item>
+                </template>
+
+                
+
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-button label="View" onclick={handleRefresh} class="slds-m-left_x-small"></lightning-button>
+                </lightning-layout-item>
+              
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-button label="Copy"  title="Copies up to 5000 rows otherwise will download" onclick={handleCopyButtonClick} class="slds-m-left_x-small"></lightning-button>
+                </lightning-layout-item>
+
+                <template if:true={userHasBookClosingPerm}>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-button label="Set Page Counts" onclick={handleSetPageCounts} class="slds-m-left_x-small"></lightning-button>
+                </lightning-layout-item>                    
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-button label="Validate Books" onclick={handleValidateBooks} class="slds-m-left_x-small"></lightning-button>
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-button label="Close Books" onclick={handleCloseBooks} class="slds-m-left_x-small"></lightning-button>
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small"  >  
+                    <lightning-button label="Re-Open Books" onclick={handleReopenBooks} class="slds-m-left_x-small"></lightning-button>
+                </lightning-layout-item>
+                </template>
+     
+            </lightning-layout>
+            </s7>
+        </div>
+
+        </lightning-accordion-section>
+        
+        </lightning-accordion>
+        </template>
+
+        <template if:false={loaded}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+        <template if:true={error}>
+            <lightning-card  title="Error">
+                <p class="slds-p-horizontal_small">{message}</p>
+                <p slot="footer">Call Fast Team with this Error.</p>
+            </lightning-card>
+        </template>
+
+        <template if:true={loaded}>
+
+            <!-- Ad Req Data-->
+            <template if:true={adRequests}>     
+            <template if:true={visibleadRequests}> 
+                <s3> 
+                <div class="table-container"> 
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal custom-table">
+                    <thead>
+                    <tr class="slds-line-height_reset slds-hint-parent">
+                        <th class="slds-truncate slds-color__background_gray-4 sticky-column" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="AccountName" title="Business Account Name" >Account</div>
+                        </th>                                               
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="ClientExtId" title="Business VPO Client Num & ESP Customer Num" >Ext Id</div>
+                        </th>
+    
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="StartDate" title="Earliest Start Date of Ad Req Case">Start Date</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="CaseNumber" >Case Number</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="Status" title="Case/Graphic Status " >Case Status</div>
+                        </th>
+                          <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="eRepeated" title="Auto E-Repeated" >Auto E-Repeated</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="ProductCode" title="Ad Request Product Code" >Product</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="VersionName" title="Ad Request Version" >Version Name</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="extGgraphicId" title="Advert Issue Id of the Graphic Order" >Graphic#</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="earliestDeadlineTime" title="Earliest Order/Copy Deadline Date Time" >Order/Copy Deadline</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="graphicDeadlineTime" title="Art Approval Deadline Date time" style="color: red !important;" >Art Approval Due</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="quoteName" title="Starting Quote of this Ad Request" >Quote</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="quoteStatus" title="Quote Status" >Qt Status</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="AccountOwnerName" title="Owner of the Business Account" >Acct Owner</div>
+                        </th>
+                        
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="Franchise" title="Selling Market of this Business Account" >Market</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="vpoordName">VPO Order</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickAdReq} data-key="BundleName">Bundle Name</div>
+                        </th>
+
+                    </tr>
+                    </thead>
+                    <tbody>
+    
+                    <template for:each={visibleadRequests} for:item="itemadReq" for:index="index">
+                        <c-lwc-sales-view-row-ad-req key={itemadReq.Id} item={itemadReq} > </c-lwc-sales-view-row-ad-req>
+                    </template>
+                    
+                    </tbody>
+                </table>
+                </div>
+                </s3>
+    
+            </template>
+
+            <div slot="footer" class="slds-var-m-vertical_medium">
+                <c-pagination records={adRequests} onupdate={updateadRequestHandler}></c-pagination>
+            </div>
+            </template>
+            <!-- Contract Data -->
+            <template if:true={contractedSales}>
+            <template if:true={visiblecontractedSales}> 
+            <s2>
+            <div class="table-container"> 
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal custom-table">
+                <thead>
+                <tr class="slds-line-height_reset slds-hint-parent">
+                    <th class="slds-cell-shrink slds-color__background_gray-4 sticky-column" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="AccountName" >Account</div>
+                    </th>                                               
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ClientExtId" >Ext Id</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="StartDate" style="color: red !important;" >Start Date</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ContractNumber" >Contract</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ProductCode">Product</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="earliestDeadlineTime" title="Earliest Order/Copy Deadline Date Time" >Order/Copy Deadline</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap " onclick={onColumClickAct} data-key="graphicDeadlineTime" title="Art Approval Deadline Date time"  >Art Approval Deadline</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="Quantity">Qty</div>
+                    </th>
+                    <th class="slds-text-align--right" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="TotalPrice">Amount</div>
+                    </th>
+                   
+                    <th class="slds-text-align--right" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="cpm">CPM</div>
+                    </th>
+                
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="Discount_Promotion" >Promo</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ContractOwnerName" >Acct Owner</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="Franchise" >Market</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap"  data-key="firstAdReq.CaseNumber" >AdReq</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap"  data-key="firstAdReq.Status" >AdReq Sts</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="BundleName">Bundle Name</div>
+                    </th>
+
+                </tr>
+                </thead>
+                <tbody>
+
+                <template for:each={visiblecontractedSales} for:item="item2" for:index="index">
+                    <c-lwc-sales-view-row-contracted key={item2.Id} item={item2} > </c-lwc-sales-view-row-contracted>
+                </template>
+                
+                </tbody>
+            </table>
+            </div>
+            </s2>
+
+        </template>
+        <div slot="footer" class="slds-var-m-vertical_medium">
+            <p> Page Total :<b> <lightning-formatted-number value={contractedSalesPageTotal} labe title="Total Amount" format-style="currency" currency-code="USD"></lightning-formatted-number> </b>
+                &nbsp;&nbsp;&nbsp; Grand Total : <b> <lightning-formatted-number value={contractedSalesTotal} title="Grand Total Amount" format-style="currency" currency-code="USD"></lightning-formatted-number> </b> </p>
+
+            <c-pagination records={contractedSales}  onupdate={updatecontractedSalesHandler}></c-pagination>
+        </div>
+        </template>
+
+            <!-- Quote Data-->     
+            <template if:true={inProgressSales}> 
+            <template if:true={visibleinProgressSales}> 
+                <s1> 
+                <div class="table-container"> 
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal custom-table">
+                    <thead>
+                    <tr class="slds-line-height_reset slds-hint-parent">
+                        <th class="slds-cell-shrink slds-color__background_gray-4 sticky-column" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="AccountName" >Account</div>
+                        </th>                                               
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="ClientExtId" >Ext Id</div>
+                        </th>
+    
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="StartDate" style="color: red !important;" >Start Date</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="quoteName" >Quote</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="quoteStatus" >Sts</div>
+                        </th>
+                        
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="ProductCode">Product</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="earliestDeadlineTime" title="Earliest Order/Copy Deadline Date Time" >Order/Copy Deadline</div>
+                        </th>
+                        <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="graphicDeadlineTime" title="Art Approval Deadline Date time" >Art Approval Deadline</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="Quantity">Qty</div>
+                        </th>
+                        <th class="slds-text-align--right" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="TotalPrice">Amount</div>
+                        </th>
+                         
+                        <th class="slds-text-align--right" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="cpm">CPM</div>
+                        </th>
+                        
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="Discount_Promotion" >Promo</div>
+                        </th>
+    
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="AccountOwnerName" >Acct Owner</div>
+                        </th>
+                        
+                        <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="Franchise" >Market</div>
+                        </th>
+                        
+                       <th class="" scope="col">
+                            <div class="slds-cell-wrap" onclick={onColumClickQt} data-key="BundleName">Bundle Name</div>
+                        </th>
+    
+                    </tr>
+                    </thead>
+                    <tbody>
+    
+                    <template for:each={visibleinProgressSales} for:item="itemqt" for:index="index">
+                        <c-lwc-sales-view-row-quoted key={itemqt.Id} item={itemqt} > </c-lwc-sales-view-row-quoted>
+                    </template>
+                    
+                    </tbody>
+                </table>
+                </div>
+                </s1>
+
+            </template>
+            <div slot="footer" class="slds-var-m-vertical_medium">
+                <p> Page Total : <b> <lightning-formatted-number value={inProgressSalesPageTotal} labe title="Total Amount" format-style="currency" currency-code="USD"></lightning-formatted-number> </b> 
+                    &nbsp;&nbsp;&nbsp; Grand Total : <b> <lightning-formatted-number value={inProgressSalesTotal} title="Grand Total Amount" format-style="currency" currency-code="USD"></lightning-formatted-number> </b> </p>
+    
+                <c-pagination records={inProgressSales} onupdate={updateinProgressSalesHandler}></c-pagination>
+            </div>
+            </template>
+
+
+        <!-- Mailing View Data -->
+        <template if:true={mailingSales}>
+            <template if:true={visiblemailingSales}> 
+            <s2>
+            <div class="table-container">  
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal custom-table">
+                <thead>
+                <tr class="slds-line-height_reset slds-hint-parent">
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="issueName">Book/Issue</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="Mailer" >Mailer</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="MailDate" style="color: red !important;" >Mail Date</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="jobNTA">job NTA</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="dvShortName">Version</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="BundleName">Bundle Name</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="ProductCode">Product</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="projecetdQty">Mail Qty</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="Discount_Promotion" >Promo</div>
+                    </th>
+                    <th class="slds-cell-shrink slds-color__background_gray-4 sticky-column" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="AccountName" >Account</div>
+                    </th>        
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="ClientExtId" >Ext Id</div>
+                    </th>
+
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="ContractNumber" >Contract</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="ContractOwnerName" >Acct Owner</div>
+                    </th>
+                    
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="CaseNumber" >Case Number</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="Status" title="Case/Graphic Status " >Case Status</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="extGgraphicId" title="Advert Issue Id of the Graphic Order" >Graphic#</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMailing} data-key="Franchise" >Selling Market</div>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <template for:each={visiblemailingSales} for:item="item2" for:index="index">
+                    <c-lwc-sales-view-row-mailing key={item2.Id} item={item2} > </c-lwc-sales-view-row-mailing>
+                </template>
+                
+                </tbody>
+            </table>
+            </div>
+            </s2>
+
+        </template>
+        <div slot="footer" class="slds-var-m-vertical_medium">
+            <c-pagination records={mailingSales}  onupdate={updatemailingSalesHandler}></c-pagination>
+        </div>
+        </template>
+
+
+        <!-- Magazine Summary View Data -->
+        <template if:true={magazineSummary}>
+            <template if:true={visiblemagazineSummary}> 
+            <s2> 
+            <div class="table-container">  
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal custom-table">
+                <thead>
+                <tr class="slds-line-height_reset slds-hint-parent">
+                    <template if:true={userHasBookClosingPerm}>
+                    <th class="slds-cell-shrink">
+                        <lightning-input
+                            type="checkbox"
+                            checked={isAllSelected}
+                            onchange={handleSelectAll}>
+                        </lightning-input>
+                    </th>
+                    <th class="slds-cell-shrink slds-color__background_gray-4 sticky-column" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="bookCloseStatus">Status</div>
+                    </th>
+
+                    </template>
+                    <th class="slds-cell-shrink slds-color__background_gray-4 sticky-column" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="issueName">Book/Issue</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Mailing Market" >Market</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="MailDate" style="color: red !important;" >Mail Date</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="TotalPrice">Booked Revenue</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="jobNTA">Job NTA</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="projecetdQty">Mail Qty</div>
+                    </th>
+                    
+                   
+                    
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="localSoldpages" title="Total # of Local Pages Sold" >Loc Sold Pgs</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="nsSoldpages" title="Total # of NSPages Sold" >Oth Sold Pgs</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="needpages" title="Need More Pages Required" >Need Pages</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="soldpages" title="Total # of Pages Sold" >Total Sold Pages</div>
+                    </th>
+                    <template if:true={userHasBookClosingPerm}>
+                    <th class="slds-cell-shrink" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="setPages"> Set Pages </div>
+                    </th>
+                    </template>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Count_Front" title="#of Front Page Ads" >Front</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Count_Back" title="#of Back Page Ads" >Back</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Count_Full" title="#of Full Page Ads" >Full</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Count_Half" title="#of Half Page Ads" >Half</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Count_2P" title="#of 2 Page Spread Ads" >2Pgs</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Count_Third" title="#of 1/3 Pages" >1/3 Pg</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Unq_Count_CCO" >CCO</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Unq_Count_Insert" >Insert</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Unq_Count_PostCard" >Post Card</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="Unq_Count_CSI" >CSI</div>
+                    </th>
+                    <template if:true={magazineBookCloseResultsmode}>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickMagazine} data-key="AlertMessages" >Book Closing Messages</div>
+                    </th>
+                    </template>
+                </tr>
+                </thead>
+                <tbody>
+
+                <template for:each={visiblemagazineSummary} for:item="item8" for:index="index">
+                    <c-lwc-sales-view-row-magzine-sum key={item8.Id} item={item8} resultmode={magazineBookCloseResultsmode} 
+                            onrowselect={handleRowSelect}
+                            onsetpages={handlesetPages} >  
+                        </c-lwc-sales-view-row-magzine-sum>
+                </template>
+                
+                </tbody>
+            </table>
+            </div>
+
+            </s2>
+
+        </template>
+        <div slot="footer" class="slds-var-m-vertical_medium">
+            <c-pagination records={magazineSummary}  onupdate={updatemagazineSummaryHandler}></c-pagination>
+        </div>
+        </template>
+
+<!--CP 11/5 22. Data View for Cover Availability-->
+   <!-- Magazine Cover Avilability  -->
+        <template if:true={magazineAvailability}>
+            <template if:true={visiblemagazineAvailability}> 
+            <s2> 
+            <div class="table-container">  
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal custom-table">
+                <thead>
+                <tr class="slds-line-height_reset slds-hint-parent">
+                    <th class="slds-cell-shrink slds-color__background_gray-4 sticky-column" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="issueName">Book Name</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="Mailing Market" >Market</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="MailDate" style="color: red !important;" >Mail Date</div>
+                    </th>  
+                  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="jobNTA">Job NTA</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="projecetdQty">Mail Qty</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="frontCover" title="Front Cover" >Front Cover</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="backCover" title="Back Cover" >Back Cover</div>
+                    </th>
+                     <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickInventory} data-key="coverWrapCard" title="Cover Wrap<" >Cover Wrap</div>
+                    </th>
+                  
+                  
+           
+                </tr>
+                </thead>
+                <tbody>
+
+                <template for:each={visiblemagazineAvailability} for:item="item10" for:index="index">
+                    <c-lwc-sales-view-row-magzine-avilability key={item10.Id} item={item10} > </c-lwc-sales-view-row-magzine-avilability>
+                </template>
+                
+                </tbody>
+            </table>
+            </div>
+
+            </s2>
+
+        </template>
+        <div slot="footer" class="slds-var-m-vertical_medium">
+            <c-pagination records={magazineAvailability}  onupdate={updatemagazineAvailabilityHandler}></c-pagination>
+        </div>
+        </template>
+
+<!--CP above: 11/5:22. Data View for Cover Availability-->
+
+
+        <!-- Magazine Allocation Report Data -->
+        <template if:true={magazineAllocation}>
+                        <lightning-tabset >
+                        <template for:each={magazineAllocation} for:item="tab">
+                        <lightning-tab onactive={handleBookTabActive} key={tab.key} label={tab.key} value={tab.key}>
+                        <div class="container">
+                            <!-- Static Text -->
+                            <span class="status-text">Accepted Sales</span>
+                            <!-- Response Data (Book Name and Mailer Name) -->
+                            <div class="data-container">
+                                Booked Revenue: <strong>${tab.TotalPrice}</strong>&nbsp;
+                                Book Name: <strong>{tab.issueName}</strong>&nbsp;
+                                Mail Date: <strong>{tab.MailDate}</strong>&nbsp;
+                                Market: <strong> {tab.Mailer}</strong>&nbsp;
+                                Job NTA: <strong> {tab.jobNTA}</strong>&nbsp;
+                                Loc Sold Pgs: <strong> {tab.localSoldpages}</strong>&nbsp;
+                                Oth Sold Pgs: <strong> {tab.nsSoldpages}</strong>&nbsp;
+                                Total Sold Pages: <strong> {tab.soldpages}</strong>&nbsp;
+                                Need Pages: <strong> {tab.needpages}</strong>&nbsp;
+                                
+                            </div>
+                        </div> 
+                     <!-- Alert Message -->
+                     <template if:true={tab.AlertMessages}>
+                        <div class="alert-main">
+                          <span>Alert Messages: </span>
+                          <span class="alert-message"><strong>{tab.AlertMessages}</strong></span>
+                        </div>
+                    </template>
+                        </lightning-tab>
+                        </template>
+                        </lightning-tabset>
+        <!-- To display Accpted Sales data table -->
+        <div class="data-table">
+            <c-lwc-magazine-allocation-table allocationdata={currentAllocationSales}></c-lwc-magazine-allocation-table>
+        </div>
+        <template if:true={isPendingSaleExist}>
+        <div class="container">
+            <!-- Static Text -->
+            <span class="status-text-pending">Pending Sales</span></div>
+        <div class="data-table">
+            <c-lwc-magazine-pending-sales-table pendingsalesdata={pendingAllocationSales}></c-lwc-magazine-pending-sales-table>
+        </div> 
+    </template>
+        </template>
+
+
+
+        <!-- Envelope Summary View Data -->
+        <template if:true={envelopeSummary}>
+            <template if:true={visibleenvelopeSummary}> 
+            <s2> 
+            <div class="table-container">  
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal custom-table">
+                <thead>
+                <tr class="slds-line-height_reset slds-hint-parent">
+                    <th class="slds-cell-shrink slds-color__background_gray-4 sticky-column" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_NTA_Desc__c">NTA Desc</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Job__r.ZVP_Job_Franchise_Display_Name__c" >Market</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Job__r.ZVP_MailDate__c" style="color: red !important;" >Mail Date</div>
+                    </th>  
+                    <!--
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="TotalPrice">Booked Revenue</div>
+                    </th>  
+                    -->
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="Name">Job NTA</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_NTA_Qty__c">Mail Qty</div>
+                    </th>
+                    
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_Coupon__c" >Coupon</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_2F__c" >2P Fly</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_PlusOne__c" >PlusOne</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_Oversize__c" >OverSize</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_3F__c" >3P Fly</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_6F__c" >6P Fly</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_SI__c" >SI</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_CpnCard__c" >Card</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_Circular__c" >Circular</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_Other__c" >Other</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Total_Pcs__c" >Tot Pcs</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Total_Panels__c" >Tot Panels</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-cell-wrap" onclick={onColumClickEnvelopSum} data-key="ZVP_Envelope_Count_OnPak__c" >OnPak</div>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <template for:each={visibleenvelopeSummary} for:item="item9" for:index="index">
+                    <c-lwc-sales-view-row-envelope-sum key={item9.Id} item={item9} > </c-lwc-sales-view-row-envelope-sum>
+                </template>
+                
+                </tbody>
+            </table>
+            </div>
+
+            </s2>
+
+        </template>
+        <div slot="footer" class="slds-var-m-vertical_medium">
+            <c-pagination records={envelopeSummary}  onupdate={updateenvelopeSummaryHandler}></c-pagination>
+        </div>
+        </template>
+
+ <!-- Envelope Details Data --><!--CP:7/14-->
+   <!-- Spinner with message -->
+    <template if:true={isLoading}>
+        <div class="spinner-container">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            <p class="loading-message">Loading records... Please wait.</p>
+        </div>
+    </template>
+     <template if:false={isLoading}>
+      <template if:true={tabList}>
+    <lightning-tabset>
+        <template for:each={tabList} for:item="tab">
+            <lightning-tab 
+                key={tab.value} 
+                label={tab.label} 
+                value={tab.value} 
+                onactive={handleEnvelopeTabActive}
+                title={tab.tooltip}>
+
+                <div class="container">
+                            <!-- Response Data Envelope Details -->
+                            <div class="data-container">
+                                Total Sales: <strong>${totalSales}</strong>&nbsp;&nbsp;&nbsp;
+                                Total Commission: <strong>${totalCommission}</strong>&nbsp;&nbsp;&nbsp;
+                                {piecesLabel}: <strong>{totalQuantity}</strong>&nbsp;&nbsp;&nbsp;
+                                Job: <strong>{jobNTAName}</strong>&nbsp;&nbsp;&nbsp;
+                                Market: <strong>{marketName}</strong>&nbsp;&nbsp;&nbsp;
+                                Mail Date: <strong>{mailDate}</strong>
+                            </div>
+                        </div> 
+
+            </lightning-tab>
+        </template>
+    </lightning-tabset>
+        <!-- To display Envelope Details Data -->
+         <template if:true={currentEnvelopeDetails}>
+        <div class="data-table">
+          <c-Lwc-envelope-details-table processenvelopedata={currentEnvelopeDetails}></c-Lwc-envelope-details-table> 
+        </div>
+        <!-- Total Sales Footer -->
+       <!-- <div class="slds-p-top_medium slds-text-align_left slds-text-heading_small">
+        Total Sales: <strong>${totalSales}</strong>&nbsp;&nbsp;&nbsp;
+        Total Commission: <strong>${totalCommission}</strong>&nbsp;&nbsp;&nbsp;
+        Pieces per NTA: <strong>{totalQuantity}</strong>&nbsp;&nbsp;&nbsp;
+        Job: <strong>{jobNTAName}</strong>&nbsp;&nbsp;&nbsp;
+        Market: <strong>{marketName}</strong>&nbsp;&nbsp;&nbsp;
+        Mail Date: <strong>{mailDate}</strong>
+        </div>-->
+       </template>
+        </template>
+        </template>
+
+</template>
+</div>
+</div>
+</template>

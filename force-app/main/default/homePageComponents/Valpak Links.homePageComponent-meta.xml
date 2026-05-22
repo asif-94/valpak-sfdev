@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HomePageComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <links>INVP</links>
+    <links>MDC</links>
+    <links>MMA</links>
+    <links>Valpak_Coupons</links>
+    <links>Valpak_Facebook</links>
+    <links>Valpak_Advertise</links>
+    <pageComponentType>links</pageComponentType>
+</HomePageComponent>

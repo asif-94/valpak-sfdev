@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Die Änderung von &quot;Aktiv&quot; in &quot;Inaktiv&quot; wirkt sich nicht auf Transaktionen oder Zuweisungen aus.</help>
+    <label><!-- Active --></label>
+    <name>blng__Active__c</name>
+</CustomFieldTranslation>

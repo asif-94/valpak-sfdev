@@ -1,0 +1,142 @@
+<template>
+
+    <template if:true={item.allowBookClosing}>
+    <td class="slds-cell-shrink">
+        <lightning-input
+            type="checkbox"
+            data-id={item.Id}
+            checked={item.isSelected}
+            onchange={handleRowSelect}>
+        </lightning-input>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Status">
+        <div class="slds-truncate" title={item.bookCloseStatus}>{item.bookCloseStatus}</div>
+    </td>
+
+    </template>
+
+    <td class="slds-cell-shrink"  data-label="Book/Issue">
+        <!-- 
+        <div  class={item.bookIssueClass} title={item.issueCode}>{item.issueName}</div>
+        -->
+        <lightning-formatted-url value={allocationUrl} title={item.issueCode} label={item.issueName} target="_blank"></lightning-formatted-url>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Mailing Market">
+        <div class="slds-truncate" title={item.Mailer}>{item.Mailer}</div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Mail Date">
+        <lightning-formatted-date-time value={item.MailDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+    </td>
+    <td class="slds-cell-shrink" data-label="Booked Revenue">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.TotalPrice} format-style="currency"  >  </lightning-formatted-number>
+        </div>
+    </td>
+
+  
+
+    <td class="slds-cell-shrink"  data-label="Job NTA">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={jobNTAIdUrl} label={item.jobNTA} target="_blank"></lightning-formatted-url>
+        </div>
+        
+    </td>
+
+    <td class="slds-cell-shrink" data-label="Mail Qty">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.projecetdQty}  >  </lightning-formatted-number>
+        </div>
+    </td>
+    
+    
+   
+    <td class="slds-cell-shrink"  data-label="Sold Pages">
+        <div class="slds-truncate">     {item.localSoldpages}  </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Sold Pages">
+        <div class="slds-truncate">     {item.nsSoldpages}    </div>
+    </td>
+     
+   
+
+    <td class="slds-cell-shrink"  data-label="Need Pages">
+        <div class="needpagesClass">     {item.needpages}    </div>
+    </td>
+    
+     <td class="slds-cell-shrink"  data-label="Sold Pages">
+        <div class="slds-truncate">     {item.soldpages}    </div>
+    </td>
+    
+    <template if:true={item.allowBookClosing}>
+    <td>
+        <div class="page-input-container">
+            <lightning-input
+                type="number"
+                variant="label-hidden"
+                class="page-input"
+                value={item.setPages}
+                data-id={item.Id}
+                min="0"
+                max="100"
+                onchange={handlesetPagesChange}>
+            </lightning-input>
+        </div>
+        </td>
+    </template>
+
+    <td class="slds-cell-shrink"  data-label="Front">
+        <div class={frontClass}>
+            {item.Count_Front}
+        </div>
+    </td>
+    <td class="slds-cell-shrink" data-label="Back">
+    <div class={backClass}>
+        {item.Count_Back}
+    </div>
+    </td>   
+
+    <td class="slds-cell-shrink"  data-label="Full">
+        <div class="slds-truncate">     {item.Count_Full}    </div>
+    </td>
+
+    <td class="slds-cell-shrink" data-label="Half">
+    <div class={halfClass}>
+        {item.Count_Half}
+    </div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="2Pgs">
+        <div class="slds-truncate">     {item.Count_2P}    </div>
+    </td>
+    
+    <td class="slds-cell-shrink" data-label="Third">
+    <div class={thirdClass}>
+        {item.Count_Third}
+    </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="CCO">
+        <div class="slds-truncate">     {item.Unq_Count_CCO}    </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Inserts">
+        <div class="slds-truncate">     {item.Unq_Count_Insert}    </div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="PostCards">
+        <div class="slds-truncate">     {item.Unq_Count_PostCard}    </div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="CSI">
+        <div class="slds-truncate">     {item.Unq_Count_CSI}    </div>
+    </td>
+    
+    <template if:true={resultmode}>
+    <td class="slds-cell-shrink"  data-label="Book Closing Messages">
+        <div class="slds-truncate" >{item.AlertMessages}</div>
+    </td>   
+    </template> 
+
+</template>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is Next Staff Number for Auto Increment. This is Last 4 Digits for this Franchise --></help>
+    <label><!-- Last Staff Number --></label>
+    <name>ZVP_Last_Staff_Number__c</name>
+</CustomFieldTranslation>

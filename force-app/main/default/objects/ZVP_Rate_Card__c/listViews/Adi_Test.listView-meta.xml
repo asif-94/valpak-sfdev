@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Adi_Test</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Franchise_Account__c</columns>
+    <columns>ZVP_Franchise_ID__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_End_Date__c</columns>
+    <columns>ZVP_Product__c</columns>
+    <columns>ZVP_Product_Code__c</columns>
+    <columns>ZVP_Rate__c</columns>
+    <columns>ZVP_Sales_Campaign__c</columns>
+    <columns>ZVP_Rate_Card_Approval_Required__c</columns>
+    <columns>ZVP_From_Quantity__c</columns>
+    <columns>ZVP_To_Quantity__c</columns>
+    <columns>ZVP_Discount_Promo__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>contains</operation>
+        <value>Surch</value>
+    </filters>
+    <filters>
+        <field>ZVP_Rate_Card_Franchise_Num__c</field>
+        <operation>equals</operation>
+        <value>OWNED</value>
+    </filters>
+    <label>Adi Test</label>
+</ListView>

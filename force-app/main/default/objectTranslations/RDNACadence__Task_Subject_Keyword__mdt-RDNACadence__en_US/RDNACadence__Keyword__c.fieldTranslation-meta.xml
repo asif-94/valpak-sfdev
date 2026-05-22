@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If an incoming Task&apos;s Subject contains this keyword, the Task will be mapped a Participant&apos;s Participant Action which meets the following criteria - (1) the Participant Action is owned by the WhoId of the Task, (2) the Participant Action is currently on Engage --></help>
+    <label><!-- Keyword --></label>
+    <name>RDNACadence__Keyword__c</name>
+</CustomFieldTranslation>

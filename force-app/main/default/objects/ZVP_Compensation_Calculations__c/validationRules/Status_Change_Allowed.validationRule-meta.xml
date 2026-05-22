@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Change_Allowed</fullName>
+    <active>true</active>
+    <description>Check users permissions to make specific status changes</description>
+    <errorConditionFormula>AND(
+ISCHANGED( ZVP_Compensation_Status__c ),
+$Profile.Name &lt;&gt; &apos;0001a - Valpak Administrator&apos;,
+$Profile.Name &lt;&gt; &apos;0001a - Valpak Support Center&apos;,
+$Profile.Name &lt;&gt; &apos;0001a - Valpak System Administrator&apos;,
+OR(
+	AND(
+		!$Permission.Compensation_Management_Approve, 
+		ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c), &apos;Eligible for Approval&apos; ), 
+		ISPICKVAL( ZVP_Compensation_Status__c, &apos;Ready for Submission&apos; )
+		),
+	AND(
+		!$Permission.Compensation_Management_Submit, 
+		ISPICKVAL( PRIORVALUE( ZVP_Compensation_Status__c), &apos;Ready for Submission&apos; ), 
+		ISPICKVAL( ZVP_Compensation_Status__c, &apos;Submitted&apos; )
+		),
+	AND(
+		!$Permission.Compensation_Management_Reject_Negative, 
+		 ZVP_Calculated_Compensation_Amount__c &lt; 0, 
+		ISPICKVAL( ZVP_Compensation_Status__c, &apos;Rejected&apos; )
+		)	
+	)
+)</errorConditionFormula>
+    <errorMessage>You do not have permission to make this status change</errorMessage>
+</ValidationRule>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Franchise_Help_Docs</fullName>
+    <active>true</active>
+    <description>These help documents are accessible to Franchises only.</description>
+    <label>Franchise Help Docs</label>
+    <picklistValues>
+        <picklist>ZVP_Type__c</picklist>
+        <values>
+            <fullName>Lightning Experience</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Processes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reports %26 Dashboards</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Processes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Salesforce Classic</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

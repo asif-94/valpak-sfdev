@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>PSG assigned to Owned Market users without access to Client Agreed Permission Set</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Auto Owned PSG</label>
+    <permissionSets>AD_Request_Permission</permissionSets>
+    <permissionSets>Allow_CPQ_Quote_Request</permissionSets>
+    <permissionSets>Allow_Campaign_Set_Up_Fee_Change</permissionSets>
+    <permissionSets>Allow_In_App_Guidance_Owned</permissionSets>
+    <permissionSets>CCO_Request_User</permissionSets>
+    <permissionSets>Call_Tracking_Request_User</permissionSets>
+    <permissionSets>Franchise_Operations_and_Retail_Billing_Cases</permissionSets>
+    <permissionSets>Life_Event_Zips</permissionSets>
+    <permissionSets>LoggerEndUser</permissionSets>
+    <permissionSets>NamedCredentials</permissionSets>
+    <permissionSets>Owned_Market_Job_Deadlines</permissionSets>
+    <permissionSets>Pricing_Estimator_User</permissionSets>
+    <permissionSets>Two_Factor_Authentication_for_Logins</permissionSets>
+    <permissionSets>Valpak_Agentforce_w_PSL</permissionSets>
+    <permissionSets>engage_reports__Engage_Reports_End_User</permissionSets>
+    <permissionSets>force__PipelineInspectionUser</permissionSets>
+    <permissionSets>pi__Pardot</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

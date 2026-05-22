@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If Checkbox is checked this invoice line will not show on an Invoice. Suppress Only when Both Qty and Amount is 0 --></help>
+    <label><!-- Suppress Invoice Line --></label>
+    <name>ZVP_Suppress_Invoice_Line__c</name>
+</CustomFieldTranslation>

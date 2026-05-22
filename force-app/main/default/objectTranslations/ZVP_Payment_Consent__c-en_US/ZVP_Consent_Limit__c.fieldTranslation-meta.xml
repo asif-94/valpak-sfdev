@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 150% of estimated charge amount --></help>
+    <label><!-- Consent Limit --></label>
+    <name>ZVP_Consent_Limit__c</name>
+</CustomFieldTranslation>

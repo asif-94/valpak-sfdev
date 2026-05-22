@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Flag if franchise is set up for payment consent process --></help>
+    <label><!-- Payment Consent Configured --></label>
+    <name>ZVP_Payment_Consent_Configured__c</name>
+</CustomFieldTranslation>

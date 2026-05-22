@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Calculated List Cost + Processing Cost --></help>
+    <label><!-- Total Billing Cost --></label>
+    <name>ZVP_Total_Billing_Cost__c</name>
+</CustomFieldTranslation>

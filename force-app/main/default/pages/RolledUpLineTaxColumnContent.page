@@ -1,0 +1,507 @@
+<apex:page showHeader="false" sidebar="false" standardController="SBQQ__Quote__c" extensions="RolledUpLineColumnContentController" contentType="text/xml" >
+
+   <block>
+  
+ <apex:outputText value="{!autoRenewMessage}" rendered="{!isAutoRenew}"/>
+
+        <table width="96%">
+         
+            <table-header>
+                
+               <table-row font-weight="bold" border="solid" border-width="1px">
+                    
+                    <table-cell number-columns-spanned="11" text-align="left" border="solid" border-width="1px" padding="5px">
+                        <block>
+                            <apex:outputText value="Date"/>
+                        </block>
+                    </table-cell> 
+                    
+                    <table-cell number-columns-spanned="45" text-align="left" border="solid" border-width="1px" padding="5px" >
+                        <block>
+                            <apex:outputText value="Product"/>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="11" text-align="right" border="solid" border-width="1px" padding="5px" >
+                        <block>
+                            <apex:outputText value="Quantity"/>                                    
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="11" text-align="right" border="solid" border-width="1px" padding="5px" >
+                        <block>
+                            <apex:outputText value="Sub Total"/>                                    
+                        </block>
+                    </table-cell>
+
+                     <table-cell number-columns-spanned="11" text-align="right" border="solid" border-width="1px" padding="5px" >
+                       <block>
+                           <apex:outputText value="Tax/Fees"/>
+                       </block>
+                   </table-cell>
+
+                   <!--
+                   <apex:outputText rendered="{!ShowTax}" value="&lt;table-cell number-columns-spanned='11' text-align='right' border='solid' border-width='1px' padding='5px'&gt; &lt;block&gt; &lt;apex:outputText value='Est.Tax'/&gt; &lt;/block&gt; &lt/table-cell&gt;" />
+                    -->
+                    
+
+
+
+
+
+
+                    <table-cell number-columns-spanned="11"  text-align="right"  border="solid" border-width="1px" padding="5px">
+                        <block>
+                            <apex:outputText value="Total"/>                                    
+                        </block>
+                    </table-cell>
+                </table-row>
+                
+            </table-header>
+            
+            <table-body>
+                
+                <apex:repeat var="ql" value="{!QuoteLineWrappers}" >                   
+                    <table-row >
+                        
+                        <table-cell number-columns-spanned="11" text-align="left" border-left="solid" border-right="solid" border-top="solid" 
+                                    border-width="1px" padding="5px 5px 2px 5px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                            <block>
+                                <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                    <apex:param value="{!ql.StartDate}" />
+                                </apex:outputText>
+                            </block>
+                        </table-cell>
+
+                        <table-cell number-columns-spanned="45" text-align="left"  border-left="solid" border-right="solid" border-top="solid"
+                                    border-width="1px" padding="5px 5px 2px 5px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                            <block>
+                                <apex:outputText value="{0}" rendered="{! ql.ChildLines.size < 1 || (!ql.ShowDiscountPromo && !ql.SelectiveTargetting)}">
+                                    <apex:param value="{!ql.ProductName}" />
+                                </apex:outputText>
+                                <apex:outputText value="{0} - {1}" rendered="{! ql.ShowDiscountPromo && !ql.SelectiveTargetting}">
+                                    <apex:param value="{!ql.ProductName}" />
+                                    <apex:param value="{!ql.DiscountPromo}" />
+                                </apex:outputText>
+                                <apex:outputText value="{0} (Selective)" rendered="{! !ql.ShowDiscountPromo && ql.SelectiveTargetting}">
+                                    <apex:param value="{!ql.ProductName}" />
+                                </apex:outputText>
+                                <apex:outputText value="{0} - {1} (Selective)" rendered="{! ql.ShowDiscountPromo && ql.SelectiveTargetting}">
+                                    <apex:param value="{!ql.ProductName}" />
+                                    <apex:param value="{!ql.DiscountPromo}" />
+                                </apex:outputText>
+
+                                <!-- If should show line as dist-->
+                                <apex:outputText value="<table> <table-body padding-bottom='2px'> <table-row> <table-cell> <block> </block> </table-cell> <table-cell> <block> </block> </table-cell> </table-row>" rendered="{!ql.ShowAsDistribution}"/>
+                                <apex:repeat var="vers" value="{!ql.Versions}" rendered="{!ql.ShowAsDistribution}">
+                                    <table-row font-size="8">
+                                        <table-cell number-columns-spanned="30"  padding="1px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">"
+                                            <block>
+                                                <apex:outputText value="&nbsp;{!vers.VersionDisplayName}" rendered="{!ql.Versions.size > 1}"/>
+                                            </block>
+                                        </table-cell>
+                                        <table-cell> <block> </block> </table-cell>
+                                    </table-row>
+                                    <apex:repeat var="job" value="{!vers.Jobs}" rendered="{!ql.ShowAsDistribution}">
+                                        <table-row font-size="8">
+                                            <table-cell > <block> </block> </table-cell>
+                                            <table-cell number-columns-spanned="30"  padding="1px" padding-left="4px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                                                <block>
+                                                    <apex:outputText value="&#8226; {0} ({2}): {1}" >
+                                                        <apex:param value="{!job.Market}" />
+                                                        <apex:param value="{!job.NTAsDisplay}" />
+                                                        <apex:param value="{!job.InHomeDt1Display}" />
+                                                    </apex:outputText>
+                                                </block>
+                                            </table-cell>
+                                        </table-row>
+                                    </apex:repeat>
+                                </apex:repeat>
+                                <apex:outputText value="</table-body></table> " rendered="{!ql.ShowAsDistribution}"/>
+                            </block>
+                        </table-cell>
+                        
+                        <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-top="solid" 
+                                    border-width="1px" padding="5px 5px 2px 5px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql.VisibleQuantityChanged && ql.ShowQuantity, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                            <block>
+                                <apex:outputText value="{0, number}" rendered="{!ql.ShowQuantity}">
+                                    <apex:param value="{!ql.VisibleQuantity}" />
+                                </apex:outputText>
+                            </block>
+                        </table-cell>
+                        
+                        <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-top="solid" 
+                                    border-width="1px" padding="5px 5px 2px 5px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql.VisibleSubTotalChanged && ql.ShowSubTotal, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                            <block>
+                                <apex:outputText value="{0, number, Currency}" rendered="{!ql.ShowSubTotal}">
+                                    <apex:param value="{!ql.VisibleSubTotal}" />
+                                </apex:outputText>
+                            </block>
+                        </table-cell>
+
+                        <!--
+                        <apex:outputText rendered="{!ShowTax}" value="&lt;table-cell number-columns-spanned='11' text-align='right'  border-left='solid' border-right='solid' border-top='solid' border-width='1px' padding='5px 5px 2px 5px' background-color='{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql.VisibleEstimatedTaxChanged && ql.ShowEstimatedTax, ChangedBackgroundColor, UnChangedBackgroundColor))}'&gt; &lt;block&gt; &lt;apex:outputText value='{0, number, Currency}' rendered='{!ql.ShowEstimatedTax}'&gt; &lt;apex:param value='{!ql.VisibleEstimatedTax}' /&gt; &lt;/apex:outputText&gt; &lt;/block&gt; &lt;/table-cell&gt;"/>
+                        -->
+
+                        <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-top="solid"
+                                    border-width="1px" padding="5px 5px 2px 5px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql.VisibleEstimatedTaxChanged && ql.ShowEstimatedTax, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                            <block>
+                                <apex:outputText value="{0, number, Currency}" rendered="{!ql.ShowEstimatedTax}">
+                                    <apex:param value="{!ql.VisibleEstimatedTax}" />
+                                </apex:outputText>
+                            </block>
+                        </table-cell>
+                                                                       
+                        <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-top="solid" 
+                                    border-width="1px" padding="5px 5px 2px 5px" background-color="{!IF(ql.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql.VisibleTotalWithTaxPriceChanged, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                            <block>
+                                <apex:outputText value="{0, number, Currency}" rendered="{!ql.ShowMoney}">
+                                    <apex:param value="{!ql.VisibleTotalWithTaxPrice}" />
+                                </apex:outputText>
+                            </block>
+                        </table-cell>
+                        
+                    </table-row>
+                                        
+                    <apex:repeat var="ql2" value="{!ql.ChildLines}" rendered="{!ql.ShowChildLines}">                
+                        <table-row font-size="8">
+                            
+                            <table-cell number-columns-spanned="11" text-align="left" border-left="solid" border-right="solid" border-width="1px" 
+                                        padding="0px 5px 2px 5px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                                <block> </block>
+                            </table-cell> 
+                            
+                            <table-cell number-columns-spanned="45" text-align="left"  border-left="solid" border-right="solid" border-width="1px" 
+                                        padding="0px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                                <block>
+                                    <apex:outputText value="&nbsp;&nbsp;&#8211; {0}" rendered="{! ql2.ChildLines.size < 1 || (!ql2.ShowDiscountPromo && !ql2.SelectiveTargetting)}">
+
+
+                                        <apex:param value="{!ql2.ProductName}" />
+                                    </apex:outputText>
+                                    <apex:outputText value="&nbsp;&nbsp;&#8211; {0} - {1}" rendered="{! ql2.ChildLines.size > 0 && (ql2.ShowDiscountPromo && !ql2.SelectiveTargetting)}">
+                                        <apex:param value="{!ql2.ProductName}" />
+                                        <apex:param value="{!ql2.DiscountPromo}" />
+                                    </apex:outputText>
+                                    <apex:outputText value="&nbsp;&nbsp;&#8211; {0} (Selective)" rendered="{! ql2.ChildLines.size > 0 && (!ql2.ShowDiscountPromo && ql2.SelectiveTargetting)}">
+                                        <apex:param value="{!ql2.ProductName}" />
+                                    </apex:outputText>
+                                    <apex:outputText value="&nbsp;&nbsp;&#8211; {0} - {1} (Selective)" rendered="{! ql2.ChildLines.size > 0 && (ql2.ShowDiscountPromo && ql2.SelectiveTargetting)}">
+                                        <apex:param value="{!ql2.ProductName}" />
+                                        <apex:param value="{!ql2.DiscountPromo}" />
+                                    </apex:outputText>
+
+                                    <!-- If should show line as dist-->
+                                    <apex:outputText value="<table> <table-body padding-bottom='2px'> <table-row> <table-cell> <block> </block> </table-cell> <table-cell> <block> </block> </table-cell> </table-row>" rendered="{!ql2.ShowAsDistribution}"/>
+                                    <apex:repeat var="vers" value="{!ql2.Versions}" rendered="{!ql2.ShowAsDistribution}">
+                                        <table-row font-size="8">
+                                            <table-cell number-columns-spanned="30"  padding="1px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">"
+
+                                                <block>
+                                                    <apex:outputText value="&nbsp;&nbsp;&nbsp;{!vers.VersionDisplayName}" rendered="{!ql2.Versions.size > 1}"/>
+
+
+
+
+                                                </block>
+                                            </table-cell>
+                                            <table-cell> <block> </block> </table-cell>
+                                        </table-row>
+                                        <apex:repeat var="job" value="{!vers.Jobs}" rendered="{! ql2.ShowAsDistribution}">
+                                            <table-row font-size="8">
+                                                <table-cell > <block> </block> </table-cell>
+                                                <table-cell number-columns-spanned="30"  padding="1px" padding-left="8px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                                                    <block>
+                                                        <apex:outputText value="&#8226; {0} ({2}): {1}" >
+                                                            <apex:param value="{!job.Market}" />
+                                                            <apex:param value="{!job.NTAsDisplay}" />
+                                                            <apex:param value="{!job.InHomeDt1Display}" />
+                                                        </apex:outputText>
+                                                    </block>
+                                                </table-cell>
+                                            </table-row>
+                                        </apex:repeat>
+                                    </apex:repeat>
+                                    <apex:outputText value="</table-body></table> " rendered="{!ql2.ShowAsDistribution}"/>
+                                    
+                                    
+                                </block>
+                            </table-cell>
+                            
+                            <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                        padding="0px 5px 2px 5px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql2.VisibleQuantityChanged && ql2.ShowQuantity, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                                <block>
+                                    <apex:outputText value="{0, number}" rendered="{!ql2.ShowQuantity}">
+                                        <apex:param value="{!ql2.VisibleQuantity}" />
+                                    </apex:outputText>
+                                </block>
+                            </table-cell>
+                            
+                            <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                        padding="0px 5px 2px 5px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql2.VisibleSubTotalChanged && ql2.ShowSubTotal, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                                <block>
+                                    <apex:outputText value="{0, number, Currency}" rendered="{!ql2.ShowSubTotal}">
+                                    <apex:param value="{!ql2.VisibleSubTotal}" />
+                                </apex:outputText>
+                                </block>
+                            </table-cell>
+
+                            <!--
+                            <apex:outputText rendered="{!ShowTax}" value="&lt;table-cell number-columns-spanned='11' text-align='right'  border-left='solid' border-right='solid' border-width='1px' padding='0px 5px 2px 5px' background-color='{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql2.VisibleEstimatedTaxChanged && ql2.ShowEstimatedTax, ChangedBackgroundColor, UnChangedBackgroundColor))}'&gt; &lt;block&gt; &lt;apex:outputText value='{0, number, Currency}' rendered='{!ql2.ShowEstimatedTax}'&gt; &lt;apex:param value='{!ql2.VisibleEstimatedTax}' /&gt; &lt;/apex:outputText&gt; &lt;/block&gt; &lt;/table-cell&gt;"/>
+                            -->
+
+                            <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                        padding="0px 5px 2px 5px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql2.VisibleEstimatedTaxChanged && ql2.ShowEstimatedTax, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                                <block>
+                                    <apex:outputText value="{0, number, Currency}" rendered="{!ql2.ShowEstimatedTax}">
+                                    <apex:param value="{!ql2.VisibleEstimatedTax}" />
+                                </apex:outputText>
+                                </block>
+                            </table-cell>
+
+                            <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                        padding="0px 5px 2px 5px" background-color="{!IF(ql2.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql2.VisibleTotalWithTaxPriceChanged && ql2.ShowMoney, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                                <block>
+                                    <apex:outputText value="{0, number, Currency}" rendered="{!ql2.ShowMoney}">
+                                    <apex:param value="{!ql2.VisibleTotalWithTaxPrice}" />
+                                </apex:outputText>
+                                </block>
+                            </table-cell>
+                            
+                        </table-row>
+                        
+                        <apex:repeat var="ql3" value="{!ql2.ChildLines}" rendered="{!ql2.ShowChildLines}" >
+                            <table-row font-size="8">
+                                
+                                <table-cell number-columns-spanned="11" text-align="left" border-left="solid" border-right="solid" border-width="1px" 
+                                            padding="0px 5px 2px 5px" background-color="{!IF(ql3.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                                    <block>
+                                        <!--<apex:outputText value="{0,date,MM/dd/yyyy}">
+                                            <apex:param value="{!ql3.StartDate}" />
+                                        </apex:outputText>-->
+                                    </block>
+                                </table-cell>
+
+                                <table-cell number-columns-spanned="45" text-align="left"  border-left="solid" border-right="solid"  border-width="1px"
+                                            padding="0px" background-color="{!IF(ql3.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, UnChangedBackgroundColor)}">
+                                    <block>
+                                        <!-- If should not show line as dist-->
+                                        <apex:outputText value="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; {0}" >
+                                            <apex:param value="{!ql3.ProductName}"/>
+                                        </apex:outputText>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    </block>
+                                </table-cell>
+
+                                <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                            padding="0px 5px 2px 5px" background-color="{!IF(ql3.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql3.VisibleQuantityChanged && ql3.ShowQuantity, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                                    <block>
+                                        <apex:outputText value="{0, number}" rendered="{!ql3.ShowQuantity}">
+                                            <apex:param value="{!ql3.VisibleQuantity}" />
+                                        </apex:outputText>
+                                    </block>
+                                </table-cell>
+                                
+                                <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                            padding="0px 5px 2px 5px" background-color="{!IF(ql3.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql3.VisibleSubTotalChanged && ql3.ShowSubTotal, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                                    <block>
+                                        <apex:outputText value="{0, number, Currency}" rendered="{!ql3.ShowSubTotal}">
+                                            <apex:param value="{!ql3.VisibleSubTotal}" />
+                                        </apex:outputText>
+                                    </block>
+                                </table-cell>
+
+                                <!--
+                                <apex:outputText rendered="{!ShowTax}" value="&lt;table-cell number-columns-spanned='11' text-align='right'  border-left='solid' border-right='solid' border-width='1px' padding='0px 5px 2px 5px' background-color='{!IF(ql3.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql3.VisibleEstimatedTaxChanged && ql3.ShowEstimatedTax, ChangedBackgroundColor, UnChangedBackgroundColor))}'&gt; &lt;block&gt; &lt;apex:outputText value='{0, number, Currency}' rendered='{!ql3.ShowEstimatedTax}'&gt; &lt;apex:param value='{!ql3.VisibleEstimatedTax}' /&gt; &lt;/apex:outputText&gt; &lt;/block&gt; &lt;/table-cell&gt;"/>
+                                -->
+
+                                <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                            padding="0px 5px 2px 5px" background-color="{!IF(ql3.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql3.VisibleEstimatedTaxChanged && ql3.ShowEstimatedTax, ChangedBackgroundColor, UnChangedBackgroundColor))}">
+                                    <block>
+                                        <apex:outputText value="{0, number, Currency}" rendered="{!ql3.ShowEstimatedTax}">
+                                            <apex:param value="{!ql3.VisibleEstimatedTax}" />
+                                        </apex:outputText>
+                                    </block>
+                                </table-cell>
+                                
+                                <table-cell number-columns-spanned="11" text-align="right"  border-left="solid" border-right="solid" border-width="1px" 
+                                            padding="0px 5px 2px 5px" background-color="{!IF(ql3.IsNewQuoteLine && IsAmendment, ChangedBackgroundColor, IF(ql3.VisibleTotalWithTaxPriceChanged && ql3.ShowMoney, changedBackgroundColor, UnChangedBackgroundColor))}">
+                                    <block>
+                                        <apex:outputText value="{0, number, Currency}" rendered="{!ql3.ShowMoney}">
+                                            <apex:param value="{!ql3.VisibleTotalWithTaxPrice}" />
+                                        </apex:outputText>
+                                    </block>
+                                </table-cell>
+                                
+                            </table-row>
+                                
+
+                            
+                        </apex:repeat>
+                        
+                    </apex:repeat>  
+                    
+                </apex:repeat>
+                
+                <table-row>
+                    <table-cell number-columns-spanned="11" text-align="left" border-top="solid" >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+                                
+                    <table-cell number-columns-spanned="11" text-align="left"  border-top="solid" >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+
+                    <!--
+                    <apex:outputText rendered="{!ShowTax}" value="&lt;table-cell number-columns-spanned='11' text-align='right' border-top='solid'&gt; &lt;block&gt; &lt;apex:outputText value=''/&gt; &lt;/block&gt; &lt;/table-cell&gt;"/>
+                    -->
+
+                    <table-cell number-columns-spanned="11" text-align="right" border-top="solid">
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+
+                    <table-cell number-columns-spanned="3" text-align="right" border-top="solid">
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="53" text-align="right" border-top="solid" border-width="1px" padding="5px" font-weight="bold" >
+                        <block>
+                            <apex:outputText value="SUBTOTAL:"/>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="11" text-align="right"  border="solid" border-width="1px" padding="5px">
+                        <block>
+                            <apex:outputText value="{0, number, Currency}">
+                                    <apex:param value="{!SubTotalPrice}" />
+                                </apex:outputText>
+                        </block>
+                    </table-cell>
+                    
+                </table-row>
+                
+                <table-row>
+                    <table-cell number-columns-spanned="11" text-align="left" >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+                                
+                    <table-cell number-columns-spanned="11" text-align="left"  >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+
+                    <!--
+                    <apex:outputText rendered="{!ShowTax}" value="&lt;table-cell number-columns-spanned='11' text-align='right' &gt; &lt;block&gt; &lt;apex:outputText value=''/&gt; &lt;/block&gt; &lt;/table-cell&gt;"/>
+                    -->
+
+                    <table-cell number-columns-spanned="11" text-align="right" >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+
+                    <table-cell number-columns-spanned="3" text-align="right" >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="53" text-align="right" border-width="1px" padding="5px" font-weight="bold" >
+                        <block>
+                            <apex:outputText value="TAX/FEES:" />
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="11" text-align="right"  border="solid" border-width="1px" padding="5px">
+                        <block>
+                            <apex:outputText value="{0, number, Currency}">
+                                    <apex:param value="{!EstimatedTaxPrice}" />
+                                </apex:outputText>
+                        </block>
+                    </table-cell>
+                    
+                </table-row>
+                
+                <table-row>
+                    <table-cell number-columns-spanned="11" text-align="left"  >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+                                
+                    <table-cell number-columns-spanned="11" text-align="left" >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+
+                    <!--
+                    <apex:outputText rendered="{!ShowTax}" value="&lt;table-cell number-columns-spanned='11' text-align='right' &gt; &lt;block&gt; &lt;apex:outputText value=''/&gt; &lt;/block&gt; &lt;/table-cell&gt;"/>
+                    -->
+
+                    <table-cell number-columns-spanned="11" text-align="right">
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+
+                    <table-cell number-columns-spanned="3" text-align="right" >
+                        <block>
+                            <apex:outputText value=""/>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="53" text-align="right"  border-width="1px" padding="5px" font-weight="bold" >
+                        <block>
+                            <apex:outputText value="TOTAL:" rendered="{! !IsAmendment}"/>
+                            <apex:outputText value="AMENDMENT TOTAL:" rendered="{! IsAmendment}"/>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell number-columns-spanned="11" text-align="right"  border="solid" border-width="1px" padding="5px">
+                        <block>
+                            <apex:outputText value="{0, number, Currency}">
+                                    <apex:param value="{!TotalQuotePrice}" />
+                                </apex:outputText>
+                        </block>
+                    </table-cell>
+                    
+                </table-row>
+
+            </table-body>
+            
+        </table>
+        
+    </block>
+    
+    
+    
+</apex:page>

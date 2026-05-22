@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Type of action for this record. --></help>
+    <label><!-- Action Type --></label>
+    <name>ZVP_Action_Type__c</name>
+    <picklistValues>
+        <masterLabel>Amended Contract</masterLabel>
+        <translation><!-- Amended Contract --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Amended New Bundle</masterLabel>
+        <translation><!-- Amended New Bundle --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Approved</masterLabel>
+        <translation><!-- Approved --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CT Delete</masterLabel>
+        <translation><!-- CT Delete --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CT Num</masterLabel>
+        <translation><!-- CT Num --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Campaign</masterLabel>
+        <translation><!-- Campaign --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Canceled</masterLabel>
+        <translation><!-- Canceled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client</masterLabel>
+        <translation><!-- Client --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Comments Added</masterLabel>
+        <translation><!-- Comments Added --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning 30+ Days Email</masterLabel>
+        <translation><!-- Dunning 30+ Days Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning 30+ Days Print</masterLabel>
+        <translation><!-- Dunning 30+ Days Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning 60+ Days Email</masterLabel>
+        <translation><!-- Dunning 60+ Days Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning 60+ Days Print</masterLabel>
+        <translation><!-- Dunning 60+ Days Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning 90+ Days Email</masterLabel>
+        <translation><!-- Dunning 90+ Days Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning 90+ Days Print</masterLabel>
+        <translation><!-- Dunning 90+ Days Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning Final Email</masterLabel>
+        <translation><!-- Dunning Final Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning Final Print</masterLabel>
+        <translation><!-- Dunning Final Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>File Add</masterLabel>
+        <translation><!-- File Add --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>File Remove</masterLabel>
+        <translation><!-- File Remove --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Group</masterLabel>
+        <translation><!-- Group --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hold</masterLabel>
+        <translation><!-- Hold --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invoice</masterLabel>
+        <translation><!-- Invoice --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Case</masterLabel>
+        <translation><!-- New Case --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Contract</masterLabel>
+        <translation><!-- New Contract --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Transaction</masterLabel>
+        <translation><!-- New Transaction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rejected</masterLabel>
+        <translation><!-- Rejected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 1 Year Email</masterLabel>
+        <translation><!-- Statement 1 Year Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 1 Year Print</masterLabel>
+        <translation><!-- Statement 1 Year Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 30 Day Email</masterLabel>
+        <translation><!-- Statement 30 Day Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 30 Day Print</masterLabel>
+        <translation><!-- Statement 30 Day Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 60 Day Email</masterLabel>
+        <translation><!-- Statement 60 Day Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 60 Day Print</masterLabel>
+        <translation><!-- Statement 60 Day Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 90 Day Email</masterLabel>
+        <translation><!-- Statement 90 Day Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement 90 Day Print</masterLabel>
+        <translation><!-- Statement 90 Day Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement All Activity Email</masterLabel>
+        <translation><!-- Statement All Activity Email --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement All Activity Print</masterLabel>
+        <translation><!-- Statement All Activity Print --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UnApproved</masterLabel>
+        <translation><!-- UnApproved --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Update Case</masterLabel>
+        <translation><!-- Update Case --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Update Transaction</masterLabel>
+        <translation><!-- Update Transaction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Updated Distribution</masterLabel>
+        <translation><!-- Updated Distribution --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

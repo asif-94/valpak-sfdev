@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Transaction</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Transactions</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c - Transaction - CPQ Admin</layout>
+        <sections>
+            <label><!-- Billing --></label>
+            <section>Billing</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Response --></label>
+            <section>Gateway Response</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction History --></label>
+            <section>Transaction History</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c - Transaction - Franchise CPQ Owner/Manager</layout>
+        <sections>
+            <label><!-- Billing --></label>
+            <section>Billing</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Response --></label>
+            <section>Gateway Response</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction History --></label>
+            <section>Transaction History</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c - Transaction - Franchise CPQ Rep</layout>
+        <sections>
+            <label><!-- Billing --></label>
+            <section>Billing</section>
+        </sections>
+        <sections>
+            <label><!-- Credit Card --></label>
+            <section>Credit Card</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Electronic Check --></label>
+            <section>Electronic Check</section>
+        </sections>
+        <sections>
+            <label><!-- Gateway Response --></label>
+            <section>Gateway Response</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction History --></label>
+            <section>Transaction History</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Charge Authorized(deprecated) --></label>
+        <name>ChargentOrders__ChargeAuthAction</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Charge Authorized --></label>
+        <name>ChargentOrders__Charge_Authorized</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Partial Refund --></label>
+        <name>ChargentOrders__Partial_Refund</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Refund --></label>
+        <name>ChargentOrders__Refund</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Refund(deprecated) --></label>
+        <name>ChargentOrders__RefundAction</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Void --></label>
+        <name>ChargentOrders__Void</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Void(deprecated) --></label>
+        <name>ChargentOrders__VoidAction</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Refund Transaction --></label>
+        <name>Refund</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log Reversal --></label>
+        <name>ZVP_Log_Reversal</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- This is not a Cash or Paper Check Transaction. Please leave this field blank. --></errorMessage>
+        <name>Cannot_change_Cash_Check_Status</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Transaction has already been approved and the Payment record has been created. This transaction cannot be set to Cancelled. --></errorMessage>
+        <name>Cash_or_Check_Approved_to_Cancelled</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Transaction has already been approved and the Payment record has been created. This transaction cannot be set to Pending. --></errorMessage>
+        <name>Cash_or_Check_Approved_to_Pending</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Cash and Check (Paper) methods must have amount greater than 0 --></errorMessage>
+        <name>Cash_or_check_validate_amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Check # should only include numbers. --></errorMessage>
+        <name>Check_Number_is_Numeric</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Only O&amp;O Billing or Authorized Franchise Office Manager can Approve Cash or Check Transactions --></errorMessage>
+        <name>Need_Perm_Set_to_Approve_Cash_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Transaction&apos;s Response Status has already been approved and the Payment record has been created. This Status cannot be set back to Pending. --></errorMessage>
+        <name>Response_Status_Approved_Cancellation</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Charge_Authorized --></label>
+        <name>ChargentOrders__Charge_Authorized</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Chargent_Help --></label>
+        <name>ChargentOrders__Chargent_Help</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Chargent_Help_LV --></label>
+        <name>ChargentOrders__Chargent_Help_LV</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Partial_Refund --></label>
+        <name>ChargentOrders__Partial_Refund</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Refund --></label>
+        <name>ChargentOrders__Refund</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Void --></label>
+        <name>ChargentOrders__Void</name>
+    </webLinks>
+</CustomObjectTranslation>

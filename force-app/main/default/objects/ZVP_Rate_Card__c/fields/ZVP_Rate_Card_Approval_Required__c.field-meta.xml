@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Rate_Card_Approval_Required__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Approval Required</description>
+    <inlineHelpText>Approval Required, when True Quote Line Approval Required flag will be True then Quote Send to Approval Process</inlineHelpText>
+    <label>Rate Card Approval Required</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

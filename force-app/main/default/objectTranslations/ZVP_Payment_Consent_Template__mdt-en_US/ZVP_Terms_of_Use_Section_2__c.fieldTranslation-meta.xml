@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Terms of use section after dynamic terms --></help>
+    <label><!-- Terms of Use Section 2 --></label>
+    <name>ZVP_Terms_of_Use_Section_2__c</name>
+</CustomFieldTranslation>

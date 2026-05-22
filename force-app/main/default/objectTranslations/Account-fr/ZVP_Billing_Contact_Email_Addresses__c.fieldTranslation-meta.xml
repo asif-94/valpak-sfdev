@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Roll Up of all contacts with a billing email address populated --></help>
+    <label><!-- Billing Contact Email Addresses --></label>
+    <name>ZVP_Billing_Contact_Email_Addresses__c</name>
+</CustomFieldTranslation>

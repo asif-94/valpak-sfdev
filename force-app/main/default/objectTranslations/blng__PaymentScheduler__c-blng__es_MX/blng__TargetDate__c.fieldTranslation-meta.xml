@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Determines which invoices will be paid using the following formula: Target Date &gt;= Invoice Due Date or Invoice Date --></help>
+    <label>Fecha programada</label>
+    <name>blng__TargetDate__c</name>
+</CustomFieldTranslation>

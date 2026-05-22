@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X0001a_Franchise_Digital_Order_Compact</fullName>
+    <fields>ZVP_Account__c</fields>
+    <fields>ZVP_Retail_Order_ID__c</fields>
+    <fields>ZVP_Order_Qty__c</fields>
+    <fields>ZVP_Product__c</fields>
+    <fields>ZVP_Charge_Start_Date__c</fields>
+    <fields>ZVP_Charge_End_Date__c</fields>
+    <fields>ZVP_Total_Amount__c</fields>
+    <label>0001a Franchise Digital Order Compact</label>
+</CompactLayout>

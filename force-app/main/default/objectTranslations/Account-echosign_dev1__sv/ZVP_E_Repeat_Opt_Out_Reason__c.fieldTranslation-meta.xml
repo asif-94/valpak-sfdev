@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- E-Repeat Opt Out  on Franchise Client will Skip Auto E-Repeat Process --></help>
+    <label><!-- E-Repeat Opt Out Reason --></label>
+    <name>ZVP_E_Repeat_Opt_Out_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Client Supplied Artwork</masterLabel>
+        <translation><!-- Client Supplied Artwork --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Design Every Mailing</masterLabel>
+        <translation><!-- New Design Every Mailing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seasonal Client</masterLabel>
+        <translation><!-- Seasonal Client --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

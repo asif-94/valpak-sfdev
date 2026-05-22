@@ -1,0 +1,1018 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select Sub Category --></help>
+    <label><!-- Sub Category --></label>
+    <name>ZVP_VIC_Category2__c</name>
+    <picklistValues>
+        <masterLabel>Accountants / Tax Preparers [1]</masterLabel>
+        <translation><!-- Accountants / Tax Preparers [1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Air Travel [2]</masterLabel>
+        <translation><!-- Air Travel [2] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Alternative Medicine [3]</masterLabel>
+        <translation><!-- Alternative Medicine [3] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Appliance / Electronic Repair / Sales [4]</masterLabel>
+        <translation><!-- Appliance / Electronic Repair / Sales [4] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Arts / Museums [6]</masterLabel>
+        <translation><!-- Arts / Museums [6] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Arts, Crafts, and Hobbies [5]</masterLabel>
+        <translation><!-- Arts, Crafts, and Hobbies [5] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Asian Restaurants [7]</masterLabel>
+        <translation><!-- Asian Restaurants [7] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auctions [8]</masterLabel>
+        <translation><!-- Auctions [8] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Body / Painting [9]</masterLabel>
+        <translation><!-- Auto Body / Painting [9] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Dealer - Services [254]</masterLabel>
+        <translation><!-- Auto Dealer - Services [254] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Dealers - Pre-owned [140]</masterLabel>
+        <translation><!-- Auto Dealers - Pre-owned [140] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Dealers - Sales [79]</masterLabel>
+        <translation><!-- Auto Dealers - Sales [79] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Glass (Windshields) [10]</masterLabel>
+        <translation><!-- Auto Glass (Windshields) [10] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Parts / Accessories [101]</masterLabel>
+        <translation><!-- Auto Parts / Accessories [101] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Rental / Leasing [11]</masterLabel>
+        <translation><!-- Auto Rental / Leasing [11] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Repair [12]</masterLabel>
+        <translation><!-- Auto Repair [12] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bakeries [13]</masterLabel>
+        <translation><!-- Bakeries [13] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Banks / Credit Unions [14]</masterLabel>
+        <translation><!-- Banks / Credit Unions [14] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Barbecue Restaurants [147]</masterLabel>
+        <translation><!-- Barbecue Restaurants [147] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Beauty Care [154]</masterLabel>
+        <translation><!-- Beauty Care [154] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Beauty Supply / Cosmetics [15]</masterLabel>
+        <translation><!-- Beauty Supply / Cosmetics [15] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Beer, Wine, Liquor [16]</masterLabel>
+        <translation><!-- Beer, Wine, Liquor [16] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Beverage [155]</masterLabel>
+        <translation><!-- Beverage [155] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Boat Sales [17]</masterLabel>
+        <translation><!-- Boat Sales [17] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Books / News / Print [18]</masterLabel>
+        <translation><!-- Books / News / Print [18] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Buffet / Diner / Other [19]</masterLabel>
+        <translation><!-- Buffet / Diner / Other [19] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bus / Limo / Taxi [21]</masterLabel>
+        <translation><!-- Bus / Limo / Taxi [21] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bus Travel [20]</masterLabel>
+        <translation><!-- Bus Travel [20] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business / Trade Schools [22]</masterLabel>
+        <translation><!-- Business / Trade Schools [22] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Beer, Wine, Liquor [243]</masterLabel>
+        <translation><!-- CBD - Beer, Wine, Liquor [243] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Chiropractors [239]</masterLabel>
+        <translation><!-- CBD - Chiropractors [239] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Coffee &amp; Tea Shops [253]</masterLabel>
+        <translation><!-- CBD - Coffee &amp; Tea Shops [253] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Convenience Stores [240]</masterLabel>
+        <translation><!-- CBD - Convenience Stores [240] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Discount Stores [246]</masterLabel>
+        <translation><!-- CBD - Discount Stores [246] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Doctors, Hospitals And Medical Centers [247]</masterLabel>
+        <translation><!-- CBD - Doctors, Hospitals And Medical Centers [247] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Fitness Centers [242]</masterLabel>
+        <translation><!-- CBD - Fitness Centers [242] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Gas Stations [241]</masterLabel>
+        <translation><!-- CBD - Gas Stations [241] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Grocery Stores [248]</masterLabel>
+        <translation><!-- CBD - Grocery Stores [248] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Health Food Supplements [250]</masterLabel>
+        <translation><!-- CBD - Health Food Supplements [250] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Markets [249]</masterLabel>
+        <translation><!-- CBD - Markets [249] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Massage [236]</masterLabel>
+        <translation><!-- CBD - Massage [236] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Optical Stores [245]</masterLabel>
+        <translation><!-- CBD - Optical Stores [245] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Optometrist [244]</masterLabel>
+        <translation><!-- CBD - Optometrist [244] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Other Specialty [238]</masterLabel>
+        <translation><!-- CBD - Other Specialty [238] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Pet Care [237]</masterLabel>
+        <translation><!-- CBD - Pet Care [237] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Pet Stores [252]</masterLabel>
+        <translation><!-- CBD - Pet Stores [252] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Pharmacy / Drug Store [235]</masterLabel>
+        <translation><!-- CBD - Pharmacy / Drug Store [235] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CBD - Weight Loss [251]</masterLabel>
+        <translation><!-- CBD - Weight Loss [251] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Car Wash and Detail [23]</masterLabel>
+        <translation><!-- Car Wash and Detail [23] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Carpet, Tile, and Upholstery Cleaning [24]</masterLabel>
+        <translation><!-- Carpet, Tile, and Upholstery Cleaning [24] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Carpets and Flooring-Retail [25]</masterLabel>
+        <translation><!-- Carpets and Flooring-Retail [25] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Caterers [148]</masterLabel>
+        <translation><!-- Caterers [148] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chicken Restaurants [26]</masterLabel>
+        <translation><!-- Chicken Restaurants [26] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Child Care [27]</masterLabel>
+        <translation><!-- Child Care [27] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chiropractors [28]</masterLabel>
+        <translation><!-- Chiropractors [28] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Closets / Organizers [29]</masterLabel>
+        <translation><!-- Closets / Organizers [29] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clothing Sales [30]</masterLabel>
+        <translation><!-- Clothing Sales [30] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Coffee &amp; Tea Shops [31]</masterLabel>
+        <translation><!-- Coffee &amp; Tea Shops [31] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Communications [32]</masterLabel>
+        <translation><!-- Communications [32] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Computers / Software [33]</masterLabel>
+        <translation><!-- Computers / Software [33] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Convenience Stores [34]</masterLabel>
+        <translation><!-- Convenience Stores [34] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dairy [156]</masterLabel>
+        <translation><!-- Dairy [156] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dentists [36]</masterLabel>
+        <translation><!-- Dentists [36] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Department Stores [37]</masterLabel>
+        <translation><!-- Department Stores [37] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Discount Stores [38]</masterLabel>
+        <translation><!-- Discount Stores [38] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Doctors, Hospitals And Medical Centers [39]</masterLabel>
+        <translation><!-- Doctors, Hospitals And Medical Centers [39] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dry Cleaners / Laundry [40]</masterLabel>
+        <translation><!-- Dry Cleaners / Laundry [40] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Electricians [150]</masterLabel>
+        <translation><!-- Electricians [150] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Employment / Recruitment [42]</masterLabel>
+        <translation><!-- Employment / Recruitment [42] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Entertainment [43]</masterLabel>
+        <translation><!-- Entertainment [43] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ethnic Restaurants [88]</masterLabel>
+        <translation><!-- Ethnic Restaurants [88] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fine Dining Restaurants [257]</masterLabel>
+        <translation><!-- Fine Dining Restaurants [257] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fitness Centers [44]</masterLabel>
+        <translation><!-- Fitness Centers [44] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Florists [45]</masterLabel>
+        <translation><!-- Florists [45] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fresh Foods [157]</masterLabel>
+        <translation><!-- Fresh Foods [157] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Frozen Foods [158]</masterLabel>
+        <translation><!-- Frozen Foods [158] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Furniture &amp; Furnishings [47]</masterLabel>
+        <translation><!-- Furniture &amp; Furnishings [47] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gas Stations [48]</masterLabel>
+        <translation><!-- Gas Stations [48] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General Merchandise [159]</masterLabel>
+        <translation><!-- General Merchandise [159] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Golf [49]</masterLabel>
+        <translation><!-- Golf [49] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Grocery Items [160]</masterLabel>
+        <translation><!-- Grocery Items [160] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Grocery Stores [50]</masterLabel>
+        <translation><!-- Grocery Stores [50] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hair Salons [51]</masterLabel>
+        <translation><!-- Hair Salons [51] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hamburger Restaurants [52]</masterLabel>
+        <translation><!-- Hamburger Restaurants [52] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Handyman Services [53]</masterLabel>
+        <translation><!-- Handyman Services [53] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hardware Stores [54]</masterLabel>
+        <translation><!-- Hardware Stores [54] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hardware [161]</masterLabel>
+        <translation><!-- Hardware [161] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Health / Weight Loss [55]</masterLabel>
+        <translation><!-- Health / Weight Loss [55] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Health Care [162]</masterLabel>
+        <translation><!-- Health Care [162] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Heating / Air Conditioning [56]</masterLabel>
+        <translation><!-- Heating / Air Conditioning [56] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Home Remodeling / Construction [57]</masterLabel>
+        <translation><!-- Home Remodeling / Construction [57] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Home Security and Alarm Systems [58]</masterLabel>
+        <translation><!-- Home Security and Alarm Systems [58] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Household Products [163]</masterLabel>
+        <translation><!-- Household Products [163] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ice Cream / Yogurt Shops [46]</masterLabel>
+        <translation><!-- Ice Cream / Yogurt Shops [46] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Insurance [59]</masterLabel>
+        <translation><!-- Insurance [59] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Interior Design [60]</masterLabel>
+        <translation><!-- Interior Design [60] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Italian Restaurants [61]</masterLabel>
+        <translation><!-- Italian Restaurants [61] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Jewelers [62]</masterLabel>
+        <translation><!-- Jewelers [62] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Landscaping Services / Landscapers [256]</masterLabel>
+        <translation><!-- Landscaping Services / Landscapers [256] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lawn / Garden [164]</masterLabel>
+        <translation><!-- Lawn / Garden [164] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lawn And Garden Centers [63]</masterLabel>
+        <translation><!-- Lawn And Garden Centers [63] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lawn And Garden Maintenance [64]</masterLabel>
+        <translation><!-- Lawn And Garden Maintenance [64] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead Generation (In-Pak) [65]</masterLabel>
+        <translation><!-- Lead Generation (In-Pak) [65] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Legal Service [66]</masterLabel>
+        <translation><!-- Legal Service [66] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lodging [67]</masterLabel>
+        <translation><!-- Lodging [67] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Maid Services / Commercial Cleaning [68]</masterLabel>
+        <translation><!-- Maid Services / Commercial Cleaning [68] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mailing and Shipping [69]</masterLabel>
+        <translation><!-- Mailing and Shipping [69] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Markets [70]</masterLabel>
+        <translation><!-- Markets [70] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Martial Arts [71]</masterLabel>
+        <translation><!-- Martial Arts [71] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Massage [72]</masterLabel>
+        <translation><!-- Massage [72] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Media [73]</masterLabel>
+        <translation><!-- Media [73] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mexican Restaurants [74]</masterLabel>
+        <translation><!-- Mexican Restaurants [74] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Movers [75]</masterLabel>
+        <translation><!-- Movers [75] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Movie Theaters [76]</masterLabel>
+        <translation><!-- Movie Theaters [76] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Multiple Advertisers [77]</masterLabel>
+        <translation><!-- Multiple Advertisers [77] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Music Stores and Lessons [151]</masterLabel>
+        <translation><!-- Music Stores and Lessons [151] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nail Salons [78]</masterLabel>
+        <translation><!-- Nail Salons [78] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Office Supply Stores [80]</masterLabel>
+        <translation><!-- Office Supply Stores [80] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Oil And Lube [81]</masterLabel>
+        <translation><!-- Oil And Lube [81] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Address Labels [165]</masterLabel>
+        <translation><!-- On-Line Shopping - Address Labels [165] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Apparel Acces. [167]</masterLabel>
+        <translation><!-- On-Line Shopping - Apparel Acces. [167] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Apparel [166]</masterLabel>
+        <translation><!-- On-Line Shopping - Apparel [166] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Architec Sculp [168]</masterLabel>
+        <translation><!-- On-Line Shopping - Architec Sculp [168] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Auctions [169]</masterLabel>
+        <translation><!-- On-Line Shopping - Auctions [169] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Auto Care Products [170]</masterLabel>
+        <translation><!-- On-Line Shopping - Auto Care Products [170] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Bath Accessories [171]</masterLabel>
+        <translation><!-- On-Line Shopping - Bath Accessories [171] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Beauty Products [172]</masterLabel>
+        <translation><!-- On-Line Shopping - Beauty Products [172] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Book Clubs [173]</masterLabel>
+        <translation><!-- On-Line Shopping - Book Clubs [173] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Books / News / Print [174]</masterLabel>
+        <translation><!-- On-Line Shopping - Books / News / Print [174] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Calendars [175]</masterLabel>
+        <translation><!-- On-Line Shopping - Calendars [175] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Check Printing [176]</masterLabel>
+        <translation><!-- On-Line Shopping - Check Printing [176] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Cigars [177]</masterLabel>
+        <translation><!-- On-Line Shopping - Cigars [177] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Coins Stamps [178]</masterLabel>
+        <translation><!-- On-Line Shopping - Coins Stamps [178] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Collect-Decorative Access [179]</masterLabel>
+        <translation><!-- On-Line Shopping - Collect-Decorative Access [179] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Computer Equip &amp; Supls [180]</masterLabel>
+        <translation><!-- On-Line Shopping - Computer Equip &amp; Supls [180] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Computer Training [181]</masterLabel>
+        <translation><!-- On-Line Shopping - Computer Training [181] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Cookware [182]</masterLabel>
+        <translation><!-- On-Line Shopping - Cookware [182] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Dolls [183]</masterLabel>
+        <translation><!-- On-Line Shopping - Dolls [183] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Film Processing [185]</masterLabel>
+        <translation><!-- On-Line Shopping - Film Processing [185] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Floral Delivery [186]</masterLabel>
+        <translation><!-- On-Line Shopping - Floral Delivery [186] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Food Items [187]</masterLabel>
+        <translation><!-- On-Line Shopping - Food Items [187] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Footwear [188]</masterLabel>
+        <translation><!-- On-Line Shopping - Footwear [188] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Furniture [189]</masterLabel>
+        <translation><!-- On-Line Shopping - Furniture [189] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Games [190]</masterLabel>
+        <translation><!-- On-Line Shopping - Games [190] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Gardening/Nursery [191]</masterLabel>
+        <translation><!-- On-Line Shopping - Gardening/Nursery [191] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - General Service [192]</masterLabel>
+        <translation><!-- On-Line Shopping - General Service [192] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Home Study Courses [193]</masterLabel>
+        <translation><!-- On-Line Shopping - Home Study Courses [193] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Jewelry [194]</masterLabel>
+        <translation><!-- On-Line Shopping - Jewelry [194] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Knives [195]</masterLabel>
+        <translation><!-- On-Line Shopping - Knives [195] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Linens [196]</masterLabel>
+        <translation><!-- On-Line Shopping - Linens [196] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Luggage/Briefcase [197]</masterLabel>
+        <translation><!-- On-Line Shopping - Luggage/Briefcase [197] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Mail Order Misc [198]</masterLabel>
+        <translation><!-- On-Line Shopping - Mail Order Misc [198] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Mattress [199]</masterLabel>
+        <translation><!-- On-Line Shopping - Mattress [199] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Memberships [200]</masterLabel>
+        <translation><!-- On-Line Shopping - Memberships [200] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Misc Collectibles [202]</masterLabel>
+        <translation><!-- On-Line Shopping - Misc Collectibles [202] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Misc Grocery Items [201]</masterLabel>
+        <translation><!-- On-Line Shopping - Misc Grocery Items [201] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Mobile Apps [203]</masterLabel>
+        <translation><!-- On-Line Shopping - Mobile Apps [203] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Model Cars Replicas [204]</masterLabel>
+        <translation><!-- On-Line Shopping - Model Cars Replicas [204] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Music Box [205]</masterLabel>
+        <translation><!-- On-Line Shopping - Music Box [205] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Music Clubs [206]</masterLabel>
+        <translation><!-- On-Line Shopping - Music Clubs [206] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Music/CDs/Tapes [207]</masterLabel>
+        <translation><!-- On-Line Shopping - Music/CDs/Tapes [207] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Optical / Contacts [208]</masterLabel>
+        <translation><!-- On-Line Shopping - Optical / Contacts [208] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Optical / Eyeglasses [209]</masterLabel>
+        <translation><!-- On-Line Shopping - Optical / Eyeglasses [209] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Ornaments [210]</masterLabel>
+        <translation><!-- On-Line Shopping - Ornaments [210] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Personalized Items [211]</masterLabel>
+        <translation><!-- On-Line Shopping - Personalized Items [211] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Pet [212]</masterLabel>
+        <translation><!-- On-Line Shopping - Pet [212] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Plates Plaques [213]</masterLabel>
+        <translation><!-- On-Line Shopping - Plates Plaques [213] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Porc Glass Figurines [214]</masterLabel>
+        <translation><!-- On-Line Shopping - Porc Glass Figurines [214] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Sports Items [215]</masterLabel>
+        <translation><!-- On-Line Shopping - Sports Items [215] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Stationery Supls [216]</masterLabel>
+        <translation><!-- On-Line Shopping - Stationery Supls [216] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Tankards [217]</masterLabel>
+        <translation><!-- On-Line Shopping - Tankards [217] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Technology [218]</masterLabel>
+        <translation><!-- On-Line Shopping - Technology [218] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Thimbles [219]</masterLabel>
+        <translation><!-- On-Line Shopping - Thimbles [219] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Tins Jars Boxes [220]</masterLabel>
+        <translation><!-- On-Line Shopping - Tins Jars Boxes [220] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Toy Stores [221]</masterLabel>
+        <translation><!-- On-Line Shopping - Toy Stores [221] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Trading Cards Books [222]</masterLabel>
+        <translation><!-- On-Line Shopping - Trading Cards Books [222] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Videos [223]</masterLabel>
+        <translation><!-- On-Line Shopping - Videos [223] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Vitamins/Herbs [224]</masterLabel>
+        <translation><!-- On-Line Shopping - Vitamins/Herbs [224] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Wigs [225]</masterLabel>
+        <translation><!-- On-Line Shopping - Wigs [225] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - Wine [226]</masterLabel>
+        <translation><!-- On-Line Shopping - Wine [226] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On-Line Shopping - eCommerce [184]</masterLabel>
+        <translation><!-- On-Line Shopping - eCommerce [184] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Optical Stores / Optometrists [83]</masterLabel>
+        <translation><!-- Optical Stores / Optometrists [83] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Beauty [85]</masterLabel>
+        <translation><!-- Other Beauty [85] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Beverage [86]</masterLabel>
+        <translation><!-- Other Beverage [86] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Business Services [87]</masterLabel>
+        <translation><!-- Other Business Services [87] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Financial [89]</masterLabel>
+        <translation><!-- Other Financial [89] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other General Services [90]</masterLabel>
+        <translation><!-- Other General Services [90] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Medical [92]</masterLabel>
+        <translation><!-- Other Medical [92] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Schools [93]</masterLabel>
+        <translation><!-- Other Schools [93] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Services [94]</masterLabel>
+        <translation><!-- Other Services [94] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Specialty [95]</masterLabel>
+        <translation><!-- Other Specialty [95] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Sports [96]</masterLabel>
+        <translation><!-- Other Sports [96] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Transport Services [97]</masterLabel>
+        <translation><!-- Other Transport Services [97] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Vehicle Sales [98]</masterLabel>
+        <translation><!-- Other Vehicle Sales [98] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other [84]</masterLabel>
+        <translation><!-- Other [84] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Painting And Wallcovering Service [99]</masterLabel>
+        <translation><!-- Painting And Wallcovering Service [99] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Paints / Supplies [227]</masterLabel>
+        <translation><!-- Paints / Supplies [227] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Paper Products [228]</masterLabel>
+        <translation><!-- Paper Products [228] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Parking Lots / Garages [100]</masterLabel>
+        <translation><!-- Parking Lots / Garages [100] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Personal Care [229]</masterLabel>
+        <translation><!-- Personal Care [229] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pest Control [102]</masterLabel>
+        <translation><!-- Pest Control [102] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pet Care [103]</masterLabel>
+        <translation><!-- Pet Care [103] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pet Foods [230]</masterLabel>
+        <translation><!-- Pet Foods [230] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pet Stores [104]</masterLabel>
+        <translation><!-- Pet Stores [104] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pharmacy / Drug Store [105]</masterLabel>
+        <translation><!-- Pharmacy / Drug Store [105] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Photography / Camera / Art [106]</masterLabel>
+        <translation><!-- Photography / Camera / Art [106] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Picture Framing [255]</masterLabel>
+        <translation><!-- Picture Framing [255] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pizza Restaurants [107]</masterLabel>
+        <translation><!-- Pizza Restaurants [107] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Plumbing [108]</masterLabel>
+        <translation><!-- Plumbing [108] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pool / Spa Installation / Service [109]</masterLabel>
+        <translation><!-- Pool / Spa Installation / Service [109] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Power Tools [231]</masterLabel>
+        <translation><!-- Power Tools [231] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Printing / Signs [110]</masterLabel>
+        <translation><!-- Printing / Signs [110] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Promotions [111]</masterLabel>
+        <translation><!-- Promotions [111] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pubs / Bars [112]</masterLabel>
+        <translation><!-- Pubs / Bars [112] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quick Serve [113]</masterLabel>
+        <translation><!-- Quick Serve [113] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rail Travel [114]</masterLabel>
+        <translation><!-- Rail Travel [114] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Real Estate Mortgage [115]</masterLabel>
+        <translation><!-- Real Estate Mortgage [115] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Real Estate Other [116]</masterLabel>
+        <translation><!-- Real Estate Other [116] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Realtors [117]</masterLabel>
+        <translation><!-- Realtors [117] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recreation - Outdoors [232]</masterLabel>
+        <translation><!-- Recreation - Outdoors [232] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recreation [118]</masterLabel>
+        <translation><!-- Recreation [118] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recreational Vehicle Sales [119]</masterLabel>
+        <translation><!-- Recreational Vehicle Sales [119] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recruitment [41]</masterLabel>
+        <translation><!-- Recruitment [41] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Renting and Leasing [120]</masterLabel>
+        <translation><!-- Renting and Leasing [120] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Roofing and Siding [121]</masterLabel>
+        <translation><!-- Roofing and Siding [121] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Schools-Public and Private [122]</masterLabel>
+        <translation><!-- Schools-Public and Private [122] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seafood Restaurants [123]</masterLabel>
+        <translation><!-- Seafood Restaurants [123] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Self Storage / Storage [124]</masterLabel>
+        <translation><!-- Self Storage / Storage [124] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Shoe Stores [125]</masterLabel>
+        <translation><!-- Shoe Stores [125] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sit Down Restaurants [126]</masterLabel>
+        <translation><!-- Sit Down Restaurants [126] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Smoothie / Juice Bars [127]</masterLabel>
+        <translation><!-- Smoothie / Juice Bars [127] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solar Electric Power [233]</masterLabel>
+        <translation><!-- Solar Electric Power [233] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Spas / Day Spas [128]</masterLabel>
+        <translation><!-- Spas / Day Spas [128] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Specialty Care [130]</masterLabel>
+        <translation><!-- Specialty Care [130] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Specialty Stores [131]</masterLabel>
+        <translation><!-- Specialty Stores [131] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Specialty [129]</masterLabel>
+        <translation><!-- Specialty [129] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sporting Goods Stores [132]</masterLabel>
+        <translation><!-- Sporting Goods Stores [132] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stationery [234]</masterLabel>
+        <translation><!-- Stationery [234] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Steak Restaurants [133]</masterLabel>
+        <translation><!-- Steak Restaurants [133] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sub Shops / Deli [134]</masterLabel>
+        <translation><!-- Sub Shops / Deli [134] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tanning Salons [135]</masterLabel>
+        <translation><!-- Tanning Salons [135] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tire Dealers [136]</masterLabel>
+        <translation><!-- Tire Dealers [136] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Towing [137]</masterLabel>
+        <translation><!-- Towing [137] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Toy Stores [149]</masterLabel>
+        <translation><!-- Toy Stores [149] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Travel Agents / Planning [138]</masterLabel>
+        <translation><!-- Travel Agents / Planning [138] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Universities And Colleges [139]</masterLabel>
+        <translation><!-- Universities And Colleges [139] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilities [141]</masterLabel>
+        <translation><!-- Utilities [141] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Deals Insert [152]</masterLabel>
+        <translation><!-- Valpak Deals Insert [152] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak.Com Insert [142]</masterLabel>
+        <translation><!-- Valpak.Com Insert [142] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Video &amp; DVD Rental [143]</masterLabel>
+        <translation><!-- Video &amp; DVD Rental [143] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Water Travel [144]</masterLabel>
+        <translation><!-- Water Travel [144] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Window / Glass / Door [146]</masterLabel>
+        <translation><!-- Window / Glass / Door [146] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Window Treatments / Drapery / Blinds [145]</masterLabel>
+        <translation><!-- Window Treatments / Drapery / Blinds [145] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

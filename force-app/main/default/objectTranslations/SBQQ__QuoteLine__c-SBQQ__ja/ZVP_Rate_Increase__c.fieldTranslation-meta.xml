@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Rate Increase will be Flagged by Postal Rate Increase for New Lines When Rate Increase Occurred for Loc/Outbound this flag is set to true. --></help>
+    <label><!-- Rate Increase --></label>
+    <name>ZVP_Rate_Increase__c</name>
+</CustomFieldTranslation>

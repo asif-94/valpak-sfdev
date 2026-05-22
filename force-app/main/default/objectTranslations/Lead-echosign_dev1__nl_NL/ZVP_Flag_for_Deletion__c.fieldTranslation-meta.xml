@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Flag on indicates that the record is no longer needed and can be deleted. --></help>
+    <label><!-- Flag for Deletion --></label>
+    <name>ZVP_Flag_for_Deletion__c</name>
+</CustomFieldTranslation>

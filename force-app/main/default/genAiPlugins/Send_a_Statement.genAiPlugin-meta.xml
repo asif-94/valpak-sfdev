@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Use this topic when a user asks to send or resend an account statement. The request must explicitly mention “statement.”</description>
+    <developerName>Send_a_Statement</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecords</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>Update_Account_to_Denote_Statement_Sent</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the user simply says the word “statement” you must ask if they would like you to send a statement. 
+
+If they say “send a statement” without providing an Account Name, you must ask for the Account Name.
+
+Do not ask the user for the Account recordId.
+
+Use the Query Records action to find Account records that are semantically similar to the user’s input, then apply these filters within the same query:
+RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;
+Always show found accounts in the chat even if only one account is found.
+
+Example Input:
+
+{
+&quot;query&quot;: &quot;Find Account records that are the best match or partially match to &apos;&lt;user input&gt;&apos;.  The input may have slight misspellings or words out of order. If SearchResults are found, construct and execute a SOQL query using only those record IDs, without re-querying by name. Apply these filters within that query: (RecordType.DeveloperName = &apos;ZVP_Franchise_Business_Account&apos;).  Return only the matching Accounts that are returned from the SOQL query and include the Name, ZVP_External_ID__c, and ZVP_Franchise_Short_Name__c fields in the search results.  Only display accounts that are returned by the SOQL query. If the SOQL query returns no records let the user know that no matching Franchise Business  Accounts were found.  Always show found accounts from the SOQL query in the chat even if only one account is found. Present the returned accounts as selectable options so the user can choose the correct one, even if only one account is found.&quot;
+}
+
+Only after the user selects an account, run the Update Account to Denote Statement Sent action and return the output results here in the chat.   Return only the output results and no additional text.
+
+Once the user confirms the correct Account, then trigger the Update Account to Denote Statement Sent Action.  Once the action runs add the output from the flow to the chat.</description>
+        <developerName>instruction_0_1761165151592</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1761165151592</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Send_a_Statement</localDeveloperName>
+    <masterLabel>Send a Statement</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Conversations where the user explicitly requests that their statement be sent, resent or delivered.
+
+Responses must strictly adhere to the Instructions without adding any additional or extraneous text, ensuring compliance with the expected format.</scope>
+</GenAiPlugin>

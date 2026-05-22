@@ -1,0 +1,86 @@
+<template>
+    <div class="slds-theme_default">
+          <!--  <div class="slds-text-heading_small slds-var-p-left_x-small">Invoice Balance Aging</div> -->
+            <div class="slds-text-body_regular slds-var-p-left_x-small">
+                Balance and buckets as of given date.
+            </div>
+            
+                <lightning-layout  vertical-align="end" >
+                    <!--Input date-->
+                    <lightning-layout-item flexibility="auto" padding="around-small" size="3">
+                        <lightning-input type="date" name="asOfDate" label="As Of Date" autocomplete=false onchange={handledatechange} required=true></lightning-input> <!--value={asOfDate}-->
+                    </lightning-layout-item>
+                    <!--Select base date-->
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-combobox label="Use Date" options={useDateOptions} value={chosenUseDate} required dropdown-alignment="left" variant="standard" onchange={handleusedatechange}></lightning-combobox>
+                    </lightning-layout-item>
+                    <!--Select optional franchise-->
+                    <lightning-layout-item  flexibility="auto" padding="around-small" size="3">
+                        <c-lwc-franchise-combo
+                                complabel="Franchise"
+                                onfranchisechange={handlefranchisechange}>
+                        </c-lwc-franchise-combo>
+                    </lightning-layout-item>
+                    <!--Select summary view type-->
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-combobox label="View" options={summaryOptions} value={chosenSummaryType} required dropdown-alignment="left" variant="standard" onchange={handlesummarychange}></lightning-combobox>
+                    </lightning-layout-item>
+                    <!--View button-->
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-button icon-name="utility:preview"
+                                label="View"
+                                variant="brand"
+                                onclick={handleViewButtonClick}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                    <!--Export button-->
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-button icon-name="utility:download"
+                                label="Excel"
+                                variant="brand"
+                                onclick={handleExcelButtonClick}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <!--Display results-->
+                <template if:true={loaded}>
+                    <template if:true={asOfTrans}>
+                        <div style="height: 500px;">
+                        <!---->
+                            <lightning-datatable
+                                    key-field="key"
+                                    data={asOfTrans}
+                                    columns={columns}
+                                    column-widths-mode="auto"
+                                    onrowselection={getSelectedRecords}
+                                    sorted-by={sortBy}
+                                    sorted-direction={sortDirection}
+                                    onsort={handleSortdata}
+                            >
+                            </lightning-datatable>
+                        </div>
+                    <!--select row totals-->
+                        <lightning-layout horizontal-align="spread">
+                            <lightning-layout-item padding="around-small">
+                                <div>Balance Total: <lightning-formatted-number format-style="currency" value={balanceSum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>Current Total: <lightning-formatted-number format-style="currency" value={currentSum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>1-30 Total: <lightning-formatted-number format-style="currency" value={x1to30Sum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>31-60 Total: <lightning-formatted-number format-style="currency" value={x31to60Sum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>61-90 Total: <lightning-formatted-number format-style="currency" value={x61to90Sum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>91-120 Total: <lightning-formatted-number format-style="currency" value={x91to120Sum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>Over 120 Total: <lightning-formatted-number format-style="currency" value={x120plusSum} currency-code="USD"></lightning-formatted-number></div> 
+                            </lightning-layout-item>
+                        </lightning-layout>
+                
+                    </template>
+                </template>
+
+                <!--spinner-->
+                <template if:false={loaded}>
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+
+                </template>
+           
+  
+    </div>
+</template>

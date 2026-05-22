@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type Ordered --></label>
+    <name>ZVP_List_Type_Ordered__c</name>
+    <picklistValues>
+        <masterLabel>Automotive Targeted</masterLabel>
+        <translation><!-- Automotive Targeted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business Targeted</masterLabel>
+        <translation><!-- Business Targeted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business Targeted (Multi Use)</masterLabel>
+        <translation><!-- Business Targeted (Multi Use) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer Targeted</masterLabel>
+        <translation><!-- Consumer Targeted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer Targeted (Multi Use)</masterLabel>
+        <translation><!-- Consumer Targeted (Multi Use) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Supplied List</masterLabel>
+        <translation><!-- Customer Supplied List --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Business Listings</masterLabel>
+        <translation><!-- New Business Listings --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Construction</masterLabel>
+        <translation><!-- New Construction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Homeowner Targeted</masterLabel>
+        <translation><!-- New Homeowner Targeted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Mover Targeted</masterLabel>
+        <translation><!-- New Mover Targeted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Sales Listings</masterLabel>
+        <translation><!-- New Sales Listings --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pre Mover Targeted</masterLabel>
+        <translation><!-- Pre Mover Targeted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Appends of Consumer Data</masterLabel>
+        <translation><!-- Reverse Appends of Consumer Data --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saturated</masterLabel>
+        <translation><!-- Saturated --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saturated with Names</masterLabel>
+        <translation><!-- Saturated with Names --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Branch ZIP Match</masterLabel>
+        <translation><!-- Solo Branch ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Market Analysis</masterLabel>
+        <translation><!-- Solo Market Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Site Analysis</masterLabel>
+        <translation><!-- Solo Site Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo ZIP Match</masterLabel>
+        <translation><!-- Solo ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Address Files</masterLabel>
+        <translation><!-- Valpak Address Files --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Audience Overview</masterLabel>
+        <translation><!-- Valpak Audience Overview --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Branch ZIP Match</masterLabel>
+        <translation><!-- Valpak Branch ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Market Analysis</masterLabel>
+        <translation><!-- Valpak Market Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Site Analysis</masterLabel>
+        <translation><!-- Valpak Site Analysis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak ZIP Match</masterLabel>
+        <translation><!-- Valpak ZIP Match --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak with Solo Fill Site Analysis</masterLabel>
+        <translation><!-- Valpak with Solo Fill Site Analysis --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

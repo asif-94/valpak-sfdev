@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is not representative of the Geographic region or Mailing region. --></help>
+    <label><!-- Region --></label>
+    <name>ZVP_Region__c</name>
+    <picklistValues>
+        <masterLabel>MW</masterLabel>
+        <translation><!-- MW --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NE</masterLabel>
+        <translation><!-- NE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>S</masterLabel>
+        <translation><!-- S --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>W</masterLabel>
+        <translation><!-- W --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

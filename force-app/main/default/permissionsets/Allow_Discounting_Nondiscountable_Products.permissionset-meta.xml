@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Campaign_Set_Up_Fee_Change</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Edit_Price_Fields</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Postage_Changes</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Processing_and_Handling_Fee_Change</name>
+    </customPermissions>
+    <description>Enables discounting for previously non-discountable products. Grants Solo Postage edit access to Solo Print Managers and Salesforce Admins (CRM-25794). Also allows updates to P and H Fees. As of 3/18/26, allows updates to Campaign Setup Fees CRM-62832.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Discounting Nondiscountable Products</label>
+</PermissionSet>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Reversal Reason --></label>
+    <name>ZVP_Reversal_Reason__c</name>
+    <picklistValues>
+        <masterLabel>ACH Decline - Other</masterLabel>
+        <translation><!-- ACH Decline - Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ACH Decline - R01 Insufficient Funds</masterLabel>
+        <translation><!-- ACH Decline - R01 Insufficient Funds --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ACH Decline - R02 Account Closed</masterLabel>
+        <translation><!-- ACH Decline - R02 Account Closed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ACH Decline - R03 No Account/ Unable to Locate Account</masterLabel>
+        <translation><!-- ACH Decline - R03 No Account/ Unable to Locate Account --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ACH Decline - R04 Invalid Account Number</masterLabel>
+        <translation><!-- ACH Decline - R04 Invalid Account Number --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ACH Decline - R16 Account Frozen</masterLabel>
+        <translation><!-- ACH Decline - R16 Account Frozen --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chargeback</masterLabel>
+        <translation><!-- Chargeback --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Misapplied Cash</masterLabel>
+        <translation><!-- Misapplied Cash --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Misapplied Check</masterLabel>
+        <translation><!-- Misapplied Check --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returned Check</masterLabel>
+        <translation><!-- Returned Check --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

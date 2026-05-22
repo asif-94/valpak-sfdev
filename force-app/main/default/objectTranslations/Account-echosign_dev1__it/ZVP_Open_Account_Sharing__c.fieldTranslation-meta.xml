@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Cases are automatically shared to franchise programmatic share group --></help>
+    <label><!-- Programmatic Share Account Related Cases --></label>
+    <name>ZVP_Open_Account_Sharing__c</name>
+</CustomFieldTranslation>

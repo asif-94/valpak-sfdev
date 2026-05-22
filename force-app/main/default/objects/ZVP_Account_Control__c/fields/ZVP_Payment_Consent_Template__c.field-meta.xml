@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Payment_Consent_Template__c</fullName>
+    <description>Drives custom metadata selection for Payment Authorization Form</description>
+    <inlineHelpText>Valpak is for Valpak only non-owned markets.  Otherwise consent terms will include Clipper.</inlineHelpText>
+    <label>Payment Consent Template</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ZVP_Payment_Consent_w_AutoPay</fullName>
+                <default>false</default>
+                <label>Payment Consent w AutoPay</label>
+            </value>
+            <value>
+                <fullName>ZVP_Payment_Consent_wo_AutoPay</fullName>
+                <default>true</default>
+                <label>Payment Consent wo AutoPay</label>
+            </value>
+            <value>
+                <fullName>ZVP_Valpak_Payment_Consent_wo_AutoPay</fullName>
+                <default>false</default>
+                <label>Valpak Payment Consent wo AutoPay</label>
+            </value>
+            <value>
+                <fullName>ZVP_Clipper_Payment_Consent_wo_AutoPay</fullName>
+                <default>false</default>
+                <label>Clipper Payment Consent wo AutoPay</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

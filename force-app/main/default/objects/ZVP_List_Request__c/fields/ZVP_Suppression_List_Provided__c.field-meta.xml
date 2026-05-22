@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Suppression_List_Provided__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>List of addresses to be suppressed from mailing list file</inlineHelpText>
+    <label>Suppression List Provided</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

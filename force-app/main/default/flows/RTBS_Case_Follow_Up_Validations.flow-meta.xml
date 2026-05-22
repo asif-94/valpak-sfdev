@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Ad_Req_Not_Allow_to_Comp</name>
+        <label>Ad Req Not Allow to Comp</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Ad Req Not allowed to Complete W/o Graphic Links</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Prevent_AdReq_Disallowed_Status_Updates_Error</name>
+        <label>AdReq Disallow Sts Update  Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Prevent_Complete_without_Graphic_Link</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Status not allowed to be updated from &apos;Working&apos; to &apos;Completed&apos; with Graphic Option of &apos;Upload to Graphic System&apos;. Must be in &apos;Pending Rep Action&apos;.</errorMessage>
+            <fieldSelection>Status</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Prevent Ad Request Status from Working to Working to Completed with reason Upload to Graphic System unless User is SFINT, Admin or Solo Coordinator.</description>
+        <name>Prevent_AdReq_Disallowed_Status_Updates</name>
+        <label>Prevent AdReq Disallowed Status Updates</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Prevent_Complete_without_Graphic_Link</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Rule_Matched</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>AD Request</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Working</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_MDC_Option__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upload to Graphic System</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>UserProfileName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0001a - Valpak System Administrator</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>UserProfileName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0001a - Valpak Integration</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.List_Requests_Extended_Access</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Prevent_AdReq_Disallowed_Status_Updates_Error</targetReference>
+            </connector>
+            <label>Rule Matched</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Prevent Clipper Cases Not Allowed to Complete w/o Graphic Links. All Ad Reqs will Follow this Validation except SOLO</description>
+        <name>Prevent_Complete_without_Graphic_Link</name>
+        <label>Prevent Complete without Graphic Link</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Rule_Matched_Comp_w_oLInk</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>AD Request</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Graphic_Links__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <conditions>
+                <leftValueReference>fisMterialContainsSOLO</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>UserProfileName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0001a - Valpak Integration</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Ad_Req_Not_Allow_to_Comp</targetReference>
+            </connector>
+            <label>Rule Matched Comp w/oLInk</label>
+        </rules>
+    </decisions>
+    <description>Case Validations with Flow to Avoid SF Limiations of 20 Max Relations in Case Validation Rules</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>is Material Contains Solo</description>
+        <name>fisMterialContainsSOLO</name>
+        <dataType>Boolean</dataType>
+        <expression>CONTAINS( Text({!$Record.ZVP_Material_Codes__c}), &apos;SOLO&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>UserProfileName</name>
+        <dataType>String</dataType>
+        <expression>{!$Profile.Name}</expression>
+    </formulas>
+    <interviewLabel>RTBS: Case Follow-Up Validations {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS: Case Follow-Up Validations</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Prevent_AdReq_Disallowed_Status_Updates</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

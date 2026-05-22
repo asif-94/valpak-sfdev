@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Pricing App Category  to Show the Products in Pricing App by Each Category/Group --></help>
+    <label><!-- Pricing App Category --></label>
+    <name>ZVP_Pricing_App_Category__c</name>
+    <picklistValues>
+        <masterLabel>Clipp</masterLabel>
+        <translation><!-- Clipp --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital</masterLabel>
+        <translation><!-- Digital --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak</masterLabel>
+        <translation><!-- Valpak --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

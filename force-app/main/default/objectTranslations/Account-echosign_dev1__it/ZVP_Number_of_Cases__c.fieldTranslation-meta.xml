@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total Number of Related Cases --></help>
+    <label><!-- Number of Cases --></label>
+    <name>ZVP_Number_of_Cases__c</name>
+</CustomFieldTranslation>

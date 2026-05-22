@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Operation --></label>
+    <name>Dataplier__Operation__c</name>
+    <picklistValues>
+        <masterLabel>INSERT</masterLabel>
+        <translation><!-- INSERT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UPSERT</masterLabel>
+        <translation><!-- UPSERT --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Case_Information__c</fullName>
+    <externalId>false</externalId>
+    <formula>&quot;Franchise:&quot; &amp; &quot; &quot; &amp; ZVP_Case__r.ZVP_Franchise_Name__c &amp; BR() &amp;
+&quot;Franchise ID:&quot; &amp; &quot; &quot; &amp; ZVP_Case__r.ZVP_Franchise_ID__c  &amp; BR() &amp;
+&quot;Client / Advertiser: &quot; &amp; &quot; &quot; &amp;  ZVP_Case__r.Account.Name &amp; BR() &amp;
+&quot;Order #:&quot; &amp; &quot; &quot; &amp;  ZVP_Case__r.ZVP_Order__r.Name &amp; BR() &amp;
+&quot;Job #:&quot; &amp; &quot; &quot; &amp; ZVP_Case__r.ZVP_Job__c   &amp; BR() &amp;
+&quot;All NTAs Impacted?&quot; &amp; &quot; &quot; &amp; TEXT(ZVP_Case__r.ZVP_All_NTAs__c)   &amp; BR() &amp;
+&quot;Which NTAs are Impacted?&quot; &amp; &quot; &quot; &amp; ZVP_Case__r.ZVP_NTA__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>This is read only information from the related Case.</inlineHelpText>
+    <label>Case Information</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

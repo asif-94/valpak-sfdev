@@ -1,0 +1,4 @@
+<aura:component access="GLOBAL">
+    <aura:attribute name="requestId" type="String" default="" access="GLOBAL"/>
+    <c:lwcPaymentConsent request-id="{!v.requestId}"/>
+</aura:component>

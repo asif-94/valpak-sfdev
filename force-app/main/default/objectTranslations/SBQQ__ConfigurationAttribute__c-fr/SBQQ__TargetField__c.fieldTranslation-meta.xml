@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Spécifiez le champ de l&apos;Option produit qui doit contenir la valeur de cet attribut.</help>
+    <label><!-- Target Field --></label>
+    <name>SBQQ__TargetField__c</name>
+    <picklistValues>
+        <masterLabel>Discount (%)</masterLabel>
+        <translation>Remise (%)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Discount (Amt)</masterLabel>
+        <translation>Remise (montant)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unit Price</masterLabel>
+        <translation>Prix unitaire</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Ad_Request__c</masterLabel>
+        <translation><!-- ZVP_Ad_Request__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Brands__c</masterLabel>
+        <translation><!-- ZVP_Brands__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_CCO_Deal_Options__c</masterLabel>
+        <translation><!-- ZVP_CCO_Deal_Options__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_CCO_Deal_Price__c</masterLabel>
+        <translation><!-- ZVP_CCO_Deal_Price__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_CCO_Deal_Value__c</masterLabel>
+        <translation><!-- ZVP_CCO_Deal_Value__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_CCO_Replenishment_Deal__c</masterLabel>
+        <translation><!-- ZVP_CCO_Replenishment_Deal__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Call_Tracking_Type__c</masterLabel>
+        <translation><!-- ZVP_Call_Tracking_Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Campaign_Type__c</masterLabel>
+        <translation><!-- ZVP_Campaign_Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Clipper_Misc_Charge_Type__c</masterLabel>
+        <translation><!-- ZVP_Clipper_Misc_Charge_Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Customer_Order_Number__c</masterLabel>
+        <translation><!-- ZVP_Customer_Order_Number__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Desoto_Scenario__c</masterLabel>
+        <translation><!-- ZVP_Desoto_Scenario__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Exception_Sale__c</masterLabel>
+        <translation><!-- ZVP_Exception_Sale__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Imprinting__c</masterLabel>
+        <translation><!-- ZVP_Imprinting__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_In_Blue_Envelope__c</masterLabel>
+        <translation><!-- ZVP_In_Blue_Envelope__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_List_ID__c</masterLabel>
+        <translation><!-- ZVP_List_ID__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_List_Request__c</masterLabel>
+        <translation><!-- ZVP_List_Request__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Misc_Charge_Other_Type__c</masterLabel>
+        <translation><!-- ZVP_Misc_Charge_Other_Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Misc_Charge_Type__c</masterLabel>
+        <translation><!-- ZVP_Misc_Charge_Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Optimization_Service__c</masterLabel>
+        <translation><!-- ZVP_Optimization_Service__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_PageNum_Preference__c</masterLabel>
+        <translation><!-- ZVP_PageNum_Preference__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Page_Position_Preference__c</masterLabel>
+        <translation><!-- ZVP_Page_Position_Preference__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Page_Preference__c</masterLabel>
+        <translation><!-- ZVP_Page_Preference__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Page_Side_Preference__c</masterLabel>
+        <translation><!-- ZVP_Page_Side_Preference__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Pagination_Notes__c</masterLabel>
+        <translation><!-- ZVP_Pagination_Notes__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Piece_Height_in_Inches__c</masterLabel>
+        <translation><!-- ZVP_Piece_Height_in_Inches__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Piece_Weight_in_OZs__c</masterLabel>
+        <translation><!-- ZVP_Piece_Weight_in_OZs__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Piece_Width_in_Inches__c</masterLabel>
+        <translation><!-- ZVP_Piece_Width_in_Inches__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Print_and_Hold__c</masterLabel>
+        <translation><!-- ZVP_Print_and_Hold__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Selective_Targeting__c</masterLabel>
+        <translation><!-- ZVP_Selective_Targeting__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Solo_Campaign_Drops__c</masterLabel>
+        <translation><!-- ZVP_Solo_Campaign_Drops__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Versioning__c</masterLabel>
+        <translation><!-- ZVP_Versioning__c --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

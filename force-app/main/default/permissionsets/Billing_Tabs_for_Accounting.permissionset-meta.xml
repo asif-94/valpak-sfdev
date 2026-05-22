@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This permission set was created for users who have the 0001a - Valpak Read Only user profile to grant them access to the following tabs: (Chargent Orders, Invoices, Debit Notes, Credit Notes, Payments, Refunds, &amp; Revenue Transactions).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Billing Tabs for Accounting</label>
+    <tabSettings>
+        <tab>ChargentOrders__ChargentOrder__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>blng__CreditNote__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>blng__DebitNote__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>blng__Invoice__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>blng__Payment__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>blng__Refund__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>blng__RevenueSchedule__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>blng__RevenueTransaction__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+</PermissionSet>

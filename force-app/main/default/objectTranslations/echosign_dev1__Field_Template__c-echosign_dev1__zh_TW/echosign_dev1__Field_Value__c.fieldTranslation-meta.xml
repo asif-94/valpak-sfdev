@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select a field from the master object to be the source field. --></help>
+    <label>選取主要物件中的來源欄位</label>
+    <name>echosign_dev1__Field_Value__c</name>
+</CustomFieldTranslation>

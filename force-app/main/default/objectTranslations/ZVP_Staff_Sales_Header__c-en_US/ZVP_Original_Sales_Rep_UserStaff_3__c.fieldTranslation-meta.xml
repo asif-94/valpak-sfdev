@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Original Sales Rep UserStaff 3 --></label>
+    <name>ZVP_Original_Sales_Rep_UserStaff_3__c</name>
+    <relationshipLabel><!-- Staff Sales Header (Original Sales Rep UserStaff 3) --></relationshipLabel>
+</CustomFieldTranslation>

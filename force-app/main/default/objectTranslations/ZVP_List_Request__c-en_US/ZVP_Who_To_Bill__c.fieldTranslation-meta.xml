@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Who To Bill --></label>
+    <name>ZVP_Who_To_Bill__c</name>
+    <picklistValues>
+        <masterLabel>CLIENT</masterLabel>
+        <translation><!-- CLIENT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FRANCHISE</masterLabel>
+        <translation><!-- FRANCHISE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INTERNAL COST CENTER</masterLabel>
+        <translation><!-- INTERNAL COST CENTER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NATIONAL SALES</masterLabel>
+        <translation><!-- NATIONAL SALES --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>O&amp;O</masterLabel>
+        <translation><!-- O&amp;O --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTHER</masterLabel>
+        <translation><!-- OTHER --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>THOMAS PRINTWORKS</masterLabel>
+        <translation><!-- THOMAS PRINTWORKS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VALPAK SOLUTIONS</masterLabel>
+        <translation><!-- VALPAK SOLUTIONS --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,70 @@
+<!-- This is Component Code Shared by Other Deverlopers and Coded by Adi K in Valapk--> 
+
+<aura:component controller="EventsController" access="global" implements="flexipage:availableForAllPageTypes,force:appHostable">
+    
+    <aura:attribute name="heading" type="String" access="global" default="My Events"/> 
+    <aura:attribute name="Events" type="Event[]" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <div class="c" >
+        <div class="Eventpage" >
+            <h1>{!v.heading} 
+                <lightning:button variant="refresh" label="Refresh" class="right" onclick="{! c.changeFilter }" />
+                <lightning:button variant="newEvent" label="New Event" class="right" onclick="{! c.newEvent }" />
+                
+            </h1>
+            <div class="select-area">
+                <ui:inputSelect aura:id="selection" class="sf1select" change="{!c.changeFilter}">
+                    <ui:inputSelectOption text="AllFuture" label="All Future" value="true" />
+                    <ui:inputSelectOption text="Yesterday" label="Yesterday"/>
+                    <ui:inputSelectOption text="Today" label="Today"/>
+                    <ui:inputSelectOption text="Tomorrow" label="Tomorrow"/>
+                    <ui:inputSelectOption text="LastSevenDays" label="Last 7 Days"/>
+                    <ui:inputSelectOption text="NextSevenDays" label="Next 7 Days"/>
+                    <ui:inputSelectOption text="ThisMonth" label="This Month"/>
+                </ui:inputSelect>            
+            </div>
+            <aura:iteration items="{!v.Events}" var="Event">
+                <a href="{! '#/sObject/' + Event.Id + '/view'}"  class="ui-replce-style">
+                    <div class="itemTitle truncate" ><span   class="uiOutputText subTitle ">{!Event.Subject}</span></div>
+                    </a>
+                    <ul class="itemRows truncate" >
+                        
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >Start:</div>
+                                <a href="{! '#/sObject/' + Event.Id + '/edit'}"  class="ui-replce-style">
+                                <div class="value recordCell truncate col" ><ui:outputDateTime value="{!Event.StartDateTime}"/></div>
+                                </a> 
+                            </div>
+                        </li>
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >End:</div>
+                                <div class="value recordCell truncate col" ><ui:outputDateTime value="{!Event.EndDateTime}"/></div>
+                            </div>
+                        </li>
+                        
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >Location:</div>
+                                
+                                <div class="value recordCell truncate col" ><ui:outputText value="{!Event.Location}"/></div>
+                                 
+                            </div>
+                        </li>
+                        
+                        <li class="tableRowGroup" >
+                            <div  class="forceListRecordItem">
+                                <div class="vlabel recordCell truncate col" >Type:</div>
+                                <div class="value recordCell truncate col" ><ui:outputText value="{!Event.Type}"/></div>
+                            </div>
+                        </li>
+                        
+            </ul>
+ 
+            </aura:iteration>
+ 
+        </div>
+    </div>    
+    
+</aura:component>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Franchise Staff ID is Account number and VPO Staff ID concatenated.
+National Sales Staff ID is Vendor Number from SAP. -->
+    </help>
+    <label><!-- User --></label>
+    <name>ZVP_User__c</name>
+    <relationshipLabel><!-- UserStaffs --></relationshipLabel>
+</CustomFieldTranslation>

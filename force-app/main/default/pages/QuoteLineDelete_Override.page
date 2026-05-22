@@ -1,0 +1,11 @@
+<apex:page id="QuoteLineDelete_Override" standardController="SBQQ__QuoteLine__c">
+        <apex:pageMessages />
+
+        <div class="slds-scope">
+            <apex:outputText style="color:red; font-weight: bold;white-space: pre;font-size:20px;"
+                            value="Quote Line delete is Not allowed here. Please go to Edit Lines and Update in Quote Line Editor.">
+            </apex:outputText>
+    
+        </div>
+
+</apex:page>

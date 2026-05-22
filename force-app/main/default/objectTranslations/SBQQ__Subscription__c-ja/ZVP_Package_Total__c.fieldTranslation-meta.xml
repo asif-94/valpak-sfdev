@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- QL-&gt;Package Total $ --></help>
+    <label><!-- PkgTotal --></label>
+    <name>ZVP_Package_Total__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>When the user provides a product name, run this action to return a list of active products and select the best potential matches.</description>
+    <developerName>Find_the_Product_from_User_Input</developerName>
+    <invocationTarget>Find_the_Product_from_User_Input</invocationTarget>
+    <invocationTargetType>generatePromptResponse</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Find_the_Product_from_User_Input</localDeveloperName>
+    <masterLabel>Find the Product from User Input</masterLabel>
+    <progressIndicatorMessage>Finding the product...</progressIndicatorMessage>
+</GenAiFunction>

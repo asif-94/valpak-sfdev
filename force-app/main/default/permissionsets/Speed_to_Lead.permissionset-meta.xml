@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Speed_to_Lead</name>
+    </customPermissions>
+    <description>Visiblity to Speed to Lead by via Custom Permission Speed to Lead. Assign to Phil Only</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Speed to Lead</label>
+</PermissionSet>

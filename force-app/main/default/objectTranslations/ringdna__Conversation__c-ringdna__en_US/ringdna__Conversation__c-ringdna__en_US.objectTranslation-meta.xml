@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Conversation</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Conversations</value>
+    </caseValues>
+    <layouts>
+        <layout>Conversation Layout</layout>
+        <sections>
+            <label><!-- Coaching --></label>
+            <section>Coaching</section>
+        </sections>
+        <sections>
+            <label><!-- Conversation AI - Agent and Caller Behaviors --></label>
+            <section>Conversation AI - Agent and Caller Behaviors</section>
+        </sections>
+        <sections>
+            <label><!-- Conversation AI - Conversation Summary Behaviors --></label>
+            <section>Conversation AI - Conversation Summary Behaviors</section>
+        </sections>
+        <sections>
+            <label><!-- Conversation AI - Keywords and Questions --></label>
+            <section>Conversation AI - Keywords and Questions</section>
+        </sections>
+        <sections>
+            <label><!-- Conversation Details --></label>
+            <section>Conversation Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling --></label>
+            <section>Guided Selling</section>
+        </sections>
+        <sections>
+            <label><!-- Inbound Routing --></label>
+            <section>Inbound Routing</section>
+        </sections>
+        <sections>
+            <label><!-- Outbound Dialing --></label>
+            <section>Outbound Dialing</section>
+        </sections>
+        <sections>
+            <label><!-- Telephony Details --></label>
+            <section>Telephony Details</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

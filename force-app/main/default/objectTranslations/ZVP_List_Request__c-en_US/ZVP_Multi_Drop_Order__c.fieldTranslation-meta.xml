@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicate if an ordered List is for a multi drop order --></help>
+    <label><!-- Multi-Drop Order --></label>
+    <name>ZVP_Multi_Drop_Order__c</name>
+</CustomFieldTranslation>

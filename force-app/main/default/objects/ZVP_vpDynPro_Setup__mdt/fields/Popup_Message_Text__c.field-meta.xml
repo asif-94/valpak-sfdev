@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Popup_Message_Text__c</fullName>
+    <defaultValue>&apos;Enter your Message Here with Parameters {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10}&apos;</defaultValue>
+    <description>Popup Message Text</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Popup Message Text</inlineHelpText>
+    <label>S23: Popup Message Text</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

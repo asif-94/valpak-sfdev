@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If checked, this Quote will be included in the Proposal document. --></help>
+    <label><!-- Include in Proposal --></label>
+    <name>ZVP_Include_in_Proposal__c</name>
+</CustomFieldTranslation>

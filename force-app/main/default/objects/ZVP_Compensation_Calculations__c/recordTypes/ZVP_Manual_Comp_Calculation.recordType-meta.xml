@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Manual_Comp_Calculation</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Compensation_Calculations_Manual_Compact</compactLayoutAssignment>
+    <description>Manually Created Compensation Calculation record</description>
+    <label>Manual Comp Calculation</label>
+    <picklistValues>
+        <picklist>ZVP_Calculation_Type__c</picklist>
+        <values>
+            <fullName>Actual</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Compensation_Status__c</picklist>
+        <values>
+            <fullName>Eligible for Approval</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Ready for Submission</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Compensation_Type__c</picklist>
+        <values>
+            <fullName>Bonus</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Commission %25 Incentive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Correction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Milestone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PlusOne Incentive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Regional Incentive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZVP_Latest_Rejected_Reason__c</picklist>
+        <values>
+            <fullName>At Management%27s Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paid in the Previous System</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Rep Terminated</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

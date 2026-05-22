@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Times that this AC Process was triggered and successfully collected a payment. --></help>
+    <label><!-- # AC Process Finished Successful --></label>
+    <name>ChargentBase__AC_Process_Finished_Successful__c</name>
+</CustomFieldTranslation>

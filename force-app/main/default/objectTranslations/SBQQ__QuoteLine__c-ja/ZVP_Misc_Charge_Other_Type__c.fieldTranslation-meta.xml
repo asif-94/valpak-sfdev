@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When selecting the &quot;Other&quot; Misc Charge Type, Specify details here. --></help>
+    <label><!-- Misc Charge Other Type --></label>
+    <name>ZVP_Misc_Charge_Other_Type__c</name>
+</CustomFieldTranslation>

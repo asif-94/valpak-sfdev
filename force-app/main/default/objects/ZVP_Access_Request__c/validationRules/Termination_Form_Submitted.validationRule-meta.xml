@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Termination_Form_Submitted</fullName>
+    <active>true</active>
+    <description>Validation Rule to check that submitter responds to whether a Termination Form was submitted when Deactivating a User.</description>
+    <errorConditionFormula>AND(ISPICKVAL(ZVP_Action__c, &apos;Deactivate CRM User&apos;), ISBLANK(TEXT(ZVP_Termination_Form_Submitted__c)))</errorConditionFormula>
+    <errorDisplayField>ZVP_Termination_Form_Submitted__c</errorDisplayField>
+    <errorMessage>Please specify if you submitted the Termination Form</errorMessage>
+</ValidationRule>

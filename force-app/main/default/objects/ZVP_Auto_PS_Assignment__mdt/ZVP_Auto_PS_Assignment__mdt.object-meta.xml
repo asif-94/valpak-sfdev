@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Auto PS Assignment for Each User Level based on Profile. Can be Used based on User Staff Franchise Status or Franchise Level.
+- User Level
+- Franchise Status Level
+- Franchise Level
+- Engage License</description>
+    <label>Auto PS Assignment</label>
+    <pluralLabel>Auto PS Assignments</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

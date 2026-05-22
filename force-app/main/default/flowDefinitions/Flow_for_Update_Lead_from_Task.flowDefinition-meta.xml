@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>3</activeVersionNumber>
+    <description>Related to Last Email Sent Date Story.</description>
+    <masterLabel>Flow for Update Lead from Task</masterLabel>
+</FlowDefinition>

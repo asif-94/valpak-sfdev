@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Add 12 Seconds Delay for Each Opportunity to Check so that Order-&gt;Contract Create will Not get Locked the Account Record.</description>
+        <name>AddDelay</name>
+        <label>AddDelay</label>
+        <locationX>270</locationX>
+        <locationY>350</locationY>
+        <actionName>ZVP_addDelay</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Has_Primary_Qt</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>numberofSecondsDelay</name>
+            <value>
+                <numberValue>12.0</numberValue>
+            </value>
+        </inputParameters>
+        <nameSegment>ZVP_addDelay</nameSegment>
+    </actionCalls>
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Has_Primary_Qt</name>
+        <label>Has Primary Qt</label>
+        <locationX>182</locationX>
+        <locationY>542</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>QT_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Oppts.SBQQ__PrimaryQuote__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Ordered_0</targetReference>
+            </connector>
+            <label>QT Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Need_Delay</name>
+        <label>Need Delay</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>AddDelay</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Manual Quote</defaultConnectorLabel>
+        <rules>
+            <name>Migration_Quote</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Oppts.SBQQ__PrimaryQuote__r.ZVP_External_Id__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Has_Primary_Qt</targetReference>
+            </connector>
+            <label>Migration Quote</label>
+        </rules>
+    </decisions>
+    <description>This Flow Called from Bkg Jobs Scheduler to Create Order that are closed Oppts
+02.27.2024 Skip delay for migration quotes</description>
+    <environments>Default</environments>
+    <interviewLabel>Franchise Opportunity Closed Won to Ordered {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Franchise Opportunity Closed Won to Ordered</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Get Opportunity Record</description>
+        <name>Oppts</name>
+        <label>Oppts</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Need_Delay</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Ordered_0</name>
+        <label>Ordered</label>
+        <locationX>50</locationX>
+        <locationY>650</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Oppts.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>SBQQ__Ordered__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Oppts</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Opportunity ID</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

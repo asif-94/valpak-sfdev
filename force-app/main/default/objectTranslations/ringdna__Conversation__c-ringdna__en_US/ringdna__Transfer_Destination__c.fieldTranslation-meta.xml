@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Transfer Destination --></label>
+    <name>ringdna__Transfer_Destination__c</name>
+    <picklistValues>
+        <masterLabel>Call Flow</masterLabel>
+        <translation><!-- Call Flow --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Call Queue</masterLabel>
+        <translation><!-- Call Queue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Favorite</masterLabel>
+        <translation><!-- Favorite --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Phone Number</masterLabel>
+        <translation><!-- Phone Number --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>User</masterLabel>
+        <translation><!-- User --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

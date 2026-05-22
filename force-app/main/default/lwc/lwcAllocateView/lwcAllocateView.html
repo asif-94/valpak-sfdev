@@ -1,0 +1,404 @@
+<template>
+    <div class="slds-theme_default">
+        <template if:true={isRecordProcessing}>
+            <div class="custom-spinner-container">
+                <div class="custom-spinner"></div>
+                <p class="loading-text"> Please wait, loading records...</p>
+            </div>
+        </template>
+         <template if:true={isInvoiceProcessing}>
+            <div class="custom-spinner-container">
+                <div class="custom-spinner"></div>
+                <p class="loading-text"> Please wait, loading records...</p>
+            </div>
+        </template>
+
+        
+        <template if:true={isRecordSubmit}>
+            <div class="custom-spinner-container">
+                <div class="custom-spinner"></div>
+                <p class="loading-text"> Please wait, Processing records......</p>
+            </div>
+        </template>
+                <div if:true={isAllocate}>   
+                <div class="open-ar-heading">
+                    <lightning-icon icon-name="utility:money" size="small" alternative-text="Open AR" class="slds-m-right_small open-ar-heading"></lightning-icon>Open AR</div>
+                </div>
+                <div if:true={isUnallocate}>
+                    <div class="open-invoice-heading">
+                        <lightning-icon icon-name="utility:currency" size="small" alternative-text="Invoice" class="slds-m-right_small"></lightning-icon>Invoices</div>
+                    </div>
+              <!--Filters -->
+              <lightning-layout vertical-align="end" horizontal-align="spread">
+                  <!-- Type & Action -->
+               
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-combobox label="Action" value={selectedAction} options={actionOptions} onchange={handleActionChange} required></lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-combobox class="custom-combobox-label" label="Type" value={selectedType} options={typeOptions} onchange={handleTypeChange} required></lightning-combobox>
+                </lightning-layout-item>
+                <!-- Franchises -->
+               <template if:true={showFranchise}>
+                    <lightning-layout-item flexibility="auto" padding="around-small" class="franchise-dropdown">
+                        <c-lwc-multi-select-combobox multi-select="true" onselect={handleFranchiseChange} options={franchiseOptions} selected-values={selectedFranchises} label="Franchise"></c-lwc-multi-select-combobox>
+                    </lightning-layout-item>
+            </template>
+                
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-input label="Client Search" onchange={handleClientChange} title="Enter Client Name/External Id/Legacy Id" placeholder="Name/External/Legacy Id" value={clientSearch}></lightning-input>
+                </lightning-layout-item>           
+                <!-- Assigned AR Rep -->
+                <template if:true={showArRep}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                       <!-- <c-lwc-multi-select-combobox multi-select="true" onselect={handleARChange} options={assignedRepOptions} selected-values={assignedRepNames} label="Assigned AR Rep"></c-lwc-multi-select-combobox>-->
+                        <lightning-combobox
+                        label="Assigned AR Rep"
+                        value={assignedRep}
+                        placeholder="0 Option(s) Selected"
+                        options={assignedRepOptions}
+                        onchange={handleARChange}>
+                    </lightning-combobox>
+                    </lightning-layout-item>
+                </template>
+            
+                <!-- Billing Record -->
+                <template if:true={isAllocate}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input label="Billing Record" value={billingRecord} onchange={handleBillingNameChange} title="Enter comma-separated Payment, Credit or Debit Names" placeholder="Payment, Credit or Debit Named"></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                
+                <template if:true={isUnallocate}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input label="Billing Record" value={invoiceNumber} onchange={handleInvoiceChange} placeholder="Invoice/Payment/Debit/Credit Name" title="Enter Invoice/Payment/Debit/Credit Name"></lightning-input>
+                    </lightning-layout-item>
+                </template>
+            
+                <!-- Date Fields -->
+                <template if:true={isAllocate}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input type="date" name="fromDate" label="From Date" onchange={handleFromDateChangeAllocate} autocomplete=false value={fromDate} title="Payment/ Credit/ Debit Date"></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input type="date" name="toDate" label="To Date" onchange={handleToDateChangeAllocate} autocomplete=false value={toDate} title="Payment/ Credit/ Debit Date"></lightning-input>
+                    </lightning-layout-item>
+                </template>
+            
+                <template if:true={isUnallocate}>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input type="date" name="fromDate" label="From Date" onchange={handleFromDateChangeUnAllocate} autocomplete=false value={fromDate} title="Invoice Date"></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input type="date" name="toDate" label="To Date" onchange={handleToDateChangeUnAllocate} autocomplete=false value={toDate} title="Invoice Date"></lightning-input>
+                    </lightning-layout-item>
+                </template>
+            
+                <!-- Batch Id -->
+                <template if:true={isAllocate}>
+                    <template if:true={selectedTypedisable}> 
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input label="Batch Id" value={batchId} onchange={handleBatchIdChange}></lightning-input>
+                    </lightning-layout-item>
+                </template>
+                </template>
+            
+                <!-- Buttons & Search (Inside the same row) -->
+                <template if:true={isAllocate}>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-button 
+                    variant="brand" 
+                    label="View Open AR" 
+                    onclick={handleARViewButtonClick} 
+                    class="fix-button slds-m-right_small">
+                </lightning-button>
+                </lightning-layout-item>
+              </template>
+
+              <template if:true={isUnallocate}>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-button 
+                    variant="brand" 
+                    label="View Invoices" 
+                    onclick={handleViewInvoicesButtonClick} 
+                    class="fix-button slds-m-right_small">
+                </lightning-button>
+                </lightning-layout-item>
+              </template>
+              <template if:true={isAllocate}>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <lightning-input
+                    type="search"  
+                    placeholder="Search billing results..." 
+                    onchange={handleArSearch} 
+                    class="search-box">
+                </lightning-input>
+                </lightning-layout-item>
+            </template>
+            </lightning-layout>
+        
+                <div if:true={isAllocate}>
+                  <!-- Flex container for summary text and search input -->
+                  <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                    <div if:true={displayedBillingRecords.length}>
+                    <p class="summary-text slds-align-bottom">
+                        Showing {displayedBillingRecords.length} of {arData.length}
+                        <template if:true={hasMoreRecords}>+</template> billing records
+                    </p>
+                </div>
+                <!-- Checkbox next to summary text -->
+                <div class="slds-col slds-align-bottom">
+                    <template if:false={hasMoreRecords}>
+                    <lightning-input 
+                    type="checkbox" 
+                    label="Show Only Selected" 
+                    onchange={handleShowSelectedToggle}
+                    disabled={isCheckboxDisabled}
+                    class="summary-text">
+                    </lightning-input>
+                    </template>
+                </div> 
+                </div>
+     <div class="table-container">
+        <lightning-datatable
+            key-field="id"
+            data={displayedBillingRecords}
+            data-id="ARViewTable"
+            columns={arColumns}
+            onloadmore={handleLoadMore}
+            onrowselection={handleRowSelection} 
+            onsort={billlinghandleSort}
+            selected-rows={selectedRows}
+            sorted-by={sortBy}
+            sorted-direction={sortDirection}
+            enable-infinite-loading
+            is-loading={isLoading}>
+        ></lightning-datatable></div>
+        <!-- Loading text, visibility controlled by the toggleLoadingClass method -->
+        <p class="loading loading-background slds-align-bottom">
+        Loading more records...
+        </p>
+        <!--Invoces-->
+
+    <!-- Static Text for "Invoices" with Normal Style -->
+   
+            <div class="Invoices-heading">
+                <lightning-icon icon-name="utility:currency" size="small" alternative-text="Invoice" class="slds-m-right_small"></lightning-icon>Invoices
+            </div>
+           
+            <!--<div class="action-container2">-->
+                <lightning-layout  vertical-align="end" >
+                    <!--Invoice-->
+                    <lightning-layout-item flexibility="auto" padding="around-small" size="1">
+                     <lightning-input label="Invoice" value={allocateInvoiceNumber} onchange={handleAllocateInvoiceChange}  placeholder="Invoice Number"></lightning-input>
+                    </lightning-layout-item>
+                    <!--From Date-->
+                    <lightning-layout-item flexibility="auto" padding="around-small" size="1">
+                       <lightning-input type="date" name="fromDate" label="From Date" onchange={handleInvoiceFromDateChange}  autocomplete=false value={allocateInvoiceFromDate} title="Invoice Date"></lightning-input>
+                    </lightning-layout-item>
+                    <!--To Date-->
+                    <lightning-layout-item flexibility="auto" padding="around-small" size="1">
+                      <lightning-input type="date" name="toDate" label="To Date" onchange={handleInvoiceToDateChange}  autocomplete=false value={allocateInvoiceToDate} title="Invoice Date"></lightning-input>
+                    </lightning-layout-item>
+                    <!--View button-->
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                      <lightning-button
+                        disabled={isViewInvoiceButtonDisabled} 
+                        variant="brand" 
+                        label="View Invoices"
+                        onclick={handleInvoiceViewButtonClick}
+                        class="fix-button slds-m-right_small">
+                      </lightning-button>
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-input
+                        type="search"  
+                        placeholder="Search invoice results..." 
+                        onchange={handleInvoiceSearch} 
+                        class="search-box">
+                    </lightning-input>
+                        
+                    
+                    </lightning-layout-item>
+
+                      <lightning-layout-item flexibility="auto" padding="around-small">
+                    <!-- Summary Cards -->
+                    <div class="top-container">
+                        <!-- Left Side: Static Square Boxes (Aligned with Data Table) -->
+                        <div class="left-section">
+                            <div class="square-boxes">
+                                                <!-- Box with Two Labels -->
+                            <div class="square-box">
+                                <div class="label-value">
+                                    <div class="label">Payments Selected: </div>
+                                    <div class="value">${paymentTotal}</div>
+                                </div>
+                                <div class="label-value">
+                                    <div class="label">Available to Allocate: </div>
+                                    <div class="value">${availablePayment}</div>
+                                </div>
+                            </div>
+            
+                                                <!-- Box with Two Labels -->
+                            <div class="square-box">
+                                <div class="label-value">
+                                    <div class="label">Credits Selected: </div>
+                                    <div class="value">${creditTotal}</div>
+                                </div>
+                                <div class="label-value">
+                                    <div class="label">Available to Allocate: </div>
+                                    <div class="value">${availableCredit}</div>
+                                </div>
+                            </div>
+            
+                                               <!-- Box with Two Labels -->
+                            <div class="square-box">
+                                <div class="label-value">
+                                    <div class="label">Debits Selected: </div>
+                                    <div class="value">${debitTotal}</div>
+                                </div>
+                                <div class="label-value">
+                                    <div class="label">Available to Allocate: </div>
+                                    <div class="value">${availableDebit}</div>
+                                </div>
+                            </div>
+            
+                                             <!-- Box with Two Labels -->
+                             <template if:false={isStandard}>              
+                            <div class="square-box">
+                                <div class="label-value">
+                                    <div class="label">Net Impact Selected: </div>
+                                    <div class="value">${netTotal}</div>
+                                </div>
+                                <div class="label-value">
+                                    <div class="label">Available to Allocate: </div>
+                                    <div class="value">${availablenetTotal}</div>
+                                </div>
+                            </div>
+                            </template>
+            
+                            </div>
+                        </div></div>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item flexibility="auto" padding="around-small" size="2" class="action-container-save">
+                        <lightning-button disabled={isClearDisabled} label="Clear" variant="brand" onclick={clearAllocations} class="slds-m-right_small"></lightning-button>
+                       <!--<lightning-button disabled=true label="Clear" variant="brand" onclick={clearAllocations} class="slds-m-right_small"></lightning-button> -->
+                       <lightning-button disabled={isAllocationsComplete} label="Autofill" variant="brand" onclick={handleAutoAllocate} class="slds-m-right_small"></lightning-button> 
+                       <!-- <lightning-button disabled=true label="Autofill" variant="brand" onclick={handleAutoAllocate} class="slds-m-right_small"></lightning-button> -->
+                      </lightning-layout-item> 
+                </lightning-layout>
+
+     <!-- Invoice Data Summary -->
+     <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+        <!-- Show the invoice count only if there are invoices -->
+        <template if:true={displayedInvoiceCount}>
+            <p class="invoice-summary-text slds-align-bottom">
+                Showing {displayedInvoiceCount} of {totalInvoiceCount} invoice records
+            </p>
+        </template>
+    </div>
+    
+    <!-- Invoice Table -->
+    <div class="table-containerinv">
+        <lightning-datatable
+            key-field="Id"
+            data-id="editableTable"
+            data={clientInvoiceData}
+            columns={invoiceColumns}
+            onloadmore={handleLoadMoreInvoices}
+            hide-checkbox-column="true"
+            oncellchange={handleCellChange}
+            onsort={handleSortInvoices}
+            sorted-by={sortBy}
+            sorted-direction={sortDirection}
+            enable-infinite-loading
+            errors={errors}
+            is-loading={isLoadingInvoices}>
+        </lightning-datatable>
+    </div>
+    
+   
+    <!-- Loading Spinner while fetching more records -->
+    <template if:true={isLoadingInvoices}>
+        <p class="loading">
+            Loading more records...
+        </p>
+    </template>
+    </div>
+    
+<!-- Call Child LWC-->
+    <div if:true={isUnallocate} >
+        <c-lwc-unallocate-view object-api-name={objectApiName} record-id={recordId} bllingrecord={invoiceNumber} invoices={invoices} onallocate={handleAllocateEvent}></c-lwc-unallocate-view>
+    </div>
+
+        <!-- Confirmation Modal (Hidden by default) -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <!-- Modal Content -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" size="small" alternative-text="close" class="slds-button__icon slds-button__icon_large"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium">Are you sure you want to proceed with the allocation?</h2>
+                    </header>
+
+                    <!-- Modal Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        This action will start processing records. Please confirm if you wish to continue.
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <footer class="slds-modal__footer">
+                        <div class="slds-button-group" role="group">
+                        <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>&nbsp;
+                        <lightning-button variant="brand" label="Yes, Allocate" onclick={confirmAllocation}></lightning-button>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template if:true={isAllocate}>
+
+             <!-- Modal for displaying message with OK button -->
+    <template if:true={isModalOpenARRow}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Message Content -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            title="Close" onclick={handleClose}>
+                        <lightning-icon icon-name="utility:close" size="small" alternative-text="close" class="slds-button__icon slds-button__icon_large"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Allocated Amounts Cleared</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Allocated amounts have been cleared from the invoices. Please autofill the values or update them manually.</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="OK" onclick={handleClose}></lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+        <div class="action-container-unallocatesave">
+        <template if:true={recordId}>   <lightning-button 
+        label="Back to AR Record" 
+        onclick={handleBackToPayment}
+        variant="brand">
+    </lightning-button> &nbsp;</template> 
+        <lightning-button disabled={isAllocateButtonDisabled} label="Allocate" variant="brand" onclick={handleSave} class="slds-m-right_small"></lightning-button>
+       </div>
+       </template>
+  &nbsp; 
+    </div>
+</template>

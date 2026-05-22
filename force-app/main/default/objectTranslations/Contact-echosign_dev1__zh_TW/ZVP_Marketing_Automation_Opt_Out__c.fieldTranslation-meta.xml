@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Contact is not to be included in Marketing Automation. --></help>
+    <label><!-- No Promo --></label>
+    <name>ZVP_Marketing_Automation_Opt_Out__c</name>
+</CustomFieldTranslation>

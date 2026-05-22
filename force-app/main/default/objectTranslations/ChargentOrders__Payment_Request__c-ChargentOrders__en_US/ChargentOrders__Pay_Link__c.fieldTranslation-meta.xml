@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This link will take you to the payment page. Users may send this link directly to a payer. --></help>
+    <label><!-- Pay Link --></label>
+    <name>ChargentOrders__Pay_Link__c</name>
+</CustomFieldTranslation>

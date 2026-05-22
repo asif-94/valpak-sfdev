@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Products Involved --></label>
+    <name>ZVP_Products_Involved__c</name>
+    <picklistValues>
+        <masterLabel>Blue</masterLabel>
+        <translation><!-- Blue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital</masterLabel>
+        <translation><!-- Digital --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Life Event</masterLabel>
+        <translation><!-- Life Event --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OnPak</masterLabel>
+        <translation><!-- OnPak --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne</masterLabel>
+        <translation><!-- PlusOne --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo</masterLabel>
+        <translation><!-- Solo --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

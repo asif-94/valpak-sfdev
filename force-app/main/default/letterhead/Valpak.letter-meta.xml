@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Letterhead xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <backgroundColor>#ebebeb</backgroundColor>
+    <bodyColor>#FFFFFF</bodyColor>
+    <bottomLine>
+        <color>#ebebeb</color>
+        <height>0</height>
+    </bottomLine>
+    <description>Valpak Letterhead with new dark blue branding colors</description>
+    <footer>
+        <backgroundColor>#ebebeb</backgroundColor>
+        <height>50</height>
+        <horizontalAlignment>Left</horizontalAlignment>
+        <verticalAlignment>Top</verticalAlignment>
+    </footer>
+    <header>
+        <backgroundColor>#ebebeb</backgroundColor>
+        <height>85</height>
+        <horizontalAlignment>Center</horizontalAlignment>
+        <verticalAlignment>Top</verticalAlignment>
+    </header>
+    <middleLine>
+        <color>#ebebeb</color>
+        <height>2</height>
+    </middleLine>
+    <name>Valpak</name>
+    <topLine>
+        <color>#77b300</color>
+        <height>0</height>
+    </topLine>
+</Letterhead>

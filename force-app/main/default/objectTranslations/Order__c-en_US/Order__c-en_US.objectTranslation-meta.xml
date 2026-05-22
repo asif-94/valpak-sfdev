@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>VPO Order</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>VPO Orders</value>
+    </caseValues>
+    <layouts>
+        <layout>Digital Order Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Digital Order Layout - Admin</layout>
+        <sections>
+            <label><!-- Admin Only --></label>
+            <section>Admin Only</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Order Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Artwork --></label>
+            <section>Artwork</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Distribution --></label>
+            <section>Distribution</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- View NTAs --></label>
+        <name>View_NTAs</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Franchise Digital Order --></description>
+        <label><!-- Franchise Digital Order --></label>
+        <name>ZVP_Franchise_Digital_Order</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Franchise Order --></description>
+        <label><!-- Franchise Order --></label>
+        <name>ZVP_Franchise_Order</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

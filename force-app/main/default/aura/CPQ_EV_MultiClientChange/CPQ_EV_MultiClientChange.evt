@@ -1,0 +1,5 @@
+<aura:event type="COMPONENT" description="CPQ_EV_MultiClientChange.evt">
+    <aura:attribute name="action" type="string" description="slhChanged | multiClientDisabled | multiClientEnabled | resetMultiClient" required="true"/>
+    <aura:attribute name="salesLineHeader" type="string" description="selected multi-client SLH" required="false"/>
+    <aura:attribute name="quoteLinesAssociatedWithSLH" type="Integer" description="Number of quote lines associated to SLH" required="false"/>
+</aura:event>

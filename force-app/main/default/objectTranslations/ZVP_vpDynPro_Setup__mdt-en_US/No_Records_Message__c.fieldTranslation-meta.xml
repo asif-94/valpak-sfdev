@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Show this message when No records found --></help>
+    <label><!-- S10:No Records Message --></label>
+    <name>No_Records_Message__c</name>
+</CustomFieldTranslation>

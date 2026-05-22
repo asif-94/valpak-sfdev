@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Action Type --></label>
+    <name>ZVP_Action_Type__c</name>
+    <picklistValues>
+        <masterLabel>Find Rate Cards</masterLabel>
+        <translation><!-- Find Rate Cards --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Log a Call</masterLabel>
+        <translation><!-- Log a Call --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Log an Event</masterLabel>
+        <translation><!-- Log an Event --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Send a Statement</masterLabel>
+        <translation><!-- Send a Statement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Send an Invoice</masterLabel>
+        <translation><!-- Send an Invoice --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>User inquiries related to finding a product and its associated Rate Card based on Product Name, Description, or Product Code.  This topic should only be used if the user says Rate Card.  Do not trigger this topic if the user says the word Rate only, or says rate and a product name, or only gives a product name.  They must say something like find this rate card, search for this rate card or just rate card and the product name.</description>
+    <developerName>Find_a_Rate_Card_for_Products</developerName>
+    <genAiFunctions>
+        <functionName>Find_the_Product_from_User_Input</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If a user provides a Product Name, Description, or Product Code, use these inputs to search for a matching product using the Find the Product from User Input action.  Always return the output exactly as formatted by the Prompt Template. 
+
+Once the user confirms the correct Product, ask the user for the frequency, quantity, and discount promo.
+
+When triggering the Find Rate Card for Selected Product action, use the Salesforce Product Id from the selected product as the value for Input:Product.
+
+Then trigger the Find Rate Card for Selected Product action and use the Product Code, Frequency, Quantity, and Discount Promo as inputs.  
+
+If no matching rate card is found, please retrigger the Find Rate Card for Selected Product action and use the existing product code and ask the user for the Frequency, Quantity, and Discount Promo inputs again.</description>
+        <developerName>instruction_0_1760641102207</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1760641102207</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Find_a_Rate_Card_for_Products</localDeveloperName>
+    <masterLabel>Find a Rate Card for Products</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>This topic should only be used if the user says Rate Card.  Do not trigger this topic if the user says Rate only.
+
+Your job is to assist users in locating a product from the Product2 object using the provided input of Product Name, Description, or Product Code. Once a Product is identified, your job is to find the associated Rate Card based on the Product and the Frequency, Quantity, and Discount Promo identified by the User.</scope>
+</GenAiPlugin>

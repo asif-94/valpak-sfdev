@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For Authorize.net only.  Customers can store the IP address here to have it sent directly to the gateway to be part of your gateway transaction record. --></help>
+    <label><!-- Customer IP --></label>
+    <name>ChargentOrders__Customer_IP__c</name>
+</CustomFieldTranslation>

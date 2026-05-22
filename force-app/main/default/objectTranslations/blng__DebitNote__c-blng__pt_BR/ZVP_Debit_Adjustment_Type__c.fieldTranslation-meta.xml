@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Debit Adjustment Type --></label>
+    <name>ZVP_Debit_Adjustment_Type__c</name>
+    <picklistValues>
+        <masterLabel>Bad Debt Collection</masterLabel>
+        <translation><!-- Bad Debt Collection --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Collection Agency Fee Added</masterLabel>
+        <translation><!-- Collection Agency Fee Added --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FAD Proceeds</masterLabel>
+        <translation><!-- FAD Proceeds --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finance Charge (DB)</masterLabel>
+        <translation><!-- Finance Charge (DB) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Go-Live Balance Increase</masterLabel>
+        <translation><!-- Go-Live Balance Increase --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Misc Debit</masterLabel>
+        <translation><!-- Misc Debit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NSF Fee</masterLabel>
+        <translation><!-- NSF Fee --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NSF Remove Payment</masterLabel>
+        <translation><!-- NSF Remove Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote Entry Error</masterLabel>
+        <translation><!-- Quote Entry Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Refunds - Payment</masterLabel>
+        <translation><!-- Refunds - Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Remove Payment</masterLabel>
+        <translation><!-- Remove Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Remove from Collections</masterLabel>
+        <translation><!-- Remove from Collections --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse LF Site Discount</masterLabel>
+        <translation><!-- Reverse LF Site Discount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Price Increase</masterLabel>
+        <translation><!-- Sales Price Increase --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Tax Adjustment</masterLabel>
+        <translation><!-- Sales Tax Adjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Small Balance Adjustment</masterLabel>
+        <translation><!-- Small Balance Adjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unsold Certs Adjustment</masterLabel>
+        <translation><!-- Unsold Certs Adjustment --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

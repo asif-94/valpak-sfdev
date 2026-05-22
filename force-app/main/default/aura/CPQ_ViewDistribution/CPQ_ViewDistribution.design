@@ -1,0 +1,19 @@
+<!--
+ - Created by aturner on 5/28/18.
+ -->
+
+<design:component label="CPQ View Distribution">
+
+    <design:attribute name="labelNotAllowed" label="Not allowed text" description="Main text shown to user if distribution selections are not allowed" default="Distribution updates are not allowed." />
+    <design:attribute name="labelNotAllowedSubheading" label="Not allowed subheading text" description="Subheading test shown to user if distribution selections are not allowed" default="Please complete or cancel any open amendment quotes to allow distribution changes." />
+
+    <design:attribute name="labelNotAllowedContract" label="Not allowed text" description="Main text shown to user if distribution selections are not allowed" default="Distribution updates are not allowed." />
+    <design:attribute name="labelNotAllowedContractSubheading" label="Not allowed subheading text" description="Subheading test shown to user if distribution selections are not allowed" default="Please complete or cancel all open amendment quotes to allow distribution changes." />
+    <design:attribute name="labelNotAllowedQuote" label="Not allowed text" description="Main text shown to user if distribution selections are not allowed" default="Distribution updates are not allowed." />
+    <design:attribute name="labelNotAllowedQuoteSubheading" label="Not allowed subheading text" description="Subheading test shown to user if distribution selections are not allowed" default="This quote is locked for editing and distributions cannot be changed at this time." />
+
+    <design:attribute name="cardIcon" label="Card icon" description="Name of the icon to use for the card, for example: action:map" default="action:map" />
+    <design:attribute name="warningIcon" label="Warning icon" description="Icon to use if a warning message is shown" default="utility:warning" />
+    <design:attribute name="warningIconSize" label="warning icon size" description="Size of the warning icon" default="small" datasource="small,medium,large" />
+
+</design:component>

@@ -1,0 +1,107 @@
+<!--
+ - Created by akantipu on 7/3/2020.
+ -->
+
+<apex:page id="vpDynProPdfVf" controller="vpdynprovfExtController"
+           title="{!title}"  sidebar="false"  showQuickActionVfHeader="false"
+           renderAs="{!renderType}" applyBodyTag="false" applyHtmlTag="false" showHeader="false">
+<!--
+  compoent vpdynprodata display all the Data records with specified Columns
+  data have all the Sobject records retrived
+  cols have all the Columns setup in Display Columns . col.fieldName is Technical Name
+  current reocord data of all the felds of the Current Object where this Dynpro Setup
+    Ex: {!current['Id']} {!current['Name']}
+  lookup reocord data of all the felds of the Lookup object based on Param 5
+    Ex: {!lookup['Id']} {!lookup['Name']}
+-->
+
+
+    <head>
+        <style type="text/css" media="print">
+            @page {
+            @top-center {content: element(header);}
+            @bottom-left {content: element(footer);}
+            }
+            div.header {
+            padding: 3px;
+            position: running(header);
+            }
+            div.footer {
+            display: block;
+            padding: 3px;
+            position: running(footer);
+            }
+            .pagenumber:before {content: counter(page);}
+            .pagecount:before {content: counter(pages);}
+        </style>
+    </head>
+    <div class="header">
+        <table width="100%" >
+            <tr>
+                <th>
+                    <apex:image alt="Company Logo" url="{!companylogoURL}"  />
+                </th>
+
+                <th>
+                   <div style="text-align:center;font-size: 20px">
+                    {!title}
+        			</div>
+                </th>
+                <th>
+                    <div style="text-align:right;font-size: 15px">
+                        {!user.CompanyName}
+                        <!--
+            			{!$Organization.Name}
+            			-->
+        			</div>
+                </th>
+            </tr>
+
+        </table>
+
+
+    </div>
+    <div class="footer">
+
+        <table width="100%">
+            <tr>
+                <th>
+                   <div style="text-align:left;">
+            		<apex:outputText > Page <span class="pagenumber"/> of <span class="pagecount"/> </apex:outputText>
+            		</div>
+                </th>
+                <th>
+                    <div style="text-align:center;">
+            			{!user.Name}
+        			</div>
+                </th>
+                <th>
+                    <div style="text-align:right;">
+						<apex:outputText value="{0,date,long}">
+                             <apex:param value="{!TODAY()}" />
+                         </apex:outputText>
+					</div>
+                </th>
+            </tr>
+            <tr>
+                <th>
+                    <div style="text-align:left;font-size: 8px">
+                <apex:outputText >
+                    The information provided here is for general reference purposes only. This is Not an official document.
+                </apex:outputText>
+                    </div>
+                </th>
+            </tr>
+
+        </table>
+      <div>
+
+        </div>
+    </div>
+
+    <div class="content">
+        <c:vpdynprodata retData="{!retData}" />
+    </div>
+
+
+</apex:page>

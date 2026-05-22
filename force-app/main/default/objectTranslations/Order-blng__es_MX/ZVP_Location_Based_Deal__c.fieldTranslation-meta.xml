@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Location-Based Deal when CCO Products on Quote. If No CCO Products this Field is Not Applicable --></help>
+    <label><!-- Location Based Deal --></label>
+    <name>ZVP_Location_Based_Deal__c</name>
+</CustomFieldTranslation>

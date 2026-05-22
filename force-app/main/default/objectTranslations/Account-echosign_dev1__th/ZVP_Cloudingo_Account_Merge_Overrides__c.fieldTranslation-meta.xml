@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 12/15/17 - displays Cloudingo merged information from &quot;Specific field&quot; Master overrides.  e.g. using field from deleted record and overriding the field determined as Master. --></help>
+    <label><!-- Cloudingo Account Merge Overrides --></label>
+    <name>ZVP_Cloudingo_Account_Merge_Overrides__c</name>
+</CustomFieldTranslation>

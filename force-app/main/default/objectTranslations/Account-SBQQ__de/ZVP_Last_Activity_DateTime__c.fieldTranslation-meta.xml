@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Last Activity Date Time from Task, Event, Opportunity --></help>
+    <label><!-- Last Activity DateTime --></label>
+    <name>ZVP_Last_Activity_DateTime__c</name>
+</CustomFieldTranslation>

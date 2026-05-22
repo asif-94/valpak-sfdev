@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Artwork_Initiation_Fee_Delete_Not_Allowed</name>
+        <label>Artwork_Initiation_Fee Delete Not Allowed</label>
+        <locationX>50</locationX>
+        <locationY>911</locationY>
+        <customErrorMessages>
+            <errorMessage>Artwork Initiation Fee not allowed to be removed. Please put in Support Case.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Replace_Bundle_Delete</name>
+        <label>Replace Bundle Delete</label>
+        <locationX>248</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>is_Artwork_Initiation_Fee</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>The Replaced Bundle Product Can&apos;t be Changed. If you want to Change the Product, Decommission  First and Then Create New Bundle.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>When Artwork_Initiation_Fee is Deleted Other than SFINT &amp; QT-&gt;New Art Work Client is True &amp; No P&amp;H Change Permission</description>
+        <name>is_Artwork_Initiation_Fee</name>
+        <label>is Artwork Initiation Fee</label>
+        <locationX>380</locationX>
+        <locationY>587</locationY>
+        <defaultConnectorLabel>Not Artwork/SFINT/NewArtWorkAccount</defaultConnectorLabel>
+        <rules>
+            <name>AryWork_Initiation_Fee</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__ProductCode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Artwork_Initiation_Fee</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Quote__r.ZVP_Is_New_Client_for_Artwork__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>userHasPHFeeChangePermission</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Find_any_Print_Product_Bundles</targetReference>
+            </connector>
+            <label>Artwork Initiation Fee Delete</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>For Non SFINT User and QL W/Source is Deleting raise an Error, Exclude CCO Deal</description>
+        <name>is_NONSFINT_QLSource</name>
+        <label>is NON SFINT and QL W/Source</label>
+        <locationX>380</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>is_Artwork_Initiation_Fee</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Others</defaultConnectorLabel>
+        <rules>
+            <name>Not_SFINT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Source__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__ProductCode__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>CL-CCODEAL</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Replace_Bundle_Delete</targetReference>
+            </connector>
+            <label>Not SFINT</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>is_there_any_Print_Products_Exists</name>
+        <label>is there any Print Products Exists</label>
+        <locationX>182</locationX>
+        <locationY>803</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Print_Products_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Find_any_Print_Product_Bundles</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Artwork_Initiation_Fee_Delete_Not_Allowed</targetReference>
+            </connector>
+            <label>Print Products Found</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>userHasPHFeeChangePermission</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Permission.Allow_Processing_and_Handling_Fee_Change}</expression>
+    </formulas>
+    <interviewLabel>RTD: Quote Line Delete Follow-up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTD: Quote Line Delete Follow-up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Read All Print Product Bundles</description>
+        <name>Find_any_Print_Product_Bundles</name>
+        <label>Find any Print Product Bundles</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>is_there_any_Print_Products_Exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SBQQ__Quote__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.SBQQ__Quote__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__ProductFamily__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Print</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__RequiredBy__c</field>
+            <operator>EqualTo</operator>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SBQQ__QuoteLine__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>is_NONSFINT_QLSource</targetReference>
+        </connector>
+        <object>SBQQ__QuoteLine__c</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

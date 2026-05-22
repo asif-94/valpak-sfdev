@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- General Manager, Sales Director, or other user identified by leadership as the Super GM for one or more Owned markets. --></help>
+    <label><!-- Super GM --></label>
+    <name>ZVP_Regional_Leader__c</name>
+</CustomFieldTranslation>

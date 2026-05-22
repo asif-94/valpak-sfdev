@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Drives flow type options based on category selection --></help>
+    <label><!-- Category --></label>
+    <name>ZVP_Category__c</name>
+    <picklistValues>
+        <masterLabel>Agency Assist</masterLabel>
+        <translation><!-- Agency Assist --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Artwork</masterLabel>
+        <translation><!-- Artwork --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Billing</masterLabel>
+        <translation><!-- Billing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Call Tracking</masterLabel>
+        <translation><!-- Call Tracking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp.com/ Valpak.com Support</masterLabel>
+        <translation><!-- Clipp.com/ Valpak.com Support --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data</masterLabel>
+        <translation><!-- Data --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital Marketing</masterLabel>
+        <translation><!-- Digital Marketing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Exceptions</masterLabel>
+        <translation><!-- Exceptions --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Operations</masterLabel>
+        <translation><!-- Operations --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Support</masterLabel>
+        <translation><!-- Sales Support --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo/ Life Event</masterLabel>
+        <translation><!-- Solo/ Life Event --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

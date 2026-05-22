@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field reports to you when Chargent will auto-charge this order.  Changing this date will have no impact on when the order is charged. --></help>
+    <label><!-- Next Scheduled Payment --></label>
+    <name>ChargentOrders__Next_Scheduled_Payment__c</name>
+</CustomFieldTranslation>

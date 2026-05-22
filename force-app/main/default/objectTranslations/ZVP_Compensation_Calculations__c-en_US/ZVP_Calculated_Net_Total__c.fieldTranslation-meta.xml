@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The commissionable amount for the quote or invoice line --></help>
+    <label><!-- Calc Net Total --></label>
+    <name>ZVP_Calculated_Net_Total__c</name>
+</CustomFieldTranslation>

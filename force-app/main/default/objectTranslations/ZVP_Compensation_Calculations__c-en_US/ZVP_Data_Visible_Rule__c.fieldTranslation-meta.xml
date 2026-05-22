@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Validate SDR Then Shows Only Staff As Me Records, Else Follow Role Hirarchy --></help>
+    <label><!-- Data Visible Rule --></label>
+    <name>ZVP_Data_Visible_Rule__c</name>
+</CustomFieldTranslation>

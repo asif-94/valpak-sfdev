@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sales Support Specialist assigned to Franchise/Market --></help>
+    <label><!-- Sales Support Specialist --></label>
+    <name>ZVP_Sales_Assistant__c</name>
+    <relationshipLabel><!-- Accounts (Sales Support Specialist) --></relationshipLabel>
+</CustomFieldTranslation>

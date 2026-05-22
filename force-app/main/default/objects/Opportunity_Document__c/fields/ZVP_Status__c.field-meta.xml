@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Present [A]</fullName>
+                <default>false</default>
+                <label>Present [A]</label>
+            </value>
+            <value>
+                <fullName>Discover [B]</fullName>
+                <default>false</default>
+                <label>Discover [B]</label>
+            </value>
+            <value>
+                <fullName>Prospect [C]</fullName>
+                <default>false</default>
+                <label>Prospect [C]</label>
+            </value>
+            <value>
+                <fullName>Close [S]</fullName>
+                <default>false</default>
+                <label>Close [S]</label>
+            </value>
+            <value>
+                <fullName>Referenced [R]</fullName>
+                <default>false</default>
+                <label>Referenced [R]</label>
+            </value>
+            <value>
+                <fullName>Abandon [X]</fullName>
+                <default>false</default>
+                <label>Abandon [X]</label>
+            </value>
+            <value>
+                <fullName>Contract Pending [PEND]</fullName>
+                <default>false</default>
+                <label>Contract Pending [PEND]</label>
+            </value>
+            <value>
+                <fullName>Contracted [3CA]</fullName>
+                <default>false</default>
+                <label>Contracted [3CA]</label>
+            </value>
+            <value>
+                <fullName>Terminated [TERM]</fullName>
+                <default>false</default>
+                <label>Terminated [TERM]</label>
+            </value>
+            <value>
+                <fullName>Canceled [CAN]</fullName>
+                <default>false</default>
+                <label>Canceled [CAN]</label>
+            </value>
+            <value>
+                <fullName>No Contract [NCON]</fullName>
+                <default>false</default>
+                <label>No Contract [NCON]</label>
+            </value>
+            <value>
+                <fullName>Created [C]</fullName>
+                <default>false</default>
+                <label>Created [C]</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

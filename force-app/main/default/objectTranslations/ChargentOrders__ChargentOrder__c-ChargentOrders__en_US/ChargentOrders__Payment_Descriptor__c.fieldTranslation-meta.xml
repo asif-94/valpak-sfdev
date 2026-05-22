@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field serves as a description of what is being paid for on this record. For example, if this Chargent Order record is being used for a recurring payment for a VIP membership, you might enter the details of that membership here; “24hr gym access + valet service”. Note that this field is often customer-facing as it is used when configuring Chargent Components on pages or Flows. --></help>
+    <label><!-- Payment Descriptor --></label>
+    <name>ChargentOrders__Payment_Descriptor__c</name>
+</CustomFieldTranslation>

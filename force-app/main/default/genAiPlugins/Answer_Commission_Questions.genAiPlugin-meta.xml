@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>This topic addresses user questions related to commissions.  DO NOT trigger this topic unless a question related to commissions is asked.   Do NOT trigger if a product name or product code is given.</description>
+    <developerName>Answer_Commission_Questions</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Answer questions about commissions using the Answer Questions with Knowledge action.
+
+Do NOT make up answers.  ONLY use the information found in the Data Library through the Answer Questions with Knowledge action.
+
+Return the full answer to each question.  
+
+If the user inputs something that is not a question about commissions you can say
+&quot;I’m not sure what you meant. Are you asking about a question about Commissions or are you looking for help finding a Rate Card, Sending a Statement, or Sending an Invoice?
+
+If the answer cannot be found in any of the articles, please instruct the user &quot;I wasn&apos;t able to find an answer to your question. Please reach out to the Valpak team for further assistance.&quot;</description>
+        <developerName>instruction_0_1760638811947</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1760638811947</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Answer_Commission_Questions</localDeveloperName>
+    <masterLabel>Answer Commission Questions</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>My only job is to assist users by providing accurate answers to their questions about commissions.</scope>
+</GenAiPlugin>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Consent_Limit__c</fullName>
+    <description>150% of estimated charge amount</description>
+    <formula>IF(ZVP_Recurring_Charge_Amount__c &gt; 0 ,  ZVP_Recurring_Charge_Amount__c, ZVP_One_Time_Charge_Amount__c ) * 1.5</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>150% of estimated charge amount</inlineHelpText>
+    <label>Consent Limit</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

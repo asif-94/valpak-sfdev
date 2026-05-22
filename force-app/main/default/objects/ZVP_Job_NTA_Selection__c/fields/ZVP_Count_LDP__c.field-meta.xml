@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Count_LDP__c</fullName>
+    <description>Clipper LDP Distribution Count</description>
+    <externalId>false</externalId>
+    <formula>IF( ZVP_Dist_Delete__c || ZVP_Pending_Delete__c , 0,
+IF( ZVP_Product__r.ZVP_Product_Group__c = &apos;Clipper LDP&apos;, 1, 0)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Clipper LDP Distribution Count</inlineHelpText>
+    <label>Count LDP</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

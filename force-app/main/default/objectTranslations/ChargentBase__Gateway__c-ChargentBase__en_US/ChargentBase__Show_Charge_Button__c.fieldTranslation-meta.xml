@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- In Payment Console setting this field to TRUE shows the Charge button to your users. --></help>
+    <label><!-- Show Charge Button --></label>
+    <name>ChargentBase__Show_Charge_Button__c</name>
+</CustomFieldTranslation>

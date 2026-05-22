@@ -1,0 +1,6 @@
+<apex:page standardController="Opportunity"  >
+<flow:interview name="Franchise_Quick_Opportunity_Product_Creation" FinishLocation="/{!Opportunity.Id}" >
+<apex:param name="varOpportunityId" value="{!Opportunity.Id}"> </apex:param>
+</flow:interview>
+
+</apex:page>

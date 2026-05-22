@@ -1,0 +1,17 @@
+/**
+ * Created by austinturner on 3/26/18.
+ */
+.THIS {
+}
+
+.THIS .qty-under {
+    color: #ffb75d;
+}
+
+.THIS .qty-over {
+    color: #c23934;
+}
+
+.THIS .qty-match {
+    color: #04844b;
+}

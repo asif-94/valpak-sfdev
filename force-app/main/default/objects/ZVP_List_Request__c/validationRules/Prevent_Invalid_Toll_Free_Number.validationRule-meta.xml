@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Invalid_Toll_Free_Number</fullName>
+    <active>false</active>
+    <description>A Toll Free Number must be 822, 833, 844, 855, 866, 877, and 888</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(ZVP_List_Type__c, &apos;Toll Free&apos;),
+    NOT(
+        OR(
+            ZVP_Preferred_Area_Code__c = 822,
+            ZVP_Preferred_Area_Code__c = 833,
+            ZVP_Preferred_Area_Code__c = 844,
+            ZVP_Preferred_Area_Code__c = 855,
+            ZVP_Preferred_Area_Code__c = 866,
+            ZVP_Preferred_Area_Code__c = 877,
+            ZVP_Preferred_Area_Code__c = 888
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_Preferred_Area_Code__c</errorDisplayField>
+    <errorMessage>Please enter a Valid Toll Free Prefix - 822, 833, 844, 855, 866, 877, and 888</errorMessage>
+</ValidationRule>

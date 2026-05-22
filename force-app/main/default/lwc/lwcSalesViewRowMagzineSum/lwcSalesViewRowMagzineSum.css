@@ -1,0 +1,25 @@
+:host {
+    display: table-row;
+}
+.closed-bg {
+    background-color: #d3d3d3; /* light gray */
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+}
+.page-input-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-input {
+    width: 60px;
+}
+
+/* Compact input styling */
+.page-input .slds-input {
+    height: 10px;
+    min-height: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
+}

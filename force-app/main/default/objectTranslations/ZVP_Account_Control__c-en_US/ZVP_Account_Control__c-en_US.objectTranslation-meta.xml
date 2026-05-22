@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Account Control</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Account Controls</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Account Control Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Chargent Settings --></label>
+            <section>Chargent Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Options --></label>
+            <section>Invoice Options</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Consent Settings --></label>
+            <section>Payment Consent Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Remittance Address --></label>
+            <section>Remittance Address</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Account Control Layout - Read Only</layout>
+        <sections>
+            <label><!-- Chargent Settings --></label>
+            <section>Chargent Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Options --></label>
+            <section>Invoice Options</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Consent Settings --></label>
+            <section>Payment Consent Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Remittance Address --></label>
+            <section>Remittance Address</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Account Control Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Options --></label>
+            <section>Invoice Options</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Consent Settings --></label>
+            <section>Payment Consent Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Remittance Address --></label>
+            <section>Remittance Address</section>
+        </sections>
+        <sections>
+            <label><!-- Supported Billing Types --></label>
+            <section>Supported Billing Types</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- New UserStaff --></label>
+        <name>ZVP_New_user_Staff</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Billing Document Lines must be selected when on Salesforce Billing. --></errorMessage>
+        <name>Billing_Document_Lines_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invoice Delivery Method Required for Franchise Billing Active --></errorMessage>
+        <name>Invoice_Delivery_Method_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invoice From Contact Must have a Valid Email. --></errorMessage>
+        <name>Invoice_From_Valid_Email</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- NTA Presentation must be selected when on Salesforce Billing --></errorMessage>
+        <name>NTA_Presentation_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Estimated tax rate needs to be blank or between 0-100 --></errorMessage>
+        <name>Tax_Rate</name>
+    </validationRules>
+</CustomObjectTranslation>

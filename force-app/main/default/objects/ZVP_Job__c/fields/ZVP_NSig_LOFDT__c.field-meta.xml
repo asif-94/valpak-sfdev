@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_NSig_LOFDT__c</fullName>
+    <description>Non-Sig Lof Deadline Date Time</description>
+    <inlineHelpText>3-panel flyer and specialty products</inlineHelpText>
+    <label>3 Panel Order/Art Due</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

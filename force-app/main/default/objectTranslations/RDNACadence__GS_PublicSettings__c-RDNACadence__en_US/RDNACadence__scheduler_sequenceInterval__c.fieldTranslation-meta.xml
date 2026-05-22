@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Controls how often the cadence scheduler runs in minutes. --></help>
+    <label><!-- &lt;Scheduler&gt; Sequence schedule interval --></label>
+    <name>RDNACadence__scheduler_sequenceInterval__c</name>
+</CustomFieldTranslation>

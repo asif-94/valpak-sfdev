@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_User_Staff__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Assigned Staff ID for Staff Level Plan Records.  This will be blank for Franchise Level Template records.</inlineHelpText>
+    <label>User Staff</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>ZVP_UserStaff__c.ZVP_Account_Control__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.ZVP_Account_Control__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>ZVP_UserStaff__c</referenceTo>
+    <relationshipLabel>Commission Components</relationshipLabel>
+    <relationshipName>ZVP_Commission_Components</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

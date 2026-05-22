@@ -1,0 +1,42 @@
+<apex:page showHeader="false" controller="VendorInformationController" title="Valpak Vendor" id="VendorFileUpload" >
+  
+    <html xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="en">
+      <head>
+         <apex:includeLightning />
+         <apex:slds />
+      </head>
+      <body class="slds-scope">
+         <apex:form > 
+            <div class="slds-grid slds-wrap slds-grid_align-center">
+         
+               <!-- HEADING -->
+               <div class="slds-size--1-of-1 slds-medium-size--8-of-12 slds-large-size--5-of-12">
+                  <div class="slds-align_absolute-center" style="padding:10px; border-bottom:10px solid #82BC00;">
+                       <img src="https://storage.pardot.com/50492/143411/Valpak_logo.png" style="width:30%; max-width:120px;"/>
+                  </div>
+
+                  <!-- CONTENT --> 
+                  <div class="slds-box slds-theme_default" >
+                    
+                    <div>
+                        <div class="slds-text-align_center slds-text-heading_medium">SUCCESS</div>
+                        <div class="slds-text-align_center slds-p-top_small">Thank you for submitting your information</div>
+                        
+                    </div>
+            
+
+                  </div> <!-- end box-->      
+               </div> <!-- end grid col -->
+            </div> <!-- end grid -->
+
+            <!-- FOOTER -->  
+          <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center slds-p-top_xx-small">Valpak is a registered trademark of Valpak Direct Systems, its subsidiaries and affiliates.</div>
+          <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center">&copy; <script>document.write(new Date().getFullYear())</script> Valpak Direct Marketing Systems, All Rights Reserved.</div>
+       
+         </apex:form>
+       
+
+
+      </body>
+   </html>
+</apex:page>

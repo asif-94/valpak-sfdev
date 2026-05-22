@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sales Campaign Look up Formula to Find Rate Card --></help>
+    <label><!-- Sales Campaign Lookup Formula --></label>
+    <name>ZVP_Sales_Campaign_Lookup_Formula__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>支払</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Payment Layout - Admin</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Allocations / Unallocations --></label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label><!-- Balance --></label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Refunds --></label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Payment Layout - Owner / Manager</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Allocations / Unallocations --></label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label><!-- Balance --></label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Refunds --></label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Payment Layout - Read Only</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Allocations / Unallocations --></label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label><!-- Balance --></label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Refunds --></label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Payment Layout</layout>
+        <sections>
+            <label>追加情報</label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label>割り当て/割り当て解除</label>
+            <section>Allocations / Unallocations</section>
+        </sections>
+        <sections>
+            <label>残高</label>
+            <section>Balance</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>返金</label>
+            <section>Refunds</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>支払番号</nameFieldLabel>
+    <quickActions>
+        <label><!-- Debit Note Allocation --></label>
+        <name>Debit_Note_Allocation</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Refund --></label>
+        <name>blng__Refund</name>
+    </quickActions>
+    <validationRules>
+        <errorMessage><!-- Can only request auto allocate to invoice or contract, not both. --></errorMessage>
+        <name>Auto_Allocate_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Not Allow Payment w/o Billing Functionality Activated --></errorMessage>
+        <name>NotAllow_PayNote_wo_Billing_Usage_Flag</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Allocate --></label>
+        <name>Allocate</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Allocations --></label>
+        <name>blng__Allocations</name>
+    </webLinks>
+</CustomObjectTranslation>

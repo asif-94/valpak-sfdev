@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Unit price of Engage License Fee when license applied to user and not marked comped. --></help>
+    <label><!-- Engage License Fee --></label>
+    <name>ZVP_Engage_License_Fee__c</name>
+</CustomFieldTranslation>

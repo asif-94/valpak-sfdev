@@ -1,0 +1,71 @@
+<template>
+    <div class="slds-theme_default">
+              <!--  <div class="slds-text-heading_small slds-var-p-left_x-small">Credit/ Debit Note Allocations</div> -->
+                <div class="slds-text-body_regular slds-var-p-left_x-small">
+                    CN to invoice, DN to invoice, DN to CN (un)allocations, and convert negative invoice lines created in date range. Date range includes From Date and To Date.
+                </div>
+                <lightning-layout  vertical-align="end" >
+                    <!--Input from date-->
+                    <lightning-layout-item flexibility="auto" padding="around-small" size="3">
+                        <lightning-input type="date" name="fromDate" label="From Date" autocomplete=false onchange={handlefromdatechange} required=true></lightning-input> 
+                    </lightning-layout-item>
+                    <!--Input from date-->
+                    <lightning-layout-item flexibility="auto" padding="around-small" size="3">
+                        <lightning-input type="date" name="toDate" label="To Date" autocomplete=false onchange={handletodatechange} required=true></lightning-input> 
+                    </lightning-layout-item>
+                    <!--Select optional franchise-->
+                    <lightning-layout-item  flexibility="auto" padding="around-small" size="3">
+                        <c-lwc-franchise-combo
+                                complabel="Franchise"
+                                onfranchisechange={handlefranchisechange}>
+                        </c-lwc-franchise-combo>
+                    </lightning-layout-item>
+                    <!--View button-->
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-button icon-name="utility:preview"
+                                label="View"
+                                variant="brand"
+                                onclick={handleViewButtonClick}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                    <!--Export button-->
+                    <lightning-layout-item flexibility="auto" padding="around-small">
+                        <lightning-button icon-name="utility:download"
+                                label="Excel"
+                                variant="brand"
+                                onclick={handleExcelButtonClick}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <!--Display results-->
+                <template if:true={loaded}>
+                    <template if:true={adjustments}>
+                        <div style="height: 500px;">
+                        <!---->
+                            <lightning-datatable
+                                    key-field="AdjustKey"
+                                    data={adjustments}
+                                    columns={columns}
+                                    column-widths-mode="auto"
+                                    onrowselection={getSelectedRecords}
+                                    sorted-by={sortBy}
+                                    sorted-direction={sortDirection}
+                                    onsort={handleSortdata}
+                            >
+                            </lightning-datatable>
+                        </div>
+                    <!--select row totals-->
+                        <lightning-layout horizontal-align="spread">
+                            <lightning-layout-item padding="around-small">
+                                <div>Total: <lightning-formatted-number format-style="currency" value={TotalSum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>Write-Offs: <lightning-formatted-number format-style="currency" value={WriteOffSum} currency-code="USD"></lightning-formatted-number></div> 
+                                <div>Non Write-Offs: <lightning-formatted-number format-style="currency" value={NonWriteOffSum} currency-code="USD"></lightning-formatted-number></div> 
+                            </lightning-layout-item>
+                        </lightning-layout>
+                
+                    </template>
+                </template>
+           
+  
+    </div>
+</template>

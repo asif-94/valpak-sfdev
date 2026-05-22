@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SIC__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>SIC Code</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Enter SIC Code</inlineHelpText>
+    <label>SIC</label>
+    <length>12</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

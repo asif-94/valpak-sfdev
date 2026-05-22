@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Payment Date | Payment Method | Last 4 of CC | Name on Card --></help>
+    <label><!-- Last Payment --></label>
+    <name>ZVP_Last_Payment__c</name>
+</CustomFieldTranslation>

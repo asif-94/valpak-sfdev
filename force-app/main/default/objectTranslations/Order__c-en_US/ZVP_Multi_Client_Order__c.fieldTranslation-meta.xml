@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Checked if order is shared with more than one client --></help>
+    <label><!-- Multi Client Order --></label>
+    <name>ZVP_Multi_Client_Order__c</name>
+</CustomFieldTranslation>

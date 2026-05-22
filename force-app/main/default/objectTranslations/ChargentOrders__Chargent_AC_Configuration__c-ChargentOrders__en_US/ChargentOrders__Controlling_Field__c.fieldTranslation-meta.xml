@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is the field on the Chargent Order record that controls whether this AC Process applies. This AC Process will only apply to Chargent Order records where the “AC Criteria” field’s value matches the “Value” entered in the configuration of this AC Process. --></help>
+    <label><!-- Controlling Field --></label>
+    <name>ChargentOrders__Controlling_Field__c</name>
+</CustomFieldTranslation>

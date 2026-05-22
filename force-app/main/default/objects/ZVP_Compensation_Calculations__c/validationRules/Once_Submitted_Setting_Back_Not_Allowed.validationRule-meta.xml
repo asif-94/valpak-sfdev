@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Once_Submitted_Setting_Back_Not_Allowed</fullName>
+    <active>true</active>
+    <description>For a Record Type of Manual Comp Calculation, once the status is Submitted, prevent switching back to any other status.  System Admins excluded.</description>
+    <errorConditionFormula>AND (
+  RecordType.DeveloperName = &apos;ZVP_Manual_Comp_Calculation&apos;, 
+   $Profile.Name &lt;&gt; &apos;0001a - Valpak Administrator&apos;,
+   $Profile.Name &lt;&gt; &apos;0001a - Valpak Support Center&apos;,
+   $Profile.Name &lt;&gt; &apos;0001a - Valpak System Administrator&apos;,
+   ISCHANGED(ZVP_Compensation_Status__c) ,
+   ISPICKVAL(  PRIORVALUE( ZVP_Compensation_Status__c), &apos;Submitted&apos;) )
+  &amp;&amp;  ((ISPICKVAL(ZVP_Compensation_Status__c, &apos;Eligible for Approval&apos;)) || 
+        (ISPICKVAL(ZVP_Compensation_Status__c, &apos;Rejected&apos;)) ||
+        (ISPICKVAL(ZVP_Compensation_Status__c, &apos;Ready for Submission&apos;)))</errorConditionFormula>
+    <errorDisplayField>ZVP_Compensation_Status__c</errorDisplayField>
+    <errorMessage>For a Manual Compensation Calculation record, once the status is Submitted it is not allowed to be switched back to any other status.  Create a negative Manual Compensation record to offset if needed.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,78 @@
+<!--
+ - Created by austinturner on 10/24/18.
+ -->
+
+<aura:component
+    description="Chargent_SetOrderAsPrimary"
+    implements="force:lightningQuickAction,force:hasRecordId"
+    extends="c:DataService"
+>
+
+    <ltng:require scripts="{!join(',', $Resource.CPQ_Utils )}" afterScriptsLoaded="{!c.doInit}" />
+
+    <aura:attribute name="loading" type="boolean" default="false" />
+    <aura:attribute name="error" type="string" />
+    <aura:attribute name="recAlreadyPrimary" type="boolean" />
+
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="record" type="Object" />
+    <aura:attribute name="simpleRecord" type="Object" />
+
+    <force:recordData
+        aura:id="recordHandler"
+        recordId="{!v.recordId}"
+        targetFields ="{!v.simpleRecord}"
+        fields="Id,Name,ChargentOrders__Account__c,ZVP_Primary__c"
+        mode="EDIT"
+        recordUpdated="{!c.recordUpdated}"
+    />
+    <div class="slds-is-relative">
+        <aura:if isTrue="{!v.loading}">
+            <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+        </aura:if>
+
+        <aura:if isTrue="{!v.error}">
+            <div class="slds-notify_container slds-is-relative">
+                <div class="{!'slds-notify slds-notify_toast slds-theme_error'}" role="status">
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small">{!v.error}</h2>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+
+        <!--Record is already primary-->
+        <aura:if isTrue="{!v.recAlreadyPrimary}">
+
+            <div class="slds-notify_container slds-is-relative">
+                <div class="{!'slds-notify slds-notify_toast slds-theme_success'}" role="status">
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small">This Order is already marked as Primary.</h2>
+                    </div>
+                </div>
+            </div>
+
+
+            <aura:set attribute="else">
+
+                <lightning:layout verticalAlign="start" multipleRows="true">
+                    <lightning:layoutItem size="12" padding="around-small">
+                        <div class="slds-text-body_regular">
+                            Marking this Order as primary will ensure that this order is used when determining which action to take
+                            when new invoices are posted to this account.
+                        </div>
+                        <div class="slds-text-heading_small slds-m-top--medium">Are you sure you want to continue?</div>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem size="12" padding="around-small">
+                        <lightning:button label="Mark Order As Primary" variant="neutral" title="save" onclick="{!c.onSave}" disabled="{!v.loading}"/>
+                    </lightning:layoutItem>
+                </lightning:layout>
+
+            </aura:set>
+
+        </aura:if>
+
+    </div>
+
+
+</aura:component>

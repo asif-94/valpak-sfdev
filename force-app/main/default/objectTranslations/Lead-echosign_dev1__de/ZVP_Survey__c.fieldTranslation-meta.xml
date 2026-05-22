@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Survey --></label>
+    <name>ZVP_Survey__c</name>
+    <picklistValues>
+        <masterLabel>Ad in Valpak Blue Envelope</masterLabel>
+        <translation><!-- Ad in Valpak Blue Envelope --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Postcard</masterLabel>
+        <translation><!-- Postcard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Search Engine, i.e. Google</masterLabel>
+        <translation><!-- Search Engine, i.e. Google --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Social Media</masterLabel>
+        <translation><!-- Social Media --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TV</masterLabel>
+        <translation><!-- TV --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Word of Mouth</masterLabel>
+        <translation><!-- Word of Mouth --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

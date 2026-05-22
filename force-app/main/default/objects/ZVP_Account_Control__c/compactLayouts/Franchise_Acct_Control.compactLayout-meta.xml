@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Franchise_Acct_Control</fullName>
+    <fields>Name</fields>
+    <fields>ZVP_Account_Name__c</fields>
+    <fields>ZVP_Account_Number__c</fields>
+    <fields>ZVP_Opt_in_Approval_Process__c</fields>
+    <label>Franchise Acct Control</label>
+</CompactLayout>

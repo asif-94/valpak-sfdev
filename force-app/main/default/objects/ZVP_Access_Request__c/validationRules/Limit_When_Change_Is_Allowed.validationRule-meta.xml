@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Limit_When_Change_Is_Allowed</fullName>
+    <active>true</active>
+    <description>Changes allowed for Non-Admin user only when the Status is: New request, Recalled or Rejected.</description>
+    <errorConditionFormula>AND( $Profile.Name &lt;&gt;
+&apos;0001a - Valpak System Administrator&apos;,
+! OR ( ISPICKVAL( PRIORVALUE( ZVP_Status__c ),
+&apos;New Request&apos;) ,
+ISPICKVAL( PRIORVALUE(ZVP_Status__c ),
+&apos;Recalled&apos;) ,
+ISPICKVAL( PRIORVALUE(ZVP_Status__c ),
+&apos;Rejected&apos;)
+)
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_Status__c</errorDisplayField>
+    <errorMessage>The Access Request is unable to be changed at the current Status.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Condición de aprobación</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Condiciones de aprobación</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Approval Condition Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Filtered Information --></label>
+            <section>Filtered Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tested Information --></label>
+            <section>Tested Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nombre de condición</nameFieldLabel>
+    <validationRules>
+        <errorMessage>Puede especificar únicamente un tipo de filtro y debe coincidir con Tipo de filtro.</errorMessage>
+        <name>sbaa__Filter_Type_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Debe proporcionar un valor para Campo probado o Variable probada.</errorMessage>
+        <name>sbaa__Tested_Target_Validation</name>
+    </validationRules>
+</CustomObjectTranslation>

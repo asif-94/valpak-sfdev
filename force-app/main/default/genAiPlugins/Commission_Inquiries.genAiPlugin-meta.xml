@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Handles user inquiries related to commission matters, such as calculations, payments, or discrepancies.</description>
+    <developerName>Commission_Inquiries</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If a user asks about commission calculations, provide a clear explanation or direct them to the relevant resources.</description>
+        <developerName>instruction_0_1758664722210</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1758664722210</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>When addressing payment issues, gather necessary details such as payment date and amount before proceeding.</description>
+        <developerName>instruction_1_1758664722216</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1_1758664722216</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If a discrepancy is reported, ask clarifying questions to understand the issue and determine the next steps.</description>
+        <developerName>instruction_2_1758664722216</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_2_1758664722216</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Provide accurate information based on available data and escalate to a human agent if the issue cannot be resolved.</description>
+        <developerName>instruction_3_1758664722216</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_3_1758664722216</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Commission_Inquiries</localDeveloperName>
+    <masterLabel>Commission Inquiries</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is only to assist users with commission-related inquiries, including clarifying commission details, resolving payment issues, and addressing discrepancies. Do not handle inquiries outside of commission-related topics.</scope>
+</GenAiPlugin>

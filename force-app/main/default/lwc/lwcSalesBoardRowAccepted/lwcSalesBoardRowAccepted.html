@@ -1,0 +1,217 @@
+<template>
+
+        <td class="slds-cell-shrink slds-color__background_gray-4"  data-label="Account">
+            <div class="slds-truncate" >
+                <lightning-formatted-url value={AccountIdUrl} label={clientName} title={item.AccountName} target="_blank"></lightning-formatted-url>
+            </div>
+        </td>
+
+
+        <td class="slds-cell-shrink"  data-label="Ext Id">
+            <div class="slds-truncate" title={item.ClientExtId}>{item.ClientExtId}</div>
+        </td>
+
+        <td class="slds-cell-shrink" data-label="Churn%">
+            <lightning-formatted-number value={item.churnScore} maximum-fraction-digits="2" ></lightning-formatted-number>
+        </td>
+        
+        <td class="slds-cell-shrink"  data-label="Start Date">
+            <lightning-formatted-date-time value={item.StartDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+            </td>
+        <td class="slds-cell-shrink"  data-label="Contract">
+            <div class="slds-truncate" >
+                <lightning-formatted-url value={ContractIdUrl} label={item.ContractNumber} target="_blank"></lightning-formatted-url>
+            </div>
+
+        </td>
+
+        <td class="slds-cell-shrink"  data-label="Sub Prods">
+            <div class="slds-truncate" title={item.subProducts}>{item.subProducts}</div>
+        </td>
+        
+        <td class="slds-cell-shrink"  data-label="Product">
+        <div class="slds-truncate">
+            {item.ProductCode}
+            <lightning-button-icon icon-name="utility:work_order_type"  variant="bare"
+                    alternative-text="VPO Orders"
+                    title="View VPO Orders"  onclick={showVPOOrders} ></lightning-button-icon>
+        </div>
+        </td>
+        <td class="slds-cell-shrink" data-label="Deal Name">
+            <div class="slds-truncate">{item.DealName}</div>
+        </td>
+    <!--  <td class="slds-cell-shrink"  data-label="Qty">
+        <div class="slds-truncate">
+            <lightning-formatted-number value= {item.Quantity}  >  </lightning-formatted-number>
+        </div>
+        </td>-->
+
+        <td class="slds-cell-shrink" data-label="Qty">
+            <div class="slds-truncate">
+                <lightning-formatted-number  value= {item.Quantity}  >  </lightning-formatted-number>
+                <template if:true={distversionsFound}>
+                <lightning-button-icon icon-name="utility:rules"  variant="bare"
+                        alternative-text="Distribution"
+                        title="View Distribution"  onclick={showDistribution} ></lightning-button-icon>
+                </template>
+            </div>
+        </td>
+
+        <td class="slds-cell-shrink slds-text-align--right"  data-label="Amount">
+        <lightning-formatted-number value={item.PackageTotal} format-style="currency" currency-code="USD"></lightning-formatted-number>
+        </td>
+
+        <td class="slds-cell-shrink slds-text-align--right"  data-label="CPM">
+            <lightning-formatted-number value={item.CPM} format-style="currency" currency-code="USD"></lightning-formatted-number>
+        </td>        
+        <td class="slds-cell-shrink slds-text-align--right"  data-label="Commission">
+        <lightning-formatted-number value={item.CommissionTotal} format-style="currency" currency-code="USD"></lightning-formatted-number>
+        </td>
+
+        <td class="slds-cell-shrink"  data-label="Promotion">
+            <div class="slds-truncate" title={item.Discount_Promotion}>{item.Discount_Promotion}</div>
+        </td>
+
+        
+
+        <td class="slds-cell-shrink"  data-label="Sales Rep">
+            <div class="slds-truncate" title={item.ContractOwnerName}>{item.ContractOwnerName}</div>
+        </td>
+        
+        <!-- Show Distribution on Popup Windows-->
+        <template if:true={showDistributionComp}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"  class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container slds-align-top">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideDistribution}>
+                            <lightning-icon icon-name="utility:close"
+                                            alternative-text="close"
+                                            variant="inverse"
+                                            size="small" ></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Distribution {item.ContractNumber} </h2>
+                    </header>
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+    
+                        <table>
+                            <tbody>
+    
+                        <template for:each={item.distversions} for:item="ver" >
+                            <tr key={ver.id}> </tr>
+                            <template if:true={twoormoreVers}>
+                                <div key={ver.id}> Version: {ver.verName} </div>
+                            </template>
+    
+                            <template for:each={ver.dist} for:item="d" >
+                                <tr key={d.job}> </tr>
+    
+                                <lightning-formatted-date-time key={d.job} value= {d.maildate}   time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+                                =>  {d.franchise}[{d.distType}] {d.job} [{d.ntaCount}] :
+                                {d.NTAs}
+                            </template>
+    
+                        </template>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={hideDistribution}>Cancel</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- Show VPO Orders on Popup Windows-->
+        <template if:true={showVPOOrdersComp}>
+    
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-2"  class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container slds-align-top">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideVPOOrders}>
+                            <lightning-icon icon-name="utility:close"
+                                            alternative-text="close"
+                                            variant="inverse"
+                                            size="small" ></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">VPO Orders - {item.ContractNumber} : {clientName} </h2>
+                    </header>
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+    
+                        
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal">
+                            <thead>
+                            <tr class="slds-line-height_reset slds-hint-parent">
+                                <th class="slds-cell-shrink" scope="col" >
+                                    <div class="slds-cell-wrap" >Order</div>
+                                </th>
+                                <th class="slds-cell-shrink" scope="col" >
+                                    <div class="slds-cell-wrap" >Product</div>
+                                </th>
+                                <th class="slds-cell-shrink" scope="col" >
+                                    <div class="slds-cell-wrap" >Graphic</div>
+                                </th>
+                                <th class="slds-cell-shrink" scope="col" >
+                                    <div class="slds-cell-wrap" >Qty</div>
+                                </th>
+                                <th class="slds-cell-shrink" scope="col" >
+                                    <div class="slds-cell-wrap" >EMD</div>
+                                </th>
+                                <th class="slds-cell-shrink" scope="col" >
+                                    <div class="slds-cell-wrap" >Bill Dt</div>
+                                </th>
+                                <th class="slds-cell-shrink" scope="col" >
+                                    <div class="slds-cell-wrap" >Version</div>
+                                </th>
+                                
+                            </tr>
+                            </thead>
+
+                            <tbody>
+    
+                        <template for:each={vpoOrders} for:item="vo" >
+                            <tr key={vo.id}> 
+                                <td class="slds-cell-shrink" title={vo.ZVP_Order_Status__c} > {vo.Name}</td>
+                                <td class="slds-cell-shrink">{vo.ZVP_Product__c}</td>
+                                <td class="slds-cell-shrink">
+                                    <lightning-formatted-url value={vo.ZVP_Proof_URL__c} label= {vo.ZVP_Graphic_Status__c}  target="_blank"></lightning-formatted-url>
+                                </td>
+                                <td class="slds-cell-shrink">
+                                    <lightning-formatted-number  value= {vo.ZVP_Order_Qty__c}  >  </lightning-formatted-number>
+                                </td>
+                                
+                                <td class="slds-cell-shrink">
+                                    <lightning-formatted-date-time key={vo.id} value= {vo.ZVP_Earliest_Delivery_Date__c}   time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+                                </td>
+                                <td class="slds-cell-shrink">
+                                    <lightning-formatted-date-time key={vo.id} value= {vo.ZVP_Bill_Date__c}   time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+                                </td>
+                                <td class="slds-cell-shrink">
+                                    {vo.ZVP_Version_Description__c}
+                                </td>
+                                
+                                
+                            </tr>
+                        </template>
+                            </tbody>
+                        </table>
+
+                    </div>
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={hideVPOOrders}>Cancel</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+
+        </template>
+
+</template>

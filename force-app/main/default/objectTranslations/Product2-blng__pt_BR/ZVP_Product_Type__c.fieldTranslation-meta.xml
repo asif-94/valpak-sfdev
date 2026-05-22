@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Product Type --></label>
+    <name>ZVP_Product_Type__c</name>
+    <picklistValues>
+        <masterLabel>CallTracking[3]</masterLabel>
+        <translation><!-- CallTracking[3] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DigitalPackage[2]</masterLabel>
+        <translation><!-- DigitalPackage[2] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DigitalProducts[6]</masterLabel>
+        <translation><!-- DigitalProducts[6] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Miscellaneous[4]</masterLabel>
+        <translation><!-- Miscellaneous[4] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other[0]</masterLabel>
+        <translation><!-- Other[0] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Print[1]</masterLabel>
+        <translation><!-- Print[1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo[5]</masterLabel>
+        <translation><!-- Solo[5] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TradeBarter[7]</masterLabel>
+        <translation><!-- TradeBarter[7] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

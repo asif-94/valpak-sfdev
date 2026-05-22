@@ -1,0 +1,149 @@
+<!--
+ - Created by aturner on 2019-02-22.
+ -->
+
+<aura:component
+    description="CPQ_CommissionManagement" controller="CPQ_CommissionManagementController"
+    implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName">
+
+    <ltng:require
+        scripts="{!join(',', $Resource.CPQ_Utils, $Resource.lodash, $Resource.momentjs)}"
+        afterScriptsLoaded="{!c.doInit}" />
+
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="viewOnly" type="boolean" default="true" />
+    <aura:attribute name="loading" type="boolean" default="true" />
+    <aura:attribute name="errorMessage" type="String" />
+    <aura:attribute name="saveError" type="boolean" default="false" />
+    <aura:attribute name="saveSuccess" type="boolean" default="false" />
+    <aura:attribute name="resetActive" type="boolean" default="false" />
+    <aura:attribute
+        name="isDirty" type="boolean" default="false"
+        description="This is set to true if any lines from commissionModels are marked as dirty. If true, save button is enabled." />
+
+    <aura:attribute name="userStaffs" type="List" default="[]" />
+    <aura:attribute name="userStaffOptions" type="List" default="[]" />
+    <aura:attribute
+        name="commissionModels"
+        type="CPQ_CommissionModel[]"
+        description="UI representation of quote lines combined by product id and commissions data nested within"
+    />
+    <aura:attribute
+        name="commissionModelsBackup"
+        type="CPQ_CommissionModel[]"
+        description="Original data, allows user to reset all changes"
+    />
+
+    <aura:handler
+        name="CPQ_CommissionManagementChanged_EV"
+        event="c:CPQ_CommissionManagementChanged_EV"
+        action="{!c.onCommissionModelsChanged}"
+    />
+
+
+    <lightning:card title="Staff Assignments" iconName="utility:people" class="staff-assignment-card">
+        <aura:set attribute="actions">
+            <lightning:button
+                variant="{!v.resetActive ? 'destructive' : 'neutral'}"
+                label="{!v.resetActive ? 'Confirm Reset' : 'Reset Changes'}"
+                iconName="{!v.resetActive ? 'utility:delete' : 'utility:undo'}"
+                iconPosition="left"
+                disabled="{!!v.isDirty}"
+                onclick="{!c.onResetChanges}"
+            />
+            <lightning:button
+                variant="brand"
+                label="Save"
+                iconName="utility:save"
+                iconPosition="left"
+                disabled="{!!v.isDirty}"
+                onclick="{!c.onSave}"
+            />
+        </aura:set>
+        <aura:if isTrue="{! v.loading }">
+            <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+        </aura:if>
+
+        <aura:if isTrue="{!v.saveError}">
+            <lightning:icon variant="error" iconName="utility:warning" size="small" />
+            <div class="slds-text-heading_small slds-text-color_error slds-m-bottom--medium">
+                There are invalid staff records, please correct the errors identified below.
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{!v.saveSuccess}">
+            <div class="slds-text-heading_small slds-text-color_success slds-m-bottom--medium">
+                All records were successfully saved.
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{! !empty(v.errorMessage) }">
+            <lightning:icon variant="error" iconName="utility:warning" size="small" />
+            <div class="slds-text-heading_small slds-text-color_error slds-m-bottom--medium">
+                {!v.errorMessage}
+            </div>
+        </aura:if>
+        <aura:if isTrue="{! !empty(v.commissionModels) }">
+            <table
+                aria-readonly="true"
+                class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols slds-tree slds-table_tree"
+                role="treegrid">
+                <thead>
+                <tr class="slds-hint-parent">
+                    <th class="slds-text-align_center" data-label="Product" scope="row" style="width: 230px;">
+                        Product
+                    </th>
+                    <th class="slds-text-align_center" data-label="Staff Name" style="width: 180px;">
+                        Staff Name
+                    </th>
+                    <!--DEPRECATING SUPP STAFF - ALL LOGIC REMAINS, JUST HIDING COLUMN-->
+                    <!--<th class="slds-text-align_center" data-label="Supplemental Staff" style="width: 40px;">-->
+                    <!--Supp-->
+                    <!--</th>-->
+                    <th class="slds-text-align_center" data-label="Responsibility %" style="width: 100px;">
+                        Resp %
+                    </th>
+
+                    <th class="slds-text-align_center" data-label="Override %" style="width: 100px;">
+                        Override %
+                        <lightning:helptext
+                                content="Enter Override % to override the default commission Plan % and click Save.
+                                    Set back to default Plan % to remove the Override.
+                                    Override does not affect Mark Up/Down or Aging rates.  "
+                        />
+                    </th>
+                    <th class="slds-text-align_center" data-label="Notes" style="width: 250px;">
+                        Notes
+                    </th>
+                    <th class="slds-text-align_center" data-label="Dates" style="width: 250px;">
+                        Dates
+                    </th>
+                    <!--<th class="slds-text-align_center" data-label="End" style="width: 145px;">-->
+                    <!--End-->
+                    <!--</th>-->
+                    <th data-label="Detail Actions" />
+                </tr>
+                </thead>
+                <tbody>
+                <aura:iteration items="{!v.commissionModels}" var="commissionsModelRow">
+                    <c:CPQ_CommissionManagementProductRow
+                        viewOnly="{!v.viewOnly}"
+                        commissionsModelRow="{!commissionsModelRow}"
+                        userStaffOptions="{!v.userStaffOptions}" />
+                </aura:iteration>
+                </tbody>
+            </table>
+        </aura:if>
+    </lightning:card>
+
+    <span class="staff-history-card">
+        <aura:if isTrue="{! !v.loading }">
+            <c:CPQ_CommissionManagementHistory
+                recordId="{!v.recordId}"
+                sObjectName="{!v.sObjectName}"
+            />
+        </aura:if>
+    </span>
+
+</aura:component>

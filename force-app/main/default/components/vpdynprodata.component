@@ -1,0 +1,56 @@
+<!--
+ - Created by akantipu on 7/3/2020.
+ -->
+<apex:component id="vpdynprodata" layout="none" access="global" >
+    <apex:attribute name="retData" type="vpDynProGridData" description="DynPro Data and Setup" access="global" />
+
+   <apex:pageBlock rendered="{!retData.lstGdata.size > 0}">
+
+   <apex:pageBlock rendered="{!retData.lstGdata.size > 1}">
+   <table width="100%" border="1" border-style="dashed"   border-width="1px" id="t01"  >
+        <thead>
+            <tr></tr>
+            <tr></tr>
+        <tr border="1" >
+        <apex:repeat var="c" value="{!retData.lstGCols}">
+            <th>  {!c.label}	</th>
+        </apex:repeat>
+        </tr>
+
+        </thead>
+
+        <apex:repeat var="d" value="{!retData.lstGdata}">
+            <tr>
+                <apex:repeat var="c" value="{!retData.lstGCols}">
+                    <td>
+                        <apex:outputField value="{!d[c.fieldName]}"/>
+                     </td>
+                </apex:repeat>
+            </tr>
+        </apex:repeat>
+     </table>
+       </apex:pageBlock>
+    <apex:pageBlock rendered="{!retData.lstGdata.size = 1}">
+   	<table width="100%" border="1" border-style="dotted"  border-width="1px" id="t02" >
+        <thead>
+
+        </thead>
+
+        <apex:repeat var="c" value="{!retData.lstGCols}">
+
+            <tr>
+
+        		<th>  {!c.label}	</th>
+
+                <apex:repeat var="d" value="{!retData.lstGdata}">
+                    <td>
+                        <apex:outputField value="{!d[c.fieldName]}"/>
+                     </td>
+                </apex:repeat>
+            </tr>
+        </apex:repeat>
+     </table>
+     </apex:pageBlock>
+
+     </apex:pageBlock>    <!--  End of Data Block -->
+</apex:component>

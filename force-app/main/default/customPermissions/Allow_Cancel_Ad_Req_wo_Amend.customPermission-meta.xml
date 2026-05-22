@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allow a user to cancel an Ad Request Case without having to create an Amendment</description>
+    <isLicensed>false</isLicensed>
+    <label>Allow Cancel Ad Req wo Amend</label>
+</CustomPermission>

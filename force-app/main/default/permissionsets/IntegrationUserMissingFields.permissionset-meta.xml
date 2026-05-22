@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Ownbackup workaround for Permission report issue. Assign to SFFLOW ONLY. https://ownbackup-kb.magentrixcloud.com/articles/knowledgebase/OwnBackup-Permissions-Report-16-1-2020</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>MessagingEndUser.IsOptedOut</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>IntegrationUserMissingFields</label>
+</PermissionSet>

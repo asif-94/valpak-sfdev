@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Post Process Progress --></help>
+    <label><!-- Post Process Progress --></label>
+    <name>ZVP_Post_Process_Progress__c</name>
+</CustomFieldTranslation>

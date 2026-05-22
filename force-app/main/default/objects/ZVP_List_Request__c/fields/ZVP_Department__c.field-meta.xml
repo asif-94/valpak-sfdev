@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Department__c</fullName>
+    <label>Department</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Executive Team</fullName>
+                <default>false</default>
+                <label>Executive Team</label>
+            </value>
+            <value>
+                <fullName>External Client</fullName>
+                <default>false</default>
+                <label>External Client</label>
+            </value>
+            <value>
+                <fullName>Franchise</fullName>
+                <default>false</default>
+                <label>Franchise</label>
+            </value>
+            <value>
+                <fullName>Inside Sales Team</fullName>
+                <default>false</default>
+                <label>Inside Sales Team</label>
+            </value>
+            <value>
+                <fullName>Lead Generation</fullName>
+                <default>false</default>
+                <label>Lead Generation</label>
+            </value>
+            <value>
+                <fullName>Marketing</fullName>
+                <default>false</default>
+                <label>Marketing</label>
+            </value>
+            <value>
+                <fullName>National Sales</fullName>
+                <default>false</default>
+                <label>National Sales</label>
+            </value>
+            <value>
+                <fullName>O&amp;O</fullName>
+                <default>false</default>
+                <label>O&amp;O</label>
+            </value>
+            <value>
+                <fullName>Promotions</fullName>
+                <default>false</default>
+                <label>Promotions</label>
+            </value>
+            <value>
+                <fullName>Research Services</fullName>
+                <default>false</default>
+                <label>Research Services</label>
+            </value>
+            <value>
+                <fullName>Valpak Solutions</fullName>
+                <default>false</default>
+                <label>Valpak Solutions</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

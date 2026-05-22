@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Create_Status_Submitted_Rejected</fullName>
+    <active>true</active>
+    <description>For a Record Type of Manual Comp Calculation, new records can&apos;t have a status of &apos;Submitted&apos; or &apos;Rejected&apos;. Support and Admins excluded.</description>
+    <errorConditionFormula>AND (
+  RecordType.DeveloperName = &apos;ZVP_Manual_Comp_Calculation&apos;, 
+   $Profile.Name &lt;&gt; &apos;0001a - Valpak Administrator&apos;,
+   $Profile.Name &lt;&gt; &apos;0001a - Valpak Support Center&apos;,
+   $Profile.Name &lt;&gt; &apos;0001a - Valpak System Administrator&apos;,
+   ISNEW() ,
+   ((ISPICKVAL(ZVP_Compensation_Status__c, &apos;Submitted&apos;))   || 
+      (ISPICKVAL(ZVP_Compensation_Status__c, &apos;Rejected&apos;)) 
+      ))</errorConditionFormula>
+    <errorDisplayField>ZVP_Compensation_Status__c</errorDisplayField>
+    <errorMessage>For a Manual Compensation Calculation record, New records can&apos;t have a status of &quot;Submitted&quot; or &quot;Rejected&quot;.</errorMessage>
+</ValidationRule>

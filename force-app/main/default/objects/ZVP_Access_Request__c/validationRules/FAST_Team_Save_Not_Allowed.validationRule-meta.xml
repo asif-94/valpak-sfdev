@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FAST_Team_Save_Not_Allowed</fullName>
+    <active>true</active>
+    <description>Save Not Allowed for FAST Team</description>
+    <errorConditionFormula>$Profile.Name = &apos;0001a - Valpak FAST&apos;</errorConditionFormula>
+    <errorMessage>The Access Request Save Not Allowed. Check with System Admin.</errorMessage>
+</ValidationRule>

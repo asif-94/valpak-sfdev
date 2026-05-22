@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Recurring Type --></label>
+    <name>ZVP_Recurring_Type__c</name>
+    <picklistValues>
+        <masterLabel>Flat Amount - Biweekly</masterLabel>
+        <translation><!-- Flat Amount - Biweekly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Flat Amount - Monthly</masterLabel>
+        <translation><!-- Flat Amount - Monthly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Flat Amount - Weekly</masterLabel>
+        <translation><!-- Flat Amount - Weekly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Variable Amount - Monthly</masterLabel>
+        <translation><!-- Variable Amount - Monthly --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Variable Amount - Order Based</masterLabel>
+        <translation><!-- Variable Amount - Order Based --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

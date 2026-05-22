@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- VP Error Reason --></label>
+    <name>ZVP_VP_Error_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Copy Missing</masterLabel>
+        <translation><!-- Copy Missing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Graphics Design</masterLabel>
+        <translation><!-- Graphics Design --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Incorrect Art/Logo</masterLabel>
+        <translation><!-- Incorrect Art/Logo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Incorrect Copy</masterLabel>
+        <translation><!-- Incorrect Copy --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Instruction Not Followed</masterLabel>
+        <translation><!-- Instruction Not Followed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Legal Issues</masterLabel>
+        <translation><!-- Legal Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Material Code</masterLabel>
+        <translation><!-- Material Code --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Best Practice Design</masterLabel>
+        <translation><!-- Not Best Practice Design --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OQC/CSR Error</masterLabel>
+        <translation><!-- OQC/CSR Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Policy/Procedure Error</masterLabel>
+        <translation><!-- Policy/Procedure Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Revised Proof - Courtesy</masterLabel>
+        <translation><!-- Revised Proof - Courtesy --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

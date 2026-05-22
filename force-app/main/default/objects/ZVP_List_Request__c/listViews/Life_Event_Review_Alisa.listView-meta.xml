@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Life_Event_Review_Alisa</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Coordinator_Approved__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>ZVP_Contract_Length__c</columns>
+    <columns>ZVP_Program__c</columns>
+    <columns>ZVP_Program_Option__c</columns>
+    <columns>ZVP_Personalization__c</columns>
+    <columns>ZVP_Side_2_Personalization__c</columns>
+    <columns>ZVP_Client_Copy__c</columns>
+    <columns>ZVP_Week__c</columns>
+    <columns>ZVP_Start_Month__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_Program_Start_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ZVP_List_Request__c.ZVP_List_Request</value>
+    </filters>
+    <filters>
+        <field>ZVP_List_Type__c</field>
+        <operation>equals</operation>
+        <value>Life Event</value>
+    </filters>
+    <filters>
+        <field>ZVP_List_Request_Status__c</field>
+        <operation>equals</operation>
+        <value>New,Coordinator Review</value>
+    </filters>
+    <label>Life Event - Review - Alisa</label>
+</ListView>

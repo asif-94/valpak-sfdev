@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NTA_Presentation_Validation</fullName>
+    <active>true</active>
+    <description>NTA Presentation can not be blank if Franchise is on Salesforce Billing</description>
+    <errorConditionFormula>ISBLANK( Text(  ZVP_NTA_Presentation_Type__c  ) ) &amp;&amp; 
+ZVP_Account__r.ZVP_Franchise_Using_Billing__c</errorConditionFormula>
+    <errorDisplayField>ZVP_NTA_Presentation_Type__c</errorDisplayField>
+    <errorMessage>NTA Presentation must be selected when on Salesforce Billing</errorMessage>
+</ValidationRule>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- First Touch Team --></label>
+    <name>ZVP_First_Touch_Team__c</name>
+    <picklistValues>
+        <masterLabel>AI</masterLabel>
+        <translation><!-- AI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Field Sales</masterLabel>
+        <translation><!-- Field Sales --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inside Sales (SDR)</masterLabel>
+        <translation><!-- Inside Sales (SDR) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>None</masterLabel>
+        <translation><!-- None --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Convirza Token Expire Date time to Keep Track Last Till Token Till this Time, if This Time Passed then Call For Token and Save --></help>
+    <label><!-- Convirza Token Expire DT --></label>
+    <name>Convirza_Token_Expire_DT__c</name>
+</CustomFieldTranslation>

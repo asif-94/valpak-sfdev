@@ -1,0 +1,82 @@
+<!--
+ - Created by austinturner on 2/26/18.
+ -->
+
+<aura:component description="CPQ_NTAQuoteLineCard" controller="CPQ_NTALightningController">
+
+    <aura:attribute name="loading" type="boolean" default="true" />
+    <aura:attribute name="errorMessage" type="string" />
+
+    <aura:attribute name="quoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="markets" type="Object" />
+
+    <!--Events-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <!--TODO: deprecate? remove?-->
+
+    <div class="slds-p-around_small">
+        <c:CPQ_NTASelection quoteLine="{!quoteLine}" markets="{!v.markets}" />
+    </div>
+
+    <!--<lightning:card variant="base" title="{!'Quote Line ' + (quoteLine ? quoteLine.Name : '')}" iconName="custom:custom93">-->
+        <!--<p class="slds-box&#45;&#45;border slds-p-horizontal_small">-->
+            <!--<table class="slds-table slds-table_bordered slds-no-row-hover slds-table_cell-buffer">-->
+                <!--<thead>-->
+                    <!--<tr class="slds-text-title_caps">-->
+                        <!--<th scope="col"><div class="slds-truncate">Product</div></th>-->
+                        <!--<th scope="col"><div class="slds-truncate">Distribution Type</div></th>-->
+                        <!--<th scope="col"><div class="slds-truncate">Promo/Discount</div></th>-->
+                        <!--<th scope="col"><div class="slds-truncate">Quantity</div></th>-->
+                        <!--<th scope="col"><div class="slds-truncate">Start Date</div></th>-->
+                        <!--<th scope="col"><div class="slds-truncate">Unit Price</div></th>-->
+                        <!--<th scope="col"><div class="slds-truncate">Net Total</div></th>-->
+                    <!--</tr>-->
+                <!--</thead>-->
+                <!--<tbody>-->
+                    <!--<tr class="slds-hint-parent">-->
+                        <!--<td scope="row">-->
+                            <!--<div class="slds-truncate">-->
+                                <!--{!v.quoteLine.SBQQ__ProductName__c}-->
+                            <!--</div>-->
+                        <!--</td>-->
+                        <!--<td scope="row">-->
+                            <!--<div class="slds-truncate">-->
+                                <!--{!v.quoteLine.Distribution_Type__c}-->
+                            <!--</div>-->
+                        <!--</td>-->
+                        <!--<td scope="row">-->
+                            <!--<div class="slds-truncate">-->
+                                <!--TBD-->
+                            <!--</div>-->
+                        <!--</td>-->
+                        <!--<td scope="row">-->
+                            <!--<div class="slds-truncate">-->
+                                <!--<lightning:formattedNumber value="{!v.quoteLine.SBQQ__EffectiveQuantity__c}" />-->
+                            <!--</div>-->
+                        <!--</td>-->
+                        <!--<td scope="row">-->
+                            <!--<div class="slds-truncate">-->
+                                <!--<ui:outputDate value="{!v.quoteLine.SBQQ__EffectiveStartDate__c}" format="MM/dd/yy"/>-->
+                            <!--</div>-->
+                        <!--</td>-->
+                        <!--<td scope="row">-->
+                            <!--<div class="slds-truncate">-->
+                                <!--<lightning:formattedNumber style="currency" value="{!v.quoteLine.SBQQ__NetPrice__c}" />-->
+                            <!--</div>-->
+                        <!--</td>-->
+                        <!--<td scope="row">-->
+                            <!--<div class="slds-truncate">-->
+                                <!--<lightning:formattedNumber style="currency" value="{!v.quoteLine.SBQQ__NetTotal__c}" />-->
+                            <!--</div>-->
+                        <!--</td>-->
+                    <!--</tr>-->
+                <!--</tbody>-->
+            <!--</table>-->
+            <!--<div class="slds-p-around_small">-->
+                <!--<c:CPQ_NTASelection quoteLine="{!quoteLine}" markets="{!v.markets}" />-->
+            <!--</div>-->
+        <!--</p>-->
+    <!--</lightning:card>-->
+
+</aura:component>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Score reflecting a participant&apos;s engagement with the sequence. --></help>
+    <label><!-- Engagement Score --></label>
+    <name>RDNACadence__Engagement_Score__c</name>
+</CustomFieldTranslation>

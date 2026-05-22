@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used by the prompt template of the same name to find rate cards that match the product selected by the user.</description>
+    <masterLabel>AI: Find Rate Cards for Selected Product</masterLabel>
+</FlowDefinition>

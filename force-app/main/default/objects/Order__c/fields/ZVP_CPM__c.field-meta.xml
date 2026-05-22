@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_CPM__c</fullName>
+    <description>2/19/19 - Adding field to SFDEV to match SFPROD and SFTST.  Mandy created the field in PROD - 9/13/2018 9:17 PM</description>
+    <formula>(ZVP_Total_Amount__c/ ZVP_Order_Qty__c)*1000</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>CPM</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

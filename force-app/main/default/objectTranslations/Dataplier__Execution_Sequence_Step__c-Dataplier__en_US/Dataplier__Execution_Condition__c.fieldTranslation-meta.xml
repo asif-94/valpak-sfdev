@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Execution_Сondition --></label>
+    <name>Dataplier__Execution_Condition__c</name>
+    <picklistValues>
+        <masterLabel>Run independently from the previous step</masterLabel>
+        <translation><!-- Run independently from the previous step --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Run on success of the previous step</masterLabel>
+        <translation><!-- Run on success of the previous step --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

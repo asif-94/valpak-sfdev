@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The time that this Participant Action was removed from the Sequence Drip Queue --></help>
+    <label><!-- Popped from Queue --></label>
+    <name>RDNACadence__Popped_from_Queue__c</name>
+</CustomFieldTranslation>

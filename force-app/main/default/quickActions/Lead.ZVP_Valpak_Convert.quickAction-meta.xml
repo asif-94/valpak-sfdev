@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Valpak Lead Convert Action</description>
+    <height>250</height>
+    <icon>pi__addToNurtureListIcon</icon>
+    <label>Quick Convert</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <page>ZVP_Valpak_Lead_Convert</page>
+    <type>VisualforcePage</type>
+    <width>-100</width>
+</QuickAction>

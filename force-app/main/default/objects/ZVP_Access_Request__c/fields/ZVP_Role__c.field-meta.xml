@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Role__c</fullName>
+    <inlineHelpText>For Salesforce Admins only.</inlineHelpText>
+    <label>Role</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Franchise Owner</fullName>
+                <default>false</default>
+                <label>Franchise Owner</label>
+            </value>
+            <value>
+                <fullName>Franchise Office Manager</fullName>
+                <default>false</default>
+                <label>Franchise Office Manager</label>
+            </value>
+            <value>
+                <fullName>Franchise Sales Manager</fullName>
+                <default>false</default>
+                <label>Franchise Sales Manager</label>
+            </value>
+            <value>
+                <fullName>Franchise Sales Rep</fullName>
+                <default>false</default>
+                <label>Franchise Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Franchise Telemarketer</fullName>
+                <default>false</default>
+                <label>Franchise Telemarketer</label>
+            </value>
+            <value>
+                <fullName>Franchise Digital Specialist</fullName>
+                <default>false</default>
+                <label>Franchise Digital Specialist</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

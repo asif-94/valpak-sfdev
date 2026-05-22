@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Business Status --></label>
+    <name>ZVP_BusinessStatus__c</name>
+    <picklistValues>
+        <masterLabel>Corporations, Partnerships &amp; Trusts</masterLabel>
+        <translation><!-- Corporations, Partnerships &amp; Trusts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Individual</masterLabel>
+        <translation><!-- Individual --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sole Proprietors using an assumed business name</masterLabel>
+        <translation><!-- Sole Proprietors using an assumed business name --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

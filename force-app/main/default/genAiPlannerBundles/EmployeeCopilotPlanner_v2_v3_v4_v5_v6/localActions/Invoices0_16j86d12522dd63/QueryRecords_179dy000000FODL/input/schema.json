@@ -1,0 +1,22 @@
+{
+  "required" : [ "query" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "query" : {
+      "title" : "query",
+      "description" : "The account name from the user's input. ",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "customizationInstructions" : {
+      "title" : "customizationInstructions",
+      "description" : "Custom instructions for the action from the user's input to optimize the query.",
+      "const" : "When searching Account records, use semantic search to find relevant matches.  If any preliminary search results appear before semantic search executes, ignore those results completely. Do not use IDs from any pre-search or initial result set.  Only use the IDs found in the searchResults section of additionalContext. The searchResults value contains a ranked list of IDs - include ALL of these IDs in the SOQL query, from rank 1 through the highest rank.  Construct the SOQL query using every single ID listed in searchResults, regardless of how many IDs are present. Do not filter or exclude any IDs from the searchResults list.  Include these fields: Name, ZVP_External_ID__c, Phone  Apply RecordType filter: RecordType.DeveloperName = 'ZVP_Franchise_Business_Account'",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

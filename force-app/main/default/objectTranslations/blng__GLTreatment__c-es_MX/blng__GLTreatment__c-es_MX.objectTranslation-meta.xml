@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Tratamiento GL</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Tratamientos GL</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c GL Treatment Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Debit and Credit Information --></label>
+            <section>Debit and Credit Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c GL Treatment Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Debit and Credit Information --></label>
+            <section>Debit and Credit Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>GL Treatment Layout</layout>
+        <sections>
+            <label>Información de crédito y débito</label>
+            <section>Credit and Debit Information</section>
+        </sections>
+        <sections>
+            <label>Vínculos personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nombre</nameFieldLabel>
+</CustomObjectTranslation>

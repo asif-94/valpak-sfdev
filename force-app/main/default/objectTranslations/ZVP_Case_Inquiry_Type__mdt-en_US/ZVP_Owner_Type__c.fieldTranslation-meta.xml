@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Drives case owner assignment. Exact match queue name --></help>
+    <label><!-- Owner Type --></label>
+    <name>ZVP_Owner_Type__c</name>
+    <picklistValues>
+        <masterLabel>Account Owner</masterLabel>
+        <translation><!-- Account Owner --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Advisor Support</masterLabel>
+        <translation><!-- Advisor Support --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Agency Assist</masterLabel>
+        <translation><!-- Agency Assist --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Art Concierge</masterLabel>
+        <translation><!-- Art Concierge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Art Ops Management</masterLabel>
+        <translation><!-- Art Ops Management --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bad Debt Team</masterLabel>
+        <translation><!-- Bad Debt Team --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Billing Team</masterLabel>
+        <translation><!-- Billing Team --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CCO</masterLabel>
+        <translation><!-- CCO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CCO Onboarding</masterLabel>
+        <translation><!-- CCO Onboarding --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CCO/FAD Billing and Payments</masterLabel>
+        <translation><!-- CCO/FAD Billing and Payments --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CPQ Quote Request</masterLabel>
+        <translation><!-- CPQ Quote Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Call Tracking</masterLabel>
+        <translation><!-- Call Tracking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Collections Team</masterLabel>
+        <translation><!-- Collections Team --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Creator</masterLabel>
+        <translation><!-- Creator --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deal Issues Team</masterLabel>
+        <translation><!-- Deal Issues Team --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deposit Operations</masterLabel>
+        <translation><!-- Deposit Operations --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital Support</masterLabel>
+        <translation><!-- Digital Support --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise AR Rep</masterLabel>
+        <translation><!-- Franchise AR Rep --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise Operations - Gray</masterLabel>
+        <translation><!-- Franchise Operations - Gray --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise Ops Rep</masterLabel>
+        <translation><!-- Franchise Ops Rep --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise POA</masterLabel>
+        <translation><!-- Franchise POA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise RSA</masterLabel>
+        <translation><!-- Franchise RSA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise SSS</masterLabel>
+        <translation><!-- Franchise SSS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise Solo Coord</masterLabel>
+        <translation><!-- Franchise Solo Coord --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise Support - Postal Increase</masterLabel>
+        <translation><!-- Franchise Support - Postal Increase --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Save Wrap</masterLabel>
+        <translation><!-- Save Wrap --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo Team</masterLabel>
+        <translation><!-- Solo Team --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tax Support</masterLabel>
+        <translation><!-- Tax Support --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnectedApp xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>Tim_Haig@valpak.com</contactEmail>
+    <label>Rest Service</label>
+    <logoUrl>https://valpak--c.na14.content.force.com/servlet/servlet.ImageServer?id=015d00000064rZ5&amp;oid=00Dd0000000cLcA</logoUrl>
+    <oauthConfig>
+        <callbackUrl>https://test.salesforce.com/</callbackUrl>
+        <consumerKey>3MVG9SnjeJhUwbWF8wIwmBG.v_TW4tAeQbqa8eU4pdyqtFZO27P5nHFHrsVtmSLYINVVMLu3yeDGZtza43Z0_</consumerKey>
+        <isAdminApproved>true</isAdminApproved>
+        <isClientCredentialEnabled>false</isClientCredentialEnabled>
+        <isCodeCredentialEnabled>false</isCodeCredentialEnabled>
+        <isCodeCredentialPostOnly>false</isCodeCredentialPostOnly>
+        <isConsumerSecretOptional>false</isConsumerSecretOptional>
+        <isIntrospectAllTokens>false</isIntrospectAllTokens>
+        <isNamedUserJwtEnabled>false</isNamedUserJwtEnabled>
+        <isPkceRequired>false</isPkceRequired>
+        <isRefreshTokenRotationEnabled>false</isRefreshTokenRotationEnabled>
+        <isSecretRequiredForRefreshToken>false</isSecretRequiredForRefreshToken>
+        <isSecretRequiredForTokenExchange>false</isSecretRequiredForTokenExchange>
+        <isTokenExchangeEnabled>false</isTokenExchangeEnabled>
+        <scopes>Basic</scopes>
+        <scopes>Api</scopes>
+        <scopes>Web</scopes>
+        <scopes>Chatter</scopes>
+        <scopes>CustomApplications</scopes>
+        <scopes>RefreshToken</scopes>
+    </oauthConfig>
+    <oauthPolicy>
+        <ipRelaxation>BYPASS</ipRelaxation>
+        <isTokenExchangeFlowEnabled>false</isTokenExchangeFlowEnabled>
+        <refreshTokenPolicy>zero</refreshTokenPolicy>
+    </oauthPolicy>
+    <profileName>0001a - Valpak Administrator</profileName>
+    <profileName>0001a - Valpak System Administrator</profileName>
+    <profileName>0001a - Valpak Integration</profileName>
+    <profileName>0001a - Valpak Pardot Integration</profileName>
+</ConnectedApp>

@@ -1,0 +1,102 @@
+<apex:page controller="CloneQuoteLineWithRelatedController" showHeader="false" lightningStyleSheets="true" action="{!doloadinit}" >
+    <script>
+        function selectAllCheckboxes(obj,receivedInputID){
+        var inputCheckBox = document.getElementsByTagName("input");                
+        for(var i=0; i<inputCheckBox.length; i++){        
+            if(inputCheckBox[i].id.indexOf(receivedInputID)!=-1) {                                    
+                inputCheckBox[i].checked = obj.checked;
+            }
+        }
+    
+        }
+        
+    </script>
+
+    <apex:form >
+        <apex:pageBlock id="CloneSelection" title="Clone Quote Lines" mode="edit">
+
+            <apex:pageBlockButtons location="top" >
+            
+            <apex:commandButton action="{!back}" title="Back to QLE" value="Back"></apex:commandButton>  
+                
+                <apex:actionStatus id="cloneStatus1">
+                <apex:facet name="stop">
+                    <apex:commandButton action="{!CloneLinesWithRelated}" status="cloneStatus1" title="Clone Quote Lines" value="Clone" disabled="{!isDisabled || !canClone}" rerender="CloneSelection"/>
+                </apex:facet>
+                <apex:facet name="start">
+                    <apex:commandButton action="{!CloneLinesWithRelated}" status="cloneStatus1" value="Cloning..." disabled="true"/>
+                </apex:facet>
+                </apex:actionStatus>
+
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection id="clonePrams" title="Clone Options" columns="1" >
+
+                <apex:pageBlockSectionItem >
+                <apex:outputLabel >Choose Source Bundle</apex:outputLabel>
+                <apex:selectList value="{!selectedBundle}" size="1" tabindex="1">
+                    <apex:selectOptions value="{!ListBundles}"/>
+                    <apex:actionSupport event="onchange" reRender="CloneSelection" action="{!change}"/>
+                </apex:selectList>
+                </apex:pageBlockSectionItem>
+
+                <apex:pageBlockSectionItem >
+                <apex:outputLabel title="This Field Change will not update Quote Frequency" >Number of NEW Bundles to Create</apex:outputLabel>
+                <apex:inputField value="{!Quote.ZVP_Frequency__c}">
+                    <apex:actionSupport event="onchange" reRender="CloneSelection" action="{!change}"/>
+                </apex:inputField>
+                
+                </apex:pageBlockSectionItem>
+
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel title="Local Jobs Not allowed to Choose when Keep Same Date Selected" >Keep Same Dates</apex:outputLabel>
+                    <apex:inputCheckbox value="{!keepSameStDate}" tabindex="2"  > 
+                        <apex:actionSupport event="onchange" reRender="CloneSelection" action="{!change}"/>
+                    </apex:inputCheckbox>
+
+                    
+                </apex:pageBlockSectionItem>
+
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel >Keep Same Bundle Name</apex:outputLabel>
+                    <apex:inputCheckbox value="{!keepSameDealName}" tabindex="2"  > 
+                        <apex:actionSupport event="onchange" reRender="CloneSelection" action="{!change}"/>
+                    </apex:inputCheckbox>
+
+                    
+                </apex:pageBlockSectionItem>
+        
+   
+    
+            </apex:pageBlockSection>
+            <apex:outputText rendered="{!!Distribution_Found}" ><b>No Distribution on Selected Bundle, Please Select Distribution before Clone.</b> </apex:outputText>
+            <apex:pageBlockSection id="jobspage" rendered="{!showJobs}" >
+                <apex:pageBlock title="Local Jobs [Selected: {!numOfJobsSelected}]" mode="edit"    >
+                    <apex:pageBlockTable value="{!lcljobs}" var="lcljob" id="JobsTable"   >
+                        <apex:column headerValue="Action" >
+                            <apex:facet name="header">
+                                <apex:inputCheckbox onclick="selectAllCheckboxes(this,'inputId')">
+                                    <apex:actionSupport event="onchange" reRender="CloneSelection"/>
+                                </apex:inputCheckbox>
+                            </apex:facet>
+                            <apex:inputCheckbox id="inputId" value="{!lcljob.selected}" >
+                                <apex:actionSupport event="onchange" reRender="CloneSelection"/>
+                            </apex:inputCheckbox>
+                        </apex:column>
+    
+                        <apex:column headerValue="Job" value="{!lcljob.job.name}"/>
+                        <apex:column headerValue="Mail Date" value="{!lcljob.job.ZVP_MailDate__c}"/>
+                        <apex:column headerValue="In-Home Date" value="{!lcljob.job.ZVP_InhomeDt1__c}"/>
+                        
+                    </apex:pageBlockTable>
+                </apex:pageBlock>
+
+            </apex:pageBlockSection>
+            </apex:pageBlock>
+
+            
+        
+    </apex:form>
+
+</apex:page>

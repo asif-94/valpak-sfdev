@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Instantâneo de saldo da conta</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Instantâneos de saldo da conta</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c Franchise Account Balance Snapshot Layout - Admin</layout>
+        <sections>
+            <label><!-- CreditNote Information --></label>
+            <section>CreditNote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- DebitNote Information --></label>
+            <section>DebitNote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Information --></label>
+            <section>Invoice Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Franchise Account Balance Snapshot Layout - Read Only</layout>
+        <sections>
+            <label><!-- CreditNote Information --></label>
+            <section>CreditNote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- DebitNote Information --></label>
+            <section>DebitNote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Information --></label>
+            <section>Invoice Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Account Balance Snapshot Layout</layout>
+        <sections>
+            <label><!-- CreditNote Information --></label>
+            <section>CreditNote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- DebitNote Information --></label>
+            <section>DebitNote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Information --></label>
+            <section>Invoice Information</section>
+        </sections>
+        <sections>
+            <label><!-- Payment Information --></label>
+            <section>Payment Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome do instantâneo do saldo da conta</nameFieldLabel>
+</CustomObjectTranslation>

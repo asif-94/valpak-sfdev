@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Recurring charge --></help>
+    <label><!-- Preferred Billing Date/ Day --></label>
+    <name>ZVP_Preferred_Billing_Date_Day__c</name>
+    <picklistValues>
+        <masterLabel>10th</masterLabel>
+        <translation><!-- 10th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>11th</masterLabel>
+        <translation><!-- 11th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>12th</masterLabel>
+        <translation><!-- 12th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>13th</masterLabel>
+        <translation><!-- 13th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>14th</masterLabel>
+        <translation><!-- 14th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>15th</masterLabel>
+        <translation><!-- 15th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>16th</masterLabel>
+        <translation><!-- 16th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>17th</masterLabel>
+        <translation><!-- 17th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>18th</masterLabel>
+        <translation><!-- 18th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>19th</masterLabel>
+        <translation><!-- 19th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>1st</masterLabel>
+        <translation><!-- 1st --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>20th</masterLabel>
+        <translation><!-- 20th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>21st</masterLabel>
+        <translation><!-- 21st --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>22nd</masterLabel>
+        <translation><!-- 22nd --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>23rd</masterLabel>
+        <translation><!-- 23rd --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>24th</masterLabel>
+        <translation><!-- 24th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>25th</masterLabel>
+        <translation><!-- 25th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>26th</masterLabel>
+        <translation><!-- 26th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>27th</masterLabel>
+        <translation><!-- 27th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>28th</masterLabel>
+        <translation><!-- 28th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>29th</masterLabel>
+        <translation><!-- 29th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>2nd</masterLabel>
+        <translation><!-- 2nd --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30th</masterLabel>
+        <translation><!-- 30th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>31st</masterLabel>
+        <translation><!-- 31st --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>3rd</masterLabel>
+        <translation><!-- 3rd --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>4th</masterLabel>
+        <translation><!-- 4th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5th</masterLabel>
+        <translation><!-- 5th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>6th</masterLabel>
+        <translation><!-- 6th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>7th</masterLabel>
+        <translation><!-- 7th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>8th</masterLabel>
+        <translation><!-- 8th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>9th</masterLabel>
+        <translation><!-- 9th --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Friday</masterLabel>
+        <translation><!-- Friday --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Monday</masterLabel>
+        <translation><!-- Monday --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Applicable</masterLabel>
+        <translation><!-- Not Applicable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saturday</masterLabel>
+        <translation><!-- Saturday --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sunday</masterLabel>
+        <translation><!-- Sunday --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Thursday</masterLabel>
+        <translation><!-- Thursday --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tuesday</masterLabel>
+        <translation><!-- Tuesday --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wednesday</masterLabel>
+        <translation><!-- Wednesday --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Related_Record__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Related Id for Delta Records</description>
+    <inlineHelpText>Related Id for Delta Records</inlineHelpText>
+    <label>Related Record</label>
+    <referenceTo>ZVP_Compensation_Calculations__c</referenceTo>
+    <relationshipLabel>Compensation Calculations</relationshipLabel>
+    <relationshipName>Compensation_Calculations</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

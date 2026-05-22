@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Automated Collections record related to this Payment Request. --></help>
+    <label><!-- Chargent Automated Collections --></label>
+    <name>ChargentOrders__Chargent_Automated_Collections__c</name>
+    <relationshipLabel><!-- Payment Requests --></relationshipLabel>
+</CustomFieldTranslation>

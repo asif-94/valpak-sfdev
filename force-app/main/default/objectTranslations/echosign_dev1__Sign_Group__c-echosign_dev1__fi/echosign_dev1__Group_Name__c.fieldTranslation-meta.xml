@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Name of the Sign group --></help>
+    <label>Ryhmän nimi</label>
+    <name>echosign_dev1__Group_Name__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_SCF_Type__c</fullName>
+    <description>SCF Type</description>
+    <inlineHelpText>SCF Type</inlineHelpText>
+    <label>SCF Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Normal [0]</fullName>
+                <default>false</default>
+                <label>Normal [0]</label>
+            </value>
+            <value>
+                <fullName>Multiple SCFs [1]</fullName>
+                <default>false</default>
+                <label>Multiple SCFs [1]</label>
+            </value>
+            <value>
+                <fullName>Flat [2]</fullName>
+                <default>false</default>
+                <label>Flat [2]</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

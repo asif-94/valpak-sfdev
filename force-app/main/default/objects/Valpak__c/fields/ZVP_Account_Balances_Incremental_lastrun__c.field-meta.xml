@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Account_Balances_Incremental_lastrun__c</fullName>
+    <inlineHelpText>Last datetime VP background job AccountBalanceIncremental ran.  Used to pick up data edited since last run.</inlineHelpText>
+    <label>Account Balances Incremental lastrun</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

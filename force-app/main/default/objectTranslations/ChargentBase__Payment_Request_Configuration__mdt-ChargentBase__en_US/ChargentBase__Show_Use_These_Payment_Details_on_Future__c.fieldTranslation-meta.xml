@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select &apos;Yes&apos; to allow user to opt-in or opt-out to use the payment details in future payments. Select &apos;No&apos; to hide the checkbox and apply the default value of do not use the payment details for future payments. --></help>
+    <label><!-- Show Use These Payment Details on Future --></label>
+    <name>ChargentBase__Show_Use_These_Payment_Details_on_Future__c</name>
+</CustomFieldTranslation>

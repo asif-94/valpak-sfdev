@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Allow Network Sales Chatter Postings --></help>
+    <label><!-- Allow Chatter Postings --></label>
+    <name>ZVP_Allow_Chatter_Postings__c</name>
+</CustomFieldTranslation>

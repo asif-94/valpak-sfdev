@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Research Services Stage --></label>
+    <name>ZVP_Research_Services_Stage__c</name>
+    <picklistValues>
+        <masterLabel>All Data Completed Presentation/Proposal Stage</masterLabel>
+        <translation><!-- All Data Completed Presentation/Proposal Stage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data Stack Analysis In Progress</masterLabel>
+        <translation><!-- Data Stack Analysis In Progress --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full Coverage Analysis In Progress</masterLabel>
+        <translation><!-- Full Coverage Analysis In Progress --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prizm/Match Back In Progress Via Research</masterLabel>
+        <translation><!-- Prizm/Match Back In Progress Via Research --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prizm/Match Back Requested/Pending</masterLabel>
+        <translation><!-- Prizm/Match Back Requested/Pending --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

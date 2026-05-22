@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Action --></label>
+    <name>ChargentBase__Action__c</name>
+    <picklistValues>
+        <masterLabel>Authorization</masterLabel>
+        <translation><!-- Authorization --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Capture Authorized</masterLabel>
+        <translation><!-- Capture Authorized --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Charge</masterLabel>
+        <translation><!-- Charge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Credit</masterLabel>
+        <translation><!-- Credit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partial Refund</masterLabel>
+        <translation><!-- Partial Refund --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Refund</masterLabel>
+        <translation><!-- Refund --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Refund Authorization</masterLabel>
+        <translation><!-- Refund Authorization --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Register Token</masterLabel>
+        <translation><!-- Register Token --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Update Token</masterLabel>
+        <translation><!-- Update Token --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Verification</masterLabel>
+        <translation><!-- Verification --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Void</masterLabel>
+        <translation><!-- Void --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

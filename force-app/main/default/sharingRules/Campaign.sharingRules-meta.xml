@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Campaign_Share_Inside_Sales</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>IM201451 Inside Sales requests edit access to Valpak Pardot Campaigns</description>
+        <label>Campaign Share - Inside Sales</label>
+        <sharedTo>
+            <group>Inside_Sales</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Valpak Pardot Campaign</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Pardot_Campaign_Read</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Pardot Campaign Read</label>
+        <sharedTo>
+            <group>Pardot_Integration</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>CTM Engage Campaign,Valpak Pardot Campaign,CTM Marketing Campaign</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Campaign_Read_All</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Campaign Read All</label>
+        <sharedTo>
+            <role>Executive</role>
+        </sharedTo>
+        <sharedFrom>
+            <group>Marketing_DigitalSales_NS_Support</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Marketing_Campaign_Read</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Marketing Campaign Read</label>
+        <sharedTo>
+            <group>Marketing_DigitalSales_NS_Support</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Franchise_Sales_VP</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

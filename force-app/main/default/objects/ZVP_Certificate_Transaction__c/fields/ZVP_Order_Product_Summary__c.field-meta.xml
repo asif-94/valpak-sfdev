@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Order_Product_Summary__c</fullName>
+    <label>Order Product Summary</label>
+    <referenceTo>ZVP_Order_Product_Summary__c</referenceTo>
+    <relationshipLabel>Certificate Transactions</relationshipLabel>
+    <relationshipName>Certificate_Transactions</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

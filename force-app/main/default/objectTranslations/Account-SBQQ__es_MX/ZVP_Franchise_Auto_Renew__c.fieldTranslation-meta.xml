@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Franchsie Opt-in to Auto Renew Process --></help>
+    <label><!-- Franchise Auto Renew --></label>
+    <name>ZVP_Franchise_Auto_Renew__c</name>
+</CustomFieldTranslation>

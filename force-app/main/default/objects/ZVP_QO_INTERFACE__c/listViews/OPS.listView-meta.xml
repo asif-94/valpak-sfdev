@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OPS</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Action_Type__c</columns>
+    <columns>ZVP_Queue_Type__c</columns>
+    <columns>ZVP_Sent_Timestamp__c</columns>
+    <columns>Status__c</columns>
+    <columns>ZVP_Error_Message__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>OWNER.ALIAS</columns>
+    <columns>OWNER.FIRST_NAME</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <columns>ZVP_Data_Param_1__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Queue_Type__c</field>
+        <operation>equals</operation>
+        <value>Order Product Summ</value>
+    </filters>
+    <label>OPS</label>
+</ListView>

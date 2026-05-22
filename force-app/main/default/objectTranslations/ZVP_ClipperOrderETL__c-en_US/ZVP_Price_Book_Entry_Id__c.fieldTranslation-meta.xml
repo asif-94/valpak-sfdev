@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Price Book Entry Id for Product+Price Book --></help>
+    <label><!-- Price Book Entry Id --></label>
+    <name>ZVP_Price_Book_Entry_Id__c</name>
+</CustomFieldTranslation>

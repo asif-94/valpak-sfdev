@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Flat_Amount_Recurring_Dynamic_Terms__c</fullName>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <label>Flat Amount Recurring Dynamic Terms</label>
+    <length>1000</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

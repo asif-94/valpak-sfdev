@@ -1,0 +1,83 @@
+<!--
+ - Created by austin.turner on 2019-05-13.
+ -->
+
+<aura:component description="CPQ_MultiClientNTAOwnership">
+
+    <aura:attribute name="id" type="string" required="true" />
+    <aura:attribute name="ntalabel" type="string" />
+    <aura:attribute name="bundleAccountId" type="string" />
+    <aura:attribute name="multiClientOptions" type="Object[]" description="List of NTA Ownership Options - this is reset each time the query is initialized, which happens on NTA selection change" />
+    <aura:attribute name="values" type="Object[]" />
+    <aura:attribute name="previousValues" type="Object[]" />
+
+    <aura:attribute name="openNtaOwnershipPopoverId" type="string" description="When changes happen to NTA Ownership this was causing the popover to close when it was re-rendered, this allows remembering the active popover" />
+ 
+    <aura:attribute name="onchange" type="Aura.Action" />
+    <aura:attribute name="AccountSelected" type="boolean" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+        <aura:if isTrue="{!and(v.multiClientOptions, v.multiClientOptions.length > 0)}">
+        <div class="slds-is-relative">
+            <aura:if isTrue="{!v.AccountSelected}">
+                <lightning:button 
+                variant="Neutral" 
+                label="{!'Number of Clients ' + '(' + (v.values[0] == '' ? 'None' : v.values.length) + ')'}"
+                onclick="{!c.toggle}"
+                    />
+                <aura:set attribute="else">
+                    <lightning:button 
+                    variant="destructive-text" 
+                    label="{!'Number of Clients ' + '(' + (v.values[0] == '' ? 'None' : v.values.length) + ')'}"
+                    onclick="{!c.toggle}"
+                    />
+                </aura:set>
+            </aura:if> 
+
+            
+
+            <div class="slds-is-absolute ownership-popover-container">
+                <aura:if isTrue="{!v.openNtaOwnershipPopoverId == v.id}">
+                    <section
+                        class="ownership-popover slds-popover slds-nubbin_bottom slds-p-horizontal--small slds-p-bottom--small slds-p-top--x-small"
+                        role="dialog"
+                        aria-describedby="{!v.id}"
+                        aria-label=  "NTA Ownership"
+                    >
+                        <lightning:buttonIcon
+                            iconName="utility:close"
+                            variant="bare"
+                            onclick="{! c.toggle }"
+                            alternativeText="Close"
+                            class="slds-float_right slds-popover__close"
+                        />
+
+                        <header class="slds-popover__header">
+                            <h2 class="slds-text-heading_small">{!'NTA Ownership : ' + v.ntalabel}</h2>
+                        </header>
+                        
+                        
+                        <div class="" id="{!v.id}">
+
+                            <lightning:dualListbox
+                                name="ntaOwnership"
+                                sourceLabel="Available Accounts"
+                                selectedLabel="Selected Accounts"
+                                disableReordering="true"
+                                disabled = "true"
+                                min="1"
+                                addButtonLabel="Add Ownership"
+                                removeButtonLabel="Remove Ownership"
+                                size="5"
+                                options="{!v.multiClientOptions}"
+                                value="{!v.values}"
+                                onchange="{! c.handleChange }" />
+
+                        </div>
+                    </section>
+                </aura:if>
+            </div>
+        </div>
+    </aura:if>
+
+</aura:component>

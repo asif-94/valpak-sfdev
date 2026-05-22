@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Change this Field Value so That CPQ will Run Quote Calc. this Will be used in APex to Call Calc Programmatically. --></help>
+    <label><!-- Run Calculator Now --></label>
+    <name>ZVP_Run_Calculator_Now__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,93 @@
+<template>
+  <lightning-card class="select-product-card">
+    <div class="card-body-no-top-padding">
+  
+      <!-- Header -->
+      <div class="slds-grid slds-wrap slds-align-center slds-p-horizontal_medium slds-p-bottom_small">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+          <div class="slds-text-heading_medium slds-m-top_none">
+            Select Product
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Category Filters -->
+      <div class="slds-p-horizontal_medium">
+        <lightning-input
+          type="search"
+          placeholder="Search products..."
+          value={searchTerm}
+          onchange={handleSearch}
+          variant="label-hidden"
+        ></lightning-input>
+
+        <div class="slds-m-top_small slds-m-bottom_small">
+            <div class="category-container">
+                <template for:each={categories} for:item="cat">
+                    <lightning-button
+                        key={cat.name}
+                        label={cat.name}
+                        variant={cat.variant}
+                        class="category-btn"
+                        style="--slds-c-button-text-overflow: ellipsis;"
+                        data-value={cat.name}
+                        onclick={handleCategorySelect}>
+                    </lightning-button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Product List -->
+        <div class="product-list slds-m-top_small slds-max-small-tablet">
+          <template for:each={filteredProducts} for:item="product">
+            <div key={product.key} class="product-row slds-p-vertical_x-small" data-id={product.key} onclick={selectProduct}>
+              <div class="slds-grid slds-align-space slds-border_top ">
+                <div class="slds-col slds-p-vertical_xx-small product-text">
+                  <div class="product-name">{product.productName}</div>
+                  <div class="product-code">{product.productCode}</div>
+                </div> 
+
+                <div class="slds-col slds-p-vertical_xx-small slds-grid slds-grid_align-end slds-text-align_right product-actions">
+
+                  <!-- Price + Unit -->
+                  <div class="slds-grid slds-grid_vertical slds-text-align_right slds-m-right_xx-small">
+                    <div class="product-price">
+                      <lightning-formatted-number
+                          value={product.rate}
+                          format-style="currency"
+                          currency-code="USD"
+                          minimum-fraction-digits="2"
+                          maximum-fraction-digits="2">
+                      </lightning-formatted-number>
+                    </div>
+                    <div class="product-unit">
+                      {product.pricingAppUnit}
+                    </div>
+                  </div>
+
+                  <!-- Plus icon -->
+                  <lightning-button-icon
+                      icon-name="utility:add"
+                      variant="brand"
+                      size="small"
+                      alternative-text="Add"
+
+                      title="Add to Estimate"
+                      data-id={product.key}
+                      onclick={quickAdd}>
+                  </lightning-button-icon>
+
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <template if:true={noMatches}>
+            <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">No products found</div>
+          </template>
+        </div>
+      </div>
+
+   </div>
+  </lightning-card>
+</template>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Disassociate participants after all actions of the sequence are completed. --></help>
+    <label><!-- Disassociate Participants? --></label>
+    <name>RDNACadence__DoDisassociateParticipant__c</name>
+</CustomFieldTranslation>

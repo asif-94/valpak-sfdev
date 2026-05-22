@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Franchise Business+ Prospect or Audience Solutio Group + Data Only</description>
+        <name>Account_Type</name>
+        <label>Account Type</label>
+        <locationX>440</locationX>
+        <locationY>276</locationY>
+        <defaultConnector>
+            <targetReference>Record_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Franchise_Prospect</name>
+            <conditionLogic>( 1 AND 2 ) OR ( 3 AND 2 ) OR  ( 3 AND 4 ) OR  ( 3 AND 5 )</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Franchise_Business_Account</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Prospect</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Audience_Solution_Group_Account</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Data Only</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Other</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Account_to_Client</targetReference>
+            </connector>
+            <label>Franchise Prospect</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Record_Type</name>
+        <label>Record Type</label>
+        <locationX>440</locationX>
+        <locationY>576</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Franchise</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Franchise_Opportunity</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Actuals_Subflow</targetReference>
+            </connector>
+            <label>Franchise</label>
+        </rules>
+        <rules>
+            <name>NS</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_National_Sales_Opportunity</stringValue>
+                </rightValue>
+            </conditions>
+            <label>NS</label>
+        </rules>
+    </decisions>
+    <description>This Flow will Run After Oppt Closed Won to Process Chatter Post and additional updates in Async.  Make sure Posting_Text is set to Plain Text!
+08.26.2022 WITHOUT ORDERED CHECK
+08.25.2022 Actuals subflow
+07.19.2022 Check Ordered directly
+07.13.2022 Process builder conversion
+07.13.2022 Separated Ring the Bell to sep flow
+07.07.2022 Opportunity Product logic
+02.14.2022 45K rainmaker
+12.13.2021 At mention specific users
+11.03.2021 Post to 3 rainmaker groups
+10.27.2021 Created</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>f_BusinessText</name>
+        <dataType>String</dataType>
+        <expression>IF( {!$Record.SBQQ__RenewedContract__c} &lt;&gt; null &amp;&amp;  {!$Record.Amount} &gt; {!$Record.SBQQ__RenewedContract__r.ZVP_Contract_Amount__c} , 
+ &quot;Fantastic job increasing the renewal sale!&quot;, &quot;&quot; ) +
+IF(TEXT({!$Record.Type}) = &quot;New Business&quot;, &quot;Congratulations on closing new business!&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Common to all posts</description>
+        <name>f_ClosedOppText</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Owner.FirstName} + &apos; &apos; + {!$Record.Owner.LastName} + &apos; of &apos; + {!$Record.Account.ZVP_Franchise_Name_Pardot__c} + &apos; just closed the &apos; + TEXT({!$Record.Account.ZVP_VIC_Category2__c}) + &apos; opportunity &quot;&apos; + {!$Record.Account.Name} + &apos;&quot; for $&apos; + TEXT({!f_FormattedAmount}) + &apos;.&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>f_CommaMention</name>
+        <dataType>String</dataType>
+        <expression>IF({!v_MentionIdsCSV}=&quot;&quot;, &quot;&quot;, &quot;,&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>f_CommaSpaceProduct</name>
+        <dataType>String</dataType>
+        <expression>&quot;, &quot; + {!v_OppProductGroupName}</expression>
+    </formulas>
+    <formulas>
+        <name>f_ContractContainsText</name>
+        <dataType>String</dataType>
+        <expression>IF( {!v_OppProductConcat} &lt;&gt; &quot;&quot; ,&quot;Contract contains &quot; + {!v_OppProductConcat} + &quot;.&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>f_FormattedAmount</name>
+        <dataType>Currency</dataType>
+        <expression>{!$Record.Amount}</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>RTAS Opportunity - Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS Opportunity - Closed Won</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_Account_to_Client</name>
+        <label>Set Account to Client</label>
+        <locationX>308</locationX>
+        <locationY>384</locationY>
+        <connector>
+            <targetReference>Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Client</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Account_Type</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Actuals_Subflow</name>
+        <label>Actuals Subflow</label>
+        <locationX>176</locationX>
+        <locationY>684</locationY>
+        <flowName>Opportunity_Actuals_Calculation</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <textTemplates>
+        <description>Final message posted to chatter</description>
+        <name>Franchise_Posting_Text</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!f_ClosedOppText}  {!f_ContractContainsText}  {!f_BusinessText}</text>
+    </textTemplates>
+    <textTemplates>
+        <description>Final post for chatter</description>
+        <name>NS_Posting_Text</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!$Record.Owner.FirstName} {!$Record.Owner.LastName} just closed the {!$Record.Account.ZVP_VIC_Category2__c} opportunity &quot;{!$Record.Account.Name}&quot; for {!f_FormattedAmount}.
+Check it out here: {!$Record.ZVP_Current_Id_URL__c}</text>
+    </textTemplates>
+    <textTemplates>
+        <description>This is the Final Text Posted to Chatter</description>
+        <name>Rainmaker_Posting_Text</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Rainmaker Alert: {!$Record.Owner.FirstName} {!$Record.Owner.LastName} is making it rain!
+{!f_ClosedOppText}  {!f_ContractContainsText}  {!f_BusinessText}</text>
+    </textTemplates>
+    <variables>
+        <name>v_ActualBlueLocal</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualBlueOutbound</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualDigital</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualLifeEvent</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualOnPakLocal</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualOnPakOutbound</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualOther</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualPlusOneLocal</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualPlusOneOutbound</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ActualSolo</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>v_ChatterGroupId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>v_MentionIdsCSV</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>v_OppProductConcat</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>v_OppProductGroupName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

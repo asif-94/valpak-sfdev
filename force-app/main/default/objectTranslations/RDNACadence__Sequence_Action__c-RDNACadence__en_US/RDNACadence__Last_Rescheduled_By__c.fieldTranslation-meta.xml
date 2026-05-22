@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Last Rescheduled By --></label>
+    <name>RDNACadence__Last_Rescheduled_By__c</name>
+    <relationshipLabel><!-- Last Rescheduled By --></relationshipLabel>
+</CustomFieldTranslation>

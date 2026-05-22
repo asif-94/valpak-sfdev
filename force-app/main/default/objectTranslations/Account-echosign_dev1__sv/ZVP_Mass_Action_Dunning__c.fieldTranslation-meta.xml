@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Mass action for producing dunning letters for specified number of days (nn+Days) overdue --></help>
+    <label><!-- Mass Action Dunning --></label>
+    <name>ZVP_Mass_Action_Dunning__c</name>
+    <picklistValues>
+        <masterLabel>60+ Days</masterLabel>
+        <translation><!-- 60+ Days --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>90+ Days</masterLabel>
+        <translation><!-- 90+ Days --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Final</masterLabel>
+        <translation><!-- Final --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

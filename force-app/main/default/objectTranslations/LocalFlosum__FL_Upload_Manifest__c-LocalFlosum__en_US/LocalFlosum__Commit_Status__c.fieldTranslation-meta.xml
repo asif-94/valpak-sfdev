@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Commit Status --></label>
+    <name>LocalFlosum__Commit_Status__c</name>
+    <picklistValues>
+        <masterLabel>Not To Commit</masterLabel>
+        <translation><!-- Not To Commit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Safe To Commit</masterLabel>
+        <translation><!-- Safe To Commit --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

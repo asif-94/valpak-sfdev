@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Return option for Clipp related selection --></help>
+    <label><!-- Related to Clipp --></label>
+    <name>ZVP_Related_to_Clipp__c</name>
+</CustomFieldTranslation>

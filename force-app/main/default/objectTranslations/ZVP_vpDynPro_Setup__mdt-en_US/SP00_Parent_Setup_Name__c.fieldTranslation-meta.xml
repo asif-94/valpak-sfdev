@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Parent Key of myDynProSetup Name for Sub Component Setup. This Links shows the sub components under this Parent Component --></help>
+    <label><!-- SP00: Parent Setup Name --></label>
+    <name>SP00_Parent_Setup_Name__c</name>
+</CustomFieldTranslation>

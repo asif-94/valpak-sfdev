@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field to indicate which product the distribution selection will occur in QLE --></help>
+    <label><!-- Distribution Selection --></label>
+    <name>ZVP_Distribution_Selection__c</name>
+</CustomFieldTranslation>

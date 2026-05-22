@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Opt_in_Approval_Process__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Opt-in to Approval Process, If Unchecked Approvals will Not Fire</description>
+    <inlineHelpText>Check the checkbox if Approvals are required, If unchecked Approvals will not be required.</inlineHelpText>
+    <label>Opt-in Approval Process</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

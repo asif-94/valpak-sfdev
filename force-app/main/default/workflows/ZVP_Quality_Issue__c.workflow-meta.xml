@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Alert_Franchise_Credits_Quality_Issue_Completed</fullName>
+        <ccEmails>franchise_credits@valpak.com.invalid</ccEmails>
+        <description>Alert Franchise Credits Quality Issue Completed</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Credits/Completed_Quality_Research</template>
+    </alerts>
+    <alerts>
+        <fullName>ZVP_Content_Design_Quality_Issue</fullName>
+        <ccEmails>ArtOpsManagement@valpakclipp.com.invalid</ccEmails>
+        <description>Content &amp; Design Quality Issue</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Credits/Quality_Issue_Research_Custom</template>
+    </alerts>
+    <alerts>
+        <fullName>ZVP_VMC_Quality_Issue</fullName>
+        <ccEmails>qavmc@valpak.com.invalid</ccEmails>
+        <description>VMC Quality Issue</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>Franchise_Credits/Quality_Issue_Research_Custom</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Due_Date_Update_on_Create</fullName>
+        <description>Adds Due Date to New Quality Issues</description>
+        <field>ZVP_Due_Date__c</field>
+        <formula>ZVP_Estimated_Due_Date__c</formula>
+        <name>Due Date Update on Create</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Due_Date</fullName>
+        <field>ZVP_Due_Date__c</field>
+        <formula>CASE(
+  MOD( (DATEVALUE(CreatedDate) + 3) - DATE(1900, 1, 7), 7),
+  0, (DATEVALUE(CreatedDate) + 4),
+  1, (DATEVALUE(CreatedDate) + 3),
+  2, (DATEVALUE(CreatedDate) + 3),
+  3, (DATEVALUE(CreatedDate) + 3),
+  4, (DATEVALUE(CreatedDate) + 3),
+  5, (DATEVALUE(CreatedDate) + 3),
+  (DATEVALUE(CreatedDate) + 5)
+)</formula>
+        <name>Update Due Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Quality Issue Completed Notification</fullName>
+        <actions>
+            <name>Alert_Franchise_Credits_Quality_Issue_Completed</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>ZVP_Quality_Issue__c.ZVP_Status__c</field>
+            <operation>equals</operation>
+            <value>Completed</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Quality Issue Due Date</fullName>
+        <actions>
+            <name>Due_Date_Update_on_Create</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>NOT(ISPICKVAL(ZVP_Status__c, &quot;Closed&quot;))</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

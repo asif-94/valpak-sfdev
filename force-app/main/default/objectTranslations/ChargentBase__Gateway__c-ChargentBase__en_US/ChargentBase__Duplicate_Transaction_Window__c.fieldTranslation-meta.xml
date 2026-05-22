@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Value in seconds. Maximum is 28800. Use 0 to disable duplicate transaction validation. --></help>
+    <label><!-- Duplicate Transaction Window --></label>
+    <name>ChargentBase__Duplicate_Transaction_Window__c</name>
+</CustomFieldTranslation>

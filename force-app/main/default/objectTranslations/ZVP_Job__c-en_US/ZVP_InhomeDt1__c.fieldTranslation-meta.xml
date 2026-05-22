@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 1st In-home Date of this job --></help>
+    <label><!-- 1st In-Home Date --></label>
+    <name>ZVP_InhomeDt1__c</name>
+</CustomFieldTranslation>

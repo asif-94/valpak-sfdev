@@ -1,0 +1,19 @@
+.table-containerEnvelope lightning-datatable .slds-scrollable_y {
+    overflow: visible !important;
+    max-height: unset !important;
+}
+
+
+
+.table-containerEnvelope {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+
+.table-containerEnvelope lightning-datatable table thead th {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 2;
+}

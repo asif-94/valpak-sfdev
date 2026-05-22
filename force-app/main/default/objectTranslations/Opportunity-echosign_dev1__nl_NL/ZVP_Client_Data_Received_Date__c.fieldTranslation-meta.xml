@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Client supplied their customer&apos;s data for Prizm, record and/or sales match back for clients market analysis --></help>
+    <label><!-- Client Data Received Date --></label>
+    <name>ZVP_Client_Data_Received_Date__c</name>
+</CustomFieldTranslation>

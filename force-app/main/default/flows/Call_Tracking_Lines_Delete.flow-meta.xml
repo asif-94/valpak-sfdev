@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Delete Call Trcking Line from VP BBackground Job</description>
+    <environments>Default</environments>
+    <interviewLabel>Call Tracking Lines Delete {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Call Tracking Lines Delete</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Send an Out Queue Record for Call Tracking with CT Delete for given Data Request</description>
+        <name>Delete_Call_Tracking_Line</name>
+        <label>Delete Call Tracking Line</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>NEW</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Action_Type__c</field>
+            <value>
+                <stringValue>CT Delete</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Queue_Type__c</field>
+            <value>
+                <stringValue>Call Tracking</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Related_Record_Id__c</field>
+            <value>
+                <elementReference>Data_Request.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ZVP_QO_INTERFACE__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>Read Data Request Record</description>
+        <name>Data_Request</name>
+        <label>Data Request</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Delete_Call_Tracking_Line</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Convirza_Flow_Id__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZVP_List_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Data_Request</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>recordId</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

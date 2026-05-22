@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sales Group --></label>
+    <name>ZVP_Acct_Sales_Group__c</name>
+    <picklistValues>
+        <masterLabel>Chicagoland O&amp;O [NS6]</masterLabel>
+        <translation><!-- Chicagoland O&amp;O [NS6] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Key Account [NS9]</masterLabel>
+        <translation><!-- Key Account [NS9] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LA O&amp;O [NS8]</masterLabel>
+        <translation><!-- LA O&amp;O [NS8] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NS Data [NSD]</masterLabel>
+        <translation><!-- NS Data [NSD] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NS Other Sales [NS2]</masterLabel>
+        <translation><!-- NS Other Sales [NS2] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NS Pirates [NS4]</masterLabel>
+        <translation><!-- NS Pirates [NS4] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NS Swat Team [NS1]</masterLabel>
+        <translation><!-- NS Swat Team [NS1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NS War Eagle [NS3]</masterLabel>
+        <translation><!-- NS War Eagle [NS3] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New York O&amp;O [NS7]</masterLabel>
+        <translation><!-- New York O&amp;O [NS7] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

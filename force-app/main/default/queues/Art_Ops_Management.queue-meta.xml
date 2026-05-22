@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Manage art related support cases</description>
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Art Ops Management</name>
+    <queueMembers>
+        <users>
+            <user>elvin.coreano@clippermagazine.com</user>
+            <user>jason.light@clippermagazine.com</user>
+            <user>jenn.rice@clippermagazine.com</user>
+            <user>kelly.metz@clippermagazine.com</user>
+            <user>lore.mauger@clippermagazine.com</user>
+            <user>michael_text@clippermagazine.com</user>
+            <user>uriah.arbogast@clippermagazine.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

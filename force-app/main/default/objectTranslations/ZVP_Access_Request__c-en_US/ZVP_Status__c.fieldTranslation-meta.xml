@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Status --></label>
+    <name>ZVP_Status__c</name>
+    <picklistValues>
+        <masterLabel>Completed</masterLabel>
+        <translation><!-- Completed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>In Process</masterLabel>
+        <translation><!-- In Process --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Request</masterLabel>
+        <translation><!-- New Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pardot</masterLabel>
+        <translation><!-- Pardot --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation><!-- Pending --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Permission Sets &amp; Engage</masterLabel>
+        <translation><!-- Permission Sets &amp; Engage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QA Verification</masterLabel>
+        <translation><!-- QA Verification --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Queues, Groups, &amp; Data Access</masterLabel>
+        <translation><!-- Queues, Groups, &amp; Data Access --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recalled</masterLabel>
+        <translation><!-- Recalled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rejected</masterLabel>
+        <translation><!-- Rejected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>User Account Creation</masterLabel>
+        <translation><!-- User Account Creation --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

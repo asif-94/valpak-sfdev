@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Checked with Workflow Rule (DR Note Impact Commission (CR Line) if Debit Note Impacts Commissions = TRUE --></help>
+    <label><!-- Impacts Commissions --></label>
+    <name>ZVP_Impacts_Commissions__c</name>
+</CustomFieldTranslation>

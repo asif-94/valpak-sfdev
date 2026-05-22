@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Salesforce Using Start Date --></help>
+    <label><!-- SF Start Date --></label>
+    <name>ZVP_SF_Start_Date__c</name>
+</CustomFieldTranslation>

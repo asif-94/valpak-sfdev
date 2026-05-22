@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_SIG_APPR_PRFDT__c</fullName>
+    <description>Sig APR Prf Dln Date Time:85	Sig Approved Proof (1,4,5,6,8,E,F,J,K,N,O,Q,V,W,X)   	SIG APPROVED PROOF  	LOCAL MAGAZINE ART APPROVAL/PROOF</description>
+    <inlineHelpText>Signature Products, Magazine On-Page Proof Approval Deadline Time</inlineHelpText>
+    <label>Final Art Approval Due</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

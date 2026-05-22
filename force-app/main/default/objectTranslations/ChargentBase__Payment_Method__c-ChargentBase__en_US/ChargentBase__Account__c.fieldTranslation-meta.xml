@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Use this field to associate this Payment Method with the Account that owns this payment source and profile. When available Chargent will populate this data when available, use caution when updating manually. --></help>
+    <label><!-- Billing Account --></label>
+    <name>ChargentBase__Account__c</name>
+    <relationshipLabel><!-- Chargent Payment Methods --></relationshipLabel>
+</CustomFieldTranslation>

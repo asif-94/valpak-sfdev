@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Type__c</fullName>
+    <description>The type of attachment</description>
+    <label>Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>MISC</fullName>
+                <default>false</default>
+                <label>MISC</label>
+            </value>
+            <value>
+                <fullName>MNDA</fullName>
+                <default>false</default>
+                <label>MNDA</label>
+            </value>
+            <value>
+                <fullName>PSA/Advertising Agreement</fullName>
+                <default>false</default>
+                <label>PSA/Advertising Agreement</label>
+            </value>
+            <value>
+                <fullName>SOW</fullName>
+                <default>false</default>
+                <label>SOW</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

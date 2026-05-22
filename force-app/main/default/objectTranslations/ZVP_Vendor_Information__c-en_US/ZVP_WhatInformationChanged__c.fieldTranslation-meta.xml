@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- What Information Changed? --></label>
+    <name>ZVP_WhatInformationChanged__c</name>
+    <picklistValues>
+        <masterLabel>Address</masterLabel>
+        <translation><!-- Address --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Banking</masterLabel>
+        <translation><!-- Banking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business Status</masterLabel>
+        <translation><!-- Business Status --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PO Address</masterLabel>
+        <translation><!-- PO Address --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payment Information</masterLabel>
+        <translation><!-- Payment Information --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

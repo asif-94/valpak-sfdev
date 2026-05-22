@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Data_Source__c</fullName>
+    <label>Data Source</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>360 DATA GROUP</fullName>
+                <default>false</default>
+                <label>360 DATA GROUP</label>
+            </value>
+            <value>
+                <fullName>ACCUDATA</fullName>
+                <default>false</default>
+                <label>ACCUDATA</label>
+            </value>
+            <value>
+                <fullName>ADMALL</fullName>
+                <default>false</default>
+                <label>ADMALL</label>
+            </value>
+            <value>
+                <fullName>AGGDATA</fullName>
+                <default>false</default>
+                <label>AGGDATA</label>
+            </value>
+            <value>
+                <fullName>AVRICK</fullName>
+                <default>false</default>
+                <label>AVRICK</label>
+            </value>
+            <value>
+                <fullName>CATALINA</fullName>
+                <default>false</default>
+                <label>CATALINA</label>
+            </value>
+            <value>
+                <fullName>CHAIN STORE GUIDE</fullName>
+                <default>false</default>
+                <label>CHAIN STORE GUIDE</label>
+            </value>
+            <value>
+                <fullName>CIS</fullName>
+                <default>false</default>
+                <label>CIS</label>
+            </value>
+            <value>
+                <fullName>CLARITAS BUYING POWER</fullName>
+                <default>false</default>
+                <label>CLARITAS BUYING POWER</label>
+            </value>
+            <value>
+                <fullName>CLARITAS DEMOS</fullName>
+                <default>false</default>
+                <label>CLARITAS DEMOS</label>
+            </value>
+            <value>
+                <fullName>CUSTOMER FILES</fullName>
+                <default>false</default>
+                <label>CUSTOMER FILES</label>
+            </value>
+            <value>
+                <fullName>DATABASE USA</fullName>
+                <default>false</default>
+                <label>DATABASE USA</label>
+            </value>
+            <value>
+                <fullName>DATA STACK (MICROSTRATEGY)</fullName>
+                <default>false</default>
+                <label>DATA STACK (MICROSTRATEGY)</label>
+            </value>
+            <value>
+                <fullName>DMA</fullName>
+                <default>false</default>
+                <label>DMA</label>
+            </value>
+            <value>
+                <fullName>EXPERIAN</fullName>
+                <default>false</default>
+                <label>EXPERIAN</label>
+            </value>
+            <value>
+                <fullName>FIRST AMERICAN</fullName>
+                <default>false</default>
+                <label>FIRST AMERICAN</label>
+            </value>
+            <value>
+                <fullName>GIS</fullName>
+                <default>false</default>
+                <label>GIS</label>
+            </value>
+            <value>
+                <fullName>GLOBAL SOLUTIONS</fullName>
+                <default>false</default>
+                <label>GLOBAL SOLUTIONS</label>
+            </value>
+            <value>
+                <fullName>INFUTOR</fullName>
+                <default>false</default>
+                <label>INFUTOR</label>
+            </value>
+            <value>
+                <fullName>MRI-SIMMONS</fullName>
+                <default>false</default>
+                <label>MRI-SIMMONS</label>
+            </value>
+            <value>
+                <fullName>NONE</fullName>
+                <default>false</default>
+                <label>NONE</label>
+            </value>
+            <value>
+                <fullName>OTHER</fullName>
+                <default>false</default>
+                <label>OTHER</label>
+            </value>
+            <value>
+                <fullName>PRIZM</fullName>
+                <default>false</default>
+                <label>PRIZM</label>
+            </value>
+            <value>
+                <fullName>SAP</fullName>
+                <default>false</default>
+                <label>SAP</label>
+            </value>
+            <value>
+                <fullName>V12-AUTO</fullName>
+                <default>false</default>
+                <label>V12-AUTO</label>
+            </value>
+            <value>
+                <fullName>V12-CONSUMER</fullName>
+                <default>false</default>
+                <label>V12-CONSUMER</label>
+            </value>
+            <value>
+                <fullName>V12-NEW MOVER</fullName>
+                <default>false</default>
+                <label>V12-NEW MOVER</label>
+            </value>
+            <value>
+                <fullName>V12-PREMOVER</fullName>
+                <default>false</default>
+                <label>V12-PREMOVER</label>
+            </value>
+            <value>
+                <fullName>VALASSIS</fullName>
+                <default>false</default>
+                <label>VALASSIS</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

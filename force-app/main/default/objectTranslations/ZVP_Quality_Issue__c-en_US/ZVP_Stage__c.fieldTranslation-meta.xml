@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Specify at what stage this occurred. --></help>
+    <label><!-- Stage --></label>
+    <name>ZVP_Stage__c</name>
+    <picklistValues>
+        <masterLabel>LOF</masterLabel>
+        <translation><!-- LOF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Proof</masterLabel>
+        <translation><!-- Proof --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

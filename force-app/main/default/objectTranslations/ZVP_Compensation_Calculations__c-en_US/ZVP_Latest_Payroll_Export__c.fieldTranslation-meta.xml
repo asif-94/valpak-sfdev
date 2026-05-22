@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Compensation records included in latest payroll export report --></help>
+    <label><!-- Latest Payroll Export --></label>
+    <name>ZVP_Latest_Payroll_Export__c</name>
+</CustomFieldTranslation>

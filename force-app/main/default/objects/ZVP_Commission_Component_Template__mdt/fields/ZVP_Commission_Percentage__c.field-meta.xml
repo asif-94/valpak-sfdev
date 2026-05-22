@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Commission_Percentage__c</fullName>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Commission %</inlineHelpText>
+    <label>Commission %</label>
+    <precision>11</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <type>Percent</type>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Information to be included on the Proposal document. --></help>
+    <label><!-- Proposal Detail Information --></label>
+    <name>ZVP_Proposal_Detail_Information__c</name>
+</CustomFieldTranslation>

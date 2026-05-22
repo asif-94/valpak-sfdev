@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The email sent during this stage will also be sent to this address. --></help>
+    <label><!-- CC Email Address --></label>
+    <name>ChargentOrders__CC_Email_Address__c</name>
+</CustomFieldTranslation>

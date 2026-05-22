@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If market need different commission % than user level --></help>
+    <label><!-- Override Commission Plan Assignment --></label>
+    <name>ZVP_Override_Commission_Plan_Assignment__c</name>
+</CustomFieldTranslation>

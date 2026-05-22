@@ -1,0 +1,237 @@
+<template>
+    <lightning-card title="Rate Card Maintenance" icon-name="standard:price_book_entries">
+
+        <div slot="actions" class="slds-grid slds-grid_vertical-align-center">
+            <span class="slds-text-body_small slds-text-color_weak slds-m-right_small">
+                {requiredStatus}
+            </span>
+            <lightning-button-icon
+                icon-name={toggleIcon}
+                alternative-text={toggleLabel}
+                title={toggleLabel}
+                variant="border-filled"
+                onclick={handleToggleFilters}>
+            </lightning-button-icon>
+        </div>
+
+        <template lwc:if={filtersExpanded}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_x-small filter-section">
+
+                <lightning-layout multiple-rows="true" pull-to-boundary="small">
+
+                    <lightning-layout-item size="12" medium-device-size="6" large-device-size="2" padding="horizontal-small">
+                        <lightning-record-picker
+                            data-field="franchiseAccountId"
+                            label="Franchise"
+                            placeholder="Search..."
+                            object-api-name="Account"
+                            required
+                            value={filters.franchiseAccountId}
+                            onchange={handleLookupChange}>
+                        </lightning-record-picker>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6" medium-device-size="3" large-device-size="1" padding="horizontal-small">
+                        <lightning-combobox
+                            data-field="promo"
+                            label="Promo"
+                            required
+                            value={filters.promo}
+                            options={promoOptions}
+                            onchange={handleFilterChange}>
+                        </lightning-combobox>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6" medium-device-size="3" large-device-size="1" padding="horizontal-small">
+                        <lightning-input
+                            data-field="productCode"
+                            type="text"
+                            label="Product Code"
+                            placeholder="*ABC*"
+                            field-level-help="Use * as wildcard. No wildcard = contains."
+                            value={filters.productCode}
+                            onchange={handleFilterChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="3" medium-device-size="2" large-device-size="1" padding="horizontal-small">
+                        <lightning-input
+                            data-field="freqFrom"
+                            type="number"
+                            label="Freq From"
+                            value={filters.freqFrom}
+                            onchange={handleFilterChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="3" medium-device-size="2" large-device-size="1" padding="horizontal-small">
+                        <lightning-input
+                            data-field="freqTo"
+                            type="number"
+                            label="Freq To"
+                            value={filters.freqTo}
+                            onchange={handleFilterChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="3" medium-device-size="2" large-device-size="1" padding="horizontal-small">
+                        <lightning-input
+                            data-field="qtyFrom"
+                            type="number"
+                            label="Qty From"
+                            value={filters.qtyFrom}
+                            onchange={handleFilterChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="3" medium-device-size="2" large-device-size="1" padding="horizontal-small">
+                        <lightning-input
+                            data-field="qtyTo"
+                            type="number"
+                            label="Qty To"
+                            value={filters.qtyTo}
+                            onchange={handleFilterChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6" medium-device-size="3" large-device-size="2" padding="horizontal-small">
+                        <lightning-input
+                            data-field="salesCampaignFormula"
+                            type="text"
+                            label="Campaign"
+                            placeholder="NONE"
+                            field-level-help="NONE for No Campaign, or Use Neighbourly, Cross-Sell."
+                            value={filters.salesCampaignFormula}
+                            onchange={handleFilterChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item size="6" medium-device-size="3" large-device-size="2" padding="horizontal-small">
+                        <lightning-input
+                            data-field="effectiveDate"
+                            type="date"
+                            label="Effective From"
+                            value={filters.effectiveDate}
+                            onchange={handleFilterChange}>
+                        </lightning-input>
+                    </lightning-layout-item>
+                </lightning-layout>
+
+                <div class="slds-m-top_x-small slds-grid slds-grid_align-end">
+                    <lightning-button label="Clear" onclick={handleClear} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Apply Filters"
+                        disabled={applyDisabled}
+                        onclick={handleApply}>
+                    </lightning-button>
+                </div>
+
+                <template lwc:if={errorMessage}>
+                    <div class="slds-m-top_x-small slds-text-color_error slds-text-body_small">{errorMessage}</div>
+                </template>
+            </div>
+        </template>
+
+        <div class="slds-p-horizontal_small tabs-wrapper">
+            <div class="slds-tabs_default">
+                <ul class="slds-tabs_default__nav" role="tablist">
+                    <li class={dataTabClass} role="presentation" onclick={handleSelectDataTab}>
+                        <a class="slds-tabs_default__link" href="javascript:void(0);" role="tab">Data Table</a>
+                    </li>
+                    <li class={pivotTabClass} role="presentation" onclick={handleSelectPivotTab}>
+                        <a class="slds-tabs_default__link" href="javascript:void(0);" role="tab">Pivot View (PDF)</a>
+                    </li>
+                </ul>
+
+                <div class="slds-tabs_default__content slds-show" role="tabpanel">
+
+                    <template lwc:if={isDataTab}>
+                        <div class="grid-section">
+                            <template lwc:if={isLoading}>
+                                <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+                            </template>
+
+                            <template lwc:if={hasRows}>
+                                <div class="rate-card-grid">
+                                    <lightning-datatable
+                                        key-field="Id"
+                                        data={rows}
+                                        columns={columns}
+                                        draft-values={draftValues}
+                                        onsave={handleSave}
+                                        suppress-bottom-bar="false">
+                                    </lightning-datatable>
+                                </div>
+
+                                <div class="slds-m-top_x-small slds-grid slds-grid_align-center">
+                                    <lightning-button
+                                        label="Load More"
+                                        disabled={loadMoreDisabled}
+                                        onclick={handleLoadMore}>
+                                    </lightning-button>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <div class="slds-text-align_center slds-text-color_weak slds-p-vertical_large">
+                                    Apply filters to load rate cards.
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template lwc:if={isPivotTab}>
+                        <div class="pivot-section">
+                            <template lwc:if={pivotHasData}>
+                                <div class="pivot-toolbar slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-around_small">
+                                    <div class="pivot-subtitle slds-text-color_weak slds-text-body_small">
+                                        {pivotSubtitle}
+                                    </div>
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Print / Save as PDF"
+                                        icon-name="utility:print"
+                                        onclick={handlePrintPivot}>
+                                    </lightning-button>
+                                </div>
+
+                                <div class="pivot-body slds-p-around_small">
+                                    <template for:each={pivotProducts} for:item="p">
+                                        <div key={p.code} class="pivot-product">
+                                            <h3 class="pivot-product-title">{p.code}</h3>
+                                            <table class="pivot-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="pivot-corner">Qty &#9656; / Freq &#9662;</th>
+                                                        <template for:each={p.freqs} for:item="f">
+                                                            <th key={f.key}>{f.label}</th>
+                                                        </template>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={p.qtyRows} for:item="q">
+                                                        <tr key={q.key}>
+                                                            <td class="pivot-label">{q.label}</td>
+                                                            <template for:each={q.cells} for:item="c">
+                                                                <td key={c.key} class="pivot-cell">{c.value}</td>
+                                                            </template>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <div class="slds-text-align_center slds-text-color_weak slds-p-vertical_large">
+                                    No data to pivot. Apply filters in the Data Table tab first.
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Print and Hold --></help>
+    <label><!-- Print and Hold --></label>
+    <name>ZVP_Print_and_Hold__c</name>
+</CustomFieldTranslation>

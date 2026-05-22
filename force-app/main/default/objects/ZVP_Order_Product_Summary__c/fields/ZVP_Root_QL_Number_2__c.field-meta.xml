@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Root_QL_Number_2__c</fullName>
+    <description>This is a Duplicate Copy field so we can Use Self Refenced Filter on Contract Bundle List DynPro Component</description>
+    <externalId>false</externalId>
+    <formula>ZVP_Root_QL_Number_1__c</formula>
+    <label>Root QL Number 2</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

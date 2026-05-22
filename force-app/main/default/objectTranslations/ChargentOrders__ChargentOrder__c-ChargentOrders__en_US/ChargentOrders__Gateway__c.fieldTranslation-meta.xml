@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Optional - select which active gateway to process the transaction with --></help>
+    <label><!-- Gateway --></label>
+    <lookupFilter>
+        <errorMessage><!-- Please choose an Active Gateway record --></errorMessage>
+    </lookupFilter>
+    <name>ChargentOrders__Gateway__c</name>
+    <relationshipLabel><!-- Chargent Orders --></relationshipLabel>
+</CustomFieldTranslation>

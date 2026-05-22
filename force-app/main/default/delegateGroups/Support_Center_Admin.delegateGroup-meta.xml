@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DelegateGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Support Center Admin</label>
+    <loginAccess>true</loginAccess>
+    <profiles>0001c - Franchise CPQ Owner wPardot and Engage</profiles>
+    <profiles>0001c - Franchise CPQ Manager wPardot and Engage</profiles>
+    <profiles>0001c - Franchise CPQ Rep wPardot and Engage</profiles>
+    <profiles>0001c - SDR and ISR with CPQ Pardot and Engage</profiles>
+    <roles>Corporate Support</roles>
+    <roles>Digital_Marketing_Analyst Groups</roles>
+    <roles>Franchise Sales VP</roles>
+</DelegateGroup>

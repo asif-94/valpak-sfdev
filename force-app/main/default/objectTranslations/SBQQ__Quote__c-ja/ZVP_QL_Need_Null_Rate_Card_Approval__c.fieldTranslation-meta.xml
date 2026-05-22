@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- QL Need Null Rate Card Approval --></label>
+    <name>ZVP_QL_Need_Null_Rate_Card_Approval__c</name>
+</CustomFieldTranslation>

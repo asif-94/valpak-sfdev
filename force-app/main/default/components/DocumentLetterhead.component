@@ -1,0 +1,212 @@
+<!--
+ - Created by pmelech on 7/10/2019.
+ -->
+
+<apex:component id="DocumentLetterhead" layout="none" >
+    <apex:attribute name="account" type="Account" required="true" description="The Account this statement will reflect"/>
+    <apex:attribute name="documentDate" type="Date" required="true" description="Current Date or the Date to be displayed"/>
+    <apex:attribute name="showSalesRepInfo" type="Boolean" required="true" description="Should sales rep information be displayed"/>
+    <apex:attribute name="documentTitle" type="String" required="false" description="The h1 title of the letterhead"/>
+    <apex:attribute name="statementActivityRangeDisplay" type="String" required="false" description="The number of days this statement is run for"/>
+    <apex:attribute name="paymentDueByDate" type="Date" required="false" description="The date payment is due by"/>
+    <apex:attribute name="overridePaymentTermsWithDueDate" type="Boolean" required="false" default="false" description="If true then display inv due date instead of account payment terms"/>
+    <apex:attribute name="documentName" type="String" required="false" description="The document name" />
+
+
+    <head>
+        <!-- MAY NEED TO ADD THIS CSS TO YOUR VISUALFORCE PAGE-->
+         <!-- height: 20%;-->
+        <style type="text/css">
+            .headerTable table, .headerTable tr, .headerTable td{
+                width: 100%;
+              
+                font-size: 14px;
+                border: none;
+                vertical-align: text-top;
+                text-align: left;
+            }
+
+            .headerTable td{
+                overflow: hidden;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div>
+            <h1>{!documentTitle}</h1>
+            
+            <table class="headerTable">
+
+                <tr > <!--style="height: 10%;"-->
+                    <td style="width: 30% !important;"> <!--style="width: 40% !important;"-->
+                        <table>
+              
+                            <tr>
+                                <td>
+                                    <apex:image url="/servlet/servlet.FileDownload?file={!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Logo__c}" /> <!--width="220" height="120"-->            
+                                </td>
+                                
+                            </tr>
+                            <tr ><td style="height: 48px"></td></tr>
+                            <tr>
+                                <td style="font-weight: bold">
+                                    <apex:outputText value="To:"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{!account.Name}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{!account.blng__BillToContact__r.Name}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{!account.BillingStreet}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{!account.BillingCity}, {!account.BillingState} {!account.BillingPostalCode}"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td style="width: 40% !important; vertical-align: top;">
+                        <table >
+                            <tr ><td style="height: 20px"></td></tr>
+                            <tr>
+                                
+                                <td style="padding-left: 10px">
+                                    <apex:outputText value="{!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Client_Presentation_Name__c}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 10px">
+                                    <apex:outputText value="{!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_Street__c}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 10px">
+                                    <apex:outputText value="{!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_City__c}, {!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_State__c}
+                                                                                {!account.ZVP_Franchise__r.ZVP_Account_Control__r.ZVP_Remittance_Zip_Postal_Code__c}"/>
+                                </td>
+                            </tr>
+                            
+                        </table>
+                    </td>
+                   
+                    <td style="width: 30% !important;vertical-align: top;">
+                        <table style="white-space: nowrap">
+                         <!--   <tr ><td style="height: 20px"></td></tr>-->
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="Invoice Number:" rendered="{!NOT(ISBLANK(documentName))}"/>
+                                </td>
+                                <td style="text-align: left; width: 15%!important;">
+                                    <apex:outputText value="{!documentName}" rendered="{!NOT(ISBLANK(documentName))}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="As of Date:"/>
+                                </td>
+                                <td style="text-align: left; width: 15%!important;">
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                        <apex:param value="{!documentDate}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="Activity Range:" rendered="{! NOT(ISBLANK(statementActivityRangeDisplay))}"/>
+                                </td>
+                                <td style="text-align: left">
+                                    <apex:outputText value="{!statementActivityRangeDisplay}" rendered="{! NOT(ISBLANK(statementActivityRangeDisplay))}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="Client ID:"/>
+                                </td>
+                                <td style="text-align: left">
+                                    <apex:outputText value="{!account.ZVP_External_ID__c}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="Sales Rep:" rendered="{!showSalesRepInfo}"/>
+                                </td>
+                                <td style="text-align: left;">
+                                    <apex:outputText value="{!account.Owner.Name}" rendered="{!showSalesRepInfo}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="Sales Rep Phone:" rendered="{!showSalesRepInfo}"/>
+                                </td>
+                                <td style="text-align: left;">
+                                    <apex:outputText value="{!account.Owner.Phone}" rendered="{!showSalesRepInfo}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="Payment Terms:" rendered="{!NOT(overridePaymentTermsWithDueDate)}"/>
+                                </td>
+                                <td style="text-align: left;">
+                                    <apex:outputText value="{!account.ZVP_Payment_Term__c}" rendered="{!NOT(overridePaymentTermsWithDueDate)}"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                                    <apex:outputText value="Due Date:" rendered="{!overridePaymentTermsWithDueDate}"/>
+                                </td>
+                                <td style="text-align: left;">
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}" rendered="{!overridePaymentTermsWithDueDate}">
+                                            <apex:param value="{!paymentDueByDate}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+
+                        </table>
+                    </td>
+                </tr>
+<!--
+                    <tr>
+                        <td style="font-weight: bold">
+                            <apex:outputText value="To:"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <apex:outputText value="{!account.Name}"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <apex:outputText value="{!account.blng__BillToContact__r.Name}"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <apex:outputText value="{!account.BillingStreet}"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <apex:outputText value="{!account.BillingCity}, {!account.BillingState} {!account.BillingPostalCode}"/>
+                        </td>
+                    </tr>
+            -->
+            </table>
+        </div>
+
+    </body>
+
+
+</apex:component>

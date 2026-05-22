@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Growth Potential --></label>
+    <name>ZVP_Growth_Potential__c</name>
+    <picklistValues>
+        <masterLabel>Add More Product (P1, Solo Event, Digital)</masterLabel>
+        <translation><!-- Add More Product (P1, Solo Event, Digital) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Larger Product Format</masterLabel>
+        <translation><!-- Larger Product Format --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>More Volume</masterLabel>
+        <translation><!-- More Volume --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

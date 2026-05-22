@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If a Lead conversion occurred on or after this time, it will be converted to the parent Sequence of this record --></help>
+    <label><!-- Sequence Attribution Threshold --></label>
+    <name>RDNACadence__Sequence_Attribution_Threshold__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LastModDays_SyncTo_Pardot__c</fullName>
+    <description># of Days From the last Modified Leads and Contacts Need to Sync in batch Job</description>
+    <externalId>false</externalId>
+    <label>LastModDays_SyncTo_Pardot</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If this field is set to TRUE users of your Payment Request page will be able to choose to use an eCheck to pay the amount due. --></help>
+    <label><!-- Accept Bank Account --></label>
+    <name>ChargentBase__Accept_eCheck__c</name>
+</CustomFieldTranslation>

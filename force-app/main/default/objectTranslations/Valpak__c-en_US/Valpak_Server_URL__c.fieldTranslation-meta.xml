@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is the URL used in API Calls for Valpak Web Services --></help>
+    <label><!-- Valpak_Server_URL --></label>
+    <name>Valpak_Server_URL__c</name>
+</CustomFieldTranslation>

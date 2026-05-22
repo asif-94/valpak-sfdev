@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BlacklistedConsumer xmlns="http://soap.sforce.com/2006/04/metadata">
+    <blockedByApiWhitelisting>false</blockedByApiWhitelisting>
+    <consumerKey>3MVG9CVKiXR7Ri5oGwnC3a4kZ52VRVmD4FTJOMXXdd1aMj6397sylNioWacTCpiEiJf5n3N5LKT9luUv2Omq_</consumerKey>
+    <consumerName>Seamless.AI</consumerName>
+    <masterLabel>BlacklistedConsumer29176061362328</masterLabel>
+</BlacklistedConsumer>

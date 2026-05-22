@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>All_User_Staff_to_Accounting_Group</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Share all User Staff with Accounting so if a Role is removed from a User, Accounting still see&apos;s Compensation records</description>
+        <label>All User Staff to Accounting Group</label>
+        <sharedTo>
+            <group>Accounting</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>ZVP_Active__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Share_User_Staff_with_Compensation_Managers</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Share User Staff with Compensation Managers</label>
+        <sharedTo>
+            <group>Compensation_Calculation_Managers</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Owned_Market_User_Group</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

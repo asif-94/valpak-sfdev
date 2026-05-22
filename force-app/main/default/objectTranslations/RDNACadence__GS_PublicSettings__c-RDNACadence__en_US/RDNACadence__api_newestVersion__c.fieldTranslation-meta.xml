@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Holds the newest released version number of Guided Selling. --></help>
+    <label><!-- &lt;API&gt; Newest version number --></label>
+    <name>RDNACadence__api_newestVersion__c</name>
+</CustomFieldTranslation>

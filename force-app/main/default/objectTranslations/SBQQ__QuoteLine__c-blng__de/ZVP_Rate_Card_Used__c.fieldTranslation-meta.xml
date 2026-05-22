@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Rate Card Used at that time of Quote Process. Price Rule Stamp this Rate Card Id --></help>
+    <label><!-- Rate Card Used --></label>
+    <name>ZVP_Rate_Card_Used__c</name>
+    <relationshipLabel><!-- Quote Lines --></relationshipLabel>
+</CustomFieldTranslation>

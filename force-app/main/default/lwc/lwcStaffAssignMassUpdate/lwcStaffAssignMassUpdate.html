@@ -1,0 +1,117 @@
+<!--
+ - Created by akantipu on 3/17/2020.
+ -->
+
+<!-- Lwc Staff Assign Mass Update -->
+<template>
+
+    <!--
+   <lightning-card class=slds-box--x-small>
+   -->
+
+       <div class="slds-box--xx-small slds-theme_default">
+       <!-- UPDATE PARAMETERS -->
+        <lightning-layout vertical-align="end" pull-to-boundary="small" >
+            <lightning-layout-item  flexibility="auto" padding="around-small">
+                <c-lwc-franchise-combo
+                        complabel="Select Franchise"
+                        isrequired=true
+                        onfranchisechange={handlefranchisechange}>
+                </c-lwc-franchise-combo>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="auto" padding="around-small">
+                <!--include-active=true
+                        include-inactive=true-->
+                <c-lwc-user-staff-combo
+                        chosen-franchise-id={chosenFranchiseId}
+                        include-active=true
+                        include-inactive=true
+                        complabel="From User Staff"
+                        isrequired=true
+                        onuserstaffchange={handleuserstaffchange}>
+                </c-lwc-user-staff-combo>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="auto" padding="around-small">
+                <lightning-button
+                        label="View"
+                        variant="brand"
+                        onclick={handleViewButtonClick}>
+                </lightning-button>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="auto" padding="around-small">
+                <!--include-active=true
+                        include-inactive=false-->
+                <c-lwc-user-staff-combo
+                        chosen-franchise-id={chosenFranchiseId}
+                        include-active=true
+                        include-inactive=false
+                        complabel="To User Staff"
+                        isrequired=true
+                        onuserstaffchange={handleTostaffchange}>
+                </c-lwc-user-staff-combo>
+            </lightning-layout-item>
+
+            <lightning-layout-item flexibility="auto" padding="around-small">
+                <lightning-input type="checkbox" label="Keep Override%"
+                                 name="keepOverride"
+                                 onchange={handlekeepoverridechange}>
+                </lightning-input>
+            </lightning-layout-item>
+
+
+
+            <lightning-layout-item flexibility="auto" padding="around-small" >
+                <lightning-button
+                        label="Transfer"
+                        variant="brand"
+                        onclick={handleUpdateButtonClick}>
+                </lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <!-- DATA GRID -->
+
+        <template if:true={loaded}>
+            <template if:true={ssdetails}>
+
+                <div style="height: 550px;">
+                    <lightning-datatable
+                            key-field="id"
+                            data={ssdetails}
+                            show-row-number-column = "true"
+                            columns={columns}
+                            sorted-by={sortBy}
+                            sorted-direction={sortDirection}
+                            onsort={handleSortdata}
+                            onrowselection={getSelectedRecords}
+                            errors={errors}
+                    >
+                    </lightning-datatable>
+
+                </div>
+                <div class="slds-box slds-theme--inverse">
+                    <span> Total Lines Selected: </span>
+                    {recordsCount}
+                </div>
+
+            </template>
+        </template>
+        <!-- error in calling view/ edit. not for update dml errors -->
+        <template if:true = {error}> 
+            {error} 
+        </template>
+        
+        <template if:true = {noRecords}> 
+            <div class="slds-align_absolute-center">No records found that match this selection</div> 
+        </template> 
+
+        <!-- ISpinner -->
+        <template if:false={loaded}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+       </div>
+        <!--
+            </lightning-card>
+        -->
+        </template>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Digital Agency / Inside Sales Team Outlook Pane</description>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>clients:peopleCardContainerFlex</componentName>
+                <identifier>clients_peopleCardContainerFlex</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>entityApiName</name>
+                    <value>Account</value>
+                </componentInstanceProperties>
+                <componentName>clients:relatedRecordsPageFlex</componentName>
+                <identifier>clients_relatedRecordsPageFlex</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;a href=&quot;https://www.insidevalpak.com/resources/directories/franchise-directory/ &quot; target=&quot;_blank&quot;&gt;Franchise Zip Lookup&lt;/a&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>clients:tasksActionContainerFlex</componentName>
+                <identifier>clients_tasksActionContainerFlex</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>clients:emailTemplatesActionContainerFlex</componentName>
+                <identifier>clients_emailTemplatesActionContainerFlex</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>pi:EngagementHistoryMail</componentName>
+                <identifier>pi_EngagementHistoryMail</identifier>
+            </componentInstance>
+        </itemInstances>
+        <mode>Replace</mode>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Digital Agency Outlook Pane</masterLabel>
+    <parentFlexiPage>clients__default_app_L</parentFlexiPage>
+    <template>
+        <name>clients:defaultMailAppTemplate</name>
+    </template>
+    <type>MailAppAppPage</type>
+</FlexiPage>

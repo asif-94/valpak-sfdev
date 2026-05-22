@@ -1,0 +1,574 @@
+<!--
+ - Created by akantipu on 6/29/2020.
+ -->
+<!-- Sales Board -->
+<template>
+    <div class="slds-theme_default">
+    <div class={flexipageRegionWidth}>
+    <lightning-accordion active-section-name={showControlPanel} allow-multiple-sections-open class="slds-theme--default"   >
+    <lightning-accordion-section label="Control Panel"  name="1">
+
+    <div class="slds-box_border">
+        <lightning-layout vertical-align="end"  >
+            <lightning-layout-item flexibility="auto" padding="around-small">
+                <c-lwc-franchise-combo
+                    complabel="Franchise"
+                    isrequired=true
+                    additionalfilter="USERSTAFF"
+                    onfranchisechange={handlefranchisechange}>
+                </c-lwc-franchise-combo>
+            </lightning-layout-item>
+            <lightning-layout-item  flexibility="auto" padding="around-small">
+                <c-lwc-user-staff-combo
+                        chosen-franchise-id={chosenFranchiseId}
+                        include-active=true
+                        include-inactive=false
+                        complabel="Account Owner"
+                        onuserstaffchange={handleuserstaffchange}>
+                </c-lwc-user-staff-combo>
+            </lightning-layout-item>
+            <lightning-layout-item  flexibility="auto" padding="around-small">
+                <label for="prodGroup" class="slds-form-element__label slds-no-flex">
+                    Product Group  
+                </label>
+                <lightning-helptext content="Product Group (Only filters by: In Progress, Accepted Sales, and Potential Sales)"></lightning-helptext>
+                <select class="slds-select" id="prodGroup"
+                            onchange={handleChangeprodGroup}>
+                <template for:each={prodGroupOptions} for:item="pgrp">
+                    <option key={pgrp.value} value={pgrp.value}>
+                        {pgrp.label}
+                    </option>
+                </template>
+                </select>
+            </lightning-layout-item>
+
+            <!-- 
+            <lightning-layout-item  flexibility="auto" padding="around-small">
+                <lightning-radio-group name="OutputStyle"
+                    label="Style"
+                    options={Styleoptions}
+                    value={Stylevalue}
+                    onchange={StyleChange}
+                    required
+                type="radio"></lightning-radio-group>
+            </lightning-layout-item>
+            -->
+            <lightning-layout-item flexibility="auto" padding="around-small">
+                <lightning-button label="Refresh" onclick={handleRefresh} class="slds-m-left_x-small"></lightning-button>
+                <lightning-button variant="brand-outline" label="Copy"  title="Copy Data to Clipboard" icon-name="utility:copy" onclick={handleCopyButtonClick}></lightning-button>
+            <!--
+                <lightning-button variant="brand-outline" label="Download"  title="Download Data to Excel" icon-name="utility:download" onclick={download}></lightning-button>
+            <c-xlsx-main
+                header-list={xlsHeader}
+                filename={filename}
+                worksheet-name-list={workSheetNameList}
+                sheet-data={xlsData}></c-xlsx-main>
+            -->
+            </lightning-layout-item>
+
+        </lightning-layout>
+    </div>
+    </lightning-accordion-section>
+    </lightning-accordion>
+      <!--  <template if:true={noJobs}>No recent jobs found for franchise</template>-->
+      <!--need error handling if result is null.  can set visibility, but still tries to build tabs and errors-->
+        <template if:true={jobs}>
+            <lightning-tabset  active-tab-value={currentJobId} >
+                <template for:each={jobs} for:item=j>
+                    <lightning-tab  key={j.job.Id}
+                                    id={j.job.Id}
+                                    label={j.job.ZVP_Mail_Date_Formatted__c}
+                                    title={j.tabTitle}
+                                    value={j.job.Id}
+                                    onactive={handleTabActive}> 
+                        <!--expand all button option?-->
+
+
+                        <lightning-accordion allow-multiple-sections-open  onsectiontoggle={handleSectionToggle} active-section-name={openSections}>
+
+                            <template if:true={j.futureJobFlag}>
+                            <s1>
+                            <lightning-accordion-section  name="In_Progress" label="In Progress"  title="Sales that are NOT Accepted yet that are with in this Month" >
+
+                                <template if:true={loaded}>
+                                        <template if:true={inProgressSales}>
+
+                                            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal">
+                                                <thead>
+                                                <tr class="slds-line-height_reset slds-hint-parent">
+                                                    <th class="slds-cell-shrink" scope="col" >
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.SBQQ__Quote__r.SBQQ__Account__r.Name" >Account</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col" >
+                                                        <div  class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.SBQQ__Quote__r.SBQQ__Account__r.ZVP_External_ID__c" >Ext Id</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col" >
+                                                        <div  class="slds-cell-wrap" onclick={onColumClickInp} title="% likelihood that we will not retain this client." data-key="quoteline.SBQQ__Quote__r.SBQQ__Account__r.ZVP_Prediction_Score__c" >Churn%</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} title="Amendments are in red" data-key="quoteline.SBQQ__StartDate__c" >Start Date</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col" >
+                                                        <div class="slds-cell-wrap"  onclick={onColumClickInp} data-key="QuoteName" >Quote</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.SBQQ__Number__c">Line#</div>
+                                                    </th>
+                                                    <th class=""  scope="col">
+                                                        <div class="slds-cell-wrap" title="L-Local O-Outbond B-Bulk S-Suppliments D-Digital C-Call Tracking P-Postage"  onclick={onColumClickInp} data-key="subProducts">Sub Prods</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col" >
+                                                        <div class="slds-cell-wrap"  onclick={onColumClickInp} data-key="QuoteStatus" >Status</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.SBQQ__ProductCode__c" >Product</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.ZVP_QL_Deal_Name__c" >Deal Name</div>
+                                                    </th>
+                                                    
+                                                    <th class="slds-cell-shrink" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.SBQQ__Quantity__c" >Qty</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink slds-text-align--right" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.SBQQ__PackageTotal__c" >Amount</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink slds-text-align--right" scope="col">
+                                                        <div class="slds-cell-wrap" title="Per NTA W/O Surcharge"  onclick={onColumClickInp} data-key="CPM" >Per NTA</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink slds-text-align--right" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="CommissionTotal" >Commission</div>
+                                                    </th>
+                                                    <th class="slds-cell-shrink" scope="col">
+                                                        <div class="slds-cell-wrap" onclick={onColumClickInp} data-key="quoteline.ZVP_Discount_Promotion__c" >Promotion</div>
+                                                    </th>
+                                                    
+                                                    
+                                                    <th class="slds-cell-shrink" scope="col" >
+                                                        <div class="slds-cell-wrap"  onclick={onColumClickInp} data-key="quoteline.SBQQ__Quote__r.SBQQ__SalesRep__r.Name" >Sales Rep</div>
+                                                    </th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <template for:each={inProgressSales} for:item="item">
+                                                    <c-lwc-sales-board-row-in-progress key={item.key} item={item}></c-lwc-sales-board-row-in-progress>
+                                                </template>
+                                                </tbody>
+                                            </table>
+                                            <p>
+                                                Total Sales:
+                                                <b><lightning-formatted-number value={totinProgressAmount} format-style="currency" currency-code="USD"></lightning-formatted-number></b>
+
+                                                Total Commission:
+                                                <b><lightning-formatted-number value={totinProgressComm} format-style="currency" currency-code="USD"></lightning-formatted-number></b>
+
+                                            </p>
+                                        </template>
+                                    </template>
+                                </lightning-accordion-section>
+                            </s1>
+                            </template>
+
+                            <s2>
+                            <lightning-accordion-section name="Accepted" label="Accepted Sales" title="Sales that are Accepted with in this Month.">
+                                <template if:true={loaded}>
+                                    <template if:true={acceptedSales}>
+                                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal">
+                                            <thead>
+                                            <tr class="slds-line-height_reset slds-hint-parent">
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="AccountName" >Account</div>
+                                                </th>                                               
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ClientExtId" >Ext Id</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" title="% likelihood that we will not retain this client." onclick={onColumClickAct} data-key="churnScore" >Churn%</div>
+                                                </th>                                                 
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="StartDate">Start Date</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ContractNumber" >Contract</div>
+                                                </th>
+                                                <th class=""  scope="col">
+                                                    <div class="slds-cell-wrap" title="L-Local O-Outbond B-Bulk S-Suppliments D-Digital C-Call Tracking P-Postage"  onclick={onColumClickAct} data-key="subProducts">Sub Prods</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ProductCode">Product</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="DealName">Deal Name</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="Quantity">Qty</div>
+                                                </th>
+                                                <th class="slds-text-align--right" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="PackageTotal">Amount</div>
+                                                </th>
+                                                <th class="slds-text-align--right" scope="col">
+                                                    <div class="slds-cell-wrap" title="Per NTA W/O Surcharge" onclick={onColumClickAct} data-key="CPM">Per NTA</div>
+                                                </th>                                                
+                                                <th class="slds-text-align--right" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="CommissionTotal">Commission</div>
+                                                </th>
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="Discount_Promotion">Promotion</div>
+                                                </th>
+                                                
+                                                <th class="" scope="col">
+                                                    <div class="slds-cell-wrap" onclick={onColumClickAct} data-key="ContractOwnerName" >Sales Rep</div>
+                                                </th>
+                                                
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <template for:each={acceptedSales} for:item="item2">
+                                                <c-lwc-sales-board-row-accepted key={item2.key} item={item2} job={j} > </c-lwc-sales-board-row-accepted>
+                                            </template>
+                                            </tbody>
+                                        </table>
+                                        <p>
+                                            Total Sales:
+                                            <b><lightning-formatted-number value={totinacceptedAmount} format-style="currency" currency-code="USD"></lightning-formatted-number></b>
+
+                                            Total Commission:
+                                            <b><lightning-formatted-number value={totinacceptedComm} format-style="currency" currency-code="USD"></lightning-formatted-number></b>
+
+                                        </p>
+                                    </template>
+                                </template>
+                            </lightning-accordion-section>
+                            </s2>
+
+                            <s7>
+                                <lightning-accordion-section  name="vpoOrders" label="VPO Orders"  title="VPO Orders with in this Month" >
+    
+                                    <template if:true={loaded}>
+                                            <template if:true={vpoOrders}>
+    
+                                                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal">
+                                                    <thead>
+                                                    <tr class="slds-line-height_reset slds-hint-parent">
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div class="slds-cell-wrap" onclick={onColumClickvpo} data-key="AccountName" >Account</div>
+                                                        </th>
+                                                        
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div  class="slds-cell-wrap" onclick={onColumClickvpo} data-key="ClientExtId" >Ext Id</div>
+                                                        </th>
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div  class="slds-cell-wrap" onclick={onColumClickvpo} title="% likelihood that we will not retain this client." data-key="churnScore" >Churn%</div>
+                                                        </th>
+                                                        <th class="slds-cell-shrink" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickvpo} title="Amendments are in red" data-key="EarliestDeliveryDate" >Start Date</div>
+                                                        </th>
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div class="slds-cell-wrap"  onclick={onColumClickvpo} data-key="vpoOrderNum" >VPO Order</div>
+                                                        </th>                                                        
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div class="slds-cell-wrap"  onclick={onColumClickvpo} data-key="OrderStatus" >Ord Status</div>
+                                                        </th>                                                        
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div class="slds-cell-wrap"  onclick={onColumClickvpo} data-key="GraphicStatus" >Graphic</div>
+                                                        </th>
+                                                        
+                                                        <th class="slds-cell-shrink" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickvpo} data-key="ProductCode" >Product</div>
+                                                        </th>
+                                                        <th class="slds-cell-shrink" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickvpo} data-key="VersionName" >Ver Name</div>
+                                                        </th>
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div class="slds-cell-wrap"  onclick={onColumClickvpo} data-key="Quantity" >Quantity</div>
+                                                        </th>
+                                                        <th class="slds-cell-shrink" scope="col" >
+                                                            <div class="slds-cell-wrap"  onclick={onColumClickvpo} data-key="AccountOwnerName" >Sales Rep</div>
+                                                        </th>                                                        
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <template for:each={vpoOrders} for:item="item">
+                                                        <c-lwc-sales-board-rowvpo-order key={item.key} item={item}></c-lwc-sales-board-rowvpo-order>
+                                                    </template>
+                                                    </tbody>
+                                                </table>
+
+                                            </template>
+                                        </template>
+                                    </lightning-accordion-section>
+                                </s7>
+
+                            <template if:true={j.futureJobFlag}>
+                                <s6>
+                                <lightning-accordion-section name="Renewable" label="Renewable Contracts">
+                                        <div>Contracts ending and not renewed</div>
+                                        <template if:true={loaded}>
+                                            <template if:true={renewable}>
+                                                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal">
+                                                    <thead>
+                                                        <tr class="slds-line-height_reset slds-hint-parent">
+                                                            <th class="" scope="col">
+                                                                <div class="slds-cell-wrap" data-key="Account.Name" onclick={onColumClickRen} >Account</div>
+                                                            </th>
+                                                            <th class="" scope="col">
+                                                                <div class="slds-cell-wrap" data-key="Account.ZVP_External_ID__c" onclick={onColumClickRen}  >Ext Id</div>
+                                                            </th>
+                                                            <th class="" scope="col">
+                                                                <div class="slds-cell-wrap" title="% likelihood that we will not retain this client." onclick={onColumClickRen} data-key="churnScore" >Churn%</div>
+                                                            </th> 
+                                                            <th class="slds-text-align--right" scope="col">
+                                                                <div class="slds-cell-wrap"  data-key="StartDate" onclick={onColumClickRen}  >Start Date</div>
+                                                            </th>
+                                                            <th class="" scope="col">
+                                                                <div class="slds-cell-wrap" data-key="ContractNumber" onclick={onColumClickRen}  >Contract</div>
+                                                            </th>
+                                                            <th class="slds-text-align--right" scope="col">
+                                                                <div class="slds-cell-wrap" data-key="ZVP_Contract_Amount__c" onclick={onColumClickRen}  >Amount</div>
+                                                            </th>
+                                                            
+                                                            <th class="slds-text-align--right" scope="col">
+                                                                <div class="slds-cell-wrap" data-key="EndDate" onclick={onColumClickRen}  >End Date</div>
+                                                            </th>
+                                                            <th class="slds-text-align--right" scope="col">
+                                                                <div class="slds-cell-wrap" data-key="ContractTerm" onclick={onColumClickRen}  >Term</div>
+                                                            </th>
+                                                            <th class="" scope="col"> 
+                                                                <div class="slds-cell-wrap" data-key="Owner.Name" onclick={onColumClickRen}  >Sales Rep</div>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <template for:each={renewable} for:item="item">
+    
+                                                        <c-lwc-sales-board-row-renewable key={item.key} item={item}></c-lwc-sales-board-row-renewable>
+    
+                                                    </template>
+                                                    </tbody>
+                                                </table>
+                                            </template>
+                                        </template>
+                                    </lightning-accordion-section>
+                                </s6>
+                                </template>
+
+
+                            <template if:true={j.futureJobFlag}>
+                            <s3>
+                            <lightning-accordion-section name="Potential" label="Potential Sales">
+                                    <div>Accounts with sale in previous month or previous year same month with no sales in current month</div>
+                                    <template if:true={loaded}>
+                                        <template if:true={potential}>
+                                            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-max-medium-table--stacked-horizontal">
+                                                <thead>
+                                                    <tr class="slds-line-height_reset slds-hint-parent">
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="AccountName">Account</div>
+                                                        </th>                                                        
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="ClientExtId" >Ext Id</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" title="% likelihood that we will not retain this client." onclick={onColumClickPot} data-key="churnScore" >Churn%</div>
+                                                        </th>                                                        
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="StartDate" >Start Date</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="ContractNumber" >Contract</div>
+                                                        </th>
+                                                        <th class=""  scope="col">
+                                                            <div class="slds-cell-wrap" title="L-Local O-Outbond B-Bulk S-Suppliments D-Digital C-Call Tracking P-Postage"  onclick={onColumClickPot} data-key="subProducts">Sub Prods</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="ProductCode" >Product</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="DealName" >Deal Name</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="Quantity" >Qty</div>
+                                                        </th>
+                                                        <th class="slds-text-align--right" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="PackageTotal" >Amount</div>
+                                                        </th>
+                                                        <th class="slds-text-align--right" scope="col">
+                                                            <div class="slds-cell-wrap" title="Per NTA W/O Surcharge" onclick={onColumClickPot} data-key="CPM">Per NTA</div>
+                                                        </th> 
+                                                        <th class="slds-text-align--right" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="CommissionTotal" >Commission</div>
+                                                        </th>
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="Discount_Promotion" >Promotion</div>
+                                                        </th>
+                                                        
+                                                        <th class="" scope="col">
+                                                            <div class="slds-cell-wrap" onclick={onColumClickPot} data-key="ContractOwnerName" >Sales Rep</div>
+                                                        </th>
+                                                        
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                <template for:each={potential} for:item="item">
+
+                                                    <c-lwc-sales-board-row-accepted key={item.key} item={item} job={j} ></c-lwc-sales-board-row-accepted>
+
+                                                </template>
+                                                </tbody>
+                                            </table>
+                                            <p>
+                                                Total Sales:
+                                                <b><lightning-formatted-number value={totinpotentialAmount} format-style="currency" currency-code="USD"></lightning-formatted-number></b>
+
+                                                Total Commission:
+                                                <b><lightning-formatted-number value={totinpotentialComm} format-style="currency" currency-code="USD"></lightning-formatted-number></b>
+
+                                            </p>
+                                        </template>
+                                    </template>
+                                </lightning-accordion-section>
+                            </s3>
+                            </template>
+
+                            <template if:true={j.futureJobFlag}>
+                            <s4>
+                            <lightning-accordion-section name="Pipeline" label="Opportunity Pipeline">
+                                    <div>Opportunities closing soon and have no associated quotes</div>
+                                    <!--{pipeline}-->
+                                    <template if:true={loaded}>
+                                        <template if:true={pipeline}>
+                                            <table class="slds-table slds-table_bordered slds-max-medium-table--stacked-horizontal">
+                                                <thead>
+                                                <tr class="slds-line-height_reset slds-hint-parent">
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Account</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Ext Id</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap" title="% likelihood that we will not retain this client." data-key="churnScore" >Churn%</div>
+                                                    </th>                                                    
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Opportunity</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Type</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Stage</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">%</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Amount</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Catg</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Sub Catg</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Close Date</div>
+                                                    </th>
+                                                    <th class="" scope="col">
+                                                        <div class="slds-cell-wrap">Sales Rep</div>
+                                                    </th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <template for:each={pipeline} for:item="item">
+                                                    <c-lwc-sales-board-row-pipeline key={item.key} item={item}></c-lwc-sales-board-row-pipeline>
+                                                </template>
+                                                </tbody>
+                                            </table>                                                                                                       
+                                        </template>
+                                    </template>
+                                </lightning-accordion-section>
+                            </s4>
+                            </template>
+
+                            <s5>
+                            <lightning-accordion-section name="Job_Info" label="Job Info">
+                                <lightning-layout class=slds-color__background_gray-1>
+                                    <lightning-layout-item padding="around-small">
+                                        <div class="header-column">
+                                            <p class="field-title">Job</p>
+                                            <p>{j.job.Name}</p>
+                                        </div>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item padding="around-small">
+                                        <div class="header-column">
+                                            <p class="field-title">Franchise</p>
+                                            <p>{j.job.ZVP_Job_Franchise_Display_Name__c}</p>
+                                        </div>
+                                    </lightning-layout-item>
+
+
+                                    <lightning-layout-item padding="around-small">
+                                        <div class="header-column">
+                                            <p class="field-title">Mail Date</p>
+                                            <p>
+                                            <lightning-formatted-date-time value={j.job.ZVP_MailDate__c} time-zone="UTC"
+                                                month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+                                            </p>
+                                        </div>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item padding="around-small">
+                                        <div class="header-column">
+                                            <p class="field-title">InHome Date</p>
+                                            <p>
+                                                <lightning-formatted-date-time value={j.job.ZVP_InhomeDt1__c} time-zone="UTC"
+                                                    month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+                                            </p>
+                                        </div>
+                                    </lightning-layout-item>
+                                    <!--
+                                    <lightning-layout-item padding="around-small">
+                                        <div class="header-column">
+                                            <p class="field-title">Insertion Deadline</p>
+                                            <p>{j.job.ZVP_InsDeadline_DT__c}</p>
+                                        </div>
+                                    </lightning-layout-item>
+                                    -->
+                                    <lightning-layout-item padding="around-small">
+                                        <div class="header-column">
+                                            <p class="field-title"># NTAs</p>
+                                            <p>{j.job.ZVP_NumberofNTAs__c}</p>
+                                        </div>
+                                    </lightning-layout-item>
+
+                                    <lightning-layout-item padding="around-small">
+                                        <div class="header-column">
+                                            <p class="field-title">Future Job</p>
+                                            <p>{j.futureJobFlag}</p>
+                                        </div>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </lightning-accordion-section>
+                            </s5>
+
+
+                        </lightning-accordion>
+
+
+                    </lightning-tab>
+
+                </template>
+
+            </lightning-tabset>
+        </template>
+
+
+
+        <template if:false={loaded}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+
+    </div>
+    </div>
+    
+</template>

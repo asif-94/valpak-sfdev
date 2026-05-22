@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Requestor User --></label>
+    <name>ZVP_Requestor_User__c</name>
+    <relationshipLabel><!-- Data Requests (Requestor User) --></relationshipLabel>
+</CustomFieldTranslation>

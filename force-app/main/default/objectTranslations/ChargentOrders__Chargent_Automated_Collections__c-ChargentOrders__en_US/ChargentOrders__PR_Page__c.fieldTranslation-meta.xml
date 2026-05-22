@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field displays the name of the Payment Request Page used (if any) when this AC Process triggered. This should be pulled from the “Payment Request Page Name” field from the Payment Request Page. --></help>
+    <label><!-- PR Page --></label>
+    <name>ChargentOrders__PR_Page__c</name>
+</CustomFieldTranslation>

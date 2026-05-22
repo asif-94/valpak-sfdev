@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Selling Franchises - Lead Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Desired_Territory__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>ZVP_Sales_Process_Start_Date__c</fieldNames>
+        <fieldNames>Company</fieldNames>
+        <info>&lt;p&gt;Application - 14 days&lt;/p&gt;</info>
+        <picklistValueName>Application</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Name</fieldNames>
+        <fieldNames>Company</fieldNames>
+        <info>&lt;p&gt;Approved convert to an existing Franchise account or if new a create a new franchise account.&lt;/p&gt;</info>
+        <picklistValueName>Approved</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Desired_Territory__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>ZVP_Sales_Process_Start_Date__c</fieldNames>
+        <fieldNames>Company</fieldNames>
+        <info>&lt;p&gt;Blue Book - 7 days&lt;/p&gt;</info>
+        <picklistValueName>Blue Book</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Desired_Territory__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>ZVP_Sales_Process_Start_Date__c</fieldNames>
+        <fieldNames>Company</fieldNames>
+        <info>&lt;p&gt;FDD Review - 14 days&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>FDD Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Desired_Territory__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>ZVP_Sales_Process_Start_Date__c</fieldNames>
+        <info>&lt;p&gt;Lead - 5 days&lt;/p&gt;</info>
+        <picklistValueName>Lead</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Desired_Territory__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>ZVP_Sales_Process_Start_Date__c</fieldNames>
+        <fieldNames>Company</fieldNames>
+        <info>&lt;p&gt;Meet the Family Day - 14 days&lt;/p&gt;</info>
+        <picklistValueName>Meet the Family Day</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Desired_Territory__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>ZVP_Sales_Process_Start_Date__c</fieldNames>
+        <fieldNames>Company</fieldNames>
+        <info>&lt;p&gt;Projection &amp;amp; Business Plan - 21 days&lt;/p&gt;</info>
+        <picklistValueName>Projection &amp; Business Plan</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Desired_Territory__c</fieldNames>
+        <fieldNames>Email</fieldNames>
+        <fieldNames>Status</fieldNames>
+        <fieldNames>ZVP_Reason__c</fieldNames>
+        <picklistValueName>Unqualified</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>ZVP_Selling_Franchises_Lead</recordTypeName>
+</PathAssistant>

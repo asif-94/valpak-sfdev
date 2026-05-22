@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Times that this AC has finished without receiving the payment --></help>
+    <label><!-- # AC Process Finished Unsuccessful --></label>
+    <name>ChargentBase__AC_Process_Finished_Unsuccessful__c</name>
+</CustomFieldTranslation>

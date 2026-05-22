@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Data_Return_Format__c</fullName>
+    <inlineHelpText>Indicates the level of geography that should be used for the List Count output</inlineHelpText>
+    <label>Data Return Format</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Grand Total</fullName>
+                <default>false</default>
+                <label>Grand Total</label>
+            </value>
+            <value>
+                <fullName>State</fullName>
+                <default>false</default>
+                <label>State</label>
+            </value>
+            <value>
+                <fullName>County</fullName>
+                <default>false</default>
+                <label>County</label>
+            </value>
+            <value>
+                <fullName>Zip Codes</fullName>
+                <default>false</default>
+                <label>Zip Codes</label>
+            </value>
+            <value>
+                <fullName>Carrier Route</fullName>
+                <default>false</default>
+                <label>Carrier Route</label>
+            </value>
+            <value>
+                <fullName>ZIP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ZIP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

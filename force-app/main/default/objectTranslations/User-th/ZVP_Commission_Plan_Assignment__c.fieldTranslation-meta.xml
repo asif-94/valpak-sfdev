@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Changing value will update commission plans assigned to user given effective date --></help>
+    <label><!-- Commission Plan Assignment --></label>
+    <name>ZVP_Commission_Plan_Assignment__c</name>
+</CustomFieldTranslation>

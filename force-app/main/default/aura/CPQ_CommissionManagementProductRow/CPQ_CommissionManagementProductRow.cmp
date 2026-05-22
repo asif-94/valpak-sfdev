@@ -1,0 +1,126 @@
+<!--
+ - Created by austin.turner on 2019-02-25.
+ -->
+
+<aura:component description="CPQ_CommissionManagementProductRow">
+
+    <aura:attribute name="viewOnly" type="boolean" default="true" />
+    <aura:attribute name="userStaffOptions" type="List" default="[]" />
+    <aura:attribute
+        name="commissionsModelRow" type="CPQ_CommissionModel"
+        description="UI representation of quote lines combined by product id and commissions data nested within" />
+    <aura:attribute
+        name="summarizedDetails" type="Map" description="Summary of information to include on collapsed row" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler
+        name="CPQ_CommissionManagementDetailAction_EV"
+        event="c:CPQ_CommissionManagementDetailAction_EV"
+        action="{!c.handleDetailAction}"
+    />
+
+    <aura:handler
+        name="CPQ_CommissionManagementExpand_EV"
+        event="c:CPQ_CommissionManagementExpand_EV"
+        action="{!c.onToggleExpand}"
+    />
+
+    <aura:registerEvent name="CPQ_CommissionManagementChanged_EV" type="c:CPQ_CommissionManagementChanged_EV" />
+
+    <tr
+        aria-level="1"
+        aria-posinset="1"
+        aria-selected="false"
+        aria-setsize="2"
+        aria-expanded="{!v.commissionsModelRow.expanded}"
+        class="slds-hint-parent parent-table-row"
+        tabindex="0"
+    >
+        <th class="slds-tree__item parent-table-cell" data-label="ProductName" scope="row">
+            <div onclick="{!c.onToggleExpand}">
+                <lightning:buttonIcon
+                    iconName="utility:chevronright" variant="bare" class="slds-m-right_x-small"
+                    alternativeText="Expand row" />
+                <span class="slds-truncate" title="{!v.commissionsModelRow.label}">
+                    {!v.commissionsModelRow.label}
+                </span>
+                <aura:if isTrue="{! and(!v.commissionsModelRow.unifiedDetailLines, !v.commissionsModelRow.expanded)}">
+                    <span class="slds-m-left--xx-small">
+                        <lightning:helptext
+                            content="This product has different commissions for specific months, expand to view and make additional changes."
+                        />
+                    </span>
+                </aura:if>
+                <!--Save Error-->
+                <aura:if isTrue="{! and(v.commissionsModelRow.saveError, !v.commissionsModelRow.expanded)}">
+                    <lightning:helptext
+                        class="slds-m-left--xx-small"
+                        iconName="utility:warning"
+                        iconVariant="warning"
+                        content="One or more lines have errors that must be corrected before saving."
+                    />
+                </aura:if>
+            </div>
+        </th>
+        <aura:if isTrue="{! and(!v.commissionsModelRow.unifiedDetailLines, !v.commissionsModelRow.expanded)}">
+            <td colspan="5" class="parent-table-cell">
+                <em class="text-color-brand" onclick="{!c.onToggleExpand}">Expand to see details</em>
+            </td>
+            <aura:set attribute="else">
+                <td class="parent-table-cell" data-label="Staff Name" />
+                <!--DEPRECATING SUPP STAFF - ALL LOGIC REMAINS, JUST HIDING COLUMN-->
+                <!--<td class="parent-table-cell" data-label="Supplemental Staff" role="gridcell" />-->
+                <td class="parent-table-cell" data-label="Responsibility %" role="gridcell" />
+                <td class="parent-table-cell" data-label="Override %" role="gridcell" />
+                <td class="parent-table-cell" data-label="Notes" role="gridcell" />
+                <td class="parent-table-cell" data-label="Dates" role="gridcell" />
+                <!--<td class="parent-table-cell" data-label="End" role="gridcell" />-->
+                <td class="parent-table-cell" data-label="Detail Actions" role="gridcell" />
+            </aura:set>
+        </aura:if>
+    </tr>
+
+    <!--Only iterate first commissionsLineRow if collapsed and data is unified-->
+    <aura:if
+        isTrue="{!and(!v.commissionsModelRow.expanded, v.commissionsModelRow.unifiedDetailLines, v.commissionsModelRow.lines.length > 0)}">
+        <aura:iteration items="{!v.commissionsModelRow.lines}" var="commissionsLineRow" start="0" end="1">
+            <aura:iteration items="{!commissionsLineRow.details}" var="commissionDetailRow" indexVar="i">
+                <c:CPQ_CommissionManagementDetailRow
+                    viewOnly="{!v.viewOnly}"
+                    idx="{!i}"
+                    userStaffOptions="{!v.userStaffOptions}"
+                    isUnifiedView="true"
+                    onlyOneLine="{!v.commissionsModelRow.lines.length == 1}"
+                    dateSelectOptions="{!commissionsLineRow.dateSelectOptions}"
+                    commissionsLineRow="{!commissionsLineRow}"
+                    commissionDetailRow="{!commissionDetailRow}"
+                    commissionsLineRowCount="{!v.commissionsModelRow.lines.length}"
+                    allowDateAdjustments="{!commissionsLineRow.allowDateAdjustments}"
+                />
+            </aura:iteration>
+        </aura:iteration>
+    </aura:if>
+
+    <!-- Show lines with details if expanded -->
+    <aura:if isTrue="{!v.commissionsModelRow.expanded}">
+        <aura:iteration items="{!v.commissionsModelRow.lines}" var="commissionsLineRow"  indexVar="lineIdx">
+            <aura:iteration items="{!commissionsLineRow.details}" var="commissionDetailRow" indexVar="i">
+                <c:CPQ_CommissionManagementDetailRow
+                    viewOnly="{!v.viewOnly}"
+                    idx="{!i}"
+                    userStaffOptions="{!v.userStaffOptions}"
+                    isUnifiedView="false"
+                    onlyOneLine="{!v.commissionsModelRow.lines.length == 1}"
+                    showCloneButton="{!lineIdx != (v.commissionsModelRow.lines.length - 1)}"
+                    dateSelectOptions="{!commissionsLineRow.dateSelectOptions}"
+                    commissionsLineRow="{!commissionsLineRow}"
+                    commissionDetailRow="{!commissionDetailRow}"
+                    commissionsLineRowCount="{!v.commissionsModelRow.lines.length}"
+                    allowDateAdjustments="{!commissionsLineRow.allowDateAdjustments}"
+                />
+            </aura:iteration>
+        </aura:iteration>
+    </aura:if>
+
+
+</aura:component>

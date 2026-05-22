@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Background Job Key is Unique Key to Identify the Job Info and Keep Track Successful Date Times and Additional Parameters. --></help>
+    <label><!-- Background Job Key --></label>
+    <name>Background_Job_Key__c</name>
+</CustomFieldTranslation>

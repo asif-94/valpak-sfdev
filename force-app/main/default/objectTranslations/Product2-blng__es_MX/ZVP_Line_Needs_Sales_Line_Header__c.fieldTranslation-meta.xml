@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Should be marked true on the product option, which twins to the quote line. --></help>
+    <label><!-- Line Needs Sales Line Header --></label>
+    <name>ZVP_Line_Needs_Sales_Line_Header__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- &lt;Sequence&gt; Campaign criteria has run --></label>
+    <name>RDNACadence__sequence_hasCampaignCriteriaRun__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,83 @@
+<apex:page showHeader="false" standardStylesheets="false" id="page" sidebar="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Payment Cancelled</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="stylesheet" type="text/css" href="http://www.skulocal.com/emails/b2c/fonts/Hurme_Web_Fonts/Hurme_Web_Fonts.css"/>
+
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+
+<!-- jQuery library -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<!-- Latest compiled JavaScript -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<!-- Custom CSS -->
+<apex:stylesheet value="{!URLFOR($Resource.chargentpayments, '/payment/styles/pay.css')}"/>
+<!-- <link rel="stylesheet" type="text/css" href="styles/pay.css"/> -->
+    
+
+</head>
+
+<body>
+    
+    <!-- Master Header STARTS HERE -->
+    <div class="master-header-container">
+        <div class="container-fluid">
+            <div class="row master-header">
+                <div class="col-xs-12 text-center logo">
+                     <apex:image url="{!URLFOR($Resource.chargentpayments, '/payment/images/ValpakLogo_Reversed.png')}" style="display: block; margin: 0 auto; margin-bottom: 20px;"/> <!-- height="100px" width="410px"  -->
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <!-- Master Header ENDS HERE -->
+
+    <!-- Green Bar -->
+    <div class="green-bar">
+    </div>
+    
+    
+    <!-- MAIN CONTENT STARTS HERE -->
+    <div class="main-content light-blue">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12 text-center">
+                    
+                  <apex:image url="{!URLFOR($Resource.chargentpayments, '/payment/images/PaymendFailed_Image.png')}" style="width: 100%; max-width: 350px;" alt="payment failed"/> <br/> <br/>
+                  <h2 style="margin-top:40px;">Payment Cancelled.</h2><br/> <br/>
+                  <p>If you have any questions about your account,  <br/>
+                    please contact your Valpak<sup>&reg;</sup> sales representative.<br/>
+                  </p>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <!-- MAIN CONTENT ENDS HERE -->
+    
+    
+    
+    <footer>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <p class="text-center" style="font-size:12px; color:#716F6F">
+                         Valpak is a registered trademark of Valpak Direct Systems, Inc., its subsidiaries and affiliates. 
+                        &copy; <script>document.write(new Date().getFullYear())</script> Valpak Direct Marketing Systems, Inc. All Rights Reserved.</p>
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
+        
+</body>
+</html>
+
+</apex:page>

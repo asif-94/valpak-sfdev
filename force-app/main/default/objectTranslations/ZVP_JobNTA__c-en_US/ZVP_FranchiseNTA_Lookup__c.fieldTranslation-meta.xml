@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- FranchiseNTA Lookup --></help>
+    <label><!-- FranchiseNTA Lookup --></label>
+    <name>ZVP_FranchiseNTA_Lookup__c</name>
+    <relationshipLabel><!-- Job NTAs --></relationshipLabel>
+</CustomFieldTranslation>

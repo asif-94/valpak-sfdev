@@ -1,0 +1,173 @@
+<template>
+
+    <div class="version-header">
+
+        <!-- LEFT SIDE -->
+        <div class="version-main">
+
+            <!-- DROPDOWN MODE -->
+            <template if:true={useDropdown}>
+                <template if:true={isDropdownReady}>
+                    <div class="version-dropdown slds-grid slds-align-center">
+
+                        <!-- LABEL -->
+                        <div class="column-header">
+                            Versions
+                        </div>
+
+                        <!-- TRIGGER -->
+                        <div class="dropdown-trigger" onclick={toggleMenu}>
+                            {activeVersionLabel}
+                            <lightning-icon icon-name="utility:down" size="x-small"></lightning-icon>
+                        </div>
+
+                        <!-- POPOVER -->
+                        <template if:true={showMenu}>
+                            <div class="version-popover slds-popover slds-popover_panel slds-nubbin_top-left">
+
+                                <div class="slds-popover__body">
+
+                                    <!-- VERSION LIST -->
+                                    <template if:true={hasVersions}>
+                                        <template for:each={decoratedVersions} for:item="version">
+
+                                            <div key={version.key} class="version-row">
+
+                                                <!-- SELECT -->
+                                                <div
+                                                    class="version-row-label"
+                                                    data-index={version.versionIndex}
+                                                    onclick={handleMenuSelect}>
+
+                                                    <span if:true={version.isActive}>✓ </span>
+                                                    {version.versionLabel}
+                                                </div>
+
+                                                <!-- ACTIONS -->
+                                                <div class="version-row-actions">
+
+                                                    <lightning-button-icon
+                                                        icon-name="utility:edit"
+                                                        variant="bare"
+                                                        data-index={version.versionIndex}
+                                                        onclick={handleRename}>
+                                                    </lightning-button-icon>
+
+                                                    <lightning-button-icon
+                                                        icon-name="utility:delete"
+                                                        variant="bare"
+                                                        class="slds-text-color_error"
+                                                        data-index={version.versionIndex}
+                                                        onclick={handleDelete}>
+                                                    </lightning-button-icon>
+
+                                                </div>
+
+                                            </div>
+
+                                        </template>
+                                    </template>
+
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+                </template>
+            </template>
+
+            <!-- TAB MODE -->
+            <template if:false={useDropdown}>
+
+                    <div class="version-tabs">
+                        <template if:true={hasVersions}>
+                            <template if:true={hasMultipleVersions}>
+                                <template for:each={decoratedVersions} for:item="version">
+
+                                    <div
+                                        key={version.key}
+                                        class={version.tabClass}
+                                        data-index={version.versionIndex}
+                                        onclick={handleTabClick}>
+
+                                        <template if:false={version.isEditing}>
+                                            {version.versionLabel}
+                                        </template>
+
+                                        <template if:true={version.isEditing}>
+                                            <div data-editing="true">
+                                                <lightning-input
+                                                    variant="label-hidden"
+                                                    value={renameDraft}
+                                                    onchange={handleRenameChange}
+                                                    onkeydown={handleKey}>
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+
+                                        <!-- ACTIONS -->
+                                        <template if:false={version.isEditing}>
+                                            <div class="version-actions">
+                                                <lightning-button-icon
+                                                    data-action="true"
+                                                    icon-name="utility:edit"
+                                                    size="small"
+                                                    variant="bare"
+                                                    data-index={version.versionIndex}
+                                                    onclick={handleRename}>
+                                                </lightning-button-icon>
+
+                                                <lightning-button-icon
+                                                    data-action="true"
+                                                    icon-name="utility:delete"
+                                                    size="small"
+                                                    variant="bare"
+                                                    icon-class="slds-text-color_error"
+                                                    data-index={version.versionIndex}
+                                                    onclick={handleDelete}>
+                                                </lightning-button-icon>
+                                            </div>
+                                        </template>
+
+                                        
+                                        <template if:true={version.isEditing}>
+
+                                            <div class="version-actions">
+
+                                                <lightning-button-icon
+                                                    icon-name="utility:check"
+                                                    variant="bare"
+                                                    onclick={handleRenameSave}>
+                                                </lightning-button-icon>
+
+                                                <lightning-button-icon
+                                                    icon-name="utility:close"
+                                                    variant="bare"
+                                                    onclick={handleRenameCancel}>
+                                                </lightning-button-icon>
+
+                                            </div>
+
+                                        </template>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+                    </div>
+        
+            </template>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="version-actions-right">
+            <lightning-button
+                label="Add Version"
+                icon-name="utility:add"
+                variant="brand-outline"
+                onclick={handleAddVersion}>
+            </lightning-button> 
+        </div>
+
+    </div>
+
+</template>

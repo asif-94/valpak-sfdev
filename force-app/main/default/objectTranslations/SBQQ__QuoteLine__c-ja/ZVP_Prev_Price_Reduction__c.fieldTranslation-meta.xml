@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Prev Price &gt; 0 and Net Monthly Unit Price &lt; Prev Price --></help>
+    <label><!-- Prev Price Reduction --></label>
+    <name>ZVP_Prev_Price_Reduction__c</name>
+</CustomFieldTranslation>

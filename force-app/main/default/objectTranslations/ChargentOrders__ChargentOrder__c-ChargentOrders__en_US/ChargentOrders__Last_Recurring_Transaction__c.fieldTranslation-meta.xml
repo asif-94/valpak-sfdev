@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Date the last Recurring Transaction successfully processed. This ignores manual charges. --></help>
+    <label><!-- Last Recurring Transaction --></label>
+    <name>ChargentOrders__Last_Recurring_Transaction__c</name>
+</CustomFieldTranslation>

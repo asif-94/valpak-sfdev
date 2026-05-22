@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_Requests_Jim_Beaton</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Franchise_Name__c</columns>
+    <columns>ZVP_Requestor_User__c</columns>
+    <columns>ZVP_List_Request_Status__c</columns>
+    <columns>ZVP_List_Type__c</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_List_Request__c</columns>
+    <columns>ZVP_Order_Placed__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_List_Request_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Cancelled by Rep,Completed</value>
+    </filters>
+    <filters>
+        <field>ZVP_List_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Life Event</value>
+    </filters>
+    <label>List Requests - Jim Beaton</label>
+    <sharedTo>
+        <group>Solo_Coordinator</group>
+    </sharedTo>
+</ListView>

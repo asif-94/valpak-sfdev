@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>When given an account name, finds all invoices eligible for resend and returns the results to the user for selection.</description>
+    <developerName>Invoice_Find_Eligible_for_Resend</developerName>
+    <invocationTarget>Invoice_Find_Eligible_for_Resend</invocationTarget>
+    <invocationTargetType>generatePromptResponse</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Invoice_Find_Eligible_for_Resend</localDeveloperName>
+    <masterLabel>Invoice - Find Eligible for Resend</masterLabel>
+    <progressIndicatorMessage>Finding Eligible Invoices...</progressIndicatorMessage>
+</GenAiFunction>

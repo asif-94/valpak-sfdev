@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- is Parent Owner Same --></label>
+    <name>ZVP_is_Parent_Owner_Same__c</name>
+</CustomFieldTranslation>

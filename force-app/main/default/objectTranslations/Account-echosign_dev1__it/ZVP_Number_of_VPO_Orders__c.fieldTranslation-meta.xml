@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total Number of VPO Orders --></help>
+    <label><!-- Number of VPO Orders --></label>
+    <name>ZVP_Number_of_VPO_Orders__c</name>
+</CustomFieldTranslation>

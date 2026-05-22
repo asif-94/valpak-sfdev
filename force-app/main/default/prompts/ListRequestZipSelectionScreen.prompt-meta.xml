@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>List Request Zip Selection Screen</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;List Requests for Event Postcards now have a Zip Code selection screen built inside Salesforce.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Use this screen to help determine which zip codes to use on your List Request instead of the spreadsheet on INVP.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.insidevalpak.com/wp-content/uploads/Event-Postcard-List-Request-Zip-Selection-Screen.mp4&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Watch Training Video Here&lt;/a&gt;&lt;/p&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <description>Zip Code selection screen for Life Event List Requests</description>
+        <displayType>DockedComposer</displayType>
+        <endDate>2023-04-28</endDate>
+        <header>SALESFORCE ENHANCEMENT</header>
+        <isPublished>false</isPublished>
+        <masterLabel>List Request Zip Selection Screen</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>false</shouldIgnoreGlobalDelay>
+        <startDate>2023-04-19</startDate>
+        <targetPageKey1>home</targetPageKey1>
+        <targetPageType>standard__namedPage</targetPageType>
+        <timesToDisplay>2</timesToDisplay>
+        <title>List Request Zip Selection Screen</title>
+        <userAccess>Everyone</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

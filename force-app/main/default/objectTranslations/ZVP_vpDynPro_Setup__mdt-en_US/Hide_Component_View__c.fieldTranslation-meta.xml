@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Hide Component View will Not show Data view on Page but Popup message will display as per S22, S23 Parameters. --></help>
+    <label><!-- S25: Hide Component View --></label>
+    <name>Hide_Component_View__c</name>
+</CustomFieldTranslation>

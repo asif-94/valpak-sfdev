@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- First Distribution Added By --></label>
+    <name>ZVP_First_Distribution_Added_By__c</name>
+    <relationshipLabel><!-- Quotes (First Distribution Added By) --></relationshipLabel>
+</CustomFieldTranslation>

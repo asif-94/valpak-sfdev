@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Franchise</fullName>
+        <default>false</default>
+        <label>Franchise</label>
+    </customValue>
+    <customValue>
+        <fullName>National Sales</fullName>
+        <default>false</default>
+        <label>National Sales</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <description>Pardot business unit is updated by RTBS flow on Lead and contact</description>
+    <masterLabel>Pardot Business Unit</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

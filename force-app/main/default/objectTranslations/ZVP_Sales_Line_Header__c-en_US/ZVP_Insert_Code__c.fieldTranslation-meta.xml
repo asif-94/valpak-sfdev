@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Desoto Insert Code (Clipp Product Code) --></help>
+    <label><!-- Insert Code --></label>
+    <name>ZVP_Insert_Code__c</name>
+</CustomFieldTranslation>

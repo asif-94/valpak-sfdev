@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- checked if a client has not ordered from Valpak within the past 13 months --></help>
+    <label><!-- Churned --></label>
+    <name>ZVP_Churned__c</name>
+</CustomFieldTranslation>

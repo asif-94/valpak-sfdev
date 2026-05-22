@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Configuration Attribute for Products --></help>
+    <label><!-- Campaign Type --></label>
+    <name>ZVP_Campaign_Type__c</name>
+</CustomFieldTranslation>

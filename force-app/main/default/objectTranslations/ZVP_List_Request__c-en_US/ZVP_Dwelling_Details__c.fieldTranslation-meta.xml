@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Dwelling Types --></help>
+    <label><!-- Dwelling Details --></label>
+    <name>ZVP_Dwelling_Details__c</name>
+    <picklistValues>
+        <masterLabel>All Addresses (Business and Residential)</masterLabel>
+        <translation><!-- All Addresses (Business and Residential) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Business Only</masterLabel>
+        <translation><!-- Business Only --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Provide More Detail</masterLabel>
+        <translation><!-- Provide More Detail --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Residential Only</masterLabel>
+        <translation><!-- Residential Only --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Compensation Calculations</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Compensation Calculations</value>
+    </caseValues>
+    <layouts>
+        <layout>Compensation Calculations Layout - Manually Created</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Compensation Calculations Layout - System Generated</layout>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Amounts --></label>
+            <section>Amounts</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Related --></label>
+            <section>Related</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Mass Update Payroll DT and Checkbox --></label>
+        <name>Mass_Update_Payroll_DT_and_Checkbox</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Manually Created Compensation Calculation record --></description>
+        <label><!-- Manual Comp Calculation --></label>
+        <name>ZVP_Manual_Comp_Calculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- System Generated Calculation record --></description>
+        <label><!-- System Comp Calculation --></label>
+        <name>ZVP_System_Comp_Calculation</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- For a Manual Compensation Calculation record, no Calc Comm Rate is allowed --></errorMessage>
+        <name>Calc_Comm_Rate_Update_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- For a manual Compensation Calculation record, no Calc Net Total is allowed --></errorMessage>
+        <name>Calc_Net_Total_Update_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Compensation Date and Calc Comp Amount cannot be modified --></errorMessage>
+        <name>Cannot_Change_System_Comp_Date_Amt</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Can only be set to &apos;Pending Paid Invoice&apos; if Invoice is not Paid --></errorMessage>
+        <name>Invoice_Payment_Status_Check_Paid</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Only a Paid Invoice can be set to Eligible for Approval --></errorMessage>
+        <name>Invoice_Payment_Status_Check_onApproval</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- A Paid Invoice Commissions cannot be set to Pending Paid Invoice --></errorMessage>
+        <name>Invoice_Payment_Status_Check_onPending</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Rejecting requires status to be Rejected and Latest Rejected Reason selected. --></errorMessage>
+        <name>Latest_Rejected_Reason_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Export not allowed for running user. --></errorMessage>
+        <name>Lock_Export_Fields</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This record must remain rejected as it was previously paid in other system. --></errorMessage>
+        <name>No_Change_Allowed_Paid_In_Other_System</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- For a Manual Compensation Calculation record, once the status is Submitted it is not allowed to be switched back to any other status.  Create a negative Manual Compensation record to offset if needed. --></errorMessage>
+        <name>Once_Submitted_Setting_Back_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- For a Manual Compensation Calculation record, New records can start with &apos;Eligible for Approval&apos; --></errorMessage>
+        <name>Prevent_Create_Status_Manual_Record</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- For a Manual Compensation Calculation record, New records can&apos;t have a status of &quot;Submitted&quot; or &quot;Rejected&quot;. --></errorMessage>
+        <name>Prevent_Create_Status_Submitted_Rejected</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You do not have permission to make this status change --></errorMessage>
+        <name>Status_Change_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invalid Status Change. --></errorMessage>
+        <name>Validate_Status_Changes</name>
+    </validationRules>
+</CustomObjectTranslation>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RestrictionRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <description>Restrict SDR commission access to Self</description>
+    <enforcementType>Restrict</enforcementType>
+    <masterLabel>Comp Calc SDR Profile Share to Self</masterLabel>
+    <recordFilter>ZVP_User_Staff__r.ZVP_User__c=$User.Id</recordFilter>
+    <targetEntity>ZVP_Compensation_Calculations__c</targetEntity>
+    <userCriteria>$User.ProfileId=&apos;00e0V000002RtlGQAS&apos;</userCriteria>
+    <version>1</version>
+</RestrictionRule>

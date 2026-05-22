@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Created - Pending office ops action to run/ set up charges
+Active - Recurring charges currently running
+Completed - All consented charges have been run
+Canceled - Error or client request to revoke consent
+Hold - Temporary wait to work consent
+Auto Charge Pending - System will process consent
+Auto Charge Failed - Transaction failed when attempted to process consent -->
+    </help>
+    <label><!-- Consent Status --></label>
+    <name>ZVP_Consent_Status__c</name>
+    <picklistValues>
+        <masterLabel>Active</masterLabel>
+        <translation><!-- Active --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Charge Failed</masterLabel>
+        <translation><!-- Auto Charge Failed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto Charge Pending</masterLabel>
+        <translation><!-- Auto Charge Pending --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Canceled</masterLabel>
+        <translation><!-- Canceled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Completed</masterLabel>
+        <translation><!-- Completed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Created</masterLabel>
+        <translation><!-- Created --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hold</masterLabel>
+        <translation><!-- Hold --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

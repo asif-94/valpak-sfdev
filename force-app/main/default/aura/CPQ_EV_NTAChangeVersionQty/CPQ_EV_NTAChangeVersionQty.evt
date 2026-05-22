@@ -1,0 +1,6 @@
+<!--
+ - Created by austin.turner on 2019-02-05.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_EV_NTAChangeVersionQty">
+</aura:event>

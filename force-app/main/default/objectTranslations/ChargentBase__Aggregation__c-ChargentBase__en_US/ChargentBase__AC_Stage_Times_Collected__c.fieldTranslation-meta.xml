@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The number of times this ac stage successfully collected the payment. --></help>
+    <label><!-- AC Stage Times Collected --></label>
+    <name>ChargentBase__AC_Stage_Times_Collected__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assigned to Users with Role &apos;Clipper of National Sales&apos;  and group is in Gateway Criteria Based Sharing</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <name>Support Regular Reps &amp; Reseller Business</name>
+</Group>

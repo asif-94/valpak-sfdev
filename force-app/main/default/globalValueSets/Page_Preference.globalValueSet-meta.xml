@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Beginning</fullName>
+        <default>false</default>
+        <label>Beginning</label>
+    </customValue>
+    <customValue>
+        <fullName>Middle</fullName>
+        <default>false</default>
+        <label>Middle</label>
+    </customValue>
+    <customValue>
+        <fullName>End</fullName>
+        <default>false</default>
+        <label>End</label>
+    </customValue>
+    <customValue>
+        <fullName>Left Bottom</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Left Bottom</label>
+    </customValue>
+    <customValue>
+        <fullName>Right Middle</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Right Middle</label>
+    </customValue>
+    <customValue>
+        <fullName>Right Top</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Right Top</label>
+    </customValue>
+    <customValue>
+        <fullName>Left Middle</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Left Middle</label>
+    </customValue>
+    <customValue>
+        <fullName>Right Bottom</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Right Bottom</label>
+    </customValue>
+    <description>Page Preference</description>
+    <masterLabel>Page Preference</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

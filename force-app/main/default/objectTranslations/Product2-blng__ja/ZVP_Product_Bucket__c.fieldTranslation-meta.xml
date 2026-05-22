@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Clipper Product Bucket --></help>
+    <label><!-- Product Bucket --></label>
+    <name>ZVP_Product_Bucket__c</name>
+</CustomFieldTranslation>

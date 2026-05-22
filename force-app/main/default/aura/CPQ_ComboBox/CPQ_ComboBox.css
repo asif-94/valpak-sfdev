@@ -1,0 +1,19 @@
+/**
+ * Created by austinturner on 3/14/18.
+ */
+.THIS .combo-container {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.THIS .loading {
+    left: -30px;
+}
+
+.THIS .combo-input {
+    /*box-shadow: rgb(0, 112, 210) 0 0 0 1px inset;*/
+}
+
+.THIS .clear-button {
+    margin-top: -7px;
+}

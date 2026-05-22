@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Action_Type__c</fullName>
+    <inlineHelpText>Type of action for this record.</inlineHelpText>
+    <label>Action Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>ZVP_Queue_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New Contract</fullName>
+                <default>false</default>
+                <label>New Contract</label>
+            </value>
+            <value>
+                <fullName>Updated Distribution</fullName>
+                <default>false</default>
+                <label>Updated Distribution</label>
+            </value>
+            <value>
+                <fullName>Amended Contract</fullName>
+                <default>false</default>
+                <label>Amended Contract</label>
+            </value>
+            <value>
+                <fullName>New Transaction</fullName>
+                <default>false</default>
+                <label>New Transaction</label>
+            </value>
+            <value>
+                <fullName>Update Transaction</fullName>
+                <default>false</default>
+                <label>Update Transaction</label>
+            </value>
+            <value>
+                <fullName>Statement 30 Day Print</fullName>
+                <default>false</default>
+                <label>Statement 30 Day Print</label>
+            </value>
+            <value>
+                <fullName>Statement 60 Day Print</fullName>
+                <default>false</default>
+                <label>Statement 60 Day Print</label>
+            </value>
+            <value>
+                <fullName>Statement 90 Day Print</fullName>
+                <default>false</default>
+                <label>Statement 90 Day Print</label>
+            </value>
+            <value>
+                <fullName>Statement 1 Year Print</fullName>
+                <default>false</default>
+                <label>Statement 1 Year Print</label>
+            </value>
+            <value>
+                <fullName>Statement All Activity Print</fullName>
+                <default>false</default>
+                <label>Statement All Activity Print</label>
+            </value>
+            <value>
+                <fullName>Statement 30 Day Email</fullName>
+                <default>false</default>
+                <label>Statement 30 Day Email</label>
+            </value>
+            <value>
+                <fullName>Statement 60 Day Email</fullName>
+                <default>false</default>
+                <label>Statement 60 Day Email</label>
+            </value>
+            <value>
+                <fullName>Statement 90 Day Email</fullName>
+                <default>false</default>
+                <label>Statement 90 Day Email</label>
+            </value>
+            <value>
+                <fullName>Statement 1 Year Email</fullName>
+                <default>false</default>
+                <label>Statement 1 Year Email</label>
+            </value>
+            <value>
+                <fullName>Statement All Activity Email</fullName>
+                <default>false</default>
+                <label>Statement All Activity Email</label>
+            </value>
+            <value>
+                <fullName>Dunning 30+ Days Print</fullName>
+                <default>false</default>
+                <label>Dunning 30+ Days Print</label>
+            </value>
+            <value>
+                <fullName>Dunning 60+ Days Print</fullName>
+                <default>false</default>
+                <label>Dunning 60+ Days Print</label>
+            </value>
+            <value>
+                <fullName>Dunning 90+ Days Print</fullName>
+                <default>false</default>
+                <label>Dunning 90+ Days Print</label>
+            </value>
+            <value>
+                <fullName>Dunning 30+ Days Email</fullName>
+                <default>false</default>
+                <label>Dunning 30+ Days Email</label>
+            </value>
+            <value>
+                <fullName>Dunning 60+ Days Email</fullName>
+                <default>false</default>
+                <label>Dunning 60+ Days Email</label>
+            </value>
+            <value>
+                <fullName>Dunning 90+ Days Email</fullName>
+                <default>false</default>
+                <label>Dunning 90+ Days Email</label>
+            </value>
+            <value>
+                <fullName>Invoice</fullName>
+                <default>false</default>
+                <label>Invoice</label>
+            </value>
+            <value>
+                <fullName>New Case</fullName>
+                <default>false</default>
+                <label>New Case</label>
+            </value>
+            <value>
+                <fullName>Update Case</fullName>
+                <default>false</default>
+                <label>Update Case</label>
+            </value>
+            <value>
+                <fullName>Comments Added</fullName>
+                <default>false</default>
+                <label>Comments Added</label>
+            </value>
+            <value>
+                <fullName>File Add</fullName>
+                <default>false</default>
+                <label>File Add</label>
+            </value>
+            <value>
+                <fullName>File Remove</fullName>
+                <default>false</default>
+                <label>File Remove</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>UnApproved</fullName>
+                <default>false</default>
+                <label>UnApproved</label>
+            </value>
+            <value>
+                <fullName>Hold</fullName>
+                <default>false</default>
+                <label>Hold</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+            <value>
+                <fullName>Canceled</fullName>
+                <default>false</default>
+                <label>Canceled</label>
+            </value>
+            <value>
+                <fullName>Amended New Bundle</fullName>
+                <default>false</default>
+                <label>Amended New Bundle</label>
+            </value>
+            <value>
+                <fullName>Dunning Final Email</fullName>
+                <default>false</default>
+                <label>Dunning Final Email</label>
+            </value>
+            <value>
+                <fullName>Dunning Final Print</fullName>
+                <default>false</default>
+                <label>Dunning Final Print</label>
+            </value>
+            <value>
+                <fullName>Group</fullName>
+                <default>false</default>
+                <label>Group</label>
+            </value>
+            <value>
+                <fullName>Campaign</fullName>
+                <default>false</default>
+                <label>Campaign</label>
+            </value>
+            <value>
+                <fullName>CT Num</fullName>
+                <default>false</default>
+                <label>CT Num</label>
+            </value>
+            <value>
+                <fullName>CT Delete</fullName>
+                <default>false</default>
+                <label>CT Delete</label>
+            </value>
+            <value>
+                <fullName>Client</fullName>
+                <default>false</default>
+                <label>Client</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>AccountLocation</controllingFieldValue>
+            <controllingFieldValue>Chargent Transaction</controllingFieldValue>
+            <controllingFieldValue>ClippAccount</controllingFieldValue>
+            <valueName>Update Transaction</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ESPOrder</controllingFieldValue>
+            <controllingFieldValue>Clipp.com</controllingFieldValue>
+            <controllingFieldValue>Clipp Distribution</controllingFieldValue>
+            <controllingFieldValue>Clipp Order</controllingFieldValue>
+            <controllingFieldValue>Save Wrap</controllingFieldValue>
+            <controllingFieldValue>Order Product Summ</controllingFieldValue>
+            <controllingFieldValue>LocalFlavor</controllingFieldValue>
+            <valueName>Approved</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ESPOrder</controllingFieldValue>
+            <controllingFieldValue>Clipp.com</controllingFieldValue>
+            <controllingFieldValue>Save Wrap</controllingFieldValue>
+            <controllingFieldValue>Order Product Summ</controllingFieldValue>
+            <controllingFieldValue>LocalFlavor</controllingFieldValue>
+            <valueName>UnApproved</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ESPOrder</controllingFieldValue>
+            <controllingFieldValue>Clipp.com</controllingFieldValue>
+            <controllingFieldValue>Clipp Order</controllingFieldValue>
+            <controllingFieldValue>Save Wrap</controllingFieldValue>
+            <controllingFieldValue>Order Product Summ</controllingFieldValue>
+            <controllingFieldValue>LocalFlavor</controllingFieldValue>
+            <valueName>Hold</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ESPOrder</controllingFieldValue>
+            <controllingFieldValue>Clipp.com</controllingFieldValue>
+            <controllingFieldValue>Save Wrap</controllingFieldValue>
+            <controllingFieldValue>Order Product Summ</controllingFieldValue>
+            <controllingFieldValue>LocalFlavor</controllingFieldValue>
+            <valueName>Rejected</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ESPOrder</controllingFieldValue>
+            <controllingFieldValue>Clipp.com</controllingFieldValue>
+            <controllingFieldValue>Clipp Order</controllingFieldValue>
+            <controllingFieldValue>Save Wrap</controllingFieldValue>
+            <controllingFieldValue>Order Product Summ</controllingFieldValue>
+            <controllingFieldValue>LocalFlavor</controllingFieldValue>
+            <valueName>Canceled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Tracking</controllingFieldValue>
+            <valueName>Group</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Tracking</controllingFieldValue>
+            <valueName>Campaign</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Tracking</controllingFieldValue>
+            <valueName>CT Num</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Tracking</controllingFieldValue>
+            <valueName>CT Delete</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Advisor</controllingFieldValue>
+            <valueName>Client</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chargent Transaction</controllingFieldValue>
+            <valueName>New Transaction</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contract</controllingFieldValue>
+            <controllingFieldValue>Contract Auto</controllingFieldValue>
+            <valueName>New Contract</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contract</controllingFieldValue>
+            <controllingFieldValue>Contract Auto</controllingFieldValue>
+            <valueName>Updated Distribution</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contract</controllingFieldValue>
+            <controllingFieldValue>Contract Auto</controllingFieldValue>
+            <valueName>Amended Contract</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 30 Day Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 60 Day Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 90 Day Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 1 Year Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement All Activity Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 30 Day Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 60 Day Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 90 Day Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement 1 Year Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Statement</controllingFieldValue>
+            <valueName>Statement All Activity Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning 30+ Days Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning 60+ Days Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning 90+ Days Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning 30+ Days Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning 60+ Days Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning 90+ Days Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning Final Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dunning</controllingFieldValue>
+            <valueName>Dunning Final Print</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Invoice</controllingFieldValue>
+            <valueName>Invoice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AD Request</controllingFieldValue>
+            <valueName>New Case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AD Request</controllingFieldValue>
+            <valueName>Update Case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AD Request</controllingFieldValue>
+            <valueName>Comments Added</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AD Request</controllingFieldValue>
+            <valueName>File Add</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AD Request</controllingFieldValue>
+            <valueName>File Remove</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contract Auto</controllingFieldValue>
+            <valueName>Amended New Bundle</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

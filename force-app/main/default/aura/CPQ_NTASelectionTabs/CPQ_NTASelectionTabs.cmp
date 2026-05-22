@@ -1,0 +1,58 @@
+<!--
+ - Created by austinturner on 3/7/18.
+ -->
+
+<aura:component description="CPQ_NTASelectionTabs">
+
+    <aura:attribute name="local" type="Aura.Component" />
+    <aura:attribute name="localTaxable" type="Aura.Component" />
+
+    <aura:attribute name="outbound" type="Aura.Component" />
+    <aura:attribute name="outboundTaxable" type="Aura.Component" />
+
+    <!--Events-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <lightning:tabset >
+
+        <!--TODO: can lazy load for performance, (or not), can also have parent pass in-->
+
+        <aura:if isTrue="{!v.local}">
+            <lightning:tab >
+                <aura:set attribute="label">
+                    Local
+                </aura:set>
+               {!v.local}
+            </lightning:tab>
+        </aura:if>
+
+        <aura:if isTrue="{!v.localTaxable}">
+            <lightning:tab >
+                <aura:set attribute="label">
+                    Local Taxable
+                </aura:set>
+                {!v.localTaxable}
+            </lightning:tab>
+        </aura:if>
+
+        <aura:if isTrue="{!v.outbound}">
+            <lightning:tab >
+                <aura:set attribute="label">
+                    Outbound
+                </aura:set>
+                {!v.outbound}
+            </lightning:tab>
+        </aura:if>
+
+        <aura:if isTrue="{!v.outboundTaxable}">
+            <lightning:tab >
+                <aura:set attribute="label">
+                    Outbound Taxable
+                </aura:set>
+                {!v.outboundTaxable}
+            </lightning:tab>
+        </aura:if>
+
+    </lightning:tabset>
+
+</aura:component>

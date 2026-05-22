@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Grid_Fields_Editable_Control__c</fullName>
+    <description>Grid Fields Editable Control Key.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Enter String for Each Field to be Editable(1) or Not Editable(0) in the same Order of Fields display.
+            Ex. 0010 (Read only, Read Only, Editable, Read only Fields ). If Blank All Fields are Editable if User has Edit Access.</inlineHelpText>
+    <label>S08:Grid Fields Editable Control</label>
+    <length>30</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

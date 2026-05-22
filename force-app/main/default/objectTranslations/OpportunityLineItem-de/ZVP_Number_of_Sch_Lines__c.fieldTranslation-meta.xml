@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Store Number Sch Lines (Months) for CPG --></help>
+    <label><!-- Number of Sch Lines --></label>
+    <name>ZVP_Number_of_Sch_Lines__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Hold Contract in Out Queue with &apos;No Client&apos; status for this Franchise when the Client Account doesn&apos;t have an External ID. --></help>
+    <label><!-- Hold Contract without Client --></label>
+    <name>ZVP_Hold_Contract_without_Client__c</name>
+</CustomFieldTranslation>

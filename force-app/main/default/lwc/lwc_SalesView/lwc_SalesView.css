@@ -1,0 +1,216 @@
+/**
+ * Created by akantipu on 7/13/2020.
+ */
+
+s1 {
+    display: block;
+    border: 2px dashed red;
+}
+
+
+s2 {
+    display: block;
+    border: 2px solid green;
+}
+
+s3 {
+    display: block;
+    border: 2px dashed blue;
+}
+
+s4 {
+    display: block;
+    border: 2px dashed orange;
+}
+
+s5 {
+    display: block;
+    border: 2px solid indigo;
+}
+
+s6 {
+    display: block;
+    border: 2px dashed darkturquoise;
+}
+
+s7 {
+    display: block;
+    border: 2px dashed darkturquoise;
+}
+.c-container {
+    border: 1px solid #d8dde6;
+    margin: 10px 0 20px 0;
+}
+.page-section {
+    border: solid 1px #ccc;
+    padding: 1rem;
+}
+.page-header,
+.page-footer {
+    height: 50px;
+}
+.page-main {
+    background: #f8f8f8;
+}
+.page-left,
+.page-right {
+    background: #f0efef;
+}
+.header-column {
+    padding: 0 2rem;
+}
+.field-title {
+    font-size: .75rem;
+    line-height: 1.25;
+    color: #54698d;
+    margin-bottom: .25rem;
+}
+
+.sticky-header {
+    position: fixed;
+    top: 1;
+}
+
+.table-container {
+    max-height: 600px; /* Set a height for the table container */
+    overflow-y: auto; /* Enable vertical scrolling */
+    border: 1px solid #dcdcdc; /* Optional: Add border */
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table th {
+    position: sticky;
+    top: 0; /* Stick the header to the top */
+    background: #f4f4f4; /* Add background to header */
+    z-index: 1; /* Ensure the header stays above the table rows */
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #dcdcdc;
+}
+
+.custom-table td {
+    padding: 8px;
+    border-bottom: 1px solid #dcdcdc;
+}
+.tab-container {
+    display: flex;                /* Arrange left and middle sections in a row */
+    gap: 30px;                    /* Add spacing between sections */
+    padding: 15px;                /* Add padding around the container */
+    align-items: center;          /* Align items vertically in the center */
+}
+
+.left-section {
+    font-weight: bold;
+    padding-right: 20px; 
+}
+
+.middle-section {
+    text-align: center;
+}
+
+.middle-section span {
+    white-space: nowrap;          /* Prevent wrapping of the text */
+}
+
+.middle-section span strong {
+    margin-left: 5px;             /* Space between label and value */
+}
+
+.alert-message {
+    color: #FF5733;               /* Replace with your red color code */
+    font-weight: bold;            /* Make the alert bold */
+    margin-top: 10px;             /* Add space above the alert message */
+    text-align: center;           /* Center the alert message */
+}
+
+.tab-data-table {
+    margin-top: 15px;             /* Add spacing between the header and data table */
+}
+
+
+.accepted-sales {
+    font-weight: bold;
+    padding-left: 10px; /* Space between Accepted Sales and main attributes */
+    color: #038103;
+}
+
+/* Centered Main Attributes (issueKey, mailer, mailerDate) */
+.main-attributes {
+    text-align: center;
+}
+.alert-main {              
+        
+   /* margin-top: 10px;*/             /* Add space above the alert message */
+    text-align: center;           /* Center the alert message */
+}
+.bold-text {
+    font-weight: bold;
+}
+.attribute {
+   /* margin-left: 5px; /* Minimal space between attribute and value */
+    text-align: center;
+}
+.attributes-container {
+    
+   position: absolute;
+   left: 50%;
+    transform: translateX(-50%);  /* Center the attributes horizontally */
+    display: flex;
+    align-items: center;  /* Vertically center the attributes */
+}
+   
+.container {
+    display: flex; /* Align everything in a row */
+    align-items: center; /* Vertically center content */
+    padding: 10px; /* Add spacing around the container */
+    gap: 20px; /* Add space between static text and data */
+}
+
+.status-text {
+    color: green; /* Green color for static text */
+    font-weight: bold; /* Make it bold */
+    padding-right: 20px; /* Add space between static text and the data */
+    flex-shrink: 0; /* Ensure it doesn't shrink when resizing */
+}
+
+.data-container {
+    display: flex; /* Align labels and values in a single row */
+    justify-content: center; /* Center horizontally */
+    gap: 10px; /* Add space between label-value pairs */
+    flex-grow: 1; /* Allow it to take up remaining space */
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+.label {
+    font-weight: normal; /* Keep labels normal weight */
+}
+.status-text-pending {
+    color: #FFC107; /* Green color for static text */
+    font-weight: bold; /* Make it bold */
+    padding-right: 20px; /* Add space between static text and the data */
+    flex-shrink: 0; /* Ensure it doesn't shrink when resizing */
+}
+.sticky-column {
+    position: sticky;
+    left: 0;
+    background-color: #f3f3f3; /* Optional: Matches SLDS gray bg */
+    z-index: 2; /* Make sure it's above other columns */
+    border-right: 1px solid #d8dde6; /* Optional: visual separation */
+}
+.red-heading {
+    color: red;
+}
+.spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+.loading-message {
+    margin-top: 10px;
+    font-weight: bold;
+}

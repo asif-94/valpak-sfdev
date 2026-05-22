@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Commission % modifier.  Applied against the Flat Commissions and Override Commissions for Aging or Mark Up/Down modifiers. --></help>
+    <label><!-- Commission % --></label>
+    <name>ZVP_Commission_Percentage__c</name>
+</CustomFieldTranslation>

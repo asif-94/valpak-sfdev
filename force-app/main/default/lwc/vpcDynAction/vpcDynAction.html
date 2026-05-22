@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="custom:custom63">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+
+        <div class="slds-p-around_small">
+            <lightning-accordion allow-multiple-sections-open=false active-section-name="">
+                <lightning-accordion-section name="step" label="Expand to Follow the Steps ">
+                    <div slot="actions">
+                        <!-- Only show Submit when pastedData has a value -->
+                    <template if:true={hasPastedData}>
+                        <div class="slds-m-top_small">
+                            <lightning-button 
+                                label="Submit" 
+                                variant="brand" 
+                                onclick={handleSubmit}>
+                            </lightning-button>
+                        </div>
+                    </template>
+                    </div>
+             
+                <div class="slds-m-top_small">
+                   {step1Comments}
+                </div>
+                <div class="slds-m-top_small">
+                   {step2Comments}
+                </div>
+                <div class="slds-m-top_small">
+                   {step3Comments}
+                </div>
+                 <!-- Users can press CTRL+V / CMD+V here -->
+                <lightning-textarea
+                    value={pastedData}
+                    onchange={handlePaste}
+                    placeholder="Paste Data Here">
+                </lightning-textarea>
+
+
+                
+             
+            </lightning-accordion-section>
+            </lightning-accordion>
+        </div>
+
+    </lightning-card>
+</template>

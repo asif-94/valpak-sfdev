@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Give Owned Users (Owners and above) access to CRM Revenue Intelligence license and access to the Prediction component.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Valpak CRM Revenue Intelligence</label>
+    <permissionSets>RevenueIntelligenceUserwDownloadAccess</permissionSets>
+    <permissionSets>Valpak_CRM_Analytics_Einstein_Prediction</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

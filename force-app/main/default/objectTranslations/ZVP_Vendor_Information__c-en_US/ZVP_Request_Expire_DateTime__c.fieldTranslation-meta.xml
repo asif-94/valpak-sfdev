@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 30 Days After Sent --></help>
+    <label><!-- Request Expire DateTime --></label>
+    <name>ZVP_Request_Expire_DateTime__c</name>
+</CustomFieldTranslation>

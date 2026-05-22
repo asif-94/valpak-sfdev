@@ -1,0 +1,5 @@
+<apex:page Controller="ZVP_ORGVIEW_Controller" action="{!callpageredirect}">
+   <apex:outputText style="font-style:italic" value="No Account Found in Salesforce for Valpak Org {0}.">
+       <apex:param value="{!varOrgId_str}"/>
+    </apex:outputText>
+</apex:page>

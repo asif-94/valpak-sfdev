@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Franchise Manager/Approver Approval Required for this Quote Lines (No Rate Card or
+ Surcharge Net &lt; Rate Card * Qty or
+ List Price &lt; Threshold Allowed or
+ Rate Card Approval Req or 
+ Multiclient) -->
+    </help>
+    <label><!-- Approval Required --></label>
+    <name>ZVP_Approval_Required__c</name>
+</CustomFieldTranslation>

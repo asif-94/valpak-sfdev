@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>is_Dist_is_in_Future</name>
+        <label>is Dist is in Future</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Future_Date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Mail_Date__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Any_Other_Dist_for_Job_NTA</targetReference>
+            </connector>
+            <label>Future Date</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>No Other Dist Found means this last Pc Removed Out of NTA</description>
+        <name>Other_Dist_Not_Found</name>
+        <label>Other Dist Not Found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>No_Other_Distribution</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Any_Other_Dist_for_Job_NTA</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Resend_Job_NTA_to_SAP</targetReference>
+            </connector>
+            <label>No Other Distribution</label>
+        </rules>
+    </decisions>
+    <description>This is Very Special Flow to Run Clthe ipp Job NTA Dist Delete to Resend to SAP</description>
+    <environments>Default</environments>
+    <interviewLabel>RTD-Job NTA Selection Delete Last Pc for Clipper {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTD-Job NTA Selection Delete Last Pc for Clipper</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Find Any Other Distribution found for the Job NTA</description>
+        <name>Any_Other_Dist_for_Job_NTA</name>
+        <label>Any Other Dist for Job NTA</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Other_Dist_Not_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ZVP_JobNTA__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ZVP_JobNTA__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Pending_Add__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZVP_Job_NTA_Selection__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Clear the Processing Date Time Send to SAP, so that Intf will Re-run to Send Job/NTA w/ Blank OPS to SAP</description>
+        <name>Resend_Job_NTA_to_SAP</name>
+        <label>Resend Job NTA to SAP</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ZVP_JobNTA__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ZVP_Processed_Time_Dist_to_SAP__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ZVP_Processed_Time_Dist_to_SAP__c</field>
+        </inputAssignments>
+        <object>ZVP_JobNTA__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>is_Dist_is_in_Future</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ZVP_is_Already_Send_to_SAP__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>ZVP_Job_NTA_Selection__c</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

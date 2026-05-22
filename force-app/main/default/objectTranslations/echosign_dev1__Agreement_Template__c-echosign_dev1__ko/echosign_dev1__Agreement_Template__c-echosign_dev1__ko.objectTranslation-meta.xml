@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>계약 템플릿</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>계약 템플릿 이름</nameFieldLabel>
+    <validationRules>
+        <errorMessage>확인 암호가 수신자가 입력하도록 할 암호와 일치하지 않습니다.</errorMessage>
+        <name>echosign_dev1__Confirm_Password</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>수신자가 입력하도록 할 암호를 입력합니다.</errorMessage>
+        <name>echosign_dev1__Enabled_Password_Set</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>문서 만료까지 최대 일 수는 180일입니다.</errorMessage>
+        <name>echosign_dev1__Maximum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>문서 만료까지 최소 일 수는 1일입니다.</errorMessage>
+        <name>echosign_dev1__Minimum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>자동 전송이 활성화된 상태에서는 필드 직접 활성화 또는 미리 보기/배치가 허용되지 않습니다.</errorMessage>
+        <name>echosign_dev1__Preview_Hosted_With_Auto_Send</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>자필 서명으로는 수정을 제안할 수 없습니다.</errorMessage>
+        <name>echosign_dev1__Written_Without_Revisions</name>
+    </validationRules>
+</CustomObjectTranslation>

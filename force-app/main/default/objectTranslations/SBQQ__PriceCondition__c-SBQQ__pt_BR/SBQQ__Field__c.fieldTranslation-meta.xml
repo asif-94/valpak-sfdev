@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Choose the field that should contain the value you enter in the Value field. --></help>
+    <label>Campo</label>
+    <name>SBQQ__Field__c</name>
+    <picklistValues>
+        <masterLabel>ApprovalStatus__c</masterLabel>
+        <translation><!-- ApprovalStatus__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Product Code</masterLabel>
+        <translation><!-- Product Code --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__ChargeType__c</masterLabel>
+        <translation><!-- SBQQ__ChargeType__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__EffectiveEndDate__c</masterLabel>
+        <translation><!-- SBQQ__EffectiveEndDate__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__EndDate__c</masterLabel>
+        <translation><!-- SBQQ__EndDate__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__ProductCode__c</masterLabel>
+        <translation><!-- SBQQ__ProductCode__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__ProductFamily__c</masterLabel>
+        <translation><!-- SBQQ__ProductFamily__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__RequiredBy__c</masterLabel>
+        <translation><!-- SBQQ__RequiredBy__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__StartDate__c</masterLabel>
+        <translation><!-- SBQQ__StartDate__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__Status__c</masterLabel>
+        <translation><!-- SBQQ__Status__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SBQQ__Type__c</masterLabel>
+        <translation><!-- SBQQ__Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Aggregate_Quantity__c</masterLabel>
+        <translation><!-- ZVP_Aggregate_Quantity__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Aggregated_Quantity__c</masterLabel>
+        <translation><!-- ZVP_Aggregated_Quantity__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Allow_Postage_Change__c</masterLabel>
+        <translation><!-- ZVP_Allow_Postage_Change__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Copy_Amendment_Dates__c</masterLabel>
+        <translation><!-- ZVP_Copy_Amendment_Dates__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Delivery_Charge_Flat_Amount__c</masterLabel>
+        <translation><!-- ZVP_Delivery_Charge_Flat_Amount__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Discount_Promotion__c</masterLabel>
+        <translation><!-- ZVP_Discount_Promotion__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Distribution_Selection__c</masterLabel>
+        <translation><!-- ZVP_Distribution_Selection__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Do_Not_Fire__c</masterLabel>
+        <translation><!-- ZVP_Do_Not_Fire__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_End_Date_before_Start_Date__c</masterLabel>
+        <translation><!-- ZVP_End_Date_before_Start_Date__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_External_ID__c</masterLabel>
+        <translation><!-- ZVP_External_ID__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Franchise_Account_Number__c</masterLabel>
+        <translation><!-- ZVP_Franchise_Account_Number__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Lock_Amendment_Record__c</masterLabel>
+        <translation><!-- ZVP_Lock_Amendment_Record__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Non_Promotional_Price__c</masterLabel>
+        <translation><!-- ZVP_Non_Promotional_Price__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Parent_Family__c</masterLabel>
+        <translation><!-- ZVP_Parent_Family__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Price_Calculation_Runs__c</masterLabel>
+        <translation><!-- ZVP_Price_Calculation_Runs__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Quote_Line_Type__c</masterLabel>
+        <translation><!-- ZVP_Quote_Line_Type__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Rate_Card_Price__c</masterLabel>
+        <translation><!-- ZVP_Rate_Card_Price__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Roll_Up_of_Job_NTA_Selection_Records__c</masterLabel>
+        <translation><!-- ZVP_Roll_Up_of_Job_NTA_Selection_Records__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Sales_Campaign_Formula__c</masterLabel>
+        <translation><!-- ZVP_Sales_Campaign_Formula__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Supplement_and_Bulk_Price__c</masterLabel>
+        <translation><!-- ZVP_Supplement_and_Bulk_Price__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_VDA_Exception_Quote__c</masterLabel>
+        <translation><!-- ZVP_VDA_Exception_Quote__c --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

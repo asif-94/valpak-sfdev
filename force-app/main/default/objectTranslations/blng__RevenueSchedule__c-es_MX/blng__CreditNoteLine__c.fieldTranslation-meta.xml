@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Búsqueda del elemento de nota de crédito que es el origen de esta programación de ingresos</help>
+    <label><!-- Credit Note Line --></label>
+    <name>blng__CreditNoteLine__c</name>
+    <relationshipLabel><!-- Revenue Schedules --></relationshipLabel>
+</CustomFieldTranslation>

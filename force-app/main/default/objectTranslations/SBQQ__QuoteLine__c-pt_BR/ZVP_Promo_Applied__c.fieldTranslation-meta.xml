@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates any promotion type is applied (e.g. Sales Promo, Sales Campaign, Promotion) --></help>
+    <label><!-- Promo Applied --></label>
+    <name>ZVP_Promo_Applied__c</name>
+</CustomFieldTranslation>

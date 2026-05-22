@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Assigned Staff ID for Staff Level Plan Records.  This will be blank for Franchise Level Template records. --></help>
+    <label><!-- User Staff --></label>
+    <name>ZVP_User_Staff__c</name>
+    <relationshipLabel><!-- Commission Components --></relationshipLabel>
+</CustomFieldTranslation>

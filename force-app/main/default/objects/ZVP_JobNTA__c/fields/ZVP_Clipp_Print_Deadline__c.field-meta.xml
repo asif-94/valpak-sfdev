@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Clipp_Print_Deadline__c</fullName>
+    <description>Clipp Print Deadline based on Type of NTA and Job Level Deadline Date</description>
+    <formula>IF(ZVP_Job__r.ZVP_is_Clipper_Magazine__c, 
+    IF(  ZVP_Job_Franchise_Display_Name__c  = &apos;Save Wrap [4645]&apos;, 
+          ZVP_Job__r.ZVP_ONPAGE_INTG_PRN_DLN__c , 
+      IF(  ZVP_is_Sub_NTA__c  , 
+           IF(  CONTAINS(ZVP_Job__r.ZVP_Brand__c, &apos;Digest&apos;) ,     ZVP_Job__r.ZVP_OPP_DIGEST_PRN_DLN__c ,   ZVP_Job__r.ZVP_OPP_LEGACY_PRN_DLN__c )  , 
+            IF(CONTAINS(ZVP_Job__r.ZVP_Brand__c, &apos;Digest&apos;),   ZVP_Job__r.ZVP_ONPAGE_DIGEST_PRN_DLN__c ,  ZVP_Job__r.ZVP_ONPAGE_LEGACY_PRN_DLN__c )  
+        ) 
+      )  ,
+  null)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Clipp Print Deadline based on Type of NTA and Job Level Deadline Date</inlineHelpText>
+    <label>Clipp Print Deadline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

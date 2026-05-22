@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Minutes between first and last quote lines added --></help>
+    <label><!-- Quote Line Add Duration --></label>
+    <name>ZVP_Quote_Line_Add_Duration__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,468 @@
+<!--
+ - Created by austin.turner on 2019-01-21.
+ -->
+
+<aura:component
+    description="CPQ_NTAWrapperWithSalesHeader"
+    controller="CPQ_NTALightningController"
+    implements="flexipage:availableForAllPageTypes"
+>
+<!--require external resources-->
+<ltng:require scripts="{!join(',', $Resource.CPQ_Utils, $Resource.lodash, $Resource.momentjs)}" afterScriptsLoaded="{!c.doInit}" />
+
+<aura:attribute name="loading" type="boolean" default="true" />
+<aura:attribute name="isLoaded" type="boolean" default="false" />
+<aura:attribute name="errorMessage" type="string" />
+<aura:attribute name="warningMessage" type="string" />
+<aura:attribute name="DisableNextButton" type="boolean" default="false" />
+<aura:attribute name="isClassicUi" type="boolean" default="false" />
+<aura:attribute name="quoteLineId" type="Id" description="This should always be populated if accessed from a given quote" />
+
+<aura:attribute name="salesLineHeaderId" type="Id" description="If populated, this is used to get all versions and all selected NTAs. If not populated, it will be created (unless user chooses to use existing SLH)" />
+<aura:attribute name="salesLineHeader" type="ZVP_Sales_Line_Header__c" description="Sales line header - will be queried or created if it does not exist" />
+
+<aura:attribute name="origSalesLineHeaderId" type="Id" description="" />
+<aura:attribute name="origSalesLineHeader" type="ZVP_Sales_Line_Header__c" description="" />
+
+<aura:attribute name="isMultiClient" type="boolean" default="false" description="Will be initially set from SLH record" />
+<aura:attribute name="multiClientOptions" type="CPQ_NTALightningController.NtaOwnershipOption[]" description="List of NTA Ownership Options - this is reset each time the query is initialized, which happens on NTA selection change" />
+<aura:attribute name="openNtaOwnershipPopoverId" type="string" description="When changes happen to NTA Ownership this was causing the popover to close when it was re-rendered, this allows remembering the active popover" />
+
+<!--TODO: figure out versions-->
+<aura:attribute name="versions" type="List" description="Versions: {key: number, record: ZVP_Version__c, status: NEW | EXISTING | PENDING_DELETE, localQty: number, outboundQty: number }" />
+<aura:attribute name="activeVersionColumns" type="Map" default="{local: true, outbound: false, bulk: false, supplements: false}" />
+<aura:attribute name="activeVersion" type="Map" />
+
+<aura:attribute name="versionsIdsToDelete" type="List" description="List of Ids that will be deleted upon save" default="[]"/>
+<aura:attribute name="ntaSelectionIdsToDelete" type="List" description="List of Ids that will be deleted upon save" default="[]"/>
+<aura:attribute name="existingSelectedNtas" type="Map" description="NTA Selections initially available - used to track what needs to me deleted. {'versionKey': {local|outbound: {'ntaId': boolean}}}" default="{}"/>
+
+<aura:attribute name="mailingPeriods" type="Map" description="Map of ZVP_Mailing_Period__mdt by year" />
+<aura:attribute name="selectionType" type="String" default="quote" description="quote or contract - this is used to determine how to handle specific logic based on lifecycle" />
+<aura:attribute name="restrictNumDays" type="Integer" description="For NTA updates this is set to the number of days to query jobs to allow selection"/>
+<!--TODO: Figure out if multi-client date changes need to be modified-->
+<aura:attribute name="quoteStatusesAllowDateChange" type="List" default="[]" description="Quote statuses that allow changes to dates"/>
+<aura:attribute name="EnableMultiClientFeature" type="boolean" default="false" />
+<aura:attribute name="sObjectName" type="string" />
+<aura:attribute name="recordId" type="string" />
+
+<aura:attribute name="localFranchiseAcctId" type="String" />
+
+<aura:attribute name="quote" type="SBQQ__Quote__c" />
+<aura:attribute name="bundleQuoteLine" type="SBQQ__QuoteLine__c" />
+<aura:attribute name="localQuoteLine" type="SBQQ__QuoteLine__c" />
+<aura:attribute name="outboundQuoteLine" type="SBQQ__QuoteLine__c" />
+<aura:attribute name="bulkQuoteLine" type="SBQQ__QuoteLine__c" />
+<aura:attribute name="supplementsQuoteLine" type="SBQQ__QuoteLine__c" />
+
+<!--Does this need to change to account for versions?-->
+<aura:attribute name="quantities" type="Map" default="{}" />
+
+<aura:attribute name="earliestSelectedJob" type="ZVP_Job__c" />
+<aura:attribute name="latestSelectedJob" type="ZVP_Job__c" />
+
+<aura:attribute name="selectedNTAs" type="Map" description="selected NTAs for the currently selected version - Shape of data: {local/outbound: {[marketId: string]: {market: {}, selectedNTAs: string[], selectedNtaData: {job: {}, jobNta: {}}}}" />
+<aura:attribute name="selectedNTAsByVersion" type="Map" description="selectedNTAs, grouped by version id"/>
+
+<aura:attribute name="localMarkets" type="Map" default="{}" />
+<aura:attribute name="outboundMarkets" type="Map" default="{}" />
+<aura:attribute name="outboundJobs" type="List" default="[]"/>
+<aura:attribute name="outboundJobsSorted" type="List" default="[]"/>
+
+<aura:attribute name="hasOutbound" type="boolean" default="false" />
+<aura:attribute name="outboundEditable" type="boolean" default="true" />
+
+<aura:attribute name="currVersionKey" type="integer" default="1" description="Used as the key for mapping a version to the NTA selections - this will only increment and never decrement"/>
+<aura:attribute name="currVersionIdx" type="integer" default="1" description="Index for version key - always increments"/>
+<aura:attribute name="allowVersions" type="boolean" default="true" />
+<aura:attribute name="versionDeleteAllowed" type="boolean" default="true" />
+
+<aura:attribute name="uploadFile" type="boolean" default="false" />
+<aura:attribute name="allowFileUpload" type="boolean" default="false" />
+
+<aura:attribute type="LIST" name="tabledatadist" description="Distribution Dtaa" required="false"/>
+<aura:attribute name="disterrors" type="List" default="[]"/>
+<aura:attribute name="removeDistBeforeLoad" type="boolean" default="true" />
+<aura:attribute name="DistLoadSuccess" type="boolean" default="false" />
+<aura:attribute name="distLink" type="string" />
+
+<aura:attribute name="mailingSchReportUrl" type="string"  />
+
+<!--Events - init used after script loaded in this component-->
+<!--<aura:handler name="init" value="{!this}" action="{!c.doInit}" />-->
+
+<aura:handler event="c:CPQ_EV_OutboundMarketSelected" action="{!c.setOutboundMarkets}"/>
+<aura:handler event="c:CPQ_EV_NTAShowAllOutbound" action="{!c.showAllOutboundMarkets}"/>
+<aura:handler name="CPQ_EV_NTASelectionChange" event="c:CPQ_EV_NTASelectionChange" action="{!c.onNtaSelectionChange}"/>
+<aura:handler name="CPQ_EV_NTAChangeVersion" event="c:CPQ_EV_NTAChangeVersion" action="{!c.changeVersion}"/>
+<aura:handler name="CPQ_EV_NTAAddRemoveVersion" event="c:CPQ_EV_NTAAddRemoveVersion" action="{!c.addRemoveVersion}"/>
+<aura:handler name="CPQ_EV_NTAChangeVersionQty" event="c:CPQ_EV_NTAChangeVersionQty" action="{!c.onVersionQtyChange}"/>
+<aura:handler name="CPQ_EV_MultiClientChange" event="c:CPQ_EV_MultiClientChange" action="{!c.onMultiClientChange}"/>
+
+<aura:registerEvent name="CPQ_EV_NTAChangeVersion" type="c:CPQ_EV_NTAChangeVersion" />
+<aura:registerEvent name="CPQ_EV_NTASelectionRemoved" type="c:CPQ_EV_NTASelectionRemoved" />
+<aura:registerEvent name="CPQ_EV_NTA_ClearSearchTerm" type="c:CPQ_EV_NTA_ClearSearchTerm" />
+
+<lightning:navigation aura:id="navService"/>
+
+<div>
+
+    <aura:if isTrue="{! v.loading }">
+                    <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+    </aura:if>
+
+    <lightning:overlayLibrary aura:id="cancelModal" />
+
+    <aura:if isTrue="{!v.errorMessage}">
+        <div>
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <span class="slds-icon_container slds-icon-utility-error slds-m-right_small slds-no-flex slds-align-top">
+                        <lightning:icon variant="bare" alternativeText="close" iconName="utility:error" size="small" />
+                    </span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small ">{!v.errorMessage}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+
+    <aura:if isTrue="{!v.warningMessage}">
+        <div>
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_warning" role="alert">
+                    <span class="slds-assistive-text">warning</span>
+                    <span class="slds-icon_container slds-icon-utility-warning slds-m-right_small slds-no-flex slds-align-top">
+                        <lightning:icon variant="bare" alternativeText="close" iconName="utility:warning" size="small" />
+                    </span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small ">{!v.warningMessage}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+
+
+    <aura:if isTrue="{!v.uploadFile}">
+        <lightning:card title="Upload Distribution">
+            <aura:set attribute="title">
+                Upload Distribution From File 
+            </aura:set>
+
+
+
+            <div class="slds-p-horizontal_large">
+
+                <table class="slds-table slds-table--bordered slds-table--cell-buffer slds-max-medium-table--stacked">
+                    <thead>
+                        <tr>
+                            <b>Step1: Download the File from Template </b> <lightning:formattedUrl value="{! '/servlet/servlet.FileDownload?file=' + $Label.c.Distribution_Upload_Template_Id }" tooltip="Download Template" label="Download Template" target="_blank" /> 
+                        </tr>
+                        <tr>
+                            <b>Step2: Run this Report and Filter Required Mailing Schedule Data. 
+
+                            </b> <lightning:formattedUrl value="{!v.mailingSchReportUrl}" tooltip="Use this Report to get Mailing Schedule Job(s) and NTAs" label="Mailing Schedule Job NTAs Report" target="_blank" /> 
+                        </tr>
+                        <tr>
+                            <b>Step3: Prepare Distribution Excel File with the following titles for the first four column headers: </b>
+                        </tr>
+                        <tr>
+                            <th>FranchiseNTA, Job Number or Mail Date, Version Name, Line</th>
+
+                        </tr>
+                        <tr>
+                            <th>Version required. If No Version then Use V1</th>
+
+                        </tr>
+                        <tr>
+                            <th>Line Number of the bundle is required to Load distribution for multiple bundles from single file.</th>
+
+                        </tr>
+                    </thead>
+                    <tbody> 
+
+
+                            <tr>
+                                <td class="slds-truncate"  >
+                                    <p></p>
+                                    <p>Sample Line(s)</p>
+                                    <p>FranchiseNTA, Job Number or Mail Date, Version Name, Line</p>
+                                    <p>3333AAZ,616161,Winter Sale,1</p>
+                                    <p>3333AAK,12/20/2022,Winter Sale,1</p>
+                                    <p></p>
+                                </td>
+                            </tr>
+                            <tr></tr>
+                            <tr>
+                                <td class="slds-truncate" >
+                                        <lightning:input type="checkbox" label="Remove all Existing Distribution before Loading." 
+                                            name="distremove" checked="{!v.removeDistBeforeLoad}"  disabled="{!v.isMultiClient}"  onchange="{!c.handleCheckBoxChange}" />
+                                </td>
+                            </tr>
+                            <tr></tr>
+                            <tr>
+                                <td class="slds-truncate"  >
+                                    <b>Step4: Upload Distribution File Prepared. </b>
+                                    <c:ExcelImport key = "UploadDist"  label="Choose Distribution Data File" accept = ".xls, .xlsx, .csv" onImport="{!c.uploadDistNow}"/>
+                                    <p></p>
+                                </td>
+                            </tr>
+                    </tbody>
+                </table> 
+
+                <aura:if isTrue="{!v.disterrors.length > 0}">
+                    <table class="slds-table slds-table--bordered slds-table--cell-buffer slds-max-medium-table--stacked">
+                        <thead>
+                            <tr>
+                                <th><h2>Error</h2></th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <aura:iteration items="{!v.disterrors}" var="derr">
+                                <tr>
+                                    <td class="slds-truncate" data-label="Error">{!derr}</td>
+                                </tr>
+                            </aura:iteration>
+                        </tbody>
+                    </table> 
+                </aura:if>
+                <aura:if isTrue="{!v.DistLoadSuccess}">
+                    <table class="slds-table slds-table--bordered slds-table--cell-buffer slds-max-medium-table--stacked">
+                        <thead>
+                            <tr>
+                                <th><h2>Success</h2></th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                                
+                                <tr>
+                                    <td class="slds-truncate" data-label="Success">
+                                        <b>  Upload Distribution Submited to Batch Pocess and this may take up to 5 Minutes.If any Error System will Send an Email to you. </b>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="slds-truncate" data-label="Success">
+                                        Go to 
+                                        <a href="{! '/lightning/r/SBQQ__Quote__c/' + v.recordId + '/view' }" target="_blank">
+                                            View Quote
+                                        </a>
+                                        ->Edit Lines Click Calculate and Save.
+                                            If any Distribution Not aligned then Go to Distribution Screen and Save.
+                                    </td>
+                                </tr>
+
+                        </tbody>
+                    </table> 
+                </aura:if>
+
+
+            </div>
+        </lightning:card>
+    <aura:set attribute="else">
+        <aura:if isTrue="{! v.versions }">
+            <lightning:card variant="base" iconName="standard:service_territory_location">
+                <aura:set attribute="title">
+                    <lightning:layout >
+                        <lightning:layoutItem >
+                            NTA Selection
+                        </lightning:layoutItem>
+
+                        <!--FIXME: how are we going to show quote information (product name and quantities????) -->
+
+                        <aura:if isTrue="{!v.quote}">
+                            <lightning:layoutItem padding="horizontal-large">
+                                {!v.quote.ZVP_Account_Name__c}
+                            </lightning:layoutItem>
+                            <aura:if isTrue="{!v.quote.ZVP_Description__c}">
+                                <lightning:layoutItem padding="horizontal-large">
+                                    {!v.quote.ZVP_Description__c}
+                                </lightning:layoutItem>
+                            </aura:if>
+                            <lightning:layoutItem padding="horizontal-large">
+                                {!v.quote.Name}
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-large">
+                                <small class="slds-m-right--x-small">
+                                    <strong>Quote Start Date:</strong>
+                                </small>
+                                <ui:outputDate value="{!v.quote.SBQQ__StartDate__c}"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-large">
+                                <small class="slds-m-right--x-small">
+                                    <strong>QL Num-Start Date:</strong>
+                                </small>
+                                    # {!v.bundleQuoteLine.SBQQ__Number__c} - 
+                                <ui:outputDate value="{!v.bundleQuoteLine.SBQQ__StartDate__c}"/>
+                            </lightning:layoutItem>
+
+
+                        </aura:if>
+                    </lightning:layout>
+                </aura:set>
+
+                <aura:set attribute="actions">
+                    <c:CPQ_NTACancelChangesModal aura:id="cancel-modal" />
+                <!-- <aura:if isTrue="{!$Browser.formFactor == 'DESKTOP'}"> -->
+                    <div class="{!$Browser.formFactor == 'DESKTOP'? 'slds-docked-form-footer': ''}">
+                        <aura:if isTrue="{! and(v.quote.SBQQ__Status__c == 'Draft', v.allowFileUpload  )}">
+                            <lightning:button aura:id="LoadBtn" name="LoadFromFile" label="Load From File" title="Load Distrribution from File" iconPosition="left" iconName="utility:load" type="button" variant="neutral" accesskey="l" onclick="{!c.onLoadFromFile}" />
+                        </aura:if>
+                        <lightning:button label="Cancel" type="button" title="Leave Distribution Screen" variant="neutral" accesskey="c" onclick="{!c.onCancel}" />
+
+                        <aura:if isTrue="{!v.salesLineHeader.ZVP_is_Past_Distribution__c}">
+                            <aura:set attribute="else">
+                                <lightning:button aura:id="QuickSaveBtn" name="QuickSave" title="Save Distribution and Stay on Same Bundle" label="Quick Save" iconPosition="left" iconName="utility:save" type="button" variant="neutral" accesskey="q" onclick="{!c.onSave}" />
+                                <lightning:button aura:id="SaveBtn" name="Save" label="Save" title="Save Distribution and Exit" iconPosition="left" iconName="utility:save" type="button" variant="brand" accesskey="s" onclick="{!c.onSave}" />
+                            </aura:set>
+                        </aura:if>
+
+
+                        <lightning:button aura:id="NextBtn" name="Next" title="Go to Next Bundle" label="Next" iconPosition="right" disabled= "{!v.DisableNextButton}" iconName="utility:next" type="button" variant="neutral" accesskey="x" onclick="{!c.onNext}" />
+
+                        <!-- 
+                        <lightning:button aura:id="NextBtn" name="Next" label="Next" iconPosition="right" disabled= "{!v.DisableNextButton}" iconName="utility:next" type="button" variant="neutral" accesskey="n" onclick="{!c.onNext}" />
+                            -->
+                    </div>
+                    <!--</aura:if>
+
+                    <aura:if isTrue="{!$Browser.formFactor != 'DESKTOP'}">
+
+                    <lightning:button label="Cancel" type="button" variant="neutral" accesskey="c" onclick="{!c.onCancel}" />
+
+                    <lightning:button aura:id="QuickSaveBtn" name="QuickSave" label="Quick Save" iconPosition="left" iconName="utility:save" type="button" variant="neutral" accesskey="q" onclick="{!c.onSave}" />
+
+                    <lightning:button aura:id="SaveBtn" name="Save" label="Save" iconPosition="left" iconName="utility:save" type="button" variant="brand" accesskey="s" onclick="{!c.onSave}" />
+
+                    </aura:if>
+                            -->
+                    <!--This component is only used to store code related to saving - there are no visual items-->
+                    <c:CPQ_NTAWrapperSave aura:id="CPQ_NTAWrapperSave" />
+
+                </aura:set>
+
+                <p class="slds-p-horizontal_small">
+                    <!--Bundle Quote Line-->
+                    <aura:if isTrue="{!v.isLoaded}">
+                    <aura:if isTrue="{!v.EnableMultiClientFeature}">
+                        <c:CPQ_MultiClient
+                                aura:id="CPQ_MultiClient"
+                                productId="{!v.bundleQuoteLine.SBQQ__Product__c}"
+                                franchiseId="{!v.localFranchiseAcctId}"
+                                salesLineHeader="{!v.salesLineHeader}"
+                                isMultiClient="{!v.isMultiClient}"
+                                quoteType="{!v.bundleQuoteLine.ZVP_Quote_Line_Type__c}"
+                                sObjectName="{!v.sObjectName}"
+                                recordId="{!v.recordId}"
+                        />
+                    </aura:if>
+                    </aura:if>
+
+                    <!--TODO: MODIFY LOGIC AS NEEDED!-->
+                    <c:CPQ_NTAQuoteLineInfo
+                            bundleQuoteLine="{!v.bundleQuoteLine}"
+                            localQuoteLine="{!v.localQuoteLine}"
+                            outboundQuoteLine="{!v.outboundQuoteLine}"
+                            bulkQuoteLine="{!v.bulkQuoteLine}"
+                            supplementsQuoteLine="{!v.supplementsQuoteLine}"
+                            quantities="{!v.quantities}"
+                            earliestSelectedJob="{!v.earliestSelectedJob}"
+                    />
+
+                    <aura:if isTrue="{!v.isLoaded}">
+
+                        <c:CPQ_NTAVersionSelection
+                                versions="{!v.versions}"
+                                allowVersions="{!v.allowVersions}"
+                                activeVersionColumns="{!v.activeVersionColumns}"
+                                versionDeleteAllowed="{!v.versionDeleteAllowed}"
+                            />
+
+                    </aura:if>
+
+                    <lightning:tabset variant="scoped" class="tab-active" >
+                        <aura:if isTrue="{!v.isLoaded}">
+
+                            <aura:if isTrue="{!v.localQuoteLine}">
+                            <lightning:tab iconName="utility:new_direct_message" >
+                                <aura:set attribute="label">
+                                        Local {!v.localQuoteLine.ZVP_Product_Display__c}  
+                                </aura:set>
+                                <c:CPQ_NTASelection
+                                        type="local"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.localQuoteLine}"
+                                        markets="{!v.localMarkets}"
+                                        selectedNTAs="{!v.selectedNTAs.local}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                        mailingPeriods="{!v.mailingPeriods}"
+                                        disabled="{!and(v.activeVersion, v.activeVersion.status == 'PENDING_DELETE')}"
+                                        isMultiClient="{!v.isMultiClient}"
+                                        multiClientOptions="{!v.multiClientOptions}"
+                                        openNtaOwnershipPopoverId="{!v.openNtaOwnershipPopoverId}"
+                                        bundleAccountId = "{!v.bundleQuoteLine.SBQQ__Quote__r.SBQQ__Account__c}"
+                                />
+                            </lightning:tab>
+                            </aura:if>
+
+                            <aura:if isTrue="{!v.hasOutbound}">
+                                <lightning:tab iconName="utility:new_window" >
+                                    <aura:set attribute="label">
+                                        Outbound  {!v.outboundQuoteLine.ZVP_Product_Display__c} 
+                                    </aura:set>
+
+
+                                    <!--TODO: handle outboundEditable=false (multi-client)-->
+
+                                    <div class="slds-grid slds-grid_vertical-align-end slds-m-bottom--medium">
+                                        <div class="slds-medium-size_1-of-3 slds-small-size_2-of-3">
+                                            <c:CPQ_NTAOutboundSearch localFranchiseAcctId="{!v.localFranchiseAcctId}" bundleQuoteLineId="{!v.bundleQuoteLine.Id}"  />
+                                        </div>
+                                        <div class="slds-medium-size_2-of-3 slds-small-size_3-of-3 slds-p-left--small">
+                                            <div class="slds-pill_container slds-wrap pill-container">
+                                                <aura:iteration items="{!v.outboundJobsSorted}" var="market" >
+                                                    <lightning:pill
+                                                            class="pointer slds-m-horizontal--xx-small"
+                                                            name="{!market.Id}"
+                                                            label="{! market.ZVP_Franchise_Display_Name__c + ' (' + market.ntaCount + ')' }"
+                                                            onclick="{! c.onClickMarket }"
+                                                    />
+                                                </aura:iteration>
+                                            </div>
+                                        </div>
+                                    </div>
+ 
+                                    <c:CPQ_NTASelection
+                                            type="outbound"
+                                            initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                            quoteLine="{!v.outboundQuoteLine}"
+                                            markets="{!v.outboundMarkets}"
+                                            selectedNTAs="{!v.selectedNTAs.outbound}"
+                                            earliestSelectedJob="{!v.earliestSelectedJob}"
+                                            latestSelectedJob="{!v.latestSelectedJob}"
+                                            disabled="{!and(v.activeVersion, v.activeVersion.status == 'PENDING_DELETE')}"
+                                            isMultiClient="{!v.isMultiClient}"
+                                            multiClientOptions="{!v.multiClientOptions}"
+                                            openNtaOwnershipPopoverId="{!v.openNtaOwnershipPopoverId}"
+                                            bundleAccountId = "{!v.bundleQuoteLine.SBQQ__Quote__r.SBQQ__Account__c}"
+                                    />
+                                </lightning:tab>
+                            </aura:if>
+                        </aura:if>
+                    </lightning:tabset>
+                </p>
+
+            </lightning:card>
+        </aura:if> 
+    </aura:set>
+    </aura:if> 
+
+
+
+
+</div>
+
+</aura:component>

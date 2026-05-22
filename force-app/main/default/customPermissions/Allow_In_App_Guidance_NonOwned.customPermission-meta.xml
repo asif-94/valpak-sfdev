@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assigned to In App Guidance NonOwned Perm Set.</description>
+    <isLicensed>false</isLicensed>
+    <label>Allow In-App Guidance - NonOwned</label>
+</CustomPermission>

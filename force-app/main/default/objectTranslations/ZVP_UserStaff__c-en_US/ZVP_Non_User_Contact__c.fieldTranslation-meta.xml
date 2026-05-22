@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Non User Contact can be Used to maintain Information of User Staff Person who don&apos;t have Salesforce login but can maintain all details in Contact Under Franchise and Attached to User Staff. --></help>
+    <label><!-- Non User Contact --></label>
+    <name>ZVP_Non_User_Contact__c</name>
+    <relationshipLabel><!-- UserStaffs --></relationshipLabel>
+</CustomFieldTranslation>

@@ -1,0 +1,412 @@
+<apex:page id="StatementsInternalDocument" controller="StatementsDunningDocumentController" renderAs="pdf" applyBodyTag="false" applyHtmlTag="false" showHeader="false">
+    <html>
+        <head>
+            <style type="text/css">
+
+            table, tr, th, td{
+                border-collapse: collapse;
+                padding: 1%;
+            //border: 1px solid #000;
+            }
+
+            table{
+                width: 100% !important;
+            }
+
+            th{
+                text-align: center;
+            }
+
+            h1{
+                width: 100%;
+                text-align: center;
+                padding: 0%;
+                font-size: 20px;
+            }
+
+            h2{
+                width: 100%;
+                text-align: center;
+                padding: 1%;
+                font-size: 16px;
+            }
+
+            h3{
+                font-size: 12px;
+            }
+
+            p{
+                margin: 0%;
+                font-size: 14px;
+            }
+
+            .headerTable table, .headerTable tr, .headerTable td{
+                width: 100%;
+                height: 20%;
+                font-size: 14px;
+                border: none;
+                vertical-align: text-top;
+                text-align: left;
+            }
+
+            .headerTable td{
+                overflow: hidden;
+            }
+
+
+            .balanceRow{
+                text-align: right;
+                border: 1px solid #000;
+                border-bottom: none;
+                font-size: 14px;
+            }
+
+
+            .internalTable {
+                border: 1px solid #000;
+                border-collapse: collapse;
+                width: 100%;
+                
+                text-align: center;
+            }
+
+            .internalTable th, .internalTable td, .internalTable tr {
+                border-bottom: 1px solid #000;
+                border-collapse: collapse;
+                text-align: center;
+                padding: 2%;
+            }
+            
+            .allocTable {
+                border: none;
+                font-size: 14px;
+            }
+            .allocTable th{
+                border-bottom: 1px solid #000;
+            }
+
+            .allocTable th, .allocTable td {
+                width: 20%;
+            }
+
+            .allocTableGroup {
+                border-top: 1px solid #000;
+               // font-weight: bold;
+            }
+
+            .allocTableAlloc, .unallocationsTableUnalloc{
+                text-align: center;
+                border: none;
+            }
+
+            .agingTable th, .agingTable td{
+              //  width: 20%;
+                border: 1px solid #000;
+                font-size: 14px;
+            }
+
+            .agingTable td{
+                text-align: right;
+                padding-right: 5px;
+                margin-right: 2%;
+            }
+
+            .unallocationsTable{
+                border: none;
+                font-size: 14px;
+                width: 100%;
+            }
+
+            .unallocationsTable td{
+                margin-top: 1px;
+            }
+
+            .unallocationsTable th{
+                border-top: 1px solid #000;
+                border-bottom: 1px solid #000;
+                margin-bottom: 2px;
+            }
+
+            .counterReset {
+                -fs-page-sequence: start;
+            }
+
+            @page
+            {
+                @bottom-left
+                {
+                    content: element(footer);
+                    font-size: 10px;
+                }
+                @bottom-right {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-size: 10px;
+                }
+            }
+
+            div.footer
+            {
+                position: running(footer);
+                page-break-inside: avoid;
+                font-size: 10px;
+            }
+
+
+
+        </style>
+        </head>
+        <body>
+            <!-- Only a single account, but easier to "loop" based on existing controller-->
+            <apex:repeat value="{!Accounts}" var="account" rendered="true" >
+                
+<!----------------- Header Section -----------------> 
+                <div style="text-align:center;">
+                    <h1>Billing Activity - Internal Only</h1>
+                </div>
+                <!-- Date, Franchise, Client Info -->
+                <table style="white-space: nowrap">                        
+                    <tr>
+                        <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                            <apex:outputText value="As of Date:"/>
+                        </td>
+                        <td style="text-align: left; width: 15%;">
+                            <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                <apex:param value="{!TODAY()}"/>
+                            </apex:outputText>
+                        </td>
+                    </tr> 
+                    <tr>
+                        <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                            <apex:outputText value="Activity Range:"/>
+                        </td>
+                        <td style="text-align: left">
+                            <apex:outputText value="{!statementActivityRangeDisplay}"/>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                            <apex:outputText value="Franchise:"/>
+                        </td>
+                        <td style="text-align: left;">
+                            <apex:outputText value="{!account.ZVP_Franchise__r.Name}"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                            <apex:outputText value="Account:"/>
+                        </td>
+                        <td style="text-align: left;">
+                            <apex:outputText value="{!account.Name}"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                            <apex:outputText value="Client ID:"/>
+                        </td>
+                        <td style="text-align: left">
+                            <apex:outputText value="{!account.ZVP_External_ID__c}"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: right; font-weight: bold; padding-right: 10px">
+                            <apex:outputText value="Sales Rep:"/>
+                        </td>
+                        <td style="text-align: left;">
+                            <apex:outputText value="{!account.Owner.Name}"/>
+                        </td>
+                    </tr>
+                </table>
+
+<!----------------- Current Balances -----------------> 
+                <div>
+                    <h2 style="margin-top: 2%; text-align: center;">Account Balance Aging</h2>
+                    <table class="internalTable">
+                         <tr>
+                            <td>
+                                <table class="agingTable">
+                                    <tr>
+                                        <th>
+                                            <p>Current</p>
+                                        </th>
+                                        <th>
+                                            <p>1 - 30 Days</p>
+                                        </th>
+                                        <th>
+                                            <p>31 - 60 Days</p>
+                                        </th>
+                                        <th>
+                                            <p>61 - 90 Days</p>
+                                        </th>
+                                        <th>
+                                            <p>Over 90 Days</p>
+                                        </th>
+                                        <th > 
+                                            <p>Total</p>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_Current_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_1_30_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_31_60_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_61_90_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_90_Days_Balance__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td>
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!account.ZVP_Total_Balance_Due__c}"/>
+                                            </apex:outputText>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+
+<!----------------- Invoice, payment, CN, and DN list -----------------> 
+                <div>
+                    <h2 style="margin-top: 2%; text-align: center;">Activity in Date Range</h2>
+                    <table class = "internalTable">
+                        <tr>
+                            <th>Posting Date</th>
+                            <th>Record Number</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Balance</th>
+                        </tr>
+                        <apex:repeat value="{!ActivityWrappersByAccountIdMap[account.Id]}" var="wrapper" >
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{!wrapper.PostingDateDisplay}"/>
+                                </td>
+                                <td>
+                                    <apex:outputText value="{!wrapper.Name}"/>
+                                </td>
+                                <td>
+                                    <apex:outputText value="{!wrapper.status}"/>
+                                </td>
+                                <td>
+                                    <apex:outputText value="{!wrapper.Description}"/>
+                                </td>
+                                <td style="text-align: right;">
+                                    <apex:outputText value="{0, Number, Currency}">
+                                        <apex:param value="{!wrapper.NetAmount}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="text-align: right">
+                                    <apex:outputText value="{0, Number, Currency}">
+                                        <apex:param value="{!wrapper.Balance}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                        </apex:repeat>
+                    </table>
+                </div>
+
+                <div></div>
+<!----------------- Allocation History ----------------->
+                <div>
+                    <h2 style="margin-top: 2%; text-align: center;">Allocation Activity in Date Range</h2>
+                    <table class = "internalTable"> 
+                        <tr>
+                            <th>Posting Date</th>
+                            <th>Record Number</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                        <apex:repeat value="{!AllocationWrappersByAccountIdMap[account.Id]}" var="alloc">
+                            <tr>
+                                <td>
+                                    <apex:outputText value="{!alloc.PostingDateDisplay}"/>
+                                </td>
+                                <td>
+                                    <apex:outputText value="{!alloc.Name}"/>
+                                </td>
+                                <td>
+                                    <apex:outputText value="{!alloc.Description}"/>
+                                </td>
+                                <td>
+                                    <apex:outputText value="{0, Number, Currency}">
+                                        <apex:param value="{!alloc.NetAmount}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                        </apex:repeat>                      
+                    </table>
+                </div>
+
+                <div></div>
+
+<!----------------- Unallocated Table? ----------------->
+                <div>
+                    <apex:outputPanel rendered="{!DisplayUnallocatedByAccountIdMap[account.Id]}"> 
+                        <h2 style="margin-top: 3%; text-align: center;">Unallocated Transactions</h2>
+                        <table class="unallocationsTable">
+                            <tr>
+                                <th style="border-left: 1px solid #000;">Posting Date</th>
+                                <th>Record Number</th>
+                                <th>Description</th>
+                                <th>Unallocated Amount</th>
+                                <th style="border-right: 1px solid #000;"></th>
+                            </tr>
+                            <apex:repeat value="{!UnallocatedWrappersByAccountIdMap[account.Id]}" var="unalloc" >
+                                <tr>
+                                    <tr>
+                                        <td class="unallocationsTableUnalloc" style="border-left: 1px solid #000;">
+                                            <apex:outputText value="{!unalloc.PostingDateDisplay}"/>
+                                        </td>
+                                        <td class="unallocationsTableUnalloc">
+                                            <apex:outputText value="{!unalloc.Name}"/>
+                                        </td>
+                                        <td class="unallocationsTableUnalloc" style="text-align: left">
+                                            <apex:outputText value="{!unalloc.Description}"/>
+                                        </td>
+                                        <td class="unallocationsTableUnalloc" style="text-align: right">
+                                            <apex:outputText value="{0, Number, Currency}">
+                                                <apex:param value="{!unalloc.Balance}"/>
+                                            </apex:outputText>
+                                        </td>
+                                        <td class="unallocationsTableUnalloc" style="border-right: 1px solid #000;">
+                                        </td>
+                                    </tr>
+                                </tr>
+                            </apex:repeat>
+                            <tr>
+                                <td style="border-bottom: 1px solid #000;"></td>
+                                <td style="border-bottom: 1px solid #000;"></td>
+                                <td style="border-bottom: 1px solid #000;"></td>
+                                <td style="border-bottom: 1px solid #000;"></td>
+                                <td style="border-bottom: 1px solid #000;"></td>
+                            </tr>
+                        </table>
+                    </apex:outputPanel>
+                </div>                
+                
+                
+            </apex:repeat>   
+  
+        </body>
+    </html>  
+</apex:page>

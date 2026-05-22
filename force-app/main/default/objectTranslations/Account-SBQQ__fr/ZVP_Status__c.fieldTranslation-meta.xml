@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Editable in VPOffice only --></help>
+    <label><!-- VPO Status --></label>
+    <name>ZVP_Status__c</name>
+    <picklistValues>
+        <masterLabel>Active</masterLabel>
+        <translation><!-- Active --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inactive - Bad Debt</masterLabel>
+        <translation><!-- Inactive - Bad Debt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inactive - No Forwarding Address</masterLabel>
+        <translation><!-- Inactive - No Forwarding Address --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inactive - Other</masterLabel>
+        <translation><!-- Inactive - Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inactive - Out of Business</masterLabel>
+        <translation><!-- Inactive - Out of Business --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inactive - Possibly Out of Business</masterLabel>
+        <translation><!-- Inactive - Possibly Out of Business --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

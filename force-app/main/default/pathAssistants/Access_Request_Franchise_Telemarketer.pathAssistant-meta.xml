@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>ZVP_Access_Request__c</entityName>
+    <fieldName>ZVP_Status__c</fieldName>
+    <masterLabel>Access Request - Franchise Telemarketer</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_First_Name__c</fieldNames>
+        <fieldNames>ZVP_Last_Name__c</fieldNames>
+        <fieldNames>ZVP_Email__c</fieldNames>
+        <info>&lt;p&gt;The User Access Request Form has been completed. Please send an email communication to the Requestor notifying them the request has been finished.&lt;/p&gt;</info>
+        <picklistValueName>Completed</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Manage_Leads_in_Queue__c</fieldNames>
+        <fieldNames>ZVP_Inheriting_records_from_another_user__c</fieldNames>
+        <fieldNames>ZVP_Inherit_Options__c</fieldNames>
+        <info>&lt;p&gt;Queues:&lt;/p&gt;
+
+&lt;p&gt;Public Groups - Confirm the user has been added to the public group associated with their Franchise.&lt;/p&gt;
+
+&lt;p&gt;Mass Transfer Record - Check if records are requested to be reassigned to new user and from who. &lt;/p&gt;</info>
+        <picklistValueName>Data Access</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Pardot_License__c</fieldNames>
+        <fieldNames>ZVP_Engage_License__c</fieldNames>
+        <info>&lt;ol&gt;&lt;li&gt;Log into Pardot.&lt;/li&gt;&lt;li&gt;Check if an existing user exists in the Recycling Bin to use. If not, under Admin/User Management/Users, select &lt;strong&gt;Add User&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;Fill in First &amp;amp; Last Name, Phone, Email, TimeZone, Username.&lt;/li&gt;&lt;li&gt;Role – Select Valpak Franchise User&lt;/li&gt;&lt;li&gt;Tags - If Engage User add &amp;quot;fran_engage_user_all&amp;quot;&lt;/li&gt;&lt;li&gt;Send Activation Email – IMPORTANT! – be sure to uncheck this since no franchise user directly accesses Pardot&lt;/li&gt;&lt;li&gt;Email Preferences - Uncheck all EXCEPT Send Monthly Inactive Automations Report&lt;/li&gt;&lt;li&gt;Click Create User&lt;/li&gt;&lt;li&gt;Edit Groups
+	&lt;ol&gt;&lt;li&gt;Check appropriate franchises&lt;/li&gt;&lt;li&gt;Check Franchise Sales Engage if user has Engage License&lt;/li&gt;&lt;li&gt;If Wellness, add to Wellness Reps&lt;/li&gt;&lt;/ol&gt;
+	&lt;/li&gt;&lt;li&gt;Click “Enable salesforce.com SSO”&lt;/li&gt;&lt;/ol&gt;</info>
+        <picklistValueName>Pardot</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Pardot_License__c</fieldNames>
+        <fieldNames>ZVP_Lightning_User__c</fieldNames>
+        <fieldNames>Create_Clients_in_VPO__c</fieldNames>
+        <fieldNames>ZVP_Engage_License__c</fieldNames>
+        <info>Pardot - If Pardot user add &amp;quot;Pardot&amp;quot; Permission Set.&lt;br&gt;&lt;br&gt;Lightning - If Lightning User, add Permission Set &amp;quot;Lightning Experience&amp;quot; to their User.&lt;br&gt;&lt;br&gt;VPO - If User can Create Clients in VPO, add Permission Set &amp;quot;VPO Client Button Only&amp;quot;.&lt;br&gt;&lt;br&gt;Engage - If user requested Engage,Ensure an Engage profile is assigned to the user account&lt;br&gt;Navigate to the “Salesforce Engage License Assignment” page (On the + tab) &lt;br&gt;This tool must be used to assign or unassigned permission sets for Engage. They should never be added to or deleted from a user account by other means.&lt;br&gt;Select Action Type “Assign”&lt;br&gt;Select the appropriate “Engage” Profile Type&lt;br&gt;Check the account and click “Add License(s)”&lt;br&gt;Verify CRM user account now has “Salesforce Engage” permission set and “Sales Cloud Engage” permission set license assignment</info>
+        <picklistValueName>Permission_Sets</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>ZVP_Email__c</fieldNames>
+        <fieldNames>ZVP_Phone__c</fieldNames>
+        <fieldNames>ZVP_VPO_Staff_ID_s__c</fieldNames>
+        <fieldNames>ZVP_SF_Profile__c</fieldNames>
+        <fieldNames>ZVP_SF_Role__c</fieldNames>
+        <info>&lt;ol&gt;&lt;li&gt;Search to find the inactive account in Salesforce. If one exists, edit this one. If one does not exist, a user account needs to be setup in SAP first&lt;/li&gt;&lt;li&gt;Under General Information&lt;strong&gt;:&lt;/strong&gt;
+	&lt;ol&gt;&lt;li&gt;Provide the First &amp;amp; Last Name, Email, Title, Company, Phone, Extension, Fax, Mobile, and Manager as provided in the access request form&lt;/li&gt;&lt;li&gt;Role: Franchise_Mngr_XXXX(XXXX is the Franchise ID #)&lt;/li&gt;&lt;li&gt;Profile: to 0001a - Franchise Telemarketer wPardot(or w/ Pardot &amp;amp; Engage)&lt;/li&gt;&lt;li&gt;Set the user name to match naming standard of &lt;a href=&quot;mailto:federationID@valpak.com&quot; target=&quot;_blank&quot;&gt;federationID@valpak.com&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;
+	&lt;/li&gt;&lt;li&gt;Under Mailing Address set the address provided&lt;/li&gt;&lt;li&gt;Under SSO Information, enter/confirm the Federation ID&lt;/li&gt;&lt;li&gt;Under Additional Information, add any VPO Ids, comma seperated&lt;/li&gt;&lt;li&gt;Check Local Settings Time Zone Settings&lt;/li&gt;&lt;li&gt;Check box to generate password and save&lt;/li&gt;&lt;/ol&gt;</info>
+        <picklistValueName>User Account Creation</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>New_Franchise_Telemarketer</recordTypeName>
+</PathAssistant>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Batch_Size__c</fullName>
+    <defaultValue>1</defaultValue>
+    <description>Batch Size for Batch Jobs</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Batch Size for Batch Jobs</inlineHelpText>
+    <label>Batch Size</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

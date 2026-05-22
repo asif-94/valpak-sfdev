@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Approval Needed --></help>
+    <label><!-- Approval --></label>
+    <name>ZVP_Approval_Needed_Icon__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,134 @@
+<apex:page id="ZVP_ChargentTransReceiptPdf" showHeader="false" standardController="ChargentOrders__Transaction__c" standardStylesheets="false" sidebar="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0" renderAs="pdf"> 
+  
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta property="og:title" content="%%subject%%" />
+
+    <title>Receipt</title>
+    
+    <style type="text/css">
+        
+      body {margin: 0; padding: 0; } 
+      table {border-collapse: collapse;}
+      .headline-big {font-size:40px; font-weight:500; line-height:130%;}
+      .paragraph-big {font-size:24px;} 
+      a {color:#00abe8; text-decoration:none;}
+      h1 {margin:5px 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, 'sans-serif'; font-weight:600; line-height:110%; color:#12283b;}
+      h2 {margin:5px 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, 'sans-serif'; font-weight:600; line-height:110%; color:#12283b;}
+      h3 {margin:5px 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, 'sans-serif'; font-weight:600; line-height:110%; color:#12283b;}
+      p {margin: 5px 0 15px 0; color:#363636; font-size:14px; line-height:130%; font-family: 'Helvetica Neue', Helvetica, Arial, 'sans-serif'; font-weight:400; letter-spacing: 0.2px;}
+      li {margin:5px 0 10px 0; color:#363636; font-size:14px; line-height:130%; font-family: 'Helvetica Neue', Helvetica, Arial, 'sans-serif'; font-weight:400; letter-spacing: 0.2px;}
+
+      }
+    </style>
+      
+  </head>
+  
+  <body >
+<!--<font style="font-size:30px;color:red">{!IF(ValidReceipt,NULL,"TRANSACTION IS INELIGIBLE FOR A RECEIPT. DATA WILL BE INCOMPLETE/ INACCURATE. DO NOT USE.")}</font>-->
+                                            
+    <!--  HEADER -->
+ <!--   <table border="0" cellpadding="0" cellspacing="0" width="100%" style="text-align:center; table-layout:fixed;">
+      <tr>
+        <td>
+          <table class="wrapper" border="0" cellpadding="0" cellspacing="0" align="center" width="100%" style="margin:0 auto; font-family:Arial, Helvetica, sans-serif;  max-width:100%;">
+              <tr>
+                  <td width="100%" valign="middle" align="center" style=" border-bottom:10px solid #82BC00;"/>
+              </tr>
+          </table>
+        </td>
+      </tr>
+    </table> -->
+    <!--  HEADER ENDS  -->
+    
+    
+    <!--  CONTENT -->
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="text-align:center; table-layout:fixed;">
+      <tr>
+        <td>
+          <table class="wrapper" border="0" cellpadding="0" cellspacing="0" align="center" width="100%" bgcolor="#ffffff" style="background-color:#ffffff; font-family: 'Helvetica Neue', Helvetica, Arial, 'sans-serif'; font-size:17px; line-height:160%; margin:0 auto; max-width:100%; font-weight:300;">
+              <tr>
+                  <td align="center" valign="top" style="background-size: cover; background-color:#13283b;">
+                
+                    <table style="text-align:center; table-layout:fixed;">
+                        <tr>
+                            <td style="padding: 20px;"> 
+                            <h1 class="headline-big" style="color:#fff; text-align:center; font-size:30px; line-height: 100%; text-transform: uppercase; font-weight: 900;">
+                            Transaction Receipt </h1>
+                            <h1 class="headline-big" style="color:#fff; text-align:center; font-size:30px; line-height: 100%; text-transform: uppercase; font-weight: 900;">
+                            from
+                            {!ChargentOrders__Transaction__c.ZVP_Billing_Brand__c}<sup style="line-height: 0; font-size:60%;">&reg;</sup> </h1>
+                            </td>
+                        </tr>
+                      </table>
+                      
+                  </td>
+              </tr>
+            
+            
+            <tr>
+              <td class="content" style="text-align:left;  "> <!--padding:30px 40px 20px 40px;color:#595A5C;-->
+                  
+                  <!-- BODY STARTS HERE . -->
+                  <table width="90%" align="center" style="table-layout:fixed; margin:0 auto;">
+                      <tr>
+                          <td style="padding-top:10px;">
+                              <!-- RIGHT COLUMN -->
+                              <table class="right" border="0" cellpadding="0" cellspacing="0" align="right" width="100%">
+                                  <tr>
+                                      <td>
+                                          <p>Thank you for your partnership. Your transaction with {!ChargentOrders__Transaction__c.ZVP_Billing_Brand__c} has been processed.</p>
+                                            
+                                            <p><strong>ORDER INFORMATION</strong></p>
+                                          <ul>
+                                              <li><strong>Merchant: </strong>{!ChargentOrders__Transaction__c.ZVP_Billing_Brand__c}</li>
+                                              <li><strong>Transaction Type: </strong>{!ChargentOrders__Transaction__c.ChargentOrders__Type__c}</li>
+                                              <li><strong>Amount: </strong>${!ChargentOrders__Transaction__c.ChargentOrders__Amount__c}</li>
+                                              <li><strong>Payment Method: </strong>{!IF(ChargentOrders__Transaction__c.ChargentOrders__Payment_Method__c = "Credit Card", ChargentOrders__Transaction__c.ChargentOrders__Credit_Card_Type__c + " " + ChargentOrders__Transaction__c.ChargentOrders__Card_Last_4__c , IF(OR(ChargentOrders__Transaction__c.ChargentOrders__Payment_Method__c = "Check", ChargentOrders__Transaction__c.ChargentOrders__Payment_Method__c = "Bank Account") , "ACH " + ChargentOrders__Transaction__c.ChargentOrders__Bank_Account_Last_4__c, ChargentOrders__Transaction__c.ChargentOrders__Payment_Method__c))}</li>
+                                              <li><strong>Date/Time: </strong>{!ChargentOrders__Transaction__c.ChargentOrders__Gateway_Date__c}</li>
+                                              <li><strong>Transaction ID: </strong>{!ChargentOrders__Transaction__c.Id}</li>
+                                          </ul>
+                                          <p><strong>BILLING INFORMATION</strong></p>
+                                          <ul>
+                                              <li><strong>Name: </strong>{!IF(ChargentOrders__Transaction__c.ChargentOrders__Credit_Card_Name__c != NULL, ChargentOrders__Transaction__c.ChargentOrders__Credit_Card_Name__c, ChargentOrders__Transaction__c.ChargentOrders__Billing_First__c + ' ' + ChargentOrders__Transaction__c.ChargentOrders__Billing_Last__c)}</li>
+                                              <li><strong>Company: </strong>{!ChargentOrders__Transaction__c.ChargentOrders__Account__r.Name}</li>
+                                              <li><strong>Email: </strong>{!ChargentOrders__Transaction__c.ChargentOrders__Billing_Email__c}</li>
+                                              <li><strong>Billing Address:</strong><br/>
+                                                  {!ChargentOrders__Transaction__c.ChargentOrders__Billing_Address__c}<br/>
+                                                  <apex:outputText value="{!IF(ChargentOrders__Transaction__c.ChargentOrders__Billing_Address_Line_2__c != NULL,ChargentOrders__Transaction__c.ChargentOrders__Billing_Address_Line_2__c + '<br/>' ,'')}" escape="false" styleClass="slds-text-body_regular"/>
+                                                  {!ChargentOrders__Transaction__c.ChargentOrders__Billing_City__c}, {!ChargentOrders__Transaction__c.ChargentOrders__Billing_State__c} {!ChargentOrders__Transaction__c.ChargentOrders__Billing_Postal_Code__c} 
+                                              </li>
+                                          </ul>
+                                            
+                                            <p>Please contact us with any questions.</p>
+                                            <br/>
+                                            <p>Best,</p>
+                                          
+                                            <p>
+                                            {!ChargentOrders__Transaction__c.ZVP_Billing_Brand__c} <br/>
+                                            {!ChargentOrders__Transaction__c.ZVP_Franchise_Phone__c}<br/>
+                                            </p> 
+                                      </td>
+                                  </tr>
+                              </table>
+                          </td>
+                      </tr>
+                  </table>
+                  <!-- BODY ENDS HERE . -->
+              </td>
+            </tr>
+            
+          </table>
+        </td>
+      </tr>
+    </table>
+    <!--  CONTENT ENDS  -->
+
+    
+  </body>
+</html>
+    
+    
+</apex:page>

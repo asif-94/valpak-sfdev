@@ -1,0 +1,17 @@
+/**
+ * Created by austin.turner on 2019-05-13.
+ */
+
+.THIS .ownership-popover-container {
+    left: -190px;
+    top: -320px;
+}
+
+.THIS .ownership-popover {
+    width: 525px !important;
+}
+
+.THIS .slds-listbox__option {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+}

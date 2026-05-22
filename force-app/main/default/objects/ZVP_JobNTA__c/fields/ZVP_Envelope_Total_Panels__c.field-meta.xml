@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Envelope_Total_Panels__c</fullName>
+    <description>Envelope Total Panel Count</description>
+    <externalId>false</externalId>
+    <formula>ZVP_Envelope_Count_PlusOne__c + ZVP_Envelope_Count_SI__c + ZVP_Envelope_Count_Oversize__c + ZVP_Envelope_Count_Other__c +
+ZVP_Envelope_Count_2F__c * 2 + ZVP_Envelope_Count_6F__c * 6 + ZVP_Envelope_Count_3F__c * 3 + ZVP_Envelope_Count_Circular__c +
+ZVP_Envelope_Count_Coupon__c + ZVP_Envelope_Count_CpnCard__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Envelope Total Panel Count</inlineHelpText>
+    <label>Envelope Total Panels</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

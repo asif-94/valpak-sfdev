@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Currently New, New 13, or Existing based on Clipp print, Valpak print, and Solo latest order dates. Date fields can sometimes be 1/1/1900 and not null --></help>
+    <label><!-- Customer Type --></label>
+    <name>ZVP_Customer_Type__c</name>
+</CustomFieldTranslation>

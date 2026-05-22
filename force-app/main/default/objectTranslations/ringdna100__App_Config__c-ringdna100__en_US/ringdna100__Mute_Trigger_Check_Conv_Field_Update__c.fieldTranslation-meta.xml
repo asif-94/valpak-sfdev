@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Mute Trigger: Check Conv Field Update --></label>
+    <name>ringdna100__Mute_Trigger_Check_Conv_Field_Update__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,121 @@
+<template>
+    <lightning-card title="Deadline Calendar (Month View)">
+        <!-- Header Controls -->
+        <lightning-layout horizontal-align="center" vertical-align="center" pull-to-boundary="small" class="slds-p-around_small">
+
+            <!-- Prev Month -->
+            <lightning-layout-item flexibility="shrink" class="slds-m-right_small">
+                <lightning-button label="Prev Month" onclick={prevMonth}></lightning-button>
+            </lightning-layout-item>
+
+            <!-- Current Month-Year -->
+            <lightning-layout-item flexibility="shrink" class="slds-m-horizontal_medium">
+                <span class="slds-text-heading_small slds-text-bold">{currentMonthLabelText}</span>
+            </lightning-layout-item>
+
+            <!-- Next Month -->
+            <lightning-layout-item flexibility="shrink" class="slds-m-right_large">
+                <lightning-button label="Next Month" onclick={nextMonth}></lightning-button>
+            </lightning-layout-item>
+
+            <!-- Blue Env -->
+            <lightning-layout-item flexibility="shrink" class="slds-m-right_medium">
+                <lightning-input 
+                    type="checkbox" 
+                    label="Blue Env" 
+                    name="paramBlue" 
+                    checked={paramBlue} 
+                    onchange={handleRefresh}>
+                </lightning-input>
+            </lightning-layout-item>
+
+            <!-- Clipp Magazine -->
+            <lightning-layout-item flexibility="shrink" class="slds-m-right_medium">
+                <lightning-input 
+                    type="checkbox" 
+                    label="Clipp Magazine" 
+                    name="paramClipp" 
+                    checked={paramClipp} 
+                    onchange={handleRefresh}>
+                </lightning-input>
+            </lightning-layout-item>
+
+            <!-- Solo -->
+            <lightning-layout-item flexibility="shrink">
+                <lightning-input 
+                    type="checkbox" 
+                    label="Solo" 
+                    name="paramSolo" 
+                    checked={paramSolo} 
+                    onchange={handleRefresh}>
+                </lightning-input>
+            </lightning-layout-item>
+
+            <!-- Legend -->
+            <lightning-layout-item alignment-bump="left">
+                <div class="legend-container slds-m-left_large">
+                    <template for:each={typeColorsArray} for:item="item">
+                        <div key={item.key} class="legend-item slds-m-right_medium">
+                            <span class="legend-color" style={item.style}></span>
+                            <span class="legend-label">{item.key}</span>
+                        </div>
+                    </template>
+                </div>
+            </lightning-layout-item>
+
+        </lightning-layout>
+
+        <!-- Single Month Calendar -->
+        <div class="month-col slds-p-around_small">
+            <div class="month-card">
+                <!-- Weekday Header -->
+                <div class="weekday-header">
+                    <template for:each={weekdays} for:item="day">
+                        <div key={day} class="weekday-cell">{day}</div>
+                    </template>
+                </div>
+
+                <!-- Calendar Grid -->
+                     <div class="calendar-container">
+                <div class="calendar-grid">
+                    <template for:each={days} for:item="day">
+                        <div key={day.dateKey} class={day.className}>
+                            <template if:true={day.day}>
+                                <div class="day-number">{day.day}</div>
+                                <template if:true={day.deadlines.length}>
+                                    <ul>
+                                        <template for:each={day.deadlines} for:item="dl">
+                                            <div key={dl.Id} class="deadline-item" style={dl.colorStyle}>
+                                                <div class="tooltip-wrapper">
+                                                    {dl.timeString} {dl.displayName}
+                                                    <span class="tooltip-box" role="tooltip">
+                                                        <strong>{dl.Name}</strong><br/>
+                                                        Type: {dl.Type}<br/>
+                                                        Priority: {dl.Priority}<br/>
+                                                        Date & Time:  
+                                                        <lightning-formatted-date-time 
+                                                            value={dl.fullDateTime}
+                                                            weekday="long" 
+                                                            year="numeric" 
+                                                            month="numeric" 
+                                                            day="numeric"
+                                                            hour="2-digit" 
+                                                            minute="2-digit">
+                                                        </lightning-formatted-date-time>
+                                                        <br/>
+                                                        {dl.Description}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </ul>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

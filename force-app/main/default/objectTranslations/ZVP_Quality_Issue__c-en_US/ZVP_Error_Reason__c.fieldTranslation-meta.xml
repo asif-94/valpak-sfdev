@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Quick categorization of the error. --></help>
+    <label><!-- Error Reason --></label>
+    <name>ZVP_Error_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Booking Error</masterLabel>
+        <translation><!-- Booking Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Client Courtesy Credit</masterLabel>
+        <translation><!-- Client Courtesy Credit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Copy Error/Missing</masterLabel>
+        <translation><!-- Copy Error/Missing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital File</masterLabel>
+        <translation><!-- Digital File --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital Guidelines</masterLabel>
+        <translation><!-- Digital Guidelines --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Expiration Date</masterLabel>
+        <translation><!-- Expiration Date --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Final Proof Approved</masterLabel>
+        <translation><!-- Final Proof Approved --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Graphics Design</masterLabel>
+        <translation><!-- Graphics Design --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Incorrect Art/Logo</masterLabel>
+        <translation><!-- Incorrect Art/Logo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Instructions &amp; Notes</masterLabel>
+        <translation><!-- Instructions &amp; Notes --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Instructions Not Followed</masterLabel>
+        <translation><!-- Instructions Not Followed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Material Code</masterLabel>
+        <translation><!-- Material Code --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>No Error</masterLabel>
+        <translation><!-- No Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Policy/Procedures</masterLabel>
+        <translation><!-- Policy/Procedures --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Proofing Error</masterLabel>
+        <translation><!-- Proofing Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quality Review</masterLabel>
+        <translation><!-- Quality Review --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Spell Check</masterLabel>
+        <translation><!-- Spell Check --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>System Error/Issue</masterLabel>
+        <translation><!-- System Error/Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tagline/ID Line</masterLabel>
+        <translation><!-- Tagline/ID Line --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

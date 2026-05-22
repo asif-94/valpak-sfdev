@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Internal Notes not displayed to Client. If notes are entered or changed after the quote is accepted, they will not flow to VPOffice. --></help>
+    <label><!-- Internal Notes --></label>
+    <name>ZVP_Internal_Notes__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Minimum Print Quantity for Certain Products to be used with Product Rules --></help>
+    <label><!-- Print Minimum --></label>
+    <name>ZVP_Print_Minimum__c</name>
+</CustomFieldTranslation>

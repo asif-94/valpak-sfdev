@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Ad Request Case --></help>
+    <label><!-- Ad Request --></label>
+    <lookupFilter>
+        <errorMessage><!-- Account did Not Match to Case Account --></errorMessage>
+    </lookupFilter>
+    <name>ZVP_Ad_Request__c</name>
+    <relationshipLabel><!-- Order Product Summaries --></relationshipLabel>
+</CustomFieldTranslation>

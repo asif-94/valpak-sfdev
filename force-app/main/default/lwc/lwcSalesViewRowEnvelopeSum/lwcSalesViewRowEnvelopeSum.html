@@ -1,0 +1,74 @@
+<template>
+
+    <td class="slds-cell-shrink"  data-label="NTA Desc">
+        <div class="slds-truncate" title={item.ZVP_NTA_Desc__c}>{item.ZVP_NTA_Desc__c}</div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Market">
+        <div class="slds-truncate" title={item.ZVP_Job__r.ZVP_Job_Franchise_Display_Name__c}>{item.ZVP_Job__r.ZVP_Job_Franchise_Display_Name__c}</div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Mail Date">
+        <lightning-formatted-date-time value={item.ZVP_Job__r.ZVP_MailDate__c}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+    </td>
+    <!--
+    <td class="slds-cell-shrink" data-label="Booked Revenue">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.TotalPrice} format-style="currency"  >  </lightning-formatted-number>
+        </div>
+    </td>
+
+    -->
+
+    <td class="slds-cell-shrink"  data-label="Job NTA">
+        <div class="slds-truncate" title={item.Name}>{item.Name}</div>
+    </td>
+
+    <td class="slds-cell-shrink" data-label="Mail Qty">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.ZVP_NTA_Qty__c}  >  </lightning-formatted-number>
+        </div>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="Coupon">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_Coupon__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="2P Fly">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_2F__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="PlusOne">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_PlusOne__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="OverSize">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_Oversize__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="3P Fly">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_3F__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="6P Fly">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_6F__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="SI">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_SI__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Card">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_CpnCard__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Circular">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_Circular__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Other">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_Other__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Tot Pcs">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Total_Pcs__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Tot Panels">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Total_Panels__c}    </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="OnPak">
+        <div class="slds-truncate">     {item.ZVP_Envelope_Count_OnPak__c}    </div>
+    </td>
+    
+
+</template>

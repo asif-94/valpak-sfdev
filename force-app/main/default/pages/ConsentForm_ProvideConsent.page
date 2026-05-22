@@ -1,0 +1,269 @@
+<apex:page id="ConsentForm_ProvideConsent" showHeader="false" controller="ConsentFormController" standardStylesheets="false" sidebar="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0"> 
+
+        <!-- TO DO: validation, new lines -->
+ 
+  <html xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="en">
+    
+      <head>
+      <meta charset="utf-8" />
+      <meta http-equiv="x-ua-compatible" content="ie=edge" />
+      <title>Consent Form</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+       <!-- Import the Design System style sheet -->  
+       <apex:slds />
+    </head>   
+    
+    <script>
+        window.onload = function() {
+            //set lat long
+            var startPos;
+            var geoSuccess = function(position) {
+                startPos = position;
+                document.getElementById('ConsentForm_ProvideConsent:j_id3:userLat').value = startPos.coords.latitude;
+                document.getElementById('ConsentForm_ProvideConsent:j_id3:userLong').value = startPos.coords.longitude;
+                console.log(startPos.coords.latitude + ', ' +startPos.coords.longitude);
+            };
+            navigator.geolocation.getCurrentPosition(geoSuccess);
+            
+            //validation steps
+			console.log('errorMessage2 ' + '{!errorMessage2}');
+            var err = '{!errorMessage2}';
+            //initial load/ reload
+            if( err == ''){
+            
+            } else {
+                
+            }    
+            
+            
+            //clean error messages
+            // document.getElementById('error-message-unique-id').classList.remove('slds-show');
+            // document.getElementById('error-message-unique-id').classList.add('slds-hide');
+             
+            //display buttons in case fail validation
+            //     j$(“[id$= submitButton],[id$= cancelButton],[id$= prevButton]”).show();
+            
+        };
+      
+      	function passReceiptEmail(email){
+            document.getElementById('ConsentForm_ProvideConsent:j_id3:receiptEmail').value = email;
+        };    
+		
+      	function passBillingDocEmail(email){
+            document.getElementById('ConsentForm_ProvideConsent:j_id3:billingDocEmail').value = email;
+        };
+
+      	function passCheck(checkmark){
+            console.log('checkmark: ' + checkmark.checked);
+            document.getElementById('ConsentForm_ProvideConsent:j_id3:consent').value = checkmark.checked;
+        };      
+      
+     	function passName(name){
+            document.getElementById('ConsentForm_ProvideConsent:j_id3:submitName').value = name;
+        };      
+      
+      /*function disableAllButtons(){
+			j$(“[id$= submitButton],[id$= cancelButton],[id$= prevButton]”).hide();
+		};
+*/
+    </script>
+      
+<!--
+    <style>
+    	body {background-color:#ebebeb;}
+    </style> 
+-->
+      
+           
+      
+    <body>
+        
+      <!-- REQUIRED SLDS WRAPPER -->
+      <div class="slds-scope">
+            
+          
+          <apex:form >
+        <!-- PRIMARY CONTENT WRAPPER -->
+
+          
+          <!-- RESPONSIVE GRID EXAMPLE -->
+
+            <div class="slds-grid slds-wrap slds-grid_align-center">
+                
+                
+                <!-- HEADING -->
+               	<div class="slds-size--1-of-1 slds-medium-size--8-of-12 slds-large-size--5-of-12">
+                    <div class="slds-align_absolute-center" style="padding:10px; "> <!--border-bottom:10px solid #82BC00;-->
+                        <!--   <img src="https://storage.pardot.com/50492/143411/Valpak_logo.png" style="width:30%; max-width:120px;"/> -->
+                        <apex:image id="logo" value="{!franLogoUrl}"  style="width:30%;"/> 
+                    </div>
+                   <!-- <div class="slds-align_absolute-center">
+                        <div id="triangle" style="position: absolute">
+                        <img src="https://storage.pardot.com/50492/203589/Triangle_Green.png" alt="triangle" width="40" />
+                    	</div> 
+                    </div>-->
+               		<div id="contract" class="slds-text-heading_large slds-text-align_center slds-p-around_xx-large slds-text-color_inverse" style="background: url(https://storage.pardot.com/50492/205515/EmailBackground_ConractSigning.jpg) 50% 50% no-repeat; background-size: cover;">
+                        PROVIDE PAYMENT CONSENT
+                    </div> 
+                   
+                 <!-- CONTENT slds-form-element_horizontal slds-form-element_1-col--> 
+				  
+                   	<div class="slds-box slds-theme_shade">
+                        <div class="slds-text-heading_medium slds-text-color_error slds-text-align_center slds-p-bottom_medium">{!errorMessage2}</div>
+                   	<!--	<div class="slds-text-body_regular slds-p-bottom_small">{!accountControl.ZVP_Payment_Consent_Notes__c}</div>-->
+                        
+                     <!--   <div class="slds-text-body_regular slds-p-bottom_small">{!payrequest.ChargentOrders__Notes__c}</div>-->
+                        
+                            <div class="slds-form" > <!-- slds-form-element_1-col-->
+                                <fieldset class="slds-form-element slds-form-element_compound">
+  									<!-- <legend class="slds-form-element__legend slds-form-element__label">display info</legend>-->
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-form-element__row slds-wrap">
+                                            <div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2">
+                                    
+                                                <div class="slds-form-element slds-form-element_stacked">
+                                                    <label class="slds-form-element__label" for="input-id-01">Account</label>
+                                                    <div class="slds-form-element__control">
+                                                        <input type="text" id="input-id-01" readonly="true" placeholder="" value="{!client.Name}" class="slds-input" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2">
+                                                <div class="slds-form-element slds-form-element_stacked">
+                                                    <label class="slds-form-element__label" for="input-id-03">Payment Method Type</label>
+                                                    <div class="slds-form-element__control">
+                                                        <input type="text" id="input-id-03" readonly="true" placeholder="" value="{!selectedGatewayType}" class="slds-input" />
+                                                    </div>
+                                                </div>                                
+                                            </div>
+                                        </div>
+                                        
+                               			<div class="slds-form-element__row slds-wrap">  
+                                         	<div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2">
+                                                <div class="slds-form-element slds-form-element_stacked">
+                                                    <label class="slds-form-element__label" for="input-id-13">Payment Method Details</label>
+                                                    <div class="slds-form-element__control">
+                                                        <input type="text" id="input-id-13" readonly="true" placeholder="" value="{!methodDetails}" class="slds-input" />
+                                                    </div>
+                                                </div>
+                                            </div>   
+                                            
+                                         <div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2">
+                                            <div id="billingAddress" class="slds-form-element slds-form-element_stacked">
+                                                <label class="slds-form-element__label" for="input-id-06">Billing Address</label>
+                                                <div class="slds-form-element__control">
+                                                     <apex:outputText value="{!billingAddress}" escape="false" styleClass="slds-text-body_regular"/>
+                                                </div>
+                                            </div>
+                                         </div>
+                    				   </div>
+                                        
+                                        <div class="slds-form-element__row slds-wrap">
+                                            <div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2 slds-wrap">
+                                                <div class="slds-form-element slds-form-element_stacked">
+                                                    <label class="slds-form-element__label" for="input-id-05">Payment Recurrence Summary</label>
+                                                    <div class="slds-form-element__control ">
+                                                        <!--<input type="text"  id="input-id-05" readonly="true" placeholder="" value="{!recurrSummary}" class="slds-input " /> -->
+                                                        <apex:outputText value="{!recurrSummary}" styleClass="slds-text-body_regular"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+											
+                                            <div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2">
+             								 <div class="slds-form-element slds-form-element_stacked">
+                                                <label class="slds-form-element__label" for="input-id-07">Consent Expiration Date</label>
+                                                <div class="slds-form-element__control">
+                                                    <input type="text" id="input-id-07" readonly="true" placeholder="" value="{!latestOrderDate}" class="slds-input" />
+                                                </div>
+                                            </div>  
+                                           </div>                                        
+										</div>   
+                                        
+                                       <div class="slds-form-element__row slds-wrap">
+                                            <div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2">
+                                                <div id="transEmailElement" class="slds-form-element slds-form-element_stacked ">
+                                                    <label class="slds-form-element__label" for="input-id-11"><abbr class="slds-required">*</abbr>Transaction Email</label>
+                                                    <div class="slds-form-element__control">
+                                                        <input type="email" id="input-id-11" placeholder="your_email@domain.com" value="{!receiptEmail}" class="slds-input" onblur="passReceiptEmail(this.value)" />
+                                                    	<div  class="slds-form-element__help">e.g. Charge Receipts</div>
+                                                    </div>
+                                                </div>
+                                          
+                                            </div>
+             								<div class="slds-size--1-of-1 slds-medium-size--1-of-2 slds-large-size--1-of-2">
+                                                 <div class="slds-form-element slds-form-element_stacked">
+                                                    <label class="slds-form-element__label" for="input-id-12"><abbr class="slds-required">*</abbr>Billing Email</label>
+                                                     <div class="slds-form-element__control">
+                                                        <input type="email" id="input-id-12" placeholder="your_email@domain.com" value="{!billingDocEmail}" class="slds-input" onblur="passBillingDocEmail(this.value)" />
+                                                         <div class="slds-form-element__help">e.g. Invoice Delivery</div>
+                                                    </div>
+                                                </div>   
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                
+
+                                <div class="slds-form-element slds-form-element_stacked">
+                                    <label class="slds-form-element__label" for="input-id-10">
+                                        <abbr class="slds-required">*</abbr>Form Completed By</label> 
+                                    <div class="slds-form-element__control">
+                                        <input type="text" id="input-id-10" placeholder="Your Name" required="" class="slds-input" onblur="passName(this.value)" /> 
+                                    </div>
+                                </div>
+
+                                <div class="slds-form-element slds-form-element_stacked">
+                                    <label class="slds-form-element__label" for="input-id-08">Terms of Use</label>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-scrollable_y" style="height:6rem">
+                                            <apex:outputText value="{!termsText}" escape="false" styleClass="slds-text-body_regular"/>
+                                        </div>
+                                    </div>
+                                </div>  
+                                
+                                
+                                <div class="slds-form-element">
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-checkbox" >
+                                            <abbr class="slds-required">*</abbr>
+                                            <input type="checkbox" name="options" id="checkbox-unique-id-09"  onclick="passCheck(this)"/>
+                                            <label class="slds-checkbox__label" for="checkbox-unique-id-09">
+                                                <span class="slds-checkbox_faux"></span>
+                                                <span class="slds-form-element__label">By clicking on the box, you are indicating you have read and agree to the Terms of Use</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                                               
+
+                            </div>
+                        
+                        <div  class="slds-p-top_medium">
+                            <apex:commandButton styleclass="slds-button slds-button_neutral" value="Cancel" action="{!getCancel}" /> 
+                            <apex:commandButton styleclass="slds-button slds-button_neutral" value="Previous" action="{!getStep1}" /> 
+                            <apex:commandButton styleclass="slds-button slds-button_brand" value="Submit" action="{!getStep4}" /> 
+                            
+                        </div> 
+                   
+                    </div> <!-- end box-->
+                </div> <!-- end grid -->                  
+			</div> 
+
+            <apex:inputHidden value="{!latitude}" id="userLat"/> 
+            <apex:inputHidden value="{!longitude}" id="userLong"/>  
+            <apex:inputHidden value="{!checkConsent}" id="consent"/>
+            <apex:inputHidden value="{!receiptEmail}" id="receiptEmail"/>
+            <apex:inputHidden value="{!billingDocEmail}" id="billingDocEmail"/>
+            <apex:inputHidden value="{!submitName}" id="submitName"/>
+            
+              
+            <!-- FOOTER -->  
+      <!--      <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center slds-p-top_xx-small">Valpak is a registered trademark of Valpak Direct Systems, Inc., its subsidiaries and affiliates.</div>
+              <div class="slds-text-body_regular slds-text-color_weak slds-text-align_center">&copy; <script>document.write(new Date().getFullYear())</script> Valpak Direct Marketing Systems, Inc. All Rights Reserved.</div>
+        -->
+		</apex:form>    
+      </div>     
+    </body>
+  </html>
+</apex:page>

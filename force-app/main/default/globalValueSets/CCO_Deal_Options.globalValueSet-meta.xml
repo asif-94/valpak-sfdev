@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>10 For 20</fullName>
+        <default>false</default>
+        <label>10 For 20</label>
+    </customValue>
+    <customValue>
+        <fullName>15 For 30</fullName>
+        <default>false</default>
+        <label>15 For 30</label>
+    </customValue>
+    <customValue>
+        <fullName>20 For 40</fullName>
+        <default>false</default>
+        <label>20 For 40</label>
+    </customValue>
+    <customValue>
+        <fullName>25 For 50</fullName>
+        <default>false</default>
+        <label>25 For 50</label>
+    </customValue>
+    <customValue>
+        <fullName>Custom</fullName>
+        <default>false</default>
+        <label>Custom</label>
+    </customValue>
+    <description>CCO Deal Options</description>
+    <masterLabel>CCO Deal Options</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

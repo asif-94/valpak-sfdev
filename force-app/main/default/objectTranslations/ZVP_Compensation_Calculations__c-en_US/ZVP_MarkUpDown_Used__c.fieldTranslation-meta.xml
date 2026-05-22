@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Percentage of the Mark Up/Down given off of the Rate Card and used to determine which Mark Up/Down modifier to use --></help>
+    <label><!-- Mark Up/Down Used % --></label>
+    <name>ZVP_MarkUpDown_Used__c</name>
+</CustomFieldTranslation>

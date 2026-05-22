@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Will be blank if the corresponding test result is &quot;Pass&quot;, else it will give context on why the corresponding test failed. --></help>
+    <label><!-- Lead Test Result Reason --></label>
+    <name>RDNACadence__Lead_Test_Result_Reason__c</name>
+</CustomFieldTranslation>

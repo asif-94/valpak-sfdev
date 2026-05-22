@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Pdf_Button__c</fullName>
+    <defaultValue>false</defaultValue>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Show PDF Button on LDRD Component</inlineHelpText>
+    <label>S16. Show Pdf Button</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Please indicate a Reason for Unqualified Status. --></help>
+    <label><!-- Reason --></label>
+    <name>ZVP_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Bad Contact Info</masterLabel>
+        <translation><!-- Bad Contact Info --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bad Lead</masterLabel>
+        <translation><!-- Bad Lead --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Brush-off</masterLabel>
+        <translation><!-- Brush-off --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Buyer/Seller No Deal</masterLabel>
+        <translation><!-- Buyer/Seller No Deal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chose Another Opportunity</masterLabel>
+        <translation><!-- Chose Another Opportunity --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chose Employment</masterLabel>
+        <translation><!-- Chose Employment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Competitor</masterLabel>
+        <translation><!-- Competitor --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer</masterLabel>
+        <translation><!-- Consumer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Decision Was No</masterLabel>
+        <translation><!-- Decision Was No --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Declined By Us</masterLabel>
+        <translation><!-- Declined By Us --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital only</masterLabel>
+        <translation><!-- Digital only --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Do Not Contact</masterLabel>
+        <translation><!-- Do Not Contact --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Doesn&apos;t want to sell advertising</masterLabel>
+        <translation><!-- Doesn&apos;t want to sell advertising --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Duplicate</masterLabel>
+        <translation><!-- Duplicate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Image</masterLabel>
+        <translation><!-- Image --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>International</masterLabel>
+        <translation><!-- International --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Job Seeker</masterLabel>
+        <translation><!-- Job Seeker --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Never Responded</masterLabel>
+        <translation><!-- Never Responded --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>No Money</masterLabel>
+        <translation><!-- No Money --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not $ Qualified</masterLabel>
+        <translation><!-- Not $ Qualified --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Decision Maker</masterLabel>
+        <translation><!-- Not Decision Maker --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Interested Now</masterLabel>
+        <translation><!-- Not Interested Now --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Sales/Mgmt Qualified</masterLabel>
+        <translation><!-- Not Sales/Mgmt Qualified --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not interested</masterLabel>
+        <translation><!-- Not interested --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Out of Business</masterLabel>
+        <translation><!-- Out of Business --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Price</masterLabel>
+        <translation><!-- Price --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SPAM</masterLabel>
+        <translation><!-- SPAM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Territory Not Available</masterLabel>
+        <translation><!-- Territory Not Available --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tried Valpak before</masterLabel>
+        <translation><!-- Tried Valpak before --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wrong Number</masterLabel>
+        <translation><!-- Wrong Number --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

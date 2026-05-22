@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_is_Deleted__c</fullName>
+    <formula>ZVP_Job_NTA_Selection__r.ZVP_Is_Deleted__c  ||  ZVP_Job_NTA_Selection__r.ZVP_JobNTA__r.ZVP_Delete_Flag__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>is Deleted</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

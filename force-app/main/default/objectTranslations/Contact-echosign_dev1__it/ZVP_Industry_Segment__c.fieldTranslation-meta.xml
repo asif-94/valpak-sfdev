@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Industry Segment --></label>
+    <name>ZVP_Industry_Segment__c</name>
+    <picklistValues>
+        <masterLabel>Ad Network</masterLabel>
+        <translation><!-- Ad Network --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Affiliate Marketing</masterLabel>
+        <translation><!-- Affiliate Marketing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Augmented Reality</masterLabel>
+        <translation><!-- Augmented Reality --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer Engagement</masterLabel>
+        <translation><!-- Consumer Engagement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Crowdsourcing</masterLabel>
+        <translation><!-- Crowdsourcing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data Management</masterLabel>
+        <translation><!-- Data Management --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Interstitial Ads</masterLabel>
+        <translation><!-- Interstitial Ads --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Kiosk</masterLabel>
+        <translation><!-- Kiosk --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Menus</masterLabel>
+        <translation><!-- Menus --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mobile Pay</masterLabel>
+        <translation><!-- Mobile Pay --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NFC</masterLabel>
+        <translation><!-- NFC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Podcasting</masterLabel>
+        <translation><!-- Podcasting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rich Media</masterLabel>
+        <translation><!-- Rich Media --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SEM</masterLabel>
+        <translation><!-- SEM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SEO</masterLabel>
+        <translation><!-- SEO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Survey</masterLabel>
+        <translation><!-- Survey --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Video</masterLabel>
+        <translation><!-- Video --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Viral Marketing</masterLabel>
+        <translation><!-- Viral Marketing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Virtual Reality</masterLabel>
+        <translation><!-- Virtual Reality --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>White Label – Mobile</masterLabel>
+        <translation><!-- White Label – Mobile --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>White Label – Website</masterLabel>
+        <translation><!-- White Label – Website --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

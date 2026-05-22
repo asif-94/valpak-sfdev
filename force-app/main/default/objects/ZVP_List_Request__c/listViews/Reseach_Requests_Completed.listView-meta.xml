@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reseach_Requests_Completed</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_List_Request__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Franchise_Name__c</columns>
+    <columns>ZVP_List_Request_Status__c</columns>
+    <columns>ZVP_List_Type__c</columns>
+    <columns>ZVP_Request_Type__c</columns>
+    <columns>ZVP_Date_Created__c</columns>
+    <columns>ZVP_Order_Placed__c</columns>
+    <columns>ZVP_Date_Order_Placed__c</columns>
+    <columns>ZVP_Time_Spent_on_Task_Hrs__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_List_Request_Status__c</field>
+        <operation>equals</operation>
+        <value>Completed</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ZVP_List_Request__c.ZVP_Research_Request</value>
+    </filters>
+    <label>Reseach Requests - Completed</label>
+</ListView>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>david_test</fullName>
+    <columns>ZVP_User_Staff_Name__c</columns>
+    <columns>NAME</columns>
+    <columns>ZVP_Compensation_Status__c</columns>
+    <columns>ZVP_Compensation_Type__c</columns>
+    <columns>ZVP_Account_Name__c</columns>
+    <columns>ZVP_Contract__c</columns>
+    <columns>ZVP_Compensation_Date__c</columns>
+    <columns>ZVP_Invoice_Paid_in_Full_Date__c</columns>
+    <columns>ZVP_Calculated_Compensation_Amount__c</columns>
+    <columns>ZVP_Calculated_Net_Total__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_User_Staff_Name__c</field>
+        <operation>contains</operation>
+        <value>Amanda Bolt</value>
+    </filters>
+    <filters>
+        <field>ZVP_Compensation_Status__c</field>
+        <operation>equals</operation>
+        <value>Eligible for Approval,Ready for Submission,Submitted</value>
+    </filters>
+    <filters>
+        <field>ZVP_Contract__c</field>
+        <operation>equals</operation>
+        <value>00054335</value>
+    </filters>
+    <label>david test</label>
+    <sharedTo>
+        <group>Admin</group>
+    </sharedTo>
+</ListView>

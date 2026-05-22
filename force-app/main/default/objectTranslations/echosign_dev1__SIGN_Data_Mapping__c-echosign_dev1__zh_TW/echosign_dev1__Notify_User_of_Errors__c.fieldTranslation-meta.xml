@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>通知使用者發生錯誤</label>
+    <name>echosign_dev1__Notify_User_of_Errors__c</name>
+    <relationshipLabel>資料對應</relationshipLabel>
+</CustomFieldTranslation>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Which Lockbox the paper checks are sent to for each Owned Franchise. --></help>
+    <label><!-- Lockbox --></label>
+    <name>ZVP_Lockbox__c</name>
+    <picklistValues>
+        <masterLabel>VPFO - Atlanta</masterLabel>
+        <translation><!-- VPFO - Atlanta --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VPFO - Los Angeles</masterLabel>
+        <translation><!-- VPFO - Los Angeles --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VPFO - Minneapolis</masterLabel>
+        <translation><!-- VPFO - Minneapolis --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VPFO - Minneapolis #2</masterLabel>
+        <translation><!-- VPFO - Minneapolis #2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VPFO - Philadelphia</masterLabel>
+        <translation><!-- VPFO - Philadelphia --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VPMI - Atlanta</masterLabel>
+        <translation><!-- VPMI - Atlanta --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VPMI - Los Angeles</masterLabel>
+        <translation><!-- VPMI - Los Angeles --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VPMI - Minneapolis</masterLabel>
+        <translation><!-- VPMI - Minneapolis --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Selling_Franchise_Next_Due_Date__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Lead Selling Franchise Next Due Date</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

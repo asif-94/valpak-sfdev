@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>แม่แบบไลบรารี</value>
+    </caseValues>
+    <layouts>
+        <layout>0001c Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Agreement Template Layout</layout>
+        <sections>
+            <label><!-- Agreement Information --></label>
+            <section>Agreement Information</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Options --></label>
+            <section>Agreement Options</section>
+        </sections>
+        <sections>
+            <label><!-- Agreement Security Options --></label>
+            <section>Agreement Security Options</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Mapping Settings --></label>
+            <section>Mapping Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Referenced Objects --></label>
+            <section>Referenced Objects</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>ชื่อแม่แบบไลบรารี</nameFieldLabel>
+    <validationRules>
+        <errorMessage>ยืนยันรหัสผ่าน ไม่ตรงกับรหัสผ่านที่คุณต้องการให้ผู้รับป้อน</errorMessage>
+        <name>echosign_dev1__Confirm_Password</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>ป้อนรหัสผ่านที่คุณต้องการให้ผู้รับป้อน</errorMessage>
+        <name>echosign_dev1__Enabled_Password_Set</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>มีเวลาสูงสุด 180 วันก่อนเอกสารหมดอายุ</errorMessage>
+        <name>echosign_dev1__Maximum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>มีเวลาขั้นต่ำ 1 วันก่อนเอกสารหมดอายุ</errorMessage>
+        <name>echosign_dev1__Minimum_Expiration_Days</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>ไม่อนุญาตให้เปิดใช้งานฟิลด์ส่วนตัว หรือฟิลด์ดูตัวอย่าง/ตำแหน่ง หากเปิดใช้การส่งอัตโนมัติอยู่</errorMessage>
+        <name>echosign_dev1__Preview_Hosted_With_Auto_Send</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>การแนะนำการปรับปรุงไม่สามารถทำได้กับลายเซ็นที่เขียนด้วยลายมือ</errorMessage>
+        <name>echosign_dev1__Written_Without_Revisions</name>
+    </validationRules>
+</CustomObjectTranslation>

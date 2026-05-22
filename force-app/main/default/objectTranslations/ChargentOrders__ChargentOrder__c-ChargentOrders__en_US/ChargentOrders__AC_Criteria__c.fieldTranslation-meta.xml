@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field is used by the Chargent Automated Collections (AC) add-on. Rule-based AC Processes will look to this field to determine whether it should run for this Chargent Order record --></help>
+    <label><!-- AC Criteria --></label>
+    <name>ChargentOrders__AC_Criteria__c</name>
+</CustomFieldTranslation>

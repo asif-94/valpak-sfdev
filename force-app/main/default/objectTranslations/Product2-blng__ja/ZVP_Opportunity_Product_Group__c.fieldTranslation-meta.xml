@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Opportunity Product Group --></label>
+    <name>ZVP_Opportunity_Product_Group__c</name>
+    <picklistValues>
+        <masterLabel>Blue Local</masterLabel>
+        <translation><!-- Blue Local --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Blue Other</masterLabel>
+        <translation><!-- Blue Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Blue Outbound</masterLabel>
+        <translation><!-- Blue Outbound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Cover</masterLabel>
+        <translation><!-- Clipp Cover --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Insert</masterLabel>
+        <translation><!-- Clipp Insert --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp On Page</masterLabel>
+        <translation><!-- Clipp On Page --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Postcard</masterLabel>
+        <translation><!-- Clipp Postcard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Save</masterLabel>
+        <translation><!-- Clipp Save --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Supplied</masterLabel>
+        <translation><!-- Clipp Supplied --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Supplied</masterLabel>
+        <translation><!-- Customer Supplied --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Digital</masterLabel>
+        <translation><!-- Digital --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LDP Postage</masterLabel>
+        <translation><!-- LDP Postage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Life Event</masterLabel>
+        <translation><!-- Life Event --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OnPak Local</masterLabel>
+        <translation><!-- OnPak Local --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OnPak Outbound</masterLabel>
+        <translation><!-- OnPak Outbound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne</masterLabel>
+        <translation><!-- PlusOne --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne Local</masterLabel>
+        <translation><!-- PlusOne Local --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne Outbound</masterLabel>
+        <translation><!-- PlusOne Outbound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne Postage</masterLabel>
+        <translation><!-- PlusOne Postage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo</masterLabel>
+        <translation><!-- Solo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Surcharge</masterLabel>
+        <translation><!-- Surcharge --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

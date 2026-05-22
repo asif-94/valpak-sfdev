@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Core flow test which generated this diagnostic --></help>
+    <label><!-- Core Flow Test Result --></label>
+    <name>RDNACadence__Core_Flow_Test_Result__c</name>
+    <relationshipLabel><!-- Guided Selling Diagnostics --></relationshipLabel>
+</CustomFieldTranslation>

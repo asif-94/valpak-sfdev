@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enable signers to preview and position fields on the document before agreement is sent for signature. --></help>
+    <label>필드 미리 보기 및 위치 지정 사용</label>
+    <name>echosign_dev1__Preview_Position__c</name>
+</CustomFieldTranslation>

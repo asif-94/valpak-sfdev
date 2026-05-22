@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The percentage of responsibility for the Staff associated to this compensation record --></help>
+    <label><!-- Responsibility % --></label>
+    <name>ZVP_Percentage_Responsible__c</name>
+</CustomFieldTranslation>

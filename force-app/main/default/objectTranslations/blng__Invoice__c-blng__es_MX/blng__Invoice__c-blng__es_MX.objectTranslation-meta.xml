@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Factura</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Facturas</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>0001c Invoice Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Balance Information --></label>
+            <section>Balance Information</section>
+        </sections>
+        <sections>
+            <label><!-- CCO Details --></label>
+            <section>CCO Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Aging --></label>
+            <section>Invoice Aging</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Status Information --></label>
+            <section>Invoice Status Information</section>
+        </sections>
+        <sections>
+            <label><!-- Price Information --></label>
+            <section>Price Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction Information --></label>
+            <section>Transaction Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Invoice Layout - Read Only</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Balance Information --></label>
+            <section>Balance Information</section>
+        </sections>
+        <sections>
+            <label><!-- CCO Details --></label>
+            <section>CCO Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Aging --></label>
+            <section>Invoice Aging</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Status Information --></label>
+            <section>Invoice Status Information</section>
+        </sections>
+        <sections>
+            <label><!-- Price Information --></label>
+            <section>Price Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction Information --></label>
+            <section>Transaction Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Invoice Layout</layout>
+        <sections>
+            <label><!-- Balance Information --></label>
+            <section>Balance Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Date Information --></label>
+            <section>Invoice Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Invoice Status Information --></label>
+            <section>Invoice Status Information</section>
+        </sections>
+        <sections>
+            <label><!-- Price Information --></label>
+            <section>Price Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Número de factura</nameFieldLabel>
+    <quickActions>
+        <label><!-- Change Status --></label>
+        <name>Post_Invoices</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Send Invoice --></label>
+        <name>Send_Invoice</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Update Invoice --></label>
+        <name>blng__Cancel_Rebill</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- Invoice Processing --></label>
+        <name>ZVP_Invoice_Processing</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- The Bill To Contact for this Account does not have an email address. --></errorMessage>
+        <name>Bill_to_Contact_Email</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Billing Document Lines Display must be populated on the Account in order to post an invoice. --></errorMessage>
+        <name>Billing_Document_Lines_Display</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Can only edit Invoice Comment if invoice is not processed. --></errorMessage>
+        <name>Invoice_Comment_Edit_Before_Processed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You can not update the Invoice Delivery Method to Blank. --></errorMessage>
+        <name>Invoice_Delivery_Can_not_be_blank</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Mass Action Email is NOT Allowed when No Bill to Contact Email --></errorMessage>
+        <name>Mass_Action_Email_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- NTA Presentation must be populated on the Account in order to post an invoice. --></errorMessage>
+        <name>NTA_Presentation_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Not Allow Invoice  w/o Billing Functionality Activated --></errorMessage>
+        <name>Not_Allow_Invoice_wo_Billing_Usage_Flag</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Posting of Invoice NOT Allowed W/o Client VPO Client Id (External Id) or Legacy Account Id --></errorMessage>
+        <name>Posting_Not_Allowed_without_Client_Id</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Rerun_Failed_Tax --></label>
+        <name>Rerun_Failed_Tax</name>
+    </webLinks>
+    <webLinks>
+        <label>Cancelar y refacturar</label>
+        <name>blng__Cancel_Rebill</name>
+    </webLinks>
+    <webLinks>
+        <label>Convertir partidas negativas</label>
+        <name>blng__ConvertNegativeLines</name>
+    </webLinks>
+    <webLinks>
+        <label>Crédito</label>
+        <name>blng__Credit</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Payment_Virtual_Terminal --></label>
+        <name>blng__Payment_Virtual_Terminal</name>
+    </webLinks>
+</CustomObjectTranslation>

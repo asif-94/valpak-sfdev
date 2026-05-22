@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Date and Time when Renewal Alert Sent. --></help>
+    <label><!-- Renewal Alert Sent --></label>
+    <name>ZVP_Renewal_Alert_Sent__c</name>
+</CustomFieldTranslation>

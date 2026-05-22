@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Assigned_To__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Assigned To</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>User.Profile_Name__c</field>
+            <operation>equals</operation>
+            <value>0001a - Valpak System Administrator</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Access_Request</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

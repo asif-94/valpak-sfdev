@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Sales_Line_Header__c</fullName>
+    <description>Sales Line Header</description>
+    <inlineHelpText>Sales Line Header</inlineHelpText>
+    <label>Sales Line Header</label>
+    <referenceTo>ZVP_Sales_Line_Header__c</referenceTo>
+    <relationshipLabel>Distribution Versions</relationshipLabel>
+    <relationshipName>Distribution_Versions</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

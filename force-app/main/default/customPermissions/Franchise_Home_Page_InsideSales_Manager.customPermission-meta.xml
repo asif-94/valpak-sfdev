@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used to display the Inside Sales Team Dashboard on the Franchise Home Page (reports set by &quot;My Team&quot; and restricted to users with the 0001c - SDR and ISR with CPQ Pardot and Engage profile ).  This applies to the Franchise Sales App.</description>
+    <isLicensed>false</isLicensed>
+    <label>Franchise Home Page Inside Sales Manager</label>
+</CustomPermission>

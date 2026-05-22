@@ -1,0 +1,5 @@
+<apex:page >
+
+  <chatter:feed showPublisher="False" entityid="0F91L000000UsOTSA0"/>
+
+</apex:page>

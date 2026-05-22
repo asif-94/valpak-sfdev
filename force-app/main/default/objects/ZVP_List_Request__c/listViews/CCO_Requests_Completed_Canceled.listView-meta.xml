@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCO_Requests_Completed_Canceled</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_LDS_Contact_Assigned_to_List_Request__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Requestor_User__c</columns>
+    <columns>ZVP_Deal_Title__c</columns>
+    <columns>ZVP_Deal_Write_Up__c</columns>
+    <columns>ZVP_Comments__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ZVP_List_Request__c.ZVP_CCO_Request</value>
+    </filters>
+    <filters>
+        <field>ZVP_List_Request_Status__c</field>
+        <operation>equals</operation>
+        <value>Completed,Canceled</value>
+    </filters>
+    <label>CCO Requests - Completed/Canceled</label>
+</ListView>

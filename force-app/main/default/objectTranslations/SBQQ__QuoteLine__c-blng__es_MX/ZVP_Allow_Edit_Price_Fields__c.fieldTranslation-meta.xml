@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Allow Edit List/ Price, Discount Values --></help>
+    <label><!-- Allow Edit Price Fields --></label>
+    <name>ZVP_Allow_Edit_Price_Fields__c</name>
+</CustomFieldTranslation>

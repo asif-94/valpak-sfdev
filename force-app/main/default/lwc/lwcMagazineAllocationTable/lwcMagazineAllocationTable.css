@@ -1,0 +1,64 @@
+/* Default style for rows with no specific Product Type */
+.default-type {
+    background-color: #f4f6f9;
+    color: black;
+    border: 1px solid red !important; /* Debugging */
+}
+
+/* Styles for Product Types */
+.product-type-1 {
+    background-color: #FF5733; /* Orange-Red */
+    color: white;
+    border: 1px solid red !important; /* Debugging */
+}
+
+.product-type-2 {
+    background-color: #33FF57; /* Green */
+    color: black;
+    border: 1px solid red !important; /* Debugging */
+}
+
+.product-type-3 {
+    background-color: #3357FF; /* Blue */
+    color: white;
+    border: 1px solid red !important; /* Debugging */
+}
+
+.product-type-4 {
+    background-color: #FFC300; /* Yellow */
+    color: black;
+    border: 1px solid red !important; /* Debugging */
+}
+
+.product-type-5 {
+    background-color: #C70039; /* Dark Red */
+    color: white;
+    border: 1px solid red !important; /* Debugging */
+}
+/*
+.product-type-6 {
+    background-color: #900C3F; 
+    color: white;
+}/* Burgundy */
+.product-type-6 {
+    background-color: #C70039; /* Dark Red */
+    color: white;
+    border: 1px solid red !important; /* Debugging */
+}
+.product-type-7 {
+    background-color: #581845; /* Purple */
+    color: white;
+    border: 1px solid red !important; /* Debugging */
+}
+
+.product-type-8 {
+    background-color: #1ABC9C; /* Teal */
+    color: white;
+    border: 1px solid red !important; /* Debugging */
+}
+
+.product-type-9 {
+    background-color: #F39C12; /* Amber */
+    color: black;
+    border: 1px solid red !important; /* Debugging */
+}

@@ -1,0 +1,328 @@
+<!--
+ - Created by austinturner on 2/23/18.
+ - Wrapper component for showing the NTA selection for each quote line
+ - All NTA data retrieval is done here and passed to children
+ - Children store limited state, and emit events to be aggregated at the wrapper level
+ -->
+<!--    implements="force:appHostable,flexipage:availableForAllPageTypes,force:hasRecordId"
+-->
+<aura:component description="CPQ_NTAWrapper"
+    controller="CPQ_NTALightningController"
+    implements="flexipage:availableForAllPageTypes"
+>
+    <!--require external resources-->
+    <ltng:require scripts="{!join(',', $Resource.CPQ_Utils, $Resource.lodash, $Resource.momentjs)}" afterScriptsLoaded="{!c.doInit}" />
+
+    <aura:attribute name="loading" type="boolean" default="true" />
+    <aura:attribute name="isLoaded" type="boolean" default="false" />
+    <aura:attribute name="errorMessage" type="string" />
+    <aura:attribute name="isClassicUi" type="boolean" default="false" />
+
+    <aura:attribute name="quoteId" type="Id" />
+    <aura:attribute name="quoteLineId" type="Id" />
+    <aura:attribute name="mailingPeriods" type="Map" />
+    <aura:attribute name="selectionType" type="String" default="quote" />
+    <aura:attribute name="restrictNumDays" type="Integer" description="For NTA updates this is set to the number of days to query jobs to allow selection"/>
+    <aura:attribute name="quoteStatusesAllowDateChange" type="List" default="[]" />
+
+    <!--will be populated if from lightning component-->
+    <aura:attribute name="sObjectName" type="string" />
+    <aura:attribute name="recordId" type="string" />
+
+    <aura:attribute name="localFranchiseAcctId" type="String" />
+
+    <aura:attribute name="quote" type="SBQQ__Quote__c" />
+    <aura:attribute name="quoteLines" type="SBQQ__QuoteLine__c[]" />
+    <aura:attribute name="bundleQuoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="localQuoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="localQuoteLineTaxable" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="outboundQuoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="outboundQuoteLineTaxable" type="SBQQ__QuoteLine__c" />
+
+    <aura:attribute name="quantities" type="Object" default="{}" />
+    <aura:attribute name="earliestSelectedJob" type="ZVP_Job__c" />
+    <aura:attribute name="latestSelectedJob" type="ZVP_Job__c" />
+
+    <aura:attribute name="selectedNTAs" type="Object" />
+    <aura:attribute name="localMarkets" type="Object" />
+    <aura:attribute name="outboundMarkets" type="Object" />
+    <aura:attribute name="outboundMarketsTaxable" type="Object" />
+    <aura:attribute name="outboundJobs" type="List" default="[]"/>
+    <aura:attribute name="outboundJobsTaxable" type="List" default="[]"/>
+    <aura:attribute name="outboundJobsSorted" type="List" default="[]"/>
+    <aura:attribute name="outboundJobsTaxableSorted" type="List" default="[]"/>
+
+    <!--Events - init used after script loaded in this component-->
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}" />-->
+
+    <aura:handler event="c:CPQ_EV_OutboundMarketSelected" action="{!c.setOutboundMarkets}"/>
+    <aura:handler event="c:CPQ_EV_NTAShowAllOutbound" action="{!c.showAllOutboundMarkets}"/>
+    <aura:handler name="CPQ_EV_NTASelectionChange" event="c:CPQ_EV_NTASelectionChange" action="{!c.onNtaSelectionChange}"/>
+
+    <aura:registerEvent name="CPQ_EV_NTASelectionRemoved" type="c:CPQ_EV_NTASelectionRemoved" />
+    <aura:registerEvent name="CPQ_EV_NTA_ClearSearchTerm" type="c:CPQ_EV_NTA_ClearSearchTerm" />
+
+    <div>
+
+        <lightning:overlayLibrary aura:id="cancelModal" />
+
+        <aura:if isTrue="{!v.errorMessage}">
+            <div>
+                <div class="slds-notify_container slds-is-relative">
+                    <div class="slds-notify slds-notify_toast slds-theme_error" role="alert">
+                        <span class="slds-assistive-text">error</span>
+                        <span class="slds-icon_container slds-icon-utility-error slds-m-right_small slds-no-flex slds-align-top">
+                            <lightning:icon variant="bare" alternativeText="close" iconName="utility:error" size="small" />
+                        </span>
+                        <div class="slds-notify__content">
+                            <h2 class="slds-text-heading_small ">{!v.errorMessage}</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{! v.bundleQuoteLine }">
+            <lightning:card variant="base" iconName="standard:service_territory_location">
+                <aura:set attribute="title">
+                    <lightning:layout >
+                        <lightning:layoutItem >
+                            NTA Selection
+                        </lightning:layoutItem>
+                        <aura:if isTrue="{!v.quote}">
+                            <lightning:layoutItem padding="horizontal-large">
+                                {!v.quote.ZVP_Account_Name__c}
+                            </lightning:layoutItem>
+                            <aura:if isTrue="{!v.quote.ZVP_Description__c}">
+                                <lightning:layoutItem padding="horizontal-large">
+                                    {!v.quote.ZVP_Description__c}
+                                </lightning:layoutItem>
+                            </aura:if>
+                            <lightning:layoutItem padding="horizontal-large">
+                                {!v.quote.Name}
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-large">
+                                <small class="slds-m-right--x-small">
+                                    <strong>Quote Start Date:</strong>
+                                </small>
+                                <ui:outputDate value="{!v.quote.SBQQ__StartDate__c}"/>
+                                <!--<lightning:formattedDateTime value="{!v.quote.SBQQ__StartDate__c}"-->
+                                    <!--year="numeric"-->
+                                    <!--month="short"-->
+                                    <!--day="2-digit"-->
+                                <!--/>-->
+                            </lightning:layoutItem>
+                        </aura:if>
+                    </lightning:layout>
+                </aura:set>
+                <aura:set attribute="actions">
+                    <c:CPQ_NTACancelChangesModal aura:id="cancel-modal" />
+                    <lightning:button label="Cancel" type="button" variant="neutral"  onclick="{!c.onCancel}" />
+                    <lightning:button label="Save" iconPosition="left" iconName="utility:save" type="button" variant="brand"  onclick="{!c.onSave}" />
+                </aura:set>
+                <aura:if isTrue="{! v.loading }">
+                    <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+                </aura:if>
+                <p class="slds-p-horizontal_small">
+                    <!--Bundle Quote Line-->
+                    <c:CPQ_NTAQuoteLineInfo
+                        quoteLines="{!v.quoteLines}"
+                        bundleQuoteLine="{!v.bundleQuoteLine}"
+                        localQuoteLine="{!v.localQuoteLine}"
+                        outboundQuoteLine="{!v.outboundQuoteLine}"
+                        quantities="{!v.quantities}"
+                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                    />
+
+                    <!--
+                    <c:CPQ_NTAQuoteLineInfo
+                        quoteLines="{!v.quoteLines}"
+                        bundleQuoteLine="{!v.bundleQuoteLine}"
+                        localQuoteLine="{!v.localQuoteLine}"
+                        localQuoteLineTaxable="{!v.localQuoteLineTaxable}"
+                        outboundQuoteLine="{!v.outboundQuoteLine}"
+                        outboundQuoteLineTaxable="{!v.outboundQuoteLineTaxable}"
+                        quantities="{!v.quantities}"
+                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                    />
+                    -->
+
+                    <!--  Tabs  -->
+
+                    <lightning:tabset >
+                        <aura:if isTrue="{!v.isLoaded}">
+
+                            <aura:if isTrue="{!v.localQuoteLine}">
+                                <lightning:tab >
+                                    <aura:set attribute="label">
+                                        Local
+                                    </aura:set>
+
+                                    <c:CPQ_NTASelection
+                                        type="local"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.localQuoteLine}"
+                                        markets="{!v.localMarkets}"
+                                        selectedNTAs="{!v.selectedNTAs.local}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                        mailingPeriods="{!v.mailingPeriods}"
+                                    />
+
+                                    <!--
+                                    <c:CPQ_NTASelection
+                                        type="local"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.localQuoteLine}"
+                                        markets="{!v.localMarkets}"
+                                        selectedNTAs="{!v.selectedNTAs.local}"
+                                        dependantSelectedNTAs="{!v.selectedNTAs.localTaxable}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                        mailingPeriods="{!v.mailingPeriods}"
+                                    />
+                                    -->
+                                </lightning:tab>
+                            </aura:if>
+
+                            <aura:if isTrue="{!v.localQuoteLineTaxable}">
+                                <lightning:tab >
+                                    <aura:set attribute="label">
+                                        Local Taxable
+                                    </aura:set>
+
+                                    <c:CPQ_NTASelection
+                                        type="localTaxable"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.localQuoteLineTaxable}"
+                                        markets="{!v.localMarkets}"
+                                        selectedNTAs="{!v.selectedNTAs.localTaxable}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                        mailingPeriods="{!v.mailingPeriods}"
+                                    />
+
+                                    <!--
+                                    <c:CPQ_NTASelection
+                                        type="localTaxable"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.localQuoteLineTaxable}"
+                                        markets="{!v.localMarkets}"
+                                        selectedNTAs="{!v.selectedNTAs.localTaxable}"
+                                        dependantSelectedNTAs="{!v.selectedNTAs.local}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                        mailingPeriods="{!v.mailingPeriods}"
+                                    />
+                                    -->
+                                </lightning:tab>
+                            </aura:if>
+
+                            <aura:if isTrue="{!v.outboundQuoteLine}">
+                                <lightning:tab >
+                                    <aura:set attribute="label">
+                                        Outbound
+                                    </aura:set>
+
+                                    <div class="slds-grid slds-grid_vertical-align-end slds-m-bottom--medium">
+                                        <div class="slds-medium-size_1-of-3 slds-small-size_2-of-3">
+                                            <c:CPQ_NTAOutboundSearch localFranchiseAcctId="{!v.localFranchiseAcctId}" type="outbound" />
+                                        </div>
+                                        <div class="slds-medium-size_2-of-3 slds-small-size_3-of-3 slds-p-left--small">
+                                            <div class="slds-pill_container slds-wrap pill-container">
+                                                <aura:iteration items="{!v.outboundJobsSorted}" var="market" >
+                                                    <lightning:pill
+                                                        class="pointer slds-m-horizontal--xx-small"
+                                                        name="{!market.Id + '-outbound'}"
+                                                        label="{! market.ZVP_Franchise_Display_Name__c + ' (' + market.ntaCount + ')' }"
+                                                        onclick="{! c.onClickMarket }"
+                                                    />
+                                                </aura:iteration>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <c:CPQ_NTASelection
+                                        type="outbound"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.outboundQuoteLine}"
+                                        markets="{!v.outboundMarkets}"
+                                        selectedNTAs="{!v.selectedNTAs.outbound}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                    />
+
+                                    <!--
+                                    <c:CPQ_NTASelection
+                                        type="outbound"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.outboundQuoteLine}"
+                                        markets="{!v.outboundMarkets}"
+                                        selectedNTAs="{!v.selectedNTAs.outbound}"
+                                        dependantSelectedNTAs="{!v.selectedNTAs.outboundTaxable}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                    />
+                                    -->
+
+                                </lightning:tab>
+                            </aura:if>
+
+                            <aura:if isTrue="{!v.outboundQuoteLineTaxable}">
+                                <lightning:tab >
+                                    <aura:set attribute="label">
+                                        Outbound Taxable
+                                    </aura:set>
+
+                                    <div class="slds-grid slds-grid_vertical-align-end slds-m-bottom--medium">
+                                        <div class="slds-medium-size_1-of-3 slds-small-size_2-of-3">
+                                            <c:CPQ_NTAOutboundSearch localFranchiseAcctId="{!v.localFranchiseAcctId}" type="outboundTaxable" />
+                                        </div>
+                                        <div class="slds-medium-size_2-of-3 slds-small-size_3-of-3 slds-p-left--small">
+                                            <div class="slds-pill_container slds-wrap pill-container">
+                                                <aura:iteration items="{!v.outboundJobsTaxableSorted}" var="market" >
+                                                    <lightning:pill
+                                                        class="pointer slds-m-horizontal--xx-small"
+                                                        name="{! market.Id + '-outboundTaxable'}"
+                                                        label="{! market.ZVP_Franchise_Display_Name__c + ' (' + market.ntaCount + ')' }"
+                                                        onclick="{! c.onClickMarket }"
+                                                    />
+                                                </aura:iteration>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <c:CPQ_NTASelection
+                                        type="outboundTaxable"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.outboundQuoteLineTaxable}"
+                                        markets="{!v.outboundMarketsTaxable}"
+                                        selectedNTAs="{!v.selectedNTAs.outboundTaxable}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                    />
+
+                                    <!--
+                                    <c:CPQ_NTASelection
+                                        type="outboundTaxable"
+                                        initStartDate="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"
+                                        quoteLine="{!v.outboundQuoteLineTaxable}"
+                                        markets="{!v.outboundMarketsTaxable}"
+                                        selectedNTAs="{!v.selectedNTAs.outboundTaxable}"
+                                        dependantSelectedNTAs="{!v.selectedNTAs.outbound}"
+                                        earliestSelectedJob="{!v.earliestSelectedJob}"
+                                        latestSelectedJob="{!v.latestSelectedJob}"
+                                    />
+                                    -->
+                                </lightning:tab>
+                            </aura:if>
+                        </aura:if>
+                    </lightning:tabset>
+                </p>
+
+            </lightning:card>
+        </aura:if>
+
+    </div>
+
+</aura:component>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Yes - New</fullName>
+        <default>false</default>
+        <label>Yes - New</label>
+    </customValue>
+    <customValue>
+        <fullName>Yes - Pre-Existing</fullName>
+        <default>false</default>
+        <label>Yes - Pre-Existing</label>
+    </customValue>
+    <customValue>
+        <fullName>No</fullName>
+        <default>false</default>
+        <label>No</label>
+    </customValue>
+    <description>Configuration Attribute for Solo Wrapper</description>
+    <masterLabel>Solo In Blue Envelope</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Staff_Sales_Header__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Staff Sales Header</inlineHelpText>
+    <label>Staff Sales Header</label>
+    <referenceTo>ZVP_Staff_Sales_Header__c</referenceTo>
+    <relationshipLabel>Compensation_Calculations</relationshipLabel>
+    <relationshipName>Compensation_Calculations</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

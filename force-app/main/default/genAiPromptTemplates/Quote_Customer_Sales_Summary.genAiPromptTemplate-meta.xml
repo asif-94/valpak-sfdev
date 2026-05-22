@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_2</activeVersionIdentifier>
+    <description>Quote Customer Sales Summary Tome: Exter/Customer-Friendly</description>
+    <developerName>Quote_Customer_Sales_Summary</developerName>
+    <masterLabel>Quote Customer Sales Summary</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>SBQQ__Quote__c</relatedEntity>
+    <templateVersions>
+        <content>You are a customer-facing sales expert creating a polished summary of a proposal.
+Context:
+Customer:  {!$Input:SBQQ__Quote__c.SBQQ__Account__r.Name} 
+Quote Name: {!$Input:SBQQ__Quote__c.Name}
+Total Investment:  {!$Input:SBQQ__Quote__c.SBQQ__NetAmount__c}
+Subscription Term:  {!$Input:SBQQ__Quote__c.SBQQ__SubscriptionTerm__c} months
+
+Products Included:
+ {!$RelatedList:SBQQ__Quote__c.SBQQ__LineItems__r.Records}
+
+Instructions:
+Write a clear, persuasive summary for the customer
+Focus on business value and outcomes (efficiency, growth, savings)
+Group products into simple themes (avoid listing everything)
+Keep tone friendly, confident, and non-technical
+Keep it under 100 words
+Avoid:
+Internal terminology (e.g., margin, discount strategy)
+Raw field repetition
+Overly technical descriptions
+Output:
+One short paragraph
+Easy to read and client-ready
+
+</content>
+        <inputs>
+            <apiName>objectToSummarize</apiName>
+            <definition>SOBJECT://SBQQ__Quote__c</definition>
+            <referenceName>Input:SBQQ__Quote__c</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Quote Lines</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{!$Input:SBQQ__Quote__c.Id}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>SBQQ__LineItems__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList:SBQQ__Quote__c.SBQQ__LineItems__r.Records</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a customer-facing sales expert creating a polished summary of a proposal.
+Context:
+Customer:  {!$Input:SBQQ__Quote__c.SBQQ__Account__r.Name} 
+Quote Name: {!$Input:SBQQ__Quote__c.Name}
+Total Investment:  {!$Input:SBQQ__Quote__c.SBQQ__NetAmount__c}
+Subscription Term:  {!$Input:SBQQ__Quote__c.SBQQ__SubscriptionTerm__c} months
+
+Products Included:
+ {!$RelatedList:SBQQ__Quote__c.SBQQ__LineItems__r.Records}
+
+Instructions:
+Write a clear, persuasive summary for the customer
+Focus on business value and outcomes (efficiency, growth, savings)
+Group products into simple themes (avoid listing everything)
+Specify Product families covered in the Quote
+Keep tone friendly, confident, and non-technical
+Keep it under 100 words
+
+Avoid:
+Internal terminology (e.g., margin, discount strategy)
+Raw field repetition
+Overly technical descriptions
+Output:
+One short paragraph
+Easy to read and client-ready
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>objectToSummarize</apiName>
+            <definition>SOBJECT://SBQQ__Quote__c</definition>
+            <referenceName>Input:SBQQ__Quote__c</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Quote Lines</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{!$Input:SBQQ__Quote__c.Id}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>SBQQ__LineItems__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList:SBQQ__Quote__c.SBQQ__LineItems__r.Records</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_2</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__recordSummary</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

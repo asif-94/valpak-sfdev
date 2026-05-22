@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Envelope Count CpnCard --></help>
+    <label><!-- Envelope Count CpnCard --></label>
+    <name>ZVP_Envelope_Count_CpnCard__c</name>
+</CustomFieldTranslation>

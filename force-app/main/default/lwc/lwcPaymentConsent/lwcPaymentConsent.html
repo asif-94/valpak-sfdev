@@ -1,0 +1,257 @@
+<template>
+    <div class="consent-container">
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <lightning-spinner alternative-text="Loading payment consent..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+  
+        <!-- Load Error -->
+        <template if:true={loadError}>
+            <div class="alert alert_error">
+                <strong>Unable to load consent form.</strong>
+                <p>{loadError}</p>
+            </div>
+        </template>
+
+        <!-- Form -->
+        <template if:false={isLoading}> 
+            <template if:false={loadError}>
+                <!-- Header / Logo -->
+                <template if:true={franchiseLogoUrl}>
+                    <div class="logo-bar">
+                        <img src={franchiseLogoUrl} alt="Logo" class="logo-image" />
+                    </div>
+                </template>
+
+                <!-- Section 1: Contract Information --> 
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-badge">1</div>
+                        <lightning-icon icon-name="utility:contract_doc" size="small" class="section-icon"></lightning-icon>
+                        <h2 class="section-title">Contract Information</h2>
+                    </div>
+                    <div class="section-body">
+                        <template if:true={hasContractInfo}>
+                            <div class="info-grid">
+                                <div class="info-field">
+                                    <label>Contract Number</label>
+                                    <p>{contractNumber}</p>
+                                </div>
+                                <div class="info-field">
+                                    <label>Total Amount</label>
+                                    <p>
+                                        <lightning-formatted-number
+                                            value={contractTotalAmount}
+                                            format-style="currency"
+                                            currency-code="USD">
+                                        </lightning-formatted-number>
+                                    </p>
+                                </div>
+                                <div class="info-field">
+                                    <label>Account Name</label>
+                                    <p>{accountName}</p>
+                                </div>
+                                <div class="info-field">
+                                    <label>Contract Period</label>
+                                    <p>{contractPeriod}</p>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:false={hasContractInfo}>
+                            <div class="info-grid">
+                                <div class="info-field">
+                                    <label>Account Name</label>
+                                    <p>{accountName}</p>
+                                </div>
+                                <div class="info-field">
+                                    <label>Payment Request</label>
+                                    <p>{paymentRequestName}</p>
+                                </div>
+                            </div>
+                        </template>
+
+                        <h3 class="subsection-title">Charge Schedule</h3>
+                        <template if:true={recurrenceSummary}>
+                            <p class="recurrence-summary">{recurrenceSummary}</p>
+                        </template>
+                        <lightning-datatable
+                            key-field="id"
+                            data={chargeSchedule}
+                            columns={scheduleColumns}
+                            hide-checkbox-column
+                            class="schedule-table">
+                        </lightning-datatable>
+                        <div class="schedule-note">
+                            <p><strong>Note:</strong> The above charge schedule is based on today's date. The actual schedule may shift based on the consent submission date.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Payment Method -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-badge">2</div>
+                        <lightning-icon icon-name="utility:card_details" size="small" class="section-icon"></lightning-icon>
+                        <h2 class="section-title">Payment Method</h2>
+                    </div>
+                    <div class="section-body">
+                        <p class="field-label">Select Payment Method</p>
+                        <template for:each={paymentOptionItems} for:item="opt">
+                            <div key={opt.value}
+                                 class={opt.containerClass}
+                                 data-value={opt.value}
+                                 onclick={handlePaymentOptionChange}
+                                 role="button"
+                                 tabindex="0">
+                                <div class="option-radio">
+                                    <template if:true={opt.selected}><span class="radio-dot"></span></template>
+                                </div>
+                                <lightning-icon icon-name={opt.icon} size="x-small" class="option-icon"></lightning-icon>
+                                <span class="option-label">{opt.label}</span>
+                            </div>
+                        </template>
+
+                        <template if:true={showSavedMethods}>
+                            <template if:true={hasSavedMethods}>
+                                <p class="field-label saved-methods-label">Choose from saved payment methods</p>
+                                <template for:each={savedPaymentMethodItems} for:item="m">
+                                    <div key={m.id}
+                                         class={m.containerClass}
+                                         data-id={m.id}
+                                         onclick={handleSavedMethodChange}
+                                         role="button"
+                                         tabindex="0">
+                                        <div class="option-radio">
+                                            <template if:true={m.selected}><span class="radio-dot"></span></template>
+                                        </div>
+                                        <lightning-icon icon-name={m.iconName} size="x-small" class="option-icon"></lightning-icon>
+                                        <span class="option-label">{m.label}</span>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={hasSavedMethods}>
+                                <p class="note-text">No saved payment methods are on file for this account.</p>
+                            </template>
+                        </template>
+
+                        <template if:true={chargentMounted}>
+                            <div class={chargentContainerClass}>
+                                <iframe src={chargentIframeUrl}
+                                        title="Enter Payment Method"
+                                        class="chargent-frame"
+                                        scrolling="no"></iframe>
+                            </div>
+                        </template>
+                    </div>  
+                </div>
+
+                <!-- Section 3: Email Information -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-badge">3</div>
+                        <lightning-icon icon-name="utility:email" size="small" class="section-icon"></lightning-icon>
+                        <h2 class="section-title">Email Information</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="form-row">
+                            <div class="form-section">
+                                <lightning-input
+                                    type="email"
+                                    label="Transaction Email"
+                                    field-level-help="e.g. Charge Receipts"
+                                    value={transactionEmail}
+                                    onchange={handleTransactionEmailChange}
+                                    placeholder="Enter transaction email"
+                                    required>
+                                </lightning-input>
+                            </div>
+                            <div class="form-section">
+                                <lightning-input
+                                    type="email"
+                                    label="Billing Email"
+                                    field-level-help="e.g. Invoice Delivery"
+                                    value={billingEmail}
+                                    onchange={handleBillingEmailChange}
+                                    placeholder="Enter billing email"
+                                    required>
+                                </lightning-input>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Submission -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-badge">4</div>
+                        <lightning-icon icon-name="utility:page" size="small" class="section-icon"></lightning-icon>
+                        <h2 class="section-title">Submission</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="form-section">
+                            <lightning-input
+                                type="text"
+                                label="Form Completed By"
+                                value={formCompletedBy}
+                                onchange={handleFormCompletedByChange}
+                                placeholder="Enter your full name"
+                                required>
+                            </lightning-input>
+                        </div>
+
+                        <div class="terms-container">
+                            <p class="terms-heading">Terms of Use</p>
+                            <div class="terms-body" lwc:dom="manual" data-terms></div>
+                        </div>
+
+                        <div class="form-section">
+                            <lightning-input
+                                type="checkbox"
+                                label="By clicking on the box, you are indicating you have read and agree to the Terms of Use"
+                                checked={agreedToTerms}
+                                onchange={handleAgreeToTerms}>
+                            </lightning-input>
+                        </div>
+
+                        <template if:true={hasValidationErrors}>
+                            <div class="alert alert_error">
+                                <strong>Please correct the following:</strong>
+                                <ul class="error-list">
+                                    <template for:each={validationErrors} for:item="err">
+                                        <li key={err}>{err}</li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+
+                        <template if:true={hasSubmitError}>
+                            <div class="alert alert_error">
+                                <strong>Submission failed.</strong>
+                                <p>{submitError}</p>
+                            </div>
+                        </template>
+
+                        <template if:true={showSuccessMessage}>
+                            <div class="alert alert_success">
+                                <strong>Submitted.</strong>
+                                <p>Your payment consent has been submitted.</p>
+                            </div>
+                        </template>
+
+                        <div class="button-section">
+                            <lightning-button
+                                variant="brand"
+                                label="Submit Payment Consent"
+                                onclick={handleSubmit}
+                                disabled={isSubmitDisabled}
+                                icon-name="utility:check">
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

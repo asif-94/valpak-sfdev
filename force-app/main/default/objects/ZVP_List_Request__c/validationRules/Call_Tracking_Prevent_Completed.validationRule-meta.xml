@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Tracking_Prevent_Completed</fullName>
+    <active>true</active>
+    <description>Requirements to Set Data Request Status to Completed</description>
+    <errorConditionFormula>$User.Profile_Name__c != &quot;0001a - Valpak System Administrator&quot; &amp;&amp;
+$User.Profile_Name__c != &quot;0001a - Valpak Integration&quot; &amp;&amp;
+RecordType.DeveloperName = &apos;ZVP_Call_Tracking_Request&apos; &amp;&amp;
+ISPICKVAL(ZVP_List_Request_Status__c, &apos;Completed&apos;) &amp;&amp;
+ISCHANGED(ZVP_List_Request_Status__c) &amp;&amp;
+OR( ISBLANK(ZVP_Line_Provision_Date__c),
+ISBLANK(ZVP_Line_Activation_Date__c),
+ISBLANK(ZVP_Call_Tracking_Line__c) )</errorConditionFormula>
+    <errorDisplayField>ZVP_List_Request_Status__c</errorDisplayField>
+    <errorMessage>Provision Date, Activation Date and Call Tracking Line are required to set Status to Completed</errorMessage>
+</ValidationRule>

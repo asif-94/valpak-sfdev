@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_5</activeVersionIdentifier>
+    <description>Used to take user input and create an event.</description>
+    <developerName>Create_Event_Activity</developerName>
+    <masterLabel>Create Event Activity</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>Your job is to create an event. 
+
+Instructions: The user is in timezone {!$Input:Time_Zone}. They want to create an event on {!$Input:Date} at {!$Input:Time}. These date and time values are in the USER&apos;S LOCAL TIMEZONE, NOT UTC. 
+
+Convert this local date and time to UTC/GMT, accounting for daylight savings time. Use the date of {!$Input:Date} to determine if Daylight Savings Time is in effect and should be accounted for. 
+
+Return ONLY the converted UTC datetime as a single text string in this exact format: YYYY-MM-DD HH:MM:SS Do not include any other text. Just the datetime string. 
+
+Example: If user says 2pm on November 19, 2025 in Eastern timezone, update {!$Input:Date} to: 2025-11-19 and update {!$Input:Time} to  19:00:00 
+
+Pass these inputs into {!$Flow:AI_Create_Meeting_Event.Prompt}.
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Date</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Date</masterLabel>
+            <referenceName>Input:Date</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time</masterLabel>
+            <referenceName>Input:Time</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time_Zone</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time Zone</masterLabel>
+            <referenceName>Input:Time_Zone</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Time</parameterName>
+                <valueExpression>{!$Input:Time}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Date</parameterName>
+                <valueExpression>{!$Input:Date}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>Your job is to create an event. Instructions: They want to create an event on {!$Input:Date} at {!$Input:Time}. 
+
+Pass these values into {!$Flow:AI_Create_Meeting_Event.Prompt} 
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Date</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Date</masterLabel>
+            <referenceName>Input:Date</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time</masterLabel>
+            <referenceName>Input:Time</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time_Zone</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time Zone</masterLabel>
+            <referenceName>Input:Time_Zone</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Time</parameterName>
+                <valueExpression>{!$Input:Time}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Date</parameterName>
+                <valueExpression>{!$Input:Date}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>Your job is to create an event. Instructions: They want to create an event on {!$Input:Date} at {!$Input:Time}. 
+
+Pass these values into {!$Flow:AI_Create_Meeting_Event.Prompt}  and return the prompt response from the flow.  Do not add any additional text beyond what the flow passes back. 
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Date</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Date</masterLabel>
+            <referenceName>Input:Date</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time</masterLabel>
+            <referenceName>Input:Time</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time_Zone</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time Zone</masterLabel>
+            <referenceName>Input:Time_Zone</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Time</parameterName>
+                <valueExpression>{!$Input:Time}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Date</parameterName>
+                <valueExpression>{!$Input:Date}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>Your job is to create an event. Instructions: Create an event on {!$Input:Date} at {!$Input:Time} for record {!$Input:RecordId}. Pass these values to {!$Flow:AI_Create_Meeting_Event.Prompt}. Return ONLY the exact text from the flow&apos;s prompt response. Do not add any additional commentary, explanation, or text.
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Date</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Date</masterLabel>
+            <referenceName>Input:Date</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time</masterLabel>
+            <referenceName>Input:Time</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time_Zone</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time Zone</masterLabel>
+            <referenceName>Input:Time_Zone</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Time</parameterName>
+                <valueExpression>{!$Input:Time}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Date</parameterName>
+                <valueExpression>{!$Input:Date}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_4</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>Your job is to create an event.
+
+Instructions: 
+Create an event on {!$Input:Date} at {!$Input:Time} for record {!$Input:RecordId}.
+
+Pass these values to the flow below. 
+
+- Return ONLY the exact text from the flow&apos;s prompt response
+- Do not include any preamble, follow-up text, or additional commentary
+- Do not add phrases like &quot;The event has been created&quot; or similar
+- Show the user the entire output exactly as returned from the flow which is: {!$Flow:AI_Create_Meeting_Event.Prompt}
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Date</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Date</masterLabel>
+            <referenceName>Input:Date</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time</masterLabel>
+            <referenceName>Input:Time</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Time_Zone</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Time Zone</masterLabel>
+            <referenceName>Input:Time_Zone</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Time</parameterName>
+                <valueExpression>{!$Input:Time}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Date</parameterName>
+                <valueExpression>{!$Input:Date}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_5</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

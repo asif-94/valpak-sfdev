@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type --></label>
+    <name>ZVP_Type__c</name>
+    <picklistValues>
+        <masterLabel>MISC</masterLabel>
+        <translation><!-- MISC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MNDA</masterLabel>
+        <translation><!-- MNDA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PSA/Advertising Agreement</masterLabel>
+        <translation><!-- PSA/Advertising Agreement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SOW</masterLabel>
+        <translation><!-- SOW --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

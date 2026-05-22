@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Ad Request Case Email Enhancements (Clipp) Copy</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;In an effort to make the proofing process easier for you, we have made changes to the emails that you receive.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Case Comments from Graphics - &lt;/strong&gt;When new comments are added to your ad request case from the graphics team, you will receive an email from SFINT letting you know that a new comment has been added along with a link to the ad request case.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Proof Ready - &lt;/strong&gt;Every time a new proof is uploaded via the graphics link, you will receive an email containing a link directly to the proof.  This should assist you greatly in your proofing efforts since you will be able to forward that email to your client.  An example of this email is provided below.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Email Subject Line - &lt;/strong&gt;The subject line will now begin with the account name so that you can quickly find the one you need without having to open every email.&lt;/li&gt;&lt;/ul&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <experience>Lightning</experience>
+        <header>ENHANCEMENT</header>
+        <imageAltText>AD Request Email</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>Ad Request Case Email Enhancements (Clipp) Copy</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>false</shouldIgnoreGlobalDelay>
+        <startDate>2024-12-11</startDate>
+        <targetPageKey1>Case</targetPageKey1>
+        <targetPageKey2>view</targetPageKey2>
+        <targetPageType>standard__recordPage</targetPageType>
+        <timesToDisplay>1</timesToDisplay>
+        <title>Clipp Ad Request Case Emails</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

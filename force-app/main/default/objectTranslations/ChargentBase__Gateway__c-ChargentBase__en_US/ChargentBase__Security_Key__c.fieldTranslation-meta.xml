@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- &quot;Transaction Key&quot; on Authorize.net
+&quot;Password&quot; on ePDQ MDE, Litle, Moneris, and Payflow Pro
+&quot;Connection Password&quot; on Orbital
+&quot;API Password&quot; on ePDQ Extra
+&quot;Restrict Key&quot; for eProcessingNetwork -->
+    </help>
+    <label><!-- Merchant Security Key --></label>
+    <name>ChargentBase__Security_Key__c</name>
+</CustomFieldTranslation>

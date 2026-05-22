@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field simply states whether or not the associated gateway record has tokenization enabled. --></help>
+    <label><!-- Use Tokenization --></label>
+    <name>ChargentOrders__UseTokenization__c</name>
+</CustomFieldTranslation>

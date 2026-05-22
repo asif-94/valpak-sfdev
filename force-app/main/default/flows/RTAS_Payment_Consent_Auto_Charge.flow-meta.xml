@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>RTAS: Payment Consent Auto Charge {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS: Payment Consent Auto Charge</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_Status_to_Auto_Charge</name>
+        <label>Set Status to Auto Charge</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Update_Chargent_Order</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_Consent_Status__c</field>
+            <value>
+                <stringValue>Auto Charge Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Chargent_Order</name>
+        <label>Update Chargent Order</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ZVP_Chargent_Order__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ChargentOrders__Charge_Amount__c</field>
+            <value>
+                <elementReference>$Record.ZVP_One_Time_Charge_Amount__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ChargentOrders__ChargentOrder__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Status_to_Auto_Charge</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(
+ISPICKVAL({!$Record.ZVP_Payment_Recurrence__c}, &apos;One Time&apos;),
+ISPICKVAL({!$Record.ZVP_Consent_Status__c}, &apos;Created&apos;),
+BLANKVALUE({!$Record.ZVP_One_Time_Requested_Date__c}, TODAY()) = TODAY(),
+ISPICKVAL({!$Record.ZVP_Account__r.ZVP_Franchise__r.ZVP_Franchise_Status__c}, &apos;Owned &amp; Operated&apos;),
+NOT(ISPICKVAL({!$Record.ZVP_Chargent_Order__r.ChargentOrders__Payment_Status__c}, &apos;Recurring&apos;)),
+NOT(ISPICKVAL({!$Record.ZVP_Chargent_Order__r.ChargentOrders__Payment_Status__c}, &apos;Error&apos;)),
+{!$Record.ZVP_Chargent_Order__c} != null,
+{!$Record.ZVP_Account__c} != null
+)</filterFormula>
+        <object>ZVP_Payment_Consent__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When the 60+ Day Dunning Process runs, the run date appears here --></help>
+    <label><!-- Last Dunning 60+ --></label>
+    <name>ZVP_Last_Dunning_60__c</name>
+</CustomFieldTranslation>

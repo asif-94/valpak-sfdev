@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Use to clean up bad data on account --></help>
+    <label><!-- Account Audit --></label>
+    <name>ZVP_Account_Audit__c</name>
+</CustomFieldTranslation>

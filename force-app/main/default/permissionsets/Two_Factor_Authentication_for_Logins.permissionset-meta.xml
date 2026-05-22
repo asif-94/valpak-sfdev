@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This supports High Assurance two factor authentication via the Salesforce Authenticator app</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Two-Factor Authentication for Logins</label>
+    <license>Salesforce</license>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ForceTwoFactor</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>TwoFactorApi</name>
+    </userPermissions>
+</PermissionSet>

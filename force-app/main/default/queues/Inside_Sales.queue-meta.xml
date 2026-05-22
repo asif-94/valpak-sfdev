@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Inside Sales</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>Outside_Call_Center</publicGroup>
+        </publicGroups>
+        <users>
+            <user>aaron_consalvi@valpak.com</user>
+            <user>carla_marshall@valpak.com</user>
+            <user>julie_lobb@valpak.com</user>
+            <user>lauren_scaturro@valpak.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>RDNACadence__Sequence_Action__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

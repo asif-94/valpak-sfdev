@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- One Time Dynamic Terms --></label>
+    <name>ZVP_One_Time_Dynamic_Terms__c</name>
+</CustomFieldTranslation>

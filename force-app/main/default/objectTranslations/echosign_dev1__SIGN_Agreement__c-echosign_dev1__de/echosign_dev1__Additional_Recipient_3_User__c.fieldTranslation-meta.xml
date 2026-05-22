@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Zusätzlicher Empfänger 3 (Benutzer)</label>
+    <name>echosign_dev1__Additional_Recipient_3_User__c</name>
+    <relationshipLabel>Vereinbarungen (Zusätzlicher Empfänger 3 (Benutzer))</relationshipLabel>
+</CustomFieldTranslation>

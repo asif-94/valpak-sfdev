@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Execução de fatura</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Execuções de fatura</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>0001c Invoice Run Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Status Information --></label>
+            <section>Status Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Invoice Run Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Date Information --></label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label><!-- Status Information --></label>
+            <section>Status Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Invoice Run Layout</layout>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informações de data</label>
+            <section>Date Information</section>
+        </sections>
+        <sections>
+            <label>Informações de status</label>
+            <section>Status Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome da execução da fatura</nameFieldLabel>
+    <webLinks>
+        <label><!-- CleanUpInvoiceRun --></label>
+        <name>blng__CleanUpInvoiceRun</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Generate_Invoice --></label>
+        <name>blng__Generate_Invoice</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Post_All_Invoices --></label>
+        <name>blng__Post_All_Invoices</name>
+    </webLinks>
+</CustomObjectTranslation>

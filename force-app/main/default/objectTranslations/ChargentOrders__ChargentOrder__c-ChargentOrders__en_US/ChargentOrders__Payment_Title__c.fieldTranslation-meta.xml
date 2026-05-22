@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field serves as the title of this record. For example: If this Chargent Order record is used for a recurring payment for a VIP membership, you might enter “VIP Membership” here. Note that this field is often customer-facing as it is used when configuring Chargent Components on pages or Flows. --></help>
+    <label><!-- Payment Title --></label>
+    <name>ChargentOrders__Payment_Title__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- IF( ISPICKVAL( Task/Call.Call_Disposition__c , &quot;Contacted&quot;) , TRUE, IF( Task/Call.Call_Duration__c &gt; 90,TRUE,FALSE )) --></help>
+    <label><!-- Call Connected --></label>
+    <name>RDNACadence__Call_Connected__c</name>
+</CustomFieldTranslation>

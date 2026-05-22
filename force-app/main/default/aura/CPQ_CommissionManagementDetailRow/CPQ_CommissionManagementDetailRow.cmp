@@ -1,0 +1,283 @@
+<!--
+
+ - Created by austin.turner on 2019-03-01.
+ -->
+
+<aura:component description="CPQ_CommissionManagementDetailRow">
+
+    <aura:attribute name="viewOnly" type="boolean" default="true" />
+    <aura:attribute name="idx" type="Integer" />
+    <aura:attribute name="userStaffOptions" type="List" default="[]" />
+    <aura:attribute name="isUnifiedView" type="boolean" default="false" />
+    <aura:attribute name="onlyOneLine" type="boolean" default="false" />
+    <aura:attribute name="showCloneButton" type="boolean" default="false" />
+    <aura:attribute name="dateSelectOptions" type="CPQ_CommissionModel.DateSelectOptions" />
+    <aura:attribute name="commissionsLineRowCount" type="Integer" />
+    <aura:attribute
+        name="allowDateAdjustments" type="boolean" default="false"
+        description="IF product is a subscription, this should be true" />
+    <!--Parent Line-->
+    <aura:attribute
+        name="commissionsLineRow"
+        type="CPQ_CommissionModel.CommissionModelLine"
+        description="UI representation of a staff sales header line"
+    />
+    <!--Detail Line-->
+    <aura:attribute
+        name="commissionDetailRow"
+        type="CPQ_CommissionModel.CommissionModelLineDetail"
+        description="UI representation of a staff sales header line"
+    />
+    <aura:attribute name="selectedUserStaff" type="Map" />
+
+    <aura:handler name="CPQ_EV_ComboBox" event="c:CPQ_EV_ComboBox" action="{!c.handleComboEvent}" />
+
+    <aura:registerEvent name="CPQ_CommissionManagementDetailAction_EV" type="c:CPQ_CommissionManagementDetailAction_EV" />
+    <aura:registerEvent name="CPQ_CommissionManagementExpand_EV" type="c:CPQ_CommissionManagementExpand_EV" />
+
+
+    <tr aria-level="2" aria-posinset="1" aria-setsize="1" aria-selected="false" class="slds-hint-parent" tabindex="-1">
+        <aura:if isTrue="{!v.idx == 0}">
+            <th
+                data-label="Mail Date"
+                scope="row"
+                rowspan="{!v.commissionsLineRow.details.length}"
+                class="detail-grouping-cell"
+            >
+                <!--Save Error-->
+                <aura:if isTrue="{!v.commissionsLineRow.saveError}">
+                    <span class="slds-float--left">
+                        <lightning:helptext
+                            class="slds-m-left--xx-small"
+                            iconName="utility:warning"
+                            iconVariant="warning"
+                            content="{!v.commissionsLineRow.saveErrorMessagesStr}"
+                        />
+                    </span>
+                </aura:if>
+
+                <lightning:layout multipleRows="false" verticalAlign="center">
+
+                    <lightning:layoutItem flexibility="grow" class="slds-p-left--x-large">
+                        <!--Only show date for non-unified view-->
+                        <aura:if isTrue="{!or(!v.isUnifiedView, v.onlyOneLine)}">
+                            <strong>
+                                <lightning:formattedDateTime
+                                    class=""
+                                    value="{!v.commissionsLineRow.label}"
+                                    timeZone="UTC"
+                                    year="numeric"
+                                    month="short"
+                                    day="2-digit"
+                                />
+                                <aura:if isTrue="{!and(v.allowDateAdjustments, v.commissionsLineRow.endDate)}">
+                                    <span> - </span>
+                                    <div>
+                                        <lightning:formattedDateTime
+                                            class=""
+                                            value="{!v.commissionsLineRow.endDate}"
+                                            timeZone="UTC"
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit"
+                                        />
+
+                                    </div>
+                                </aura:if>
+                            </strong>
+                        </aura:if>
+                        <aura:if isTrue="{!and(v.isUnifiedView, !v.onlyOneLine)}">
+                            <em class="text-color-brand" onclick="{!c.onToggleExpand}">Applies to {!v.commissionsLineRowCount} months</em>
+                        </aura:if>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem>
+                        <!--Only show date for non-unified view-->
+                        <aura:if isTrue="{! and(!v.isUnifiedView, v.showCloneButton)}">
+                            <lightning:buttonIcon
+                                iconClass="slds-m-around--xxx-small"
+                                iconName="utility:filter"
+                                variant="border"
+                                alternativeText="Clone To Remaining Months"
+                                onclick="{!c.copyToRemaining}"
+                                name="{!v.commissionDetailRow.key}"
+                                disabled="{!v.viewOnly}"
+                            />
+                            <aura:set attribute="else">
+                                <!--Placeholder to ensure add button does not jitter when expanding-->
+                                <div style="width: 32px" />
+                            </aura:set>
+                        </aura:if>
+                        <lightning:buttonIcon
+                            iconClass="slds-m-around--xxx-small"
+                            iconName="utility:add"
+                            variant="border"
+                            alternativeText="Add Detail Row"
+                            onclick="{!c.addDetail}"
+                            name="{!v.commissionDetailRow.key}"
+                            disabled="{!v.viewOnly}"
+                        />
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </th>
+        </aura:if>
+        <td data-label="Staff Name" role="gridcell">
+        <!--   <lightning:combobox
+                        name="Userstaff"
+                        options="{!v.userStaffOptions}"
+                        value="{!v.commissionDetailRow.staffName}"
+                        placeholder="Choose Staff"
+                        onchange="{! c.handleStaffChange }"
+  
+                    />    -->
+              
+
+
+            <span class="slds-truncate" title="{!v.commissionDetailRow.staffName}">
+                    <c:CPQ_ComboBox
+                        items="{!v.userStaffOptions}"
+                        extraMeta="{!v.commissionDetailRow}"
+                        selectedItem="{!v.commissionDetailRow.selectedStaff}"
+                        searchText="{!v.commissionDetailRow.staffName}"
+                        placeholder="Choose Staff"
+                        showLabel="false"
+                        showIcons="true"
+                        disabled="{!v.viewOnly}"
+                    />
+
+
+                </span> 
+        </td>
+        <!--DEPRECATING SUPP STAFF - ALL LOGIC REMAINS, JUST HIDING COLUMN-->
+        <!--<td data-label="Supplemental Staff" role="gridcell" class="slds-m-left&#45;&#45;large">-->
+            <!--<ui:inputCheckbox-->
+                <!--name="{!v.commissionDetailRow.key}"-->
+                <!--value="{!v.commissionDetailRow.supplementalStaff}"-->
+                <!--change="{!c.onSupplementalStaff}"-->
+            <!--/>-->
+        <!--</td>-->
+        <td
+            data-label="Responsibility %"
+            role="gridcell"
+            class="{! and(or(v.commissionsLineRow.invalidRespPercentage, v.commissionDetailRow.invalidRespPercentage), !v.commissionDetailRow.supplementalStaff) ? 'slds-has-error' : ''}"
+        >
+            <lightning:input
+                aura:id="responsibilityPercent"
+                type="number"
+                name="responsibilityPercent"
+                label="responsibilityPercent"
+                formatter="percent-fixed"
+                step="0.1"
+                variant="label-hidden"
+                value="{!v.commissionDetailRow.responsibilityPercent}"
+                disabled="{!or(v.viewOnly, v.commissionDetailRow.supplementalStaff)}"
+                onchange="{!c.onRespPercentChange}"
+            />
+        </td>
+
+
+
+        <td data-label="Override %" role="gridcell">
+
+            <lightning:input
+                aura:id="overridePercent"
+                type="number"
+                name="overridePercent"
+                label="overridePercent"
+                formatter="percent-fixed"
+                step="0.1"
+                variant="label-hidden"
+                value="{!v.commissionDetailRow.overridePercent}"
+                disabled="{!v.viewOnly}"
+                onchange="{!c.onOverridePercentage}"
+            />
+            <aura:if isTrue="{! !v.viewOnly}">
+                <div  class="slds-text-color--inverse-weak slds-text-align_left" >
+                    Plan: <lightning:formattedNumber value="{!v.commissionDetailRow.defaultplanPercent}" /> %
+                </div>
+            </aura:if>
+        </td>
+
+        <td data-label="Notes" role="gridcell">
+            <lightning:input
+                aura:id="notes"
+                type="text"
+                name="notes"
+                label="Notes"
+                formatter=""
+                variant="label-hidden"
+                value="{!v.commissionDetailRow.Notes}"
+                disabled="{!v.viewOnly}"
+                onchange="{!c.onNotesChange}"
+            />
+        </td>
+
+        <td data-label="Dates" role="gridcell">
+            <aura:if isTrue="{!v.allowDateAdjustments}">
+                <lightning:layout horizontalAlign="spread">
+                    <lightning:layoutItem>
+                        <lightning:select
+                            aura:id="startDate"
+                            class="{! v.commissionDetailRow.selectedStartDate == 'INVALID' ? 'date-select-options slds-has-error' : 'date-select-options'}"
+                            name="startDate"
+                            label="Start Date"
+                            variant="label-hidden"
+                            value="{!v.commissionDetailRow.selectedStartDate}"
+                            onchange="{!c.onDateChange}"
+                            disabled="{!v.viewOnly}"
+                        >
+                            <aura:iteration items="{!v.dateSelectOptions}" var="option">
+                                <option
+                                    text="{!option.startLabel}"
+                                    value="{!option.value}"
+                                    selected="{!option.value == v.commissionDetailRow.selectedStartDate}"
+                                />
+                            </aura:iteration>
+                        </lightning:select>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem flexibility="shrink" class="date-select-separator">
+                        <strong>-</strong>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem>
+                        <lightning:select
+                            aura:id="endDate"
+                            class="{! v.commissionDetailRow.selectedEndDate == 'INVALID' ? 'date-select-options slds-has-error' : 'date-select-options'}"
+                            name="endDate"
+                            label="End Date"
+                            variant="label-hidden"
+                            value="{!v.commissionDetailRow.selectedEndDate}"
+                            onchange="{!c.onDateChange}"
+                            disabled="{!v.viewOnly}"
+                            validity=""
+                        >
+                            <aura:iteration items="{!v.dateSelectOptions}" var="option">
+                                <option
+                                    text="{!option.endLabel}"
+                                    value="{!option.value}"
+                                    selected="{!option.value == v.commissionDetailRow.selectedEndDate}"
+                                />
+                            </aura:iteration>
+                        </lightning:select>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </aura:if>
+        </td>
+
+        <td data-label="Detail Actions" role="gridcell" class="slds-text-align_right">
+            <aura:if isTrue="{!v.idx == 0}">
+                <lightning:buttonIcon
+                    iconClass="slds-m-around--xxx-small" iconName="utility:delete" variant="bare"
+                    alternativeText="Delete Detail Row" onclick="{!c.deleteDetail}" name="{!v.commissionDetailRow.key}"
+                    disabled="{!or(v.viewOnly, v.commissionsLineRow.details.length == 1)}" />
+                <aura:set attribute="else">
+                    <lightning:buttonIcon
+                        iconClass="slds-m-around--xxx-small" iconName="utility:delete" variant="bare"
+                        alternativeText="Delete Detail Row" onclick="{!c.deleteDetail}"
+                        name="{!v.commissionDetailRow.key}"
+                        disabled="{!v.viewOnly}"
+                    />
+                </aura:set>
+            </aura:if>
+        </td>
+    </tr>
+
+</aura:component>

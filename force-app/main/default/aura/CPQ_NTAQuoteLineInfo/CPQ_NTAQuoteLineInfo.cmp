@@ -1,0 +1,90 @@
+<aura:component description="CPQ_NTAQuoteLineInfo">
+
+    <aura:attribute name="quoteLines" type="SBQQ__QuoteLine__c[]" />
+    <!--Top level wrapper-->
+    <aura:attribute name="bundleQuoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="localQuoteLine" type="SBQQ__QuoteLine__c" />
+
+    <aura:attribute name="outboundQuoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="bulkQuoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="supplementsQuoteLine" type="SBQQ__QuoteLine__c" />
+    <aura:attribute name="quantities" type="Object" default="{}" />
+    <aura:attribute name="earliestSelectedJob" type="ZVP_Job__c" />
+
+
+    <div>
+        <table class="slds-table slds-table_bordered slds-no-row-hover slds-table_cell-buffer">
+            <thead>
+            <tr class="slds-text-title_caps">
+                <th scope="col"><div class="slds-truncate">Product</div></th>
+                <th scope="col"><div class="slds-truncate">Local Qty</div></th>
+
+                <aura:if isTrue="{!v.outboundQuoteLine}" >
+                    <th scope="col"><div class="slds-truncate">Outbound Qty</div></th>
+                </aura:if>
+                <aura:if isTrue="{!v.bulkQuoteLine}" >
+                    <th scope="col"><div class="slds-truncate">Bulk Qty</div></th>
+                </aura:if>
+                <aura:if isTrue="{!v.supplementsQuoteLine}" >
+                    <th scope="col"><div class="slds-truncate">Supplements Qty</div></th>
+                </aura:if>
+                <th scope="col"><div class="slds-truncate">Start Date</div></th>
+                <th scope="col"><div class="slds-truncate">Earliest Mail Date</div></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="slds-hint-parent">
+                <td scope="row">
+                    <div class="slds-truncate slds-p-bottom_medium">
+                        {!v.bundleQuoteLine.SBQQ__ProductName__c}
+                    </div>
+                </td>
+                <td scope="row">
+                    <div class="slds-truncate">
+                        <div><lightning:formattedNumber value="{!v.quantities.localQuantity}" /></div>
+                        <div class="{!v.quantities.localQuantitySelectedClass}"><lightning:formattedNumber value="{!v.quantities.localQuantitySelected}" /> selected</div>
+                    </div>
+                </td>
+                <aura:if isTrue="{!v.outboundQuoteLine}" >
+                    <td scope="row">
+
+
+                        <div class="slds-truncate">
+                            <div><lightning:formattedNumber value="{!v.quantities.outboundQuantity}" /></div>
+                            <div class="{!v.quantities.outboundQuantitySelectedClass}"><lightning:formattedNumber value="{!v.quantities.outboundQuantitySelected}" /> selected</div>
+                        </div>
+                    </td>
+                </aura:if>
+                <aura:if isTrue="{!v.bulkQuoteLine}" >
+                    <td scope="row">
+                        <div class="slds-truncate">
+                            <div><lightning:formattedNumber value="{!v.quantities.bulkQuantity}" /></div>
+                            <div class="{!v.quantities.bulkQuantitySelectedClass}"><lightning:formattedNumber value="{!v.quantities.bulkQuantitySelected}" /> selected</div>
+                        </div>
+                    </td>
+                </aura:if>
+                <aura:if isTrue="{!v.supplementsQuoteLine}" >
+                    <td scope="row">
+                        <div class="slds-truncate">
+                            <div><lightning:formattedNumber value="{!v.quantities.supplementsQuantity}" /></div>
+                            <div class="{!v.quantities.supplementsQuantitySelectedClass}"><lightning:formattedNumber value="{!v.quantities.supplementsQuantitySelected}" /> selected</div>
+                        </div>
+                    </td>
+                </aura:if>
+                <td scope="row">
+                    <div class="slds-truncate slds-p-bottom_medium">
+                        <ui:outputDate value="{!v.bundleQuoteLine.SBQQ__EffectiveStartDate__c}"/>
+                    </div>
+                </td>
+                <td scope="row">
+                    <div class="slds-truncate slds-p-bottom_medium">
+                        <ui:outputDate value="{!v.earliestSelectedJob.ZVP_MailDate__c}"/>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</aura:component>

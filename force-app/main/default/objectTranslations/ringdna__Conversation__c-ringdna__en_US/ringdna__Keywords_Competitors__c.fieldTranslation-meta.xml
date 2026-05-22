@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Keywords are defined in Conversation AI by users with the Conversation AI Manager permission. For questions around keyword management please contact a Revenue.io admin. --></help>
+    <label><!-- Keywords (Competitors) --></label>
+    <name>ringdna__Keywords_Competitors__c</name>
+</CustomFieldTranslation>

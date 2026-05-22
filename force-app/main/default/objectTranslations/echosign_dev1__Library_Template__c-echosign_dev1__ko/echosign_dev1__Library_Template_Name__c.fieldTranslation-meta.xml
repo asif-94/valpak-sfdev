@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Library template name can have up to 255 characters. --></help>
+    <label>긴 라이브러리 템플릿 이름</label>
+    <name>echosign_dev1__Library_Template_Name__c</name>
+</CustomFieldTranslation>

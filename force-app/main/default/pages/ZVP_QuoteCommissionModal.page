@@ -1,0 +1,174 @@
+<!--
+-- Created by akantipu on 2/25/2020.
+-- UI updated by Ebaird on 3/4/2020
+ -->
+
+<apex:page id="ZVP_QuoteCommissionModal" showHeader="false" controller="ZVP_QuoteCommissionController" standardStylesheets="false" sidebar="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0" > 
+  	<html xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="en">
+    
+	<head>
+      <meta charset="utf-8" />
+      <meta http-equiv="x-ua-compatible" content="ie=edge" />
+      <title>QLE Commission Modal</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+       <!-- Import the Design System style sheet -->
+       <apex:slds />
+    </head>   
+
+
+	<style>
+    	<!--can't figure out how to suppress outside scroll bar as controlled by CPQ code
+        content {overflow: hidden;}
+        html {
+          height: 100%;
+        }
+
+        body {
+          min-height: 90vh;
+        }
+		-->
+
+	</style>
+
+        
+    <body>  
+      <!-- REQUIRED SLDS WRAPPER -->
+        <div class="slds-scope">
+        	<div class="slds-box slds-theme_alt-inverse">
+            	<div class="slds-text-heading_large slds-text-align_center">Estimated Commission for {!qt.Name}: ${!totalComp}</div>  
+                <div class="slds-text-body_regular slds-p-top_x-small slds-text-align_center">You may need to quick save to view latest commission data</div>
+          	</div>
+            
+            <div class="slds-table--header-fixed_container" style="height:500px;"> 
+            	<div class="slds-scrollable_y" style="height:100%;">
+                    <table class="slds-table slds-table_bordered slds-table_striped slds-table--header-fixed slds-table_cell-buffer"> 
+                        <thead>
+                            <tr class="slds-text-heading--medium"> 
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Quote Line Number">#</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Product Code">Product Code</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Compensation Type">Compensation Type</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Compensation Date">Compensation Date</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="User Staff Name">Sales Rep</div>
+                                </th>
+                                <th class="slds-text-align_right" scope="col">
+                                    <div class="slds-truncate" title="Responsibility">Resp %</div>
+                                </th>
+                                <th class="slds-text-align_right" scope="col">
+                                    <div class="slds-truncate" title="Calc Net Total">Commissionable $</div>
+                                </th>
+                                <th class="slds-text-align_right" scope="col">
+                                    <div class="slds-truncate" title="Calc Comm Rate">Commission %</div>
+                                </th>
+                                <th class="slds-text-align_right" scope="col">
+                                    <div class="slds-truncate" title="Calc Comp Amount">Commission $</div>
+                                </th>
+                            </tr>    
+                        </thead>
+                        <tbody>
+                            <apex:repeat value="{!CommCalcs}" var="cc" > 
+                                <tr>
+                                    <th scope="row">
+                                        <div class="slds-truncate">{!cc.ZVP_Quote_Line__r.SBQQ__Number__c}</div>
+                                    </th>
+                                    <th scope="row">
+                                        <div class="slds-truncate">{!cc.ZVP_Quote_Line__r.SBQQ__ProductCode__c}</div>
+                                    </th>
+                                    <th scope="row">
+                                        <div class="slds-truncate">{!cc.ZVP_Compensation_Type__c}</div>
+                                    </th>
+                                    <th scope="row">
+                                        <apex:outputText value="{0,date,M'/'d'/'yyyy}">
+                                            <apex:param value="{!cc.ZVP_Compensation_Date__c}" /> 
+                                        </apex:outputText>
+                                    </th>
+                                    <th scope="row">
+                                        <div class="slds-truncate">{!cc.ZVP_User_Staff_Name__c}</div>
+                                    </th>
+                                    <th scope="row">
+                                        <div class="slds-text-align_right"> 
+                                            <apex:outputText id="RespPer"  value="{0, number, integer}%">
+                                                <apex:param value="{!cc.ZVP_Percentage_Responsible__c}" />
+                                            </apex:outputText> 
+                                        </div>
+                                    </th>
+                                    <th scope="row">
+                                        <div class="slds-truncate slds-text-align_right">${!cc.ZVP_Calculated_Net_Total__c}</div>
+                                    </th>
+                                    <th scope="row">
+                                        <div class="slds-truncate slds-text-align_right">{!cc.ZVP_Calculated_Comm_Rate__c}%</div>
+                                    </th>
+                                    <th scope="row">
+                                        <div class="slds-text-align_right">
+                                            <apex:outputText value="{0,Number,$0.00}">
+                                                <apex:param value="{!cc.ZVP_Calculated_Compensation_Amount__c}" /> 
+                                            </apex:outputText>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </apex:repeat>
+                        </tbody>
+                    </table>
+                </div>
+           </div>
+		</div> 
+    </body>      
+	</html>
+</apex:page>
+
+
+
+
+
+
+<!-- Adi Original
+
+<apex:page id="ZVP_QuoteCommissionModal" controller="ZVP_QuoteCommissionController"
+           lightningStylesheets="true"
+           showHeader="true" sideBar="true">
+
+
+    <apex:form >
+        <apex:sectionHeader title="Estimated Commission for {!qt.Name}: ${!totalComp} "
+                subtitle="If you don't see your changes, first do Quick Save and then View Commission" />
+
+        <apex:pageBlock >
+            <div style="overflow: scroll; width: 100%; height: 350px;">
+            <apex:pageBlockTable value="{!CommCalcs}" var="cc">
+                <apex:column value="{!cc.ZVP_Quote_Line__r.SBQQ__Number__c}"/>
+                <apex:column value="{!cc.ZVP_Quote_Line__r.SBQQ__ProductCode__c}"/>
+                <apex:column value="{!cc.ZVP_Compensation_Date__c}"/>
+                <apex:column value="{!cc.ZVP_User_Staff_Name__c}"/>
+                <apex:column >
+                    <apex:facet name="header">Resp%</apex:facet>
+                    <apex:outputText id="RespPer"  value="{0, number, integer}%">
+                        <apex:param value="{!cc.ZVP_Percentage_Responsible__c}" />
+                    </apex:outputText>
+                </apex:column>
+
+
+
+
+                <apex:column value="{!cc.ZVP_Compensation_Type__c}"/>
+                <apex:column value="{!cc.ZVP_Calculated_Net_Total__c}"/>
+                <apex:column value="{!cc.ZVP_Calculated_Comm_Rate__c}"/>
+                <apex:column value="{!cc.ZVP_Calculated_Compensation_Amount__c}" />
+            </apex:pageBlockTable>
+            </div>
+        </apex:pageBlock>
+
+    </apex:form>
+
+
+
+</apex:page>
+-->

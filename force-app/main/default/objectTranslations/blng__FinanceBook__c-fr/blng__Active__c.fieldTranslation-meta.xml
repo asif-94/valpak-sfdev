@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Si elles sont inactives, les nouvelles transactions peuvent être enregistrées dans ce livre de finance mais elles n’affectent pas les transactions qui sont déjà dans le livre.</help>
+    <label><!-- Active --></label>
+    <name>blng__Active__c</name>
+</CustomFieldTranslation>

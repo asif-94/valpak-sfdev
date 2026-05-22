@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</activeVersionIdentifier>
+    <description>Quote Internal Sales Summary</description>
+    <developerName>Quote_Internal_Sales_Summary</developerName>
+    <masterLabel>Quote Internal Sales Summary</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>SBQQ__Quote__c</relatedEntity>
+    <templateVersions>
+        <content>You are a sales strategist summarizing a quote for internal review.
+Context:
+Customer:  {!$Input:SBQQ__Quote__c.SBQQ__Account__r.Name} 
+Quote Name: {!$Input:SBQQ__Quote__c.Name}
+Total Investment:  {!$Input:SBQQ__Quote__c.SBQQ__NetAmount__c}
+Subscription Term:  {!$Input:SBQQ__Quote__c.SBQQ__SubscriptionTerm__c} months
+
+Products Included:
+ {!$RelatedList:SBQQ__Quote__c.SBQQ__LineItems__r.Records}
+ Instructions:
+Summarize the deal structure and key components
+Highlight major products and pricing strategy
+Call out discount level and potential margin impact
+Identify any risks or dependencies (if implied)
+Keep tone analytical and concise
+Output:
+4–6 bullet points
+Clear and actionable for internal teams
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>objectToSummarize</apiName>
+            <definition>SOBJECT://SBQQ__Quote__c</definition>
+            <referenceName>Input:SBQQ__Quote__c</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getRelatedList</definition>
+            <description>Gets a related list for the specified parent record id and related list name</description>
+            <label>Quote Lines</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>parentRecordId</parameterName>
+                <valueExpression>{!$Input:SBQQ__Quote__c.Id}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>relatedListName</parameterName>
+                <valueExpression>SBQQ__LineItems__r</valueExpression>
+            </parameters>
+            <referenceName>RelatedList:SBQQ__Quote__c.SBQQ__LineItems__r.Records</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>+ZhF+kXyy+txFmw+86jEeAp2yIoypKD41pwkrp+Am0Q=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__recordSummary</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

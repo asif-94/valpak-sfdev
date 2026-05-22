@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Calculation_Type__c</fullName>
+    <inlineHelpText>Estimated/Earned for potential commissions (based on the Quote)  or Actual for actual commissions (based on Invoicing or manually created Compensation)</inlineHelpText>
+    <label>Calculation Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Actual</fullName>
+                <default>false</default>
+                <label>Actual</label>
+            </value>
+            <value>
+                <fullName>Estimated/Earned</fullName>
+                <default>false</default>
+                <label>Estimated/Earned</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is SOQL to Retrieve Data and will be processed on Scheduled Job Time. Validate Query Results before Setup Archive/Auto Flow Process. For Transfer OWner - any Additional Where Clause --></help>
+    <label><!-- Query to Run --></label>
+    <name>ZVP_Query_to_Archive__c</name>
+</CustomFieldTranslation>

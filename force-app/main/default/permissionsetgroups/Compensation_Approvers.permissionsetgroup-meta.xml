@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to Comp Mgmt and Comp Approve - Typically assigned to RSAs</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Compensation Approvers</label>
+    <permissionSets>Allow_Edit_Staff_Assignments</permissionSets>
+    <permissionSets>Compensation_Management</permissionSets>
+    <permissionSets>Compensation_Management_Approve</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

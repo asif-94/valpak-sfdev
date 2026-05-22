@@ -1,0 +1,199 @@
+.version-tabs-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.version-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+
+}
+
+
+
+.version-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    border-radius: 6px 6px 0 0;
+    background: #f3f3f3;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    position: relative; /* required for color stripe */
+}
+
+.version-tab.active {
+
+    background: white;
+    box-shadow: 0 1px 0 white;
+    transform: translateY(1px);
+
+}
+
+.version-tab::before {
+
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+    border-radius: 6px 6px 0 0;
+
+}
+
+.version-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.version-label {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.version-edit {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.version-edit lightning-input {
+    width: 160px;
+}
+
+.version-add-tab {
+    padding: 6px 8px;
+}
+
+/* ROTATING COLORS */
+
+.version-color-1::before { background:#ea001e; }
+.version-color-2::before { background:#0176d3; }
+.version-color-3::before { background:#2e844a; }
+.version-color-4::before { background:#ff9a3c; }
+.version-color-5::before { background:#9050e9; }
+.version-color-6::before { background:#06a59a; }
+
+
+
+.version-tab-label {
+    cursor: pointer;
+}
+
+
+.version-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    display: inline-block;
+}
+
+.version-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    background: white;
+}
+
+.version-combobox {
+    flex: 0 1 220px;   /* don't take full width */
+    min-width: 160px;
+    max-width: 220px;
+}
+
+.version-popover {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 999;
+    min-width: 220px;
+}
+
+/* ROW */
+.version-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+.version-row:hover {
+    background: #f3f3f3;
+}
+
+/* LABEL */
+.version-row-label {
+    flex: 1;
+}
+
+/* ACTIONS */
+.version-row-actions {
+    display: flex;
+    gap: 4px;
+}
+
+/* ADD */
+.version-add {
+    padding: 6px 8px;
+    border-top: 1px solid #eee;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.version-add:hover {
+    background: #f3f3f3;
+}
+
+.version-row.active {
+    background: #e8f4fd;
+}
+
+.version-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.version-main {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+
+
+.version-actions-right {
+    flex-shrink: 0;
+    padding-top: 6px;
+}
+
+
+.column-header {
+    font-weight: 600;
+    padding: 8px;
+    /*border-bottom: 1px solid #d8dde6;*/
+}

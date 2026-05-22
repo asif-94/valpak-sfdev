@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Set Height of the grid in Terms of px. 0 for all Rows of Data. Ex.300 for 6 Rows. --></help>
+    <label><!-- S06:Grid Height --></label>
+    <name>Grid_Height__c</name>
+</CustomFieldTranslation>

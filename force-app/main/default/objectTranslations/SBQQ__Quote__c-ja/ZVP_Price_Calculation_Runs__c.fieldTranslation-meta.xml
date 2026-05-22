@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of Times Price Calculator Run for this Quote --></help>
+    <label><!-- Price Calculation Runs --></label>
+    <name>ZVP_Price_Calculation_Runs__c</name>
+</CustomFieldTranslation>

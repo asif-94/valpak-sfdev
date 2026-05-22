@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CT_Delete_Date_before_Deactivation_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(ZVP_Line_Deletion_Date__c)),
+    NOT(ISBLANK(ZVP_Line_Deactivation_Date__c)),
+    ZVP_Line_Deletion_Date__c &lt; ZVP_Line_Deactivation_Date__c
+)</errorConditionFormula>
+    <errorMessage>Delete Date cannot be earlier than the Deactivation Date.</errorMessage>
+</ValidationRule>

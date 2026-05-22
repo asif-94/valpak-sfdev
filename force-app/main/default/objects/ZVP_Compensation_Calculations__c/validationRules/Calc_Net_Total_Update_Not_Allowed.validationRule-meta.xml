@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calc_Net_Total_Update_Not_Allowed</fullName>
+    <active>true</active>
+    <description>For a Record Type of Manual Comp Calculation for a Compensation Calculations record, do not allow the Calc Net Total field to be entered by a user.</description>
+    <errorConditionFormula>RecordType.DeveloperName = &apos;ZVP_Manual_Comp_Calculation&apos;  &amp;&amp;  
+ZVP_Calculated_Net_Total__c  &lt;&gt; 0</errorConditionFormula>
+    <errorDisplayField>ZVP_Calculated_Net_Total__c</errorDisplayField>
+    <errorMessage>For a manual Compensation Calculation record, no Calc Net Total is allowed</errorMessage>
+</ValidationRule>

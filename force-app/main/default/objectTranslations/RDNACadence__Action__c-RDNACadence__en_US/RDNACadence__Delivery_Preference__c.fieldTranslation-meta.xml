@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Delivery Preference --></label>
+    <name>RDNACadence__Delivery_Preference__c</name>
+    <picklistValues>
+        <masterLabel>Any Day</masterLabel>
+        <translation><!-- Any Day --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Immediate</masterLabel>
+        <translation><!-- Immediate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Weekdays</masterLabel>
+        <translation><!-- Weekdays --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

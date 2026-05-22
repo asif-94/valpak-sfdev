@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Attribute Key is used to Show the Possible Values based on Other Filed Values in QLE --></help>
+    <label><!-- Attribute Key --></label>
+    <name>ZVP_Attribute_Key__c</name>
+    <picklistValues>
+        <masterLabel>Authority Brands NAIC</masterLabel>
+        <translation><!-- Authority Brands NAIC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CCO NAIC</masterLabel>
+        <translation><!-- CCO NAIC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Frequency Incentive Check</masterLabel>
+        <translation><!-- Frequency Incentive Check --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Neighborly NAIC</masterLabel>
+        <translation><!-- Neighborly NAIC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Sale Check</masterLabel>
+        <translation><!-- New Sale Check --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Promo</masterLabel>
+        <translation><!-- Sales Promo --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

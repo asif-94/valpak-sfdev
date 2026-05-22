@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Job&apos;s Mail Date (most of times it is same as Out of Plant Date but could be different ) --></help>
+    <label><!-- Mail Date --></label>
+    <name>ZVP_MailDate__c</name>
+</CustomFieldTranslation>

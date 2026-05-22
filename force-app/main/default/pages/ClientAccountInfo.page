@@ -1,0 +1,151 @@
+<apex:page id="ClientAccountInfo" 
+           standardController="Account"
+           extensions="ClientAccountInfoController"
+           lightningStylesheets="true"
+           action="{!initialize}" >
+
+        <apex:slds />
+    <head>
+        
+        <style type="text/css">
+            .customPopup {
+            background-color: white;
+            border: 2px solid #CC0000;
+            z-index: 12;
+            padding: 10px;
+            padding-bottom: 0px;
+            position: absolute;
+            
+            max-width: 620px;
+            width: 620px;
+            left: 33%;
+            top: 55px;
+            border-radius: 15px;
+            -moz-border-radius: 15px;
+            border-radius: 15px;
+            -moz-box-shadow: 5px 5px 5px #333;
+            -webkit-box-shadow: 5px 5px 5px #333;
+            box-shadow: 5px 5px 5px #333;
+            }
+            
+            .popupBackground {
+            background-color: #2F4E6F;
+            opacity: 0.70;
+            filter: alpha(opacity =   70);
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            }
+            
+            @media (max-width: 1500px) {
+            .customPopup{
+            left:0 !important;
+            }   
+            }
+            .THIS div {
+            border:1px solid red;
+            }
+        </style>
+        
+        
+    </head>
+    
+    
+    <apex:form id="clientForm">
+        <div id="myModal" class="modal slds-scope">
+
+
+            <apex:outputPanel styleClass="draggablePanel" rendered="{!showMessageDialog}">
+                <apex:outputPanel styleClass="popupBackground" layout="block"/>
+                <apex:outputPanel styleClass="customPopup" layout="block" style="max-width:620px;">
+                    
+                    <apex:sectionHeader title="Valpak" subtitle="Messages"/>
+                    <apex:pageBlock >
+                        <apex:outputPanel layout="block" style="width: 90%; text-align: center; margin-top: 15px; margin-bottom: 15px;">
+                            <apex:outputText value="{!message}" style="width: 100%; text-align: center;"/>
+                        </apex:outputPanel>
+                        
+                        <apex:outputPanel layout="block" style="width: 90%; text-align: center;">
+                            <apex:commandButton value="Ok" action="{!dismissMessageDialog}" title="Close this dialog."/>
+                        </apex:outputPanel>
+                        
+                    </apex:pageBlock>
+                </apex:outputPanel>
+            </apex:outputPanel>
+            
+            <apex:outputPanel styleClass="draggablePanel" rendered="{!NOT(showMessageDialog)}">
+                <apex:variable var="first" value="true"/>
+                <apex:outputPanel styleClass="popupBackground" layout="block"/>
+                <apex:outputPanel styleClass="customPopup" layout="block" style="max-width: 685px; white-space:nowrap;">
+                    
+                    <apex:sectionHeader Title="{!acct.ZVP_External_ID__c}" subtitle="{!acct.Name}"/>
+                    
+                    <apex:pageBlock >
+                        <apex:pageMessages /> 
+
+                        <apex:outputText style="font-size:20px" value="Total Balance Due: ${0, number, ###,###,###,##0.00}">                   
+                            <apex:param value="{!AccountBalance}"/>               
+                        </apex:outputText>
+
+                        <apex:pageblocktable value="{!InvList}"  var="data" rendered="{!InvList.size>0}"  >   
+                            
+                            <apex:column >
+                                <apex:facet name="header">
+                                    Job /<br/>Date ID
+                                </apex:facet>
+                                <apex:outputText value="{!data.JobDateId}"/>
+                            </apex:column>
+                            
+                            <apex:column value="{!data.InvoiceNo}" headerValue="Inv. #"   />
+                            
+                            <apex:column headerValue="Inv. Amount">
+                                <apex:outputText value="$ {0, number, ###,###,###,##0.00}" style="float: right;" >                   
+                                    <apex:param value="{!data.InvoiceTotal}"/>               
+                                </apex:outputText>
+                            </apex:column>
+                            
+                            <apex:column headerValue="Due Date" >
+                                <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                                    <apex:param value="{!data.DueDate}"  />
+                                </apex:outputText> 
+                            </apex:column>
+                            
+                            <apex:column headerValue="Balance">
+                                <font color="{!if(data.DueDays > 0,'#ff0000','#000000')}">
+                                    <apex:outputText value="$ {0, number, ###,###,###,##0.00}" 
+                                                     style="float: right;" >                   
+                                        <apex:param value="{!data.InvoiceBalance}"/>               
+                                    </apex:outputText>
+                                </font>
+                            </apex:column> 
+                            
+                            <apex:column >
+                                <apex:facet name="header">
+                                    Days<br/>Past Due
+                                </apex:facet>
+                                <apex:outputText value="{0, number, #,##0}" 
+                                                 rendered="{!data.DueDays > 0}"
+                                                 style="float: right;">
+                                    <apex:param value="{!data.DueDays}"/>
+                                </apex:outputText>
+                            </apex:column>
+                            
+                        </apex:pageblocktable>
+                        
+                    </apex:pageBlock>
+                    <apex:outputPanel style="width: 100%; text-align: center; padding:2%;" layout="block">
+                        <apex:commandButton value="Close" action="{!Close}"  title="Close AR Balance" />
+                    </apex:outputPanel>
+                </apex:outputPanel> 
+                
+            </apex:outputPanel>  
+        </div>
+        
+    </apex:form>
+    
+    
+    
+</apex:page>

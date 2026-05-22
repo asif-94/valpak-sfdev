@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If this stage is configured to send an email, this is the address that email will come from. --></help>
+    <label><!-- Sender Email Address --></label>
+    <name>ChargentOrders__Sender_Email_Address__c</name>
+</CustomFieldTranslation>

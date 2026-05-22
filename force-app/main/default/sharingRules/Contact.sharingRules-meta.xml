@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Digital_Sales_Contact_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Digital Sales Contact Sharing</label>
+        <sharedTo>
+            <role>ZVP_Digital_Sales_and_Marketing</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>ZVP_Digital_Sales_and_Marketing</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

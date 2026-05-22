@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_4</activeVersionIdentifier>
+    <developerName>Create_Event_with_StartDateTime</developerName>
+    <masterLabel>Create Event with StartDateTime</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>Your job is to create an event.
+
+&quot;&quot;&quot;Instructions:
+ Pass in the {!$Input:RecordId} and {!$Input:startDateTimeText}inputs into the flow below. Return the output exactly as shown.
+
+Output: {!$Flow:AI_Create_Meeting_Event.Prompt}
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>startDateTimeText</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>startDateTimeText</masterLabel>
+            <referenceName>Input:startDateTimeText</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>startDateTimeText</parameterName>
+                <valueExpression>{!$Input:startDateTimeText}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>Your job is to create an event.
+
+&quot;&quot;&quot;Instructions:
+ Pass in the {!$Input:RecordId} and {!$Input:startDateTimeText}inputs into the flow below. Use the user&apos;s current time zone, do not convert the time. Return the output exactly as shown do not convert the time zone, use the user&apos;s current time.
+
+Output: {!$Flow:AI_Create_Meeting_Event.Prompt}
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>startDateTimeText</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>startDateTimeText</masterLabel>
+            <referenceName>Input:startDateTimeText</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>startDateTimeText</parameterName>
+                <valueExpression>{!$Input:startDateTimeText}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>Your job is to create an event.
+
+&quot;&quot;&quot;Instructions:
+ Pass in the {!$Input:RecordId} and {!$Input:startDateTimeText}inputs into the flow below. Use the user&apos;s current time zone, do not convert the time. Return the output exactly as shown do not convert the time zone, use the user&apos;s current time.
+
+Output: {!$Flow:AI_Create_Meeting_Event.Prompt}
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>startDateTimeText</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>startDateTimeText</masterLabel>
+            <referenceName>Input:startDateTimeText</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://AI_Create_Meeting_Event</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>RecordId</parameterName>
+                <valueExpression>{!$Input:RecordId}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>startDateTimeText</parameterName>
+                <valueExpression>{!$Input:startDateTimeText}</valueExpression>
+            </parameters>
+            <referenceName>Flow:AI_Create_Meeting_Event</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>Your job is to create an event.
+
+&quot;&quot;&quot;Instructions:
+ Pass in the {!$Input:RecordId} and {!$Input:startDateTimeText}inputs into the flow below. Use the user&apos;s current time zone, do not convert the time. Return the output exactly as shown do not convert the time zone, use the user&apos;s current time.
+
+
+</content>
+        <inputs>
+            <apiName>RecordId</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>RecordId</masterLabel>
+            <referenceName>Input:RecordId</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>startDateTimeText</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>startDateTimeText</masterLabel>
+            <referenceName>Input:startDateTimeText</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_4</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

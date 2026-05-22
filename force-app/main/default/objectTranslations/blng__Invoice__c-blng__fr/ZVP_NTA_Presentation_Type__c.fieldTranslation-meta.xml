@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Available to select to show abbreviated NTA selection on invoice or full NTA name. --></help>
+    <label><!-- NTA Presentation Type --></label>
+    <name>ZVP_NTA_Presentation_Type__c</name>
+</CustomFieldTranslation>

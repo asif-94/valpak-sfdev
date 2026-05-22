@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Commission_Component__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>The Commission Component record used for determining the commission rates for this record</inlineHelpText>
+    <label>Commission Component</label>
+    <referenceTo>ZVP_Commission_Component__c</referenceTo>
+    <relationshipLabel>Compensation Calculations</relationshipLabel>
+    <relationshipName>Compensation_Calculations</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

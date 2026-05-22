@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Environment specific base URL for the Launch application --></help>
+    <label><!-- Launch API URL --></label>
+    <name>Launch_API_URL__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>List</customSettingsType>
+    <description>Valpak Record Type Mapping to Assign Correct Record Type upon Convert Lead-&gt;Acct/Oppt</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Valpak Record Type Mapping</label>
+    <visibility>Protected</visibility>
+</CustomObject>

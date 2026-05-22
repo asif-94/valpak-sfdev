@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Reference_Request__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to Previous Request for new version</description>
+    <label>Reference Request</label>
+    <referenceTo>ZVP_List_Request__c</referenceTo>
+    <relationshipName>Reference_Request</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

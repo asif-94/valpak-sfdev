@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseAccessLevel>Edit</caseAccessLevel>
+    <contactAccessLevel>Edit</contactAccessLevel>
+    <description>Owned Market Owners and RSAs</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>Owned Market Owners and RSAs</name>
+    <opportunityAccessLevel>Edit</opportunityAccessLevel>
+    <parentRole>The_Agency</parentRole>
+</Role>

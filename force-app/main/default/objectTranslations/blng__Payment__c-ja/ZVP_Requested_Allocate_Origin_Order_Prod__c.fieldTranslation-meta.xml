@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Use to allocate to desired order product invoice line.  May not be final allocation. --></help>
+    <label><!-- Requested Allocate Origin Order Product --></label>
+    <name>ZVP_Requested_Allocate_Origin_Order_Prod__c</name>
+</CustomFieldTranslation>

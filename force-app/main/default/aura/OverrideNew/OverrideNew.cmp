@@ -1,0 +1,12 @@
+<!--
+ - Created by akantipu on 8/12/2020.
+ -->
+
+<aura:component description="OverrideNew"
+            implements="lightning:actionOverride,flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName" access="global">
+
+    <lightning:card  >
+        <p>Button functionality disabled.  Please create a new {!v.sObjectName} following documented process.</p>
+    </lightning:card>
+
+</aura:component>

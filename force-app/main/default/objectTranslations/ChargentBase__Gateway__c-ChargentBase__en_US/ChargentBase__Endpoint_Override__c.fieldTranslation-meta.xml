@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The endpoint override allows you to point the Chargent gateway record to a new endpoint for your gateway.  This is very useful if the gateway has an outage and has a secondary endpoint to send transactions to. --></help>
+    <label><!-- Endpoint Override --></label>
+    <name>ChargentBase__Endpoint_Override__c</name>
+</CustomFieldTranslation>

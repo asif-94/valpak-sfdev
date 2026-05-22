@@ -1,0 +1,99 @@
+<template>
+    <template if:true={isRecordProcessing}>
+        <div class="custom-spinner-container">
+            <div class="custom-spinner"></div>
+            <p class="loading-text"> Please wait, loading records...</p>
+        </div>
+     </template>
+     <template if:true={isRecordSubmit}>
+        <div class="custom-spinner-container">
+            <div class="custom-spinner"></div>
+            <p class="loading-text"> Please wait, Processing records......</p>
+        </div>
+    </template>
+     <div class="search-row">
+        <div class="summary-text">
+            Showing {displayedInvoices.length} of {invoices.length} Invoices
+        </div>
+        <div class="search-box">
+            <lightning-input 
+            type="search" 
+            placeholder="Search invoices..." 
+            onchange={handleSearch}>
+        </lightning-input>
+        </div>
+    </div>
+     <!-- Flex container for summary text and search input -->
+    <!-- <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small"> -->
+        <!-- Summary text (left) with bottom alignment -->
+       <!-- <template if:true={displayedInvoices.length}>
+        <p class="summary-text slds-align-bottom">Showing {displayedInvoices.length} of {invoices.length} Invoices</p>
+    </template>-->
+        <!-- Search input (right) -->
+        <!--<lightning-input 
+            type="search" 
+            placeholder="Search invoices..." 
+            onchange={handleSearch}
+            class="slds-m-right_small slds-size_small">
+        </lightning-input>-->
+    <!--</div>-->
+           <!-- Table container is scrollable -->
+        <div class="table-container">
+            <lightning-datatable 
+                key-field="Id" 
+                data={displayedInvoices} 
+                columns={Columns} 
+                onloadmore={handleLoadMore}
+                onrowselection={handleRowSelection} 
+                selected-rows={selectedRows} 
+                onsort={handleSort}
+                sorted-by={sortBy}
+                sorted-direction={sortDirection}
+                enable-infinite-loading
+                is-loading={isLoading}>
+            </lightning-datatable>
+        </div>
+              <!-- Loading text, visibility controlled by the toggleLoadingClass method -->
+        <p class="loading loading-background slds-align-bottom">
+            Loading more records...
+            </p>
+    
+    <div class="action-container-unallocatesave">
+         <template if:true={recordId}>   <lightning-button 
+        label="Back to AR Record" 
+        onclick={handleBackToPayment}
+        variant="brand">
+    </lightning-button> &nbsp;</template> 
+        <lightning-button label="Unallocate" variant="brand"  onclick={handleUnallocate}></lightning-button>
+    </div>
+
+     <!-- Confirmation Modal (Hidden by default) -->
+     <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- Modal Content -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" size="small" alternative-text="close" class="slds-button__icon slds-button__icon_large"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Are you sure you want to proceed with the Unallocation?</h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    This action will start processing records. Please confirm if you wish to continue.
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>&nbsp;
+                    <lightning-button variant="brand" label="Yes, Unallocate" onclick={confirmAllocation}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

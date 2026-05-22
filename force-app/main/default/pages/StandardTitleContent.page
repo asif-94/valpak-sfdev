@@ -1,0 +1,5 @@
+<apex:page showHeader="false" sidebar="false" standardController="SBQQ__Quote__c" extensions="StandardTitleContentController" contentType="text/xml" >
+    <block text-align="center" padding-bottom="4%">
+        <apex:outputText value="{!Title}"/>
+    </block>
+</apex:page>

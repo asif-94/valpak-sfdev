@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>無効である場合、新しいトランザクションはこの財務帳簿に記録できますが、すでに帳簿に記入されているトランザクションは影響されません</help>
+    <label><!-- Active --></label>
+    <name>blng__Active__c</name>
+</CustomFieldTranslation>

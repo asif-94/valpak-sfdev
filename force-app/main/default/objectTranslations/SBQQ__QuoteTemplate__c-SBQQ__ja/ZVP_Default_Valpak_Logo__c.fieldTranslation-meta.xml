@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Logo to appear on the Quote document if no Franchise logo is present. --></help>
+    <label><!-- Default Valpak Logo --></label>
+    <name>ZVP_Default_Valpak_Logo__c</name>
+</CustomFieldTranslation>

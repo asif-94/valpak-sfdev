@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field displays a link to the Transaction record generated if this stage executed a payment retry. --></help>
+    <label><!-- Transaction --></label>
+    <name>ChargentOrders__Transaction__c</name>
+    <relationshipLabel><!-- Chargent Automated Collections Stages --></relationshipLabel>
+</CustomFieldTranslation>

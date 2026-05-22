@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Original_Sales_Rep_UserStaff_3__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Original Sales Rep UserStaff 3</label>
+    <referenceTo>ZVP_UserStaff__c</referenceTo>
+    <relationshipLabel>Staff Sales Header (Original Sales Rep UserStaff 3)</relationshipLabel>
+    <relationshipName>Staff_Sales_Header3</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

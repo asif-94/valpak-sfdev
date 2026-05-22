@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Job NTA Selection --></help>
+    <label><!-- Job NTA Selection --></label>
+    <name>ZVP_Job_NTA_Selection__c</name>
+    <relationshipLabel><!-- Sales Distribution --></relationshipLabel>
+</CustomFieldTranslation>

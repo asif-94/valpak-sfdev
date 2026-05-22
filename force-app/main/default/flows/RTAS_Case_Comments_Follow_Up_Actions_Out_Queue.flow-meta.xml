@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Is Case Was Working Before This Comments then Send to Out Queue</description>
+        <name>is_Working_Time_was_Set</name>
+        <label>is Working Time was Set</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Working_Time_was_Set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.ZVP_Date_Time_Working__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>Working Time was Set</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>User_Ad_Request_Comments2</name>
+        <label>User Ad Request Comments</label>
+        <locationX>336</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>SFINT</defaultConnectorLabel>
+        <rules>
+            <name>User_Comments</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_AD_Request_Record_Type</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>is_Working_Time_was_Set</targetReference>
+            </connector>
+            <label>User Comments</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_TRUE_myRule_1</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Record.Parent.RecordType.DeveloperName} = &apos;ZVP_AD_Request_Record_Type&apos; &amp;&amp; 
+$User.Alias &lt;&gt; &apos;SFINT&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_3</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Record.Parent.RecordType.DeveloperName} = &apos;ZVP_AD_Request_Record_Type&apos; &amp;&amp; 
+$User.Alias = &apos;SFINT&apos; &amp;&amp; 
+Text({!$Record.Parent.Status} ) &lt;&gt; &apos;Completed&apos;</expression>
+    </formulas>
+    <interviewLabel>RTAS: Case Comments Follow-Up Actions (Out Queue) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS: Case Comments Follow-Up Actions (Out Queue)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>myRule_1_A1</name>
+        <label>Ad Request to OutQueue</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>NEW</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Action_Type__c</field>
+            <value>
+                <stringValue>Comments Added</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Data_Param_1__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Queue_Type__c</field>
+            <value>
+                <stringValue>AD Request</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_Related_Record_Id__c</field>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>ZVP_QO_INTERFACE__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>User_Ad_Request_Comments2</targetReference>
+        </connector>
+        <object>CaseComment</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

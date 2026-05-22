@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Type of record in the queue --></help>
+    <label><!-- Queue Type --></label>
+    <name>ZVP_Queue_Type__c</name>
+    <picklistValues>
+        <masterLabel>AD Request</masterLabel>
+        <translation><!-- AD Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>AccountLocation</masterLabel>
+        <translation><!-- AccountLocation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Advisor</masterLabel>
+        <translation><!-- Advisor --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Call Tracking</masterLabel>
+        <translation><!-- Call Tracking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chargent Transaction</masterLabel>
+        <translation><!-- Chargent Transaction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Distribution</masterLabel>
+        <translation><!-- Clipp Distribution --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp Order</masterLabel>
+        <translation><!-- Clipp Order --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clipp.com</masterLabel>
+        <translation><!-- Clipp.com --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ClippAccount</masterLabel>
+        <translation><!-- ClippAccount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Contract</masterLabel>
+        <translation><!-- Contract --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Contract Auto</masterLabel>
+        <translation><!-- Contract Auto --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dunning</masterLabel>
+        <translation><!-- Dunning --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ESPOrder</masterLabel>
+        <translation><!-- ESPOrder --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invoice</masterLabel>
+        <translation><!-- Invoice --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LocalFlavor</masterLabel>
+        <translation><!-- LocalFlavor --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Order Product Summ</masterLabel>
+        <translation><!-- Order Product Summ --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Save Wrap</masterLabel>
+        <translation><!-- Save Wrap --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Statement</masterLabel>
+        <translation><!-- Statement --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

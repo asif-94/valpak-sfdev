@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When “Rule-based” is chosen from the “Criteria” picklist in the AC Configuration, this is the value that must be found in the “AC Criteria” field the Chargent Order record in order for this AC Process to apply. --></help>
+    <label><!-- Value --></label>
+    <name>ChargentOrders__Value__c</name>
+</CustomFieldTranslation>

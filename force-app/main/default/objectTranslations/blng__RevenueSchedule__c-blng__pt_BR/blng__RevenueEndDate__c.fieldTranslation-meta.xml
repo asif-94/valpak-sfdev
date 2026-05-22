@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The end date of the Revenue Term as calculated using the Revenue Rule --></help>
+    <label>Data final de receita</label>
+    <name>blng__RevenueEndDate__c</name>
+</CustomFieldTranslation>

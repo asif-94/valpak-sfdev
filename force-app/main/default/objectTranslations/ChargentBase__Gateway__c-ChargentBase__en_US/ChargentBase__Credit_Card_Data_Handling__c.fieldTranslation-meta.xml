@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field tells when to clear the credit card information on your records. --></help>
+    <label><!-- Credit Card / Bank Account Data Handling --></label>
+    <name>ChargentBase__Credit_Card_Data_Handling__c</name>
+    <picklistValues>
+        <masterLabel>Clear After All Transactions</masterLabel>
+        <translation><!-- Clear After All Transactions --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clear After Successful Charge</masterLabel>
+        <translation><!-- Clear After Successful Charge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Clear When Token Present</masterLabel>
+        <translation><!-- Clear When Token Present --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Never Clear</masterLabel>
+        <translation><!-- Never Clear --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

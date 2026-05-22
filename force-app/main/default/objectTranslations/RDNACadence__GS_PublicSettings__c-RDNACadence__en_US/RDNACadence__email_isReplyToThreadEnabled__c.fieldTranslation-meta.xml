@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Stop sending automatic or manual sequence emails as a reply to a previous email send for the same sequence. --></help>
+    <label><!-- &lt;Email&gt; Enable reply to thread --></label>
+    <name>RDNACadence__email_isReplyToThreadEnabled__c</name>
+</CustomFieldTranslation>

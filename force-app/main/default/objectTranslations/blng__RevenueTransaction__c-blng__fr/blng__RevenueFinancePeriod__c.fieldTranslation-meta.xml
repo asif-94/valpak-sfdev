@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Inherited from the Revenue Schedule. The Finance Period where this revenue will be recorded. --></help>
+    <label>Période de financement des revenus</label>
+    <name>blng__RevenueFinancePeriod__c</name>
+    <relationshipLabel>Transactions de revenu</relationshipLabel>
+</CustomFieldTranslation>

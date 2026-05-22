@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Reason --></label>
+    <name>ZVP_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Amendment Canceled</masterLabel>
+        <translation><!-- Amendment Canceled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Expired</masterLabel>
+        <translation><!-- Expired --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Out of Business</masterLabel>
+        <translation><!-- Out of Business --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Poor Performance</masterLabel>
+        <translation><!-- Poor Performance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote Canceled</masterLabel>
+        <translation><!-- Quote Canceled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Refuses Contact</masterLabel>
+        <translation><!-- Refuses Contact --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stale Quote</masterLabel>
+        <translation><!-- Stale Quote --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Too Expensive/No Budget</masterLabel>
+        <translation><!-- Too Expensive/No Budget --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unknown</masterLabel>
+        <translation><!-- Unknown --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Uses Competitor</masterLabel>
+        <translation><!-- Uses Competitor --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

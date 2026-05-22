@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Order_Placed</fullName>
+    <active>true</active>
+    <description>For a List Request, the following fields are required when an order is placed: Applications Utilized, Data Source, List Type Ordered, LDS Assigned to Order, Order Quantity, Processing Cost</description>
+    <errorConditionFormula>AND(
+ ISCHANGED(ZVP_Order_Placed__c   ) ,
+ RecordType.DeveloperName = &apos;ZVP_List_Request&apos;,
+ ZVP_Order_Placed__c  = TRUE,
+OR(
+ISBLANK(ZVP_Applications_Utilized__c),
+ISBLANK(ZVP_Data_Source__c),
+ISBLANK (TEXT(ZVP_List_Type_Ordered__c)), 
+ISBLANK(ZVP_LDS_Contact_Assigned_to_Order__c),
+ISBLANK(ZVP_Order_Quantity__c),
+ISBLANK(ZVP_Processing_Cost__c)
+)
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_Order_Placed__c</errorDisplayField>
+    <errorMessage>Verify that the following fields are populated before placing an order:  Applications Utilized, Data Source, List Type Ordered, LDS Assigned to Order, Order Quantity, Processing Cost</errorMessage>
+</ValidationRule>

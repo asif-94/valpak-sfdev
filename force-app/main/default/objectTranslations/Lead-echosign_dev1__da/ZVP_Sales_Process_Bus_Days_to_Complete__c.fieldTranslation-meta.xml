@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- # Business Days to complete the Selling Franchise process --></help>
+    <label><!-- Sales Process Bus Days to Complete --></label>
+    <name>ZVP_Sales_Process_Bus_Days_to_Complete__c</name>
+</CustomFieldTranslation>

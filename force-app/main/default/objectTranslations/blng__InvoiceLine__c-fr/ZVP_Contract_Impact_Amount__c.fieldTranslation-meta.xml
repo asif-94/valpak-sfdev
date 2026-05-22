@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Posted: Debits + Negative Line Conversion - Payments - Credits --></help>
+    <label><!-- Contract Impact Amount --></label>
+    <name>ZVP_Contract_Impact_Amount__c</name>
+</CustomFieldTranslation>

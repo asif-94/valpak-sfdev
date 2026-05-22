@@ -1,0 +1,26 @@
+<template>
+    <div class="slds-theme_default">
+    <lightning-tabset variant="default">
+
+        <!--INVOICE AGING TAB -->        
+        <lightning-tab id="invAging" label="Client Aging" icon-name="utility:bucket">
+            <c-lwc-finance-logging></c-lwc-finance-logging>  
+        </lightning-tab>
+
+        <!--BILLINGS TAB -->        
+        <lightning-tab id="billingsTab" label="Invoices" icon-name="utility:form">
+            <c-lwc-accounting-billings></c-lwc-accounting-billings>
+        </lightning-tab> 
+
+        <!--PAYMENT ALLOCATION TAB (old Payments)-->        
+        <lightning-tab id="paymentAllocationTab" label="Payment Allocations" icon-name="utility:contract_payment">
+            <c-lwc-accounting-payments></c-lwc-accounting-payments>
+        </lightning-tab> 
+
+        <!--ADJUSTMENT TAB -->        
+        <lightning-tab id="adjustmentTab" label="Adjustment Allocations" icon-name="utility:adjust_value">
+            <c-lwc-accounting-adjustments></c-lwc-accounting-adjustments>
+        </lightning-tab>
+    </lightning-tabset>
+    </div>
+</template>

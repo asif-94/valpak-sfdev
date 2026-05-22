@@ -1,0 +1,368 @@
+.results-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    padding: 18px 18px 16px;
+}
+
+.results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.results-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2a38;
+}
+
+.results-count {
+    font-weight: 500;
+    font-size: 13px;
+    color: #6b7785;
+    margin-left: 6px;
+}
+
+.results-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Table grid (desktop) */
+.grid {
+    display: grid;
+    grid-template-columns: 44px 2.2fr 2.7fr 2.2fr 1.2fr 1.2fr;
+    gap: 0;
+    align-items: center;
+}
+
+.header-row {
+    background: #f6f9fd;
+    border: 1px solid #e6eef7;
+    border-left: none;
+    border-right: none;
+    font-weight: 700;
+    color: #2a3a4a;
+    padding: 10px 0;
+}
+
+.company-row {
+    border-bottom: 1px solid #eef2f7;
+    padding: 14px 0;
+}
+
+.company-row.stripe {
+    background: #f4f9ff;
+}
+
+.cell {
+    padding: 0 12px;
+}
+
+/* selection column: center checkbox */
+.cell.sel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* chevron + company name in same row */
+.company-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.chev-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.chev-icn {
+    --slds-c-icon-color-foreground-default: #1b6cff;
+}
+
+.company-name .name {
+    font-weight: 700;
+    color: #1f2a38;
+}
+
+.company-name .subnote {
+    font-size: 12px;
+    color: #6b7785;
+    margin-top: 2px;
+}
+
+.mini-icn {
+    margin-right: 6px;
+    --slds-c-icon-color-foreground-default: #7a8897;
+}
+
+.muted {
+    color: #33455a;
+}
+
+.link {
+    color: #1b6cff;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Leads panel */
+.leads-panel {
+    margin: 10px 12px 14px 56px;
+    background: #eef6ff;
+    border: 1px solid #dbe9ff;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.leads-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1b6cff;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.lead-icn {
+    --slds-c-icon-color-foreground-default: #1b6cff;
+}
+
+.leads-list {
+    display: grid;
+    gap: 10px;
+}
+
+.lead-row {
+    background: #ffffff;
+    border: 1px solid #e1e8f2;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 40px 1.6fr 1.2fr 1.6fr;
+    align-items: center;
+}
+
+.lead-sel {
+    display: flex;
+    justify-content: center;
+}
+
+.lead-name {
+    font-weight: 600;
+    color: #1f2a38;
+}
+
+.lead-phone, .lead-email {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #33455a;
+}
+
+/* Header groups */
+.head-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.head-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Green button */
+.create-btn {
+    --slds-c-button-success-color-background: #0b7a2f;
+    --slds-c-button-success-color-border: #0b7a2f;
+}
+
+/* =======================================
+   Responsive: Mobile layout (cards)
+   ======================================= */
+.table-wrap {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .results-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .head-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .results-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .head-right {
+        width: 100%;
+    }
+
+    .create-btn {
+        width: 100%;
+    }
+
+    /* Hide header row on mobile */
+    .header-row {
+        display: none;
+    }
+
+    /* Company rows become cards */
+    .grid {
+        grid-template-columns: 44px 1fr;
+    }
+
+    .company-row {
+        background: #ffffff;
+        border: 1px solid #e6eef7;
+        border-radius: 12px;
+        padding: 12px 0;
+        margin: 10px 0;
+    }
+
+    .company-row.stripe {
+        background: #ffffff;
+    }
+
+    .cell.sel {
+        grid-row: 1 / span 10;
+        align-self: flex-start;
+        padding-top: 4px;
+    }
+
+    .cell.company,
+    .cell.address,
+    .cell.website,
+    .cell.category,
+    .cell.subcat {
+        grid-column: 2;
+        padding: 6px 12px;
+        min-width: 0;
+    }
+
+    /* Labels from data-label */
+    .cell[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #6b7785;
+        margin-bottom: 2px;
+    }
+
+    /* Wrap long values */
+    .muted,
+    .link,
+    .cell.website a {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    /* Leads panel aligns with card */
+    .leads-panel {
+        margin: 10px 12px 14px 12px;
+    }
+
+    /* Leads become stacked */
+    .lead-row {
+        grid-template-columns: 40px 1fr;
+        grid-auto-rows: auto;
+        gap: 6px 10px;
+        padding: 10px;
+    }
+
+    .lead-sel {
+        grid-row: 1 / span 10;
+        align-self: flex-start;
+        padding-top: 2px;
+    }
+
+    .lead-name,
+    .lead-phone,
+    .lead-email {
+        grid-column: 2;
+    }
+
+    /* Lead labels */
+    .lead-phone::before,
+    .lead-email::before {
+        content: attr(data-label);
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #6b7785;
+        margin-right: 6px;
+    }
+    .lead-email a {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Full-screen overlay */
+.pf-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* The white card that holds spinner + text */
+.pf-loading-card {
+  background: #fff;
+  padding: 18px 18px 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  min-width: 320px;
+  max-width: 520px;
+
+  /* IMPORTANT: make spinner + text stack */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* IMPORTANT: ensure text is not clipped */
+  overflow: visible;
+}
+
+/* The message */
+.pf-loading-text {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937; /* dark gray so it's visible */
+  text-align: center;
+  line-height: 1.3;
+  display: block;
+}
+.sel-placeholder {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}

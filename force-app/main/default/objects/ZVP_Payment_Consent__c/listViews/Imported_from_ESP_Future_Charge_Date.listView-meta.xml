@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Imported_from_ESP_Future_Charge_Date</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Chargent_Order__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Contract__c</columns>
+    <columns>ZVP_One_Time_Charge_Amount__c</columns>
+    <columns>ZVP_One_Time_Requested_Date__c</columns>
+    <columns>ZVP_Consent_Status__c</columns>
+    <columns>ZVP_Hold_End_Date__c</columns>
+    <columns>ZVP_Franchise__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_One_Time_Requested_Date__c</field>
+        <operation>greaterThan</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>ZVP_Submit_Name__c</field>
+        <operation>equals</operation>
+        <value>Imported from ESP</value>
+    </filters>
+    <label>Imported from ESP w Future Charge Date</label>
+</ListView>

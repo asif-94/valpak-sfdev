@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Child Object , which will be used to Aggregate all Records --></help>
+    <label><!-- Child Object --></label>
+    <name>ZVP_Child_Object__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Magazine Count Unq Post Cards --></help>
+    <label><!-- Magazine Count PostCard --></label>
+    <name>ZVP_Magazine_Count_PostCard__c</name>
+</CustomFieldTranslation>

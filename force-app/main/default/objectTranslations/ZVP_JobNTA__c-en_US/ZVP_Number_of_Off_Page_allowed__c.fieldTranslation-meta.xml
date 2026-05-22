@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of Off-Page orders allowed --></help>
+    <label><!-- Number of Off-Page allowed --></label>
+    <name>ZVP_Number_of_Off_Page_allowed__c</name>
+</CustomFieldTranslation>

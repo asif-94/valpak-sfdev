@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Termination Reason --></label>
+    <name>ZVP_Termination_Reason__c</name>
+    <picklistValues>
+        <masterLabel>Absence Without Notice</masterLabel>
+        <translation><!-- Absence Without Notice --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Advancement Opportunity</masterLabel>
+        <translation><!-- Advancement Opportunity --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Can&apos;t Work Scheduled Hours</masterLabel>
+        <translation><!-- Can&apos;t Work Scheduled Hours --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Did Not Return From LOA</masterLabel>
+        <translation><!-- Did Not Return From LOA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dissatisfied With Type of Work</masterLabel>
+        <translation><!-- Dissatisfied With Type of Work --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>End of Temporary Employment</masterLabel>
+        <translation><!-- End of Temporary Employment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Excessive Absebces/Tardiness</masterLabel>
+        <translation><!-- Excessive Absebces/Tardiness --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Failure to Pass Initial Employment Period</masterLabel>
+        <translation><!-- Failure to Pass Initial Employment Period --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Falsification of Records</masterLabel>
+        <translation><!-- Falsification of Records --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Harassment</masterLabel>
+        <translation><!-- Harassment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Health Reasons</masterLabel>
+        <translation><!-- Health Reasons --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Home Responsibility</masterLabel>
+        <translation><!-- Home Responsibility --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inadequate Transportation</masterLabel>
+        <translation><!-- Inadequate Transportation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Infraction of Policy</masterLabel>
+        <translation><!-- Infraction of Policy --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Insubordination</masterLabel>
+        <translation><!-- Insubordination --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Job Abandonment</masterLabel>
+        <translation><!-- Job Abandonment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Job Phase Out</masterLabel>
+        <translation><!-- Job Phase Out --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Military Service</masterLabel>
+        <translation><!-- Military Service --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other-Eligible for Rehire</masterLabel>
+        <translation><!-- Other-Eligible for Rehire --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other-Not Eligible for Rehire</masterLabel>
+        <translation><!-- Other-Not Eligible for Rehire --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Peer Relations</masterLabel>
+        <translation><!-- Peer Relations --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Proven Drug/Alcohol Use</masterLabel>
+        <translation><!-- Proven Drug/Alcohol Use --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reduction of Workforce</masterLabel>
+        <translation><!-- Reduction of Workforce --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Relocation</masterLabel>
+        <translation><!-- Relocation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retiring</masterLabel>
+        <translation><!-- Retiring --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returning to School</masterLabel>
+        <translation><!-- Returning to School --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Salary Inadequate</masterLabel>
+        <translation><!-- Salary Inadequate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Supervisor/Subordinate Relations</masterLabel>
+        <translation><!-- Supervisor/Subordinate Relations --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unable to Work Overtime</masterLabel>
+        <translation><!-- Unable to Work Overtime --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unadjusted Complaint</masterLabel>
+        <translation><!-- Unadjusted Complaint --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unauthorized Activity</masterLabel>
+        <translation><!-- Unauthorized Activity --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unsatisfactory Performance</masterLabel>
+        <translation><!-- Unsatisfactory Performance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Work Behavior</masterLabel>
+        <translation><!-- Work Behavior --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Working Conditions</masterLabel>
+        <translation><!-- Working Conditions --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

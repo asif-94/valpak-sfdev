@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Process_Eligible_Date__c</fullName>
+    <formula>IF( ZVP_Account__r.ZVP_External_ID__c = &apos;307300001&apos;,  ZVP_Compensation_Date__c,
+
+NULLVALUE( DATEVALUE( ZVP_Invoice_Paid_in_Full_Date__c) , ZVP_Compensation_Date__c ))</formula>
+    <inlineHelpText>If CCO then use Compensation Date. Otherwise invoice paid date if exists, otherwise compensation date</inlineHelpText>
+    <label>Process Eligible Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

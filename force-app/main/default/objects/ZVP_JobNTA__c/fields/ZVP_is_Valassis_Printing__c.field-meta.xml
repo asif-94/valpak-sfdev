@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_is_Valassis_Printing__c</fullName>
+    <description>Valassis NC Print Vendor</description>
+    <formula>CONTAINS(ZVP_FranchiseNTA_Lookup__r.ZVP_Procure_Vendor__c, &apos;Valassis-NC&apos;)</formula>
+    <inlineHelpText>Valassis NC Print Vendor</inlineHelpText>
+    <label>is Valassis Printing</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

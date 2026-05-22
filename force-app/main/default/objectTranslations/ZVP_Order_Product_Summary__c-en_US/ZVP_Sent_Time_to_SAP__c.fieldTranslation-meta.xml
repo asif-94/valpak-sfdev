@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sent OPS to SAP will be Updated by Mule Flow --></help>
+    <label><!-- Sent Time to SAP --></label>
+    <name>ZVP_Sent_Time_to_SAP__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Combine all mailing charges for the month (same contract) to a single amount --></help>
+    <label><!-- Combine Same Month Contract Charges --></label>
+    <name>ZVP_Combine_Same_Month_Contract_Charges__c</name>
+</CustomFieldTranslation>

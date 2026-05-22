@@ -1,0 +1,218 @@
+.estimate-header .slds-col {
+  margin-bottom: 0.5rem; /* space between heading and button on mobile */
+}
+
+.totals-column {
+ /* position: sticky;*/
+  bottom: 0;
+  background-color: white; /* match card background */
+  z-index: 2; /* stay above scrolling content */
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.1); /* subtle shadow for elevation */
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.totals-column > div {
+  margin-bottom: 0.25rem;
+}
+
+.totals-column > div:last-child {
+  margin-bottom: 0;
+}
+
+.inputs-row {
+    margin-top: 0.25rem;
+    gap: 1rem;
+}
+
+.inline-label {
+    margin-right: 0.25rem;
+    font-weight: 500;
+}
+
+/* Make number input arrows visible always */
+.number-input input {
+    width: 4rem;
+}
+
+/* Optional hover highlight */
+.inputs-row:hover {
+    background-color: #f4f6f9;
+    border-radius: 0.25rem;
+}
+
+.red-icon .slds-button__icon {
+    fill: red; /* changes icon color */
+}
+
+.card-body-no-top-padding {
+  padding-top: 0 !important;
+}
+
+.slds-m-top_none {
+  margin-top: 0;
+}
+
+.stepper button {
+  width: 2.25rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.slds-input-has-fixed-addon .slds-button {
+  width: 2.25rem;
+}
+
+/* Desktop / default */
+.action-buttons {
+display: flex;
+gap: 0.5rem;
+
+}
+
+/* Optional: adjust for mobile smaller screens */
+@media (max-width: 768px) {
+
+  .estimate-header .slds-col {
+      margin-bottom: 0; /* remove extra spacing on desktop */
+  }
+
+  .totals-column {
+      padding-left: 1rem;
+      padding-right: 1rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: stretch; /* full width - not working wip*/
+  }
+
+
+  .mobile-full-width {
+    width: 100%;
+  }
+
+
+  .mobile-full-width button {
+    width: 100%;
+    white-space: nowrap;
+  }
+
+}
+
+.spinner-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.6);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= DESKTOP ================= */
+
+.account-row {
+    display: flex;
+    align-items: center;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.account-row:hover {
+    background: #f3f6f9;
+}
+
+/* column widths */
+
+.acct-name {
+    flex: 4;
+}
+
+.acct-id {
+    flex: 2;
+}
+
+.acct-franchise {
+    flex: 3;
+}
+
+.acct-owner {
+    flex: 3;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+    .account-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+        padding: 0.5rem;
+    }
+
+    .acct-name {
+        font-size: 0.9rem;
+    }
+
+    .acct-id,
+    .acct-franchise,
+    .acct-owner {
+        font-size: 0.75rem;
+        color: #54698d;
+    }
+
+}
+
+
+/* sticky header */
+
+.account-header {
+    display: flex;
+  /*  background: #f3f6f9; */
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid #d8dde6;
+}
+
+/* scroll container */
+.account-list-container {
+    max-height: 375px;
+    overflow-y: auto;
+}
+
+/* optional nicer scrollbar spacing */
+
+.account-row:last-child {
+    border-bottom: none;
+}
+
+.custom-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #3e3e3c;
+    margin-bottom: 4px;
+}
+
+.info-icon {
+    cursor: pointer;
+}
+
+
+.product-name .code {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .product-name .code {
+    display: inline;
+    margin-left: 4px;
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Clipp Mailing Market --></label>
+    <name>ZVP_Clipp_Mailing_Market__c</name>
+    <relationshipLabel><!-- Zip Codes (Clipp Mailing Market) --></relationshipLabel>
+</CustomFieldTranslation>

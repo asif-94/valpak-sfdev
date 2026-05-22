@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Tax Last Calculated On --></label>
+    <name>ZVP_Tax_Last_Calculated_On__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Pulled into invoice email body --></help>
+    <label><!-- Invoice Email Comment --></label>
+    <name>ZVP_Invoice_Email_Comment__c</name>
+</CustomFieldTranslation>

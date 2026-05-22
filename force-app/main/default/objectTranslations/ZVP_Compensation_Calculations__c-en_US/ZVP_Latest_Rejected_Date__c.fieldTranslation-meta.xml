@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Latest Date/Time the Compensation Status was changed to &quot;Rejected&quot;. If Blank then the record is not in a &quot;Rejected&quot; status. --></help>
+    <label><!-- Latest Rejected Date --></label>
+    <name>ZVP_Latest_Rejected_Date__c</name>
+</CustomFieldTranslation>

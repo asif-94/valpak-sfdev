@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Attribute_Key__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_End_Date__c</columns>
+    <columns>ZVP_Include_Exclude__c</columns>
+    <columns>ZVP_Franchise_Status__c</columns>
+    <columns>ZVP_Option_Value__c</columns>
+    <columns>ZVP_Franchise__c</columns>
+    <columns>ZVP_Category__c</columns>
+    <columns>ZVP_NAIC__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Product__c</columns>
+    <columns>ZVP_Discount_Promotion__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

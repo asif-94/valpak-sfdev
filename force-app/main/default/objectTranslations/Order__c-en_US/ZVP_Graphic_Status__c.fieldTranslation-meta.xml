@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Graphic Status --></label>
+    <name>ZVP_Graphic_Status__c</name>
+    <picklistValues>
+        <masterLabel>CAN</masterLabel>
+        <translation><!-- CAN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LOF</masterLabel>
+        <translation><!-- LOF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PFI</masterLabel>
+        <translation><!-- PFI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PFO</masterLabel>
+        <translation><!-- PFO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RFO</masterLabel>
+        <translation><!-- RFO --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

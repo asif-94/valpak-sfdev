@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_First_Approval__c</fullName>
+    <description>First Approval Date Time to Keep Sending Updates to ERP System</description>
+    <inlineHelpText>First Approval Date Time to Keep Sending Updates to ERP System</inlineHelpText>
+    <label>First Approval</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

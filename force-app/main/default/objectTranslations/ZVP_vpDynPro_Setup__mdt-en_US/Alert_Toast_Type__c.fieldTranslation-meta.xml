@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Alert Toast Message Type --></help>
+    <label><!-- S26: Alert Toast Type --></label>
+    <name>Alert_Toast_Type__c</name>
+    <picklistValues>
+        <masterLabel>error</masterLabel>
+        <translation><!-- error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>info</masterLabel>
+        <translation><!-- info --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>success</masterLabel>
+        <translation><!-- success --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>warning</masterLabel>
+        <translation><!-- warning --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

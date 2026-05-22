@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enables PF Reference transactions as a token. Works with Tokenization enabled only. --></help>
+    <label><!-- Use PF Pro Reference Trx (deprecated) --></label>
+    <name>ChargentBase__Use_Reference_Transactions__c</name>
+</CustomFieldTranslation>

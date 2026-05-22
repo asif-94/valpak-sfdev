@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Times this Stage was triggered --></help>
+    <label><!-- AC Stage Times Triggered --></label>
+    <name>ChargentBase__AC_Stage_Times_Triggered__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,11 @@
+<!--
+ - Created by austin.turner on 2019-01-23.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_EV_NTAAddRemoveVersion">
+
+    <aura:attribute name="key" type="integer" description="If status == delete, this is required"/>
+    <aura:attribute name="id" type="String" description="If record is deleted, had no NTA selections, this should be populated to ensure it is deleted"/>
+    <aura:attribute name="action" type="string" required="true" description="Set to 'add' or 'delete'" />
+
+</aura:event>

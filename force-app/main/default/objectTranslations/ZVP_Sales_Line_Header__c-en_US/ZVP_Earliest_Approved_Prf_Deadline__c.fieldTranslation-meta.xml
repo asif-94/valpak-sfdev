@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Earliest Approved Prf Deadline --></help>
+    <label><!-- Earliest Approved Prf Deadline --></label>
+    <name>ZVP_Earliest_Approved_Prf_Deadline__c</name>
+</CustomFieldTranslation>

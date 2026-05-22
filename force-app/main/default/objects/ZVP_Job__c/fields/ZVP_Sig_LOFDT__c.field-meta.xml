@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Sig_LOFDT__c</fullName>
+    <description>Sig Lof Deadline Date Time: 80	Sig LOF (1,4,5,6,8,E,F,J,K,N,O,Q,V,W,X)              	SIG LOF             	LOCAL MAGAZINE ORDER DUE/LOF</description>
+    <inlineHelpText>Cpn/OnPage Order,Art Due Deadline</inlineHelpText>
+    <label>Order/Art Due</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Exit Opportunity participants when email is replied --></help>
+    <label><!-- &lt;Email&gt; Exit Opportunity on email reply --></label>
+    <name>RDNACadence__email_exitOpportunityWhenEmailReplied__c</name>
+</CustomFieldTranslation>

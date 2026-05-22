@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Medicare - 1 Touch - 64 Yr 7 Mo --></label>
+    <name>ZVP_Medicare1Touch_64Yr7Mo__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Invoice_Run_Processing_Status</name>
+        <label>Invoice Run Processing Status</label>
+        <locationX>534</locationX>
+        <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>is_Renewal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Completed</defaultConnectorLabel>
+        <rules>
+            <name>Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoiceRunProcessingStatus__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Latest_Inv_Date</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Completed</label>
+        </rules>
+        <rules>
+            <name>Pending_Billing</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoiceRunProcessingStatus__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Billing</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ONBD_User_Lock</targetReference>
+            </connector>
+            <label>Pending Billing</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>is_Renewal</name>
+        <label>is Renewal</label>
+        <locationX>534</locationX>
+        <locationY>1379</locationY>
+        <defaultConnectorLabel>Non-Renew</defaultConnectorLabel>
+        <rules>
+            <name>Renewal</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Renewal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Revised</targetReference>
+            </connector>
+            <label>Renewal</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If ONBD is changed by user then lock ONBD.  If ONBD is cleared or set by SFINT then clear lock.</description>
+        <name>ONBD_User_Lock</name>
+        <label>ONBD User Lock</label>
+        <locationX>578</locationX>
+        <locationY>995</locationY>
+        <defaultConnector>
+            <targetReference>is_Renewal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Change</defaultConnectorLabel>
+        <rules>
+            <name>Set_True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.blng__OverrideNextBillingDate__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.blng__OverrideNextBillingDate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_User_Lock_ONBD__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Lock_ONBD</targetReference>
+            </connector>
+            <label>Check</label>
+        </rules>
+        <rules>
+            <name>Set_False</name>
+            <conditionLogic>1 AND 3 AND (2 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.blng__OverrideNextBillingDate__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.blng__OverrideNextBillingDate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_User_Lock_ONBD__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Lock_ONBD</targetReference>
+            </connector>
+            <label>Clear Check</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>CCO needs to go first</description>
+        <name>Product_Type</name>
+        <label>Product Type</label>
+        <locationX>534</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Terminated_Date</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CCO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoiceGroupId__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ZVP_Discount_Promotion__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CCO</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Set_Invoice_Group</targetReference>
+            </connector>
+            <label>CCO</label>
+        </rules>
+        <rules>
+            <name>Digital_Product_New</name>
+            <conditionLogic>1 AND 2 AND NOT(3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product2.ZVP_Product_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>DigitalProducts[6]</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoiceGroupId__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product2.ProductCode</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>CL-</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Invoice_Group</targetReference>
+            </connector>
+            <label>Digital Product - New</label>
+        </rules>
+        <rules>
+            <name>Is_Clipper</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product2.ProductCode</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>CL-</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.blng__InvoiceGroupId__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Set_Invoice_Group_clipper</targetReference>
+            </connector>
+            <label>Is Clipper</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Need to clear out as Valpak has customization around invoicing</description>
+        <name>Terminated_Date</name>
+        <label>Terminated Date</label>
+        <locationX>534</locationX>
+        <locationY>587</locationY>
+        <defaultConnector>
+            <targetReference>Invoice_Run_Processing_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Blank</defaultConnectorLabel>
+        <rules>
+            <name>Has_Date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__TerminatedDate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Terminated_Date</targetReference>
+            </connector>
+            <label>Has Date</label>
+        </rules>
+    </decisions>
+    <description>Order Product Follow-up Actions
+7.29.2024 CCO invoice group contractid
+6.25.2024 Invoice group refine
+6.3.2024 CCO invoice group
+5.7.2024 Clipper
+12.13.2023 ONBD Lock
+05.24.2023 clear terminated date
+11.14.2022 Digital Inv Group</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>f_currentDateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <formulas>
+        <name>f_IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>RTBS Order Product Follow-up Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS Order Product Follow-up Actions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Clear_Lock_ONBD</name>
+        <label>Clear Lock ONBD</label>
+        <locationX>578</locationX>
+        <locationY>1103</locationY>
+        <connector>
+            <targetReference>is_Renewal</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_User_Lock_ONBD__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Clear_Revised</name>
+        <label>Clear Revised</label>
+        <locationX>402</locationX>
+        <locationY>1487</locationY>
+        <inputAssignments>
+            <field>SBQQ__RevisedOrderProduct__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Clear_Terminated_Date</name>
+        <label>Clear Terminated Date</label>
+        <locationX>402</locationX>
+        <locationY>695</locationY>
+        <connector>
+            <targetReference>Invoice_Run_Processing_Status</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>SBQQ__TerminatedDate__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>CCO bundles need to be separate</description>
+        <name>Copy_1_of_Set_Invoice_Group</name>
+        <label>Set CCO Invoice Group</label>
+        <locationX>138</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Terminated_Date</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>blng__InvoiceGroupId__c</field>
+            <value>
+                <elementReference>$Record.Order.ZVP_Contract__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>blng__InvoiceGrouping__c</field>
+            <value>
+                <stringValue>Invoice Group ID</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Latest invoice date, User Lock ONBD</description>
+        <name>Latest_Inv_Date</name>
+        <label>Set Fields</label>
+        <locationX>50</locationX>
+        <locationY>995</locationY>
+        <connector>
+            <targetReference>is_Renewal</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_Latest_Invoice_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ZVP_User_Lock_ONBD__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Invoice_Group</name>
+        <label>Set Invoice Group</label>
+        <locationX>402</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Terminated_Date</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>blng__InvoiceGroupId__c</field>
+            <value>
+                <stringValue>Digital Products</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>blng__InvoiceGrouping__c</field>
+            <value>
+                <stringValue>Invoice Group ID</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Invoice_Group_clipper</name>
+        <label>Set Invoice Group</label>
+        <locationX>666</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Terminated_Date</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>blng__InvoiceGroupId__c</field>
+            <value>
+                <stringValue>Clipper</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>blng__InvoiceGrouping__c</field>
+            <value>
+                <stringValue>Invoice Group ID</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Lock_ONBD</name>
+        <label>Set Lock ONBD</label>
+        <locationX>314</locationX>
+        <locationY>1103</locationY>
+        <connector>
+            <targetReference>is_Renewal</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ZVP_User_Lock_ONBD__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>408</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Product_Type</targetReference>
+        </connector>
+        <object>OrderItem</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

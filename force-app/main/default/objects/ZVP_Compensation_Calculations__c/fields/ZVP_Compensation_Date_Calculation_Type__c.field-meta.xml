@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Compensation_Date_Calculation_Type__c</fullName>
+    <description>Used for reporting purposes.  Don&apos;t add to page layout</description>
+    <externalId>false</externalId>
+    <formula>Text(YEAR( ZVP_Compensation_Date__c )) &amp; &quot;/&quot; &amp; 
+ Right(&quot;0&quot; &amp; Text(MONTH(ZVP_Compensation_Date__c)),2) &amp; &quot;/&quot; &amp;
+ Right(&quot;0&quot; &amp; Text(DAY(ZVP_Compensation_Date__c)),2) &amp; &quot; + &quot; &amp;
+ If(ISPICKVAL(ZVP_Calculation_Type__c, &quot;Estimated/Earned&quot;),&quot;Earned&quot;,Text(ZVP_Calculation_Type__c) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Compensation Date + Calculation Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

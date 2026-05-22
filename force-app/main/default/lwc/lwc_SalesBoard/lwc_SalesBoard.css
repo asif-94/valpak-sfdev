@@ -1,0 +1,67 @@
+/**
+ * Created by akantipu on 7/13/2020.
+ */
+
+s1 {
+    display: block;
+    border: 2px dashed red;
+}
+
+
+s2 {
+    display: block;
+    border: 2px solid green;
+}
+
+s3 {
+    display: block;
+    border: 2px dashed blue;
+}
+
+s4 {
+    display: block;
+    border: 2px dashed orange;
+}
+
+s5 {
+    display: block;
+    border: 2px solid indigo;
+}
+
+s6 {
+    display: block;
+    border: 2px dashed darkturquoise;
+}
+
+s7 {
+    display: block;
+    border: 2px dashed darkturquoise;
+}
+.c-container {
+    border: 1px solid #d8dde6;
+    margin: 10px 0 20px 0;
+}
+.page-section {
+    border: solid 1px #ccc;
+    padding: 1rem;
+}
+.page-header,
+.page-footer {
+    height: 50px;
+}
+.page-main {
+    background: #f8f8f8;
+}
+.page-left,
+.page-right {
+    background: #f0efef;
+}
+.header-column {
+    padding: 0 2rem;
+}
+.field-title {
+    font-size: .75rem;
+    line-height: 1.25;
+    color: #54698d;
+    margin-bottom: .25rem;
+}

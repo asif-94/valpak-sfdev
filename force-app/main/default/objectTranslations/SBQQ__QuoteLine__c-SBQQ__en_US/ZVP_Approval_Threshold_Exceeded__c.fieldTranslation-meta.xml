@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Rate Card Exists and Surcharge Threshold is 0% and Rest of them from Quote-&gt;User Default Threshold --></help>
+    <label><!-- Approval Threshold Exceeded --></label>
+    <name>ZVP_Approval_Threshold_Exceeded__c</name>
+</CustomFieldTranslation>

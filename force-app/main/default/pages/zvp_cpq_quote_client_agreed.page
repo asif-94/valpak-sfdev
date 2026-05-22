@@ -1,0 +1,61 @@
+<apex:page id="QuoteClientAgreed" standardController="SBQQ__Quote__c"
+           extensions="zvp_cpq_quote_client_agreedController"
+           action="{!doInit}" lightningStyleSheets="true">
+    <apex:slds />
+    <apex:messages />
+    <p> Quote: <apex:outputLink value="/{!qt.id}">{!qt.Name} </apex:outputLink> </P>
+
+    <div class="slds-scope">
+        <apex:outputText style="color:red; font-weight: bold;white-space: pre;font-size:20px;"
+                         value=" Error! You Don't have an Edit Access on Account {!qt.SBQQ__Account__r.Name}. Ask Account Owner to Click Client Agreed for your Quote." rendered="{!!AccountEditable}" >
+        </apex:outputText>
+
+    </div>
+
+    <div class="slds-scope">
+        <apex:outputText style="color:red; font-weight: bold;white-space: pre;font-size:20px;"
+                         value=" Error! Primay Contact missing. Assign Primary Contact on Quote and try again." rendered="{! qt.SBQQ__PrimaryContact__c == null}">
+        </apex:outputText>
+
+    </div>
+
+
+
+    <div class="slds-scope">
+        <apex:outputText style="color:red; font-weight: bold;white-space: pre;font-size:20px;"
+                         value=" Error!  Quote Price Calculation is Not Complete. Recall Approval, Edit Lines and Save." rendered="{!Uncalculated}">
+        </apex:outputText>
+
+    </div>
+
+    <div class="slds-scope">
+        <apex:outputText style="color:red; font-weight: bold;white-space: pre;font-size:25px;"
+                         value=" Error!  Quote is Already Accepted" rendered="{!AlreadyAccepted}">
+        </apex:outputText>
+
+    </div>
+    <div class="slds-scope">
+        <apex:outputText style="color:red; font-weight: bold;white-space: pre;font-size:25px;"
+                         value=" Error!  Quote is Not Qualified to Set Client Agreed Status." rendered="{!!ReadyToClick && !AlreadyAccepted && !Uncalculated}">
+        </apex:outputText>
+    </div>
+
+    <div class="slds-scope">
+        <apex:outputText style="color:red; font-weight: bold;white-space: pre;font-size:25px;"
+                         value="Selecting 'Client Agreed' is not allowed for this Quote. Please use the E-signature process." rendered="{! !AllowedToClick && !AlreadyAccepted}">
+        </apex:outputText>
+
+    </div>
+
+
+    <div class="slds-scope">
+        <apex:outputText style="color:blue; font-weight: bold;white-space: pre;font-size:25px;"
+                         value="Success!  Quote Status Updated to Accepted." rendered="{!updateSuccess}">
+        </apex:outputText>
+        <apex:outputText style=" font-weight: bold;white-space: pre;font-size:20px;"
+                         value=" Remember to attach a copy of the signed document to your Opportunity." rendered="{!updateSuccess}">
+        </apex:outputText>
+    </div>
+
+
+</apex:page>

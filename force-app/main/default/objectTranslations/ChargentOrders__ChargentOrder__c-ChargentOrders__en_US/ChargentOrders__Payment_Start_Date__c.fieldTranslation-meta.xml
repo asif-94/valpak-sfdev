@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Chargent will not attempt to charge this record until the Start Date. If a Charge Date is specified, the charge will occur on or after the Payment Start Date. --></help>
+    <label><!-- Payment Start Date --></label>
+    <name>ChargentOrders__Payment_Start_Date__c</name>
+</CustomFieldTranslation>

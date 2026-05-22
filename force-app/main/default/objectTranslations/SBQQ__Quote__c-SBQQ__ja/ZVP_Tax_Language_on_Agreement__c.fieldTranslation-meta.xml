@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Tax Language on Agreement --></help>
+    <label><!-- Tax Language on Agreement --></label>
+    <name>ZVP_Tax_Language_on_Agreement__c</name>
+</CustomFieldTranslation>

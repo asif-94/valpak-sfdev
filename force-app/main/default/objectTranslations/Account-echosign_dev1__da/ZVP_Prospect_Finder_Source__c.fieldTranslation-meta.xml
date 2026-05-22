@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Prospect Finder Source --></label>
+    <name>ZVP_Prospect_Finder_Source__c</name>
+    <picklistValues>
+        <masterLabel>Google Places</masterLabel>
+        <translation><!-- Google Places --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak</masterLabel>
+        <translation><!-- Valpak --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yellow Pages</masterLabel>
+        <translation><!-- Yellow Pages --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

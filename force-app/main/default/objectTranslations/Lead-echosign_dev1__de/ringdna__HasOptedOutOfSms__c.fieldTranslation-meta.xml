@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Designates whether a lead has opt&apos;d out of SMS messages --></help>
+    <label><!-- SMS Opt Out --></label>
+    <name>ringdna__HasOptedOutOfSms__c</name>
+</CustomFieldTranslation>

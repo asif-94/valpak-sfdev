@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>is_Sandbox</name>
+        <label>is Sandbox</label>
+        <locationX>248</locationX>
+        <locationY>360</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Sandbox</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Organization.IsSandbox</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>is_Tester_Email</targetReference>
+            </connector>
+            <label>Sandbox</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>if Email is Part of Custom Label &apos;Tester Emails&apos; will not be Scrambled</description>
+        <name>is_Tester_Email</name>
+        <label>is Tester Email</label>
+        <locationX>50</locationX>
+        <locationY>468</locationY>
+        <defaultConnector>
+            <targetReference>Scramble_Email</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Tester_Email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Label.ZVP_Tester_Emails</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>fColon_Email</elementReference>
+                </rightValue>
+            </conditions>
+            <label>Tester Email</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>fColon_Email</name>
+        <dataType>String</dataType>
+        <expression>&apos;:&apos; + {!$Record.Email}</expression>
+    </formulas>
+    <formulas>
+        <name>fScrableEmailNew</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Email} + &apos;.example&apos;</expression>
+    </formulas>
+    <interviewLabel>SANDBOX - Scramble Account Emails {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SANDBOX - Scramble Lead Emails</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>get_Organization</name>
+        <label>get Organization</label>
+        <locationX>248</locationX>
+        <locationY>252</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>is_Sandbox</targetReference>
+        </connector>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Organization</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Scramble_Email</name>
+        <label>Scramble Email</label>
+        <locationX>182</locationX>
+        <locationY>576</locationY>
+        <inputAssignments>
+            <field>Email</field>
+            <value>
+                <elementReference>fScrableEmailNew</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_Organization</targetReference>
+        </connector>
+        <filterLogic>1 AND ( NOT 2 )</filterLogic>
+        <filters>
+            <field>Email</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Email</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>example</stringValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2023-06-20</startDate>
+            <startTime>23:15:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- MDC Order/Ref Ad --></help>
+    <label><!-- Graphic Reference Number --></label>
+    <name>ZVP_Graphic_Reference_Number__c</name>
+</CustomFieldTranslation>

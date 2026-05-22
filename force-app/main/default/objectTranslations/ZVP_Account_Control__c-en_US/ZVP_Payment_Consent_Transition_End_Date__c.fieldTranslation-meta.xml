@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Create payment request screen will allow option to suppress consent summary email until this date to transition paper consents into Salesforce without alerting the client --></help>
+    <label><!-- Payment Consent Transition End Date --></label>
+    <name>ZVP_Payment_Consent_Transition_End_Date__c</name>
+</CustomFieldTranslation>

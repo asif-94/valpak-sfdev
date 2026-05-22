@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- List of addresses to be used to create a Radius mailing --></help>
+    <label><!-- Address List Provided --></label>
+    <name>ZVP_Address_List_Provided__c</name>
+</CustomFieldTranslation>

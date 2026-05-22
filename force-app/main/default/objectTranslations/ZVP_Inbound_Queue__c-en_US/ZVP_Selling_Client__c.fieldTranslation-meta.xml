@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Selling Client --></label>
+    <name>ZVP_Selling_Client__c</name>
+    <relationshipLabel><!-- Inbound Queue --></relationshipLabel>
+</CustomFieldTranslation>

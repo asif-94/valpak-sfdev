@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Graphic Status Options</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;&lt;span style=&quot;color: rgb(18, 18, 18);&quot;&gt;Ad Request Cases for Clipp products will feature enhanced visibility, via the addition of new statuses to help sellers track their ads&apos; progress. The added statuses, &quot;Proof Out&quot; and &quot;Hold,&quot; will be available from both the case record and Sales View.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(18, 18, 18);&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(18, 18, 18);&quot;&gt;“Pending Rep Action” status will still show for ads that were put on Hold or Proofed Out prior to 10/07.&amp;nbsp;&amp;nbsp;The status will remain as is until the case is again updated. Once those cases move from &quot;Pending Rep Action&quot; to &quot;Working&quot; status, the new status enhancements will take effect.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(18, 18, 18);&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(18, 18, 18);&quot;&gt;These updates apply only to Clipp product Ad Request cases for now, but we plan to expand the new statuses to additional products in the future.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;In the Sales View, you will see all the statuses in the Case Status column and by clicking on the header you can sort by status.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;“Pending Rep Action” will now indicate that Ad Copy needs to be submitted for the Case. &lt;/li&gt;&lt;li&gt;&amp;nbsp;“Proof Out” indicates that an initial proof or re-proof is available.&amp;nbsp;&lt;/li&gt;&lt;li&gt;“Hold” requires some sort of action and you should view the Case Comments for further instruction or information.&lt;/li&gt;&lt;/ul&gt;</body>
+        <customApplication>Franchise_Sales_LEX</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2024-10-14</endDate>
+        <header>SALESFORCE ENHANCEMENT</header>
+        <imageAltText>Graphic</imageAltText>
+        <imageLocation>Bottom</imageLocation>
+        <isPublished>false</isPublished>
+        <masterLabel>Graphic Status Options</masterLabel>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>true</shouldIgnoreGlobalDelay>
+        <startDate>2024-10-07</startDate>
+        <targetPageKey1>home</targetPageKey1>
+        <targetPageType>standard__namedPage</targetPageType>
+        <timesToDisplay>3</timesToDisplay>
+        <title>Graphic Enhancement</title>
+        <uiFormulaRule>
+            <criteria>
+                <leftValue>{!$Permission.CustomPermission.Allow_In_App_Guidance_Owned}</leftValue>
+                <operator>EQUAL</operator>
+                <rightValue>TRUE</rightValue>
+            </criteria>
+        </uiFormulaRule>
+        <userAccess>SpecificPermissions</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+    </promptVersions>
+</Prompt>

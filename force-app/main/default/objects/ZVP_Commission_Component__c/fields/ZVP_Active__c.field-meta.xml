@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Active__c</fullName>
+    <defaultValue>true</defaultValue>
+    <inlineHelpText>This indicates that this Commission Component record is active. This Active Flag will be used to Copy Template from Account -&gt;Staff Level. This Flag will not be considered in Commission Calc Logic.</inlineHelpText>
+    <label>Active</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

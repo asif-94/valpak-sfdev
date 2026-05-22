@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Convert SF1 --></label>
+    <name>ZVP_Convert_SF1__c</name>
+</CustomFieldTranslation>

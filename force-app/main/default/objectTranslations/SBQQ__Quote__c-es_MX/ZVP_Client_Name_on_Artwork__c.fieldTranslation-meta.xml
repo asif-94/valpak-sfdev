@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- CNOA-Client Name on Artwork. This Value will pass to the artist via Ad Request to review and finalize. This Field is Required for Off-Page, LDP, Save Wrap Product Quotes. --></help>
+    <label><!-- Client Name on Artwork --></label>
+    <name>ZVP_Client_Name_on_Artwork__c</name>
+</CustomFieldTranslation>

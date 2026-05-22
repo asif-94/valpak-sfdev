@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- In Payment Console setting this field to TRUE shows the Authorize button to your users. --></help>
+    <label><!-- Show Authorize Button --></label>
+    <name>ChargentBase__Show_Authorize_Button__c</name>
+</CustomFieldTranslation>

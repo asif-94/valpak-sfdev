@@ -1,0 +1,13 @@
+{
+  "stateProv" : "KANSAS",
+  "stateISOCd" : "KS",
+  "city" : "OVERLAND PARK",
+  "county" : "JOHNSON",
+  "country" : "UNITED STATES",
+  "countryISOCd" : "US",
+  "pstlCd" : "66204",
+  "oOCLmtInd" : "false",
+  "geoCd" : "2177",
+  "pstlCdStrt" : "66204",
+  "pstlCdEnd" : "66204"
+}

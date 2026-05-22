@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- For Opportunity Creation, number of days before or after Sequence Exit within which this event will be attributed to the Sequence. For Task/Event attribution number of days before Sequence Exit within which this event will be attributed to the Sequence. --></help>
+    <label><!-- Attribution Window --></label>
+    <name>RDNACadence__Attribution_Window__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- FFC Assigned --></label>
+    <name>ZVP_FFC_Assigned__c</name>
+    <relationshipLabel><!-- Accounts (FFC Assigned) --></relationshipLabel>
+</CustomFieldTranslation>

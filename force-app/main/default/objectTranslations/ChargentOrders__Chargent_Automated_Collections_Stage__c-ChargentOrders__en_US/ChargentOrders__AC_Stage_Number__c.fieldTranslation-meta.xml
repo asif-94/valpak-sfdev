@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field indicates which stage of the Automated Collections process this record represents. (e.g., Stage 3) --></help>
+    <label><!-- AC Stage Number --></label>
+    <name>ChargentOrders__AC_Stage_Number__c</name>
+</CustomFieldTranslation>

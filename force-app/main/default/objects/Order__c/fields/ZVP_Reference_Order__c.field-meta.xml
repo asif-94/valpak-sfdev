@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Reference_Order__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Graphic Reference Order</description>
+    <inlineHelpText>Graphic Reference Order</inlineHelpText>
+    <label>Reference Order</label>
+    <referenceTo>Order__c</referenceTo>
+    <relationshipLabel>VPO Orders (Reference Order)</relationshipLabel>
+    <relationshipName>VPO_Orders</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

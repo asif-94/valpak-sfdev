@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enable to associate eligible participants to Sequences when the delegated owner is a Guided Selling user. Typically, Guided Selling requires a participant to be owned by a Guided Selling user before it can be associated to a Sequence. --></help>
+    <label><!-- &lt;Sequence&gt; Enable delegation association --></label>
+    <name>RDNACadence__sequence_isDelegationAssociationEnabled__c</name>
+</CustomFieldTranslation>

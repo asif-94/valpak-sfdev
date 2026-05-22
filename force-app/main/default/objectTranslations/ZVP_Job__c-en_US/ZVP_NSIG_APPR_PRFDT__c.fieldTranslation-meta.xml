@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Non-Signature Proof Approval Deadline --></help>
+    <label><!-- 3 Panel Final Art Approval Due --></label>
+    <name>ZVP_NSIG_APPR_PRFDT__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,193 @@
+<template>
+    <td class="slds-cell-shrink slds-color__background_gray-4 sticky-column"  data-label="Account">
+        <div class="slds-truncate slds-color__background_gray-4 sticky-column" >
+            <lightning-formatted-url value={AccountIdUrl} label={clientName} title={item.AccountName} target="_blank"></lightning-formatted-url>
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Ext Id">
+        <div class="slds-truncate" title={item.ClientExtId}>{item.ClientExtId}</div>
+    </td>
+  
+    <td class="slds-cell-shrink"  data-label="Start Date">
+        <lightning-formatted-date-time value={item.StartDate}  time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+        </td>
+    <td class="slds-cell-shrink"  data-label="Contract">
+        <div class="slds-truncate" >
+            <lightning-formatted-url value={ContractIdUrl} label={item.ContractNumber} target="_blank"></lightning-formatted-url>
+        </div>
+
+    </td>
+    
+
+    <td class="slds-cell-shrink"  data-label="Product">
+        <div class="slds-truncate">
+            {item.ProductCode}
+        
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Order/Copy Deadline">
+        <lightning-formatted-date-time value={item.earliestDeadlineTime} year="numeric" month="numeric" day="numeric" hour="2-digit"
+            minute="2-digit" ></lightning-formatted-date-time>
+            
+    </td>
+    <td class="slds-cell-shrink"  data-label="Art Approval Deadline">
+        <lightning-formatted-date-time value={item.graphicDeadlineTime} year="numeric" month="numeric" day="numeric" hour="2-digit"
+            minute="2-digit"></lightning-formatted-date-time>
+    </td>
+
+    <td class="slds-cell-shrink" data-label="Qty">
+        <div class="slds-truncate">
+            <lightning-formatted-number  value= {item.Quantity}  >  </lightning-formatted-number>
+            <template if:true={distversionsFound}>
+                <lightning-button-icon icon-name="utility:rules"  variant="bare"
+                        alternative-text="Distribution"
+                        title="View Distribution"  onclick={showDistribution} ></lightning-button-icon>
+            </template>            
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink slds-text-align--right"  data-label="TotalPrice">
+        <lightning-formatted-number value={item.TotalPrice} format-style="currency" currency-code="USD"></lightning-formatted-number>
+    </td>
+     
+    <td class="slds-cell-shrink slds-text-align--right"  data-label="cpm">
+        <lightning-formatted-number value={item.cpm} format-style="currency" currency-code="USD"></lightning-formatted-number>
+    </td>
+    
+    <td class="slds-cell-shrink"  data-label="Discount">
+        <div class="slds-truncate">
+            {item.Discount_Promotion}
+        </div>
+    </td>
+
+
+    <td class="slds-cell-shrink"  data-label="Owner">
+        <div class="slds-truncate">
+            {item.ContractOwnerName}
+        </div>
+    </td>
+
+
+    <td class="slds-cell-shrink"  data-label="Franchise">
+        <div class="slds-truncate">
+            {item.Franchise}
+        </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="CaseNumber">
+        <div class="slds-truncate">
+            <template if:true={item.firstAdReq}>
+                <lightning-formatted-url value={AdReqIdUrl} label={item.firstAdReq.CaseNumber} title={item.firstAdReq.CaseNumber} target="_blank"></lightning-formatted-url>
+            </template>
+            
+        </div>
+    </td>
+    <td class="slds-cell-shrink"  data-label="Status">
+        <div class="slds-truncate">
+            <template if:true={item.firstAdReq}>
+            {item.firstAdReq.Status}
+            </template> 
+        </div>
+    </td>
+
+    <td class="slds-cell-shrink"  data-label="Bundle Name">
+        <div class="slds-truncate" title={item.BundleName}>{item.BundleName}</div>
+    </td>
+    
+    
+        <!-- Show Distribution on Popup Windows-->
+        <template if:true={showDistributionComp}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"  class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container slds-align-top">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideDistribution}>
+                            <lightning-icon icon-name="utility:close"
+                                            alternative-text="close"
+                                            variant="inverse"
+                                            size="small" ></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Distribution {item.ContractNumber} </h2>
+                    </header>
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+    
+                        <table>
+                            <tbody>
+                                <tr > 
+                                    <td>
+                                        Market
+                                    </td>
+                                    
+                                    <td>
+                                        Mail Date
+                                    </td>
+                                    
+                                    <td>
+                                        Dist Type
+                                    </td>
+                                    <td>
+                                        Job NTA
+                                    </td>
+                                    <td>
+                                        Issue Code
+                                    </td>
+                                    <td>
+                                        NTA Qty
+                                    </td>
+    
+                                    </tr>
+                        <template for:each={distVersionsWithUrl} for:item="ver" >
+                            <tr key={ver.dvId}> 
+                                <td>
+                                    {ver.verShortName}
+                                </td>
+                                <td>
+                                    AdReq:&nbsp; 
+                                    <a href={ver.caseUrl} target="_blank">{ver.adReqCaseNum}</a>
+                             
+                                </td>
+                                </tr>
+
+                            <template for:each={ver.dist} for:item="d" >
+                                <tr key={d.jobNTA}> 
+                                    <td>
+                                        {d.franchise}
+                                    </td>
+                                <td>
+                                    <lightning-formatted-date-time key={d.job} value= {d.maildate}   time-zone="UTC" month="2-digit" day="2-digit" year="2-digit"></lightning-formatted-date-time>
+                                </td>
+                                
+                                <td>
+                                    {d.distType}
+                                </td>
+                                <td>
+                                    {d.jobNTA}
+                                </td>
+                                <td>
+                                    {d.issueCode}
+                                </td>
+                                <td>
+                                    {d.ntaQty}
+                                </td>
+
+                                </tr>
+                                
+                            </template> <!-- Dist Job/NTA-->
+                            <p key={ver.dvId}></p>
+                        </template> <!-- Dist Ver-->
+                        </tbody>
+                        </table>
+                    </div>
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={hideDistribution}>Cancel</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+</template>

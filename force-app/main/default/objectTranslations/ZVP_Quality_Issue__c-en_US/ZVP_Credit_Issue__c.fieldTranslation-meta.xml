@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Description of the issue that needs to be researched. Typically sent over from Franchise Ops. --></help>
+    <label><!-- Credit Issue or Exception Comments --></label>
+    <name>ZVP_Credit_Issue__c</name>
+</CustomFieldTranslation>

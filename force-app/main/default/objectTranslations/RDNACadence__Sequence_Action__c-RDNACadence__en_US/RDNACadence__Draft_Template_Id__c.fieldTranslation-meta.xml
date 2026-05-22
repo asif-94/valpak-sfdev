@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Edited email template id, Edited from participant actions overview. --></help>
+    <label><!-- Draft Template Id --></label>
+    <name>RDNACadence__Draft_Template_Id__c</name>
+</CustomFieldTranslation>

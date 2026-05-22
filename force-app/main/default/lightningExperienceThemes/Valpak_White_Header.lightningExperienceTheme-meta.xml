@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningExperienceTheme xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultBrandingSet>LEXTHEMINGValpak_White_Header</defaultBrandingSet>
+    <description>Dark White Header and Background. Bright Blue Accent Color. Primary theme due to issue with Lightning for Outlook search pane showing up in dark blue. Hard to read black text inside that window.</description>
+    <isDarkModeEnabled>false</isDarkModeEnabled>
+    <masterLabel>Valpak - White Header</masterLabel>
+    <shouldOverrideLoadingImage>false</shouldOverrideLoadingImage>
+</LightningExperienceTheme>

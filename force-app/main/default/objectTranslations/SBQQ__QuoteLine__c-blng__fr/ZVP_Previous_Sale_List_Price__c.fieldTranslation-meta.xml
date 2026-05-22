@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Previous Sales Contract List Price for this Customer/Product, if any --></help>
+    <label><!-- Prev Price --></label>
+    <name>ZVP_Previous_Sale_List_Price__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The ID used to determine what emails are associated via a thread. Use this ID to group related emails in reporting. --></help>
+    <label><!-- Email Thread ID --></label>
+    <name>ringdna__Email_Thread_ID__c</name>
+</CustomFieldTranslation>

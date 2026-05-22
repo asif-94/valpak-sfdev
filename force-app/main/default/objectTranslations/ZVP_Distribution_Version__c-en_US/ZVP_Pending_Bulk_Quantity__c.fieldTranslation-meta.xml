@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field holds any changes to bulk quantity on quotes that are not yet committed. --></help>
+    <label><!-- Pending Bulk Quantity --></label>
+    <name>ZVP_Pending_Bulk_Quantity__c</name>
+</CustomFieldTranslation>

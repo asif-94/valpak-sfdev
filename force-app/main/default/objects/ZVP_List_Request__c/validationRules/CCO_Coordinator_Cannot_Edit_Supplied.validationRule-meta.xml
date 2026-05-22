@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCO_Coordinator_Cannot_Edit_Supplied</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName = &apos;ZVP_CCO_Request&apos;,
+NOT($Profile.Name = &apos;0001a - Valpak System Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Integration&apos;),
+$Permission.CCO_Extended_Access,
+OR(
+ ISCHANGED( ZVP_Deal_Title_Supplied__c ),
+ ISCHANGED( ZVP_Disclaimer_Supplied__c)
+)
+)</errorConditionFormula>
+    <errorMessage>CCO Coordinator cannot edit rep supplied fields.</errorMessage>
+</ValidationRule>

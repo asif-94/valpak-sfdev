@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- The api name of the date field by which the app will select a particular record for measurement. For example, to measure daily connected calls, the value for this field would be &quot;Actual_Execution_Date__c&quot;, and the Measurement Cadence field would be set to &quot;Daily&quot;. 
+
+These configurations would result in any Call type actions executed in the last day to be pushed to Pendo. -->
+    </help>
+    <label><!-- Interval Date Field --></label>
+    <name>RDNACadence__Interval_Date_Field__c</name>
+</CustomFieldTranslation>

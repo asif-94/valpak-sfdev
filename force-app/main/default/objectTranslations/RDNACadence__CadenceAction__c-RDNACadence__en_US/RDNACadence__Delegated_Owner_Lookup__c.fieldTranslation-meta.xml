@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- When set, Participant Action children will be assigned to the User referenced in the named field. --></help>
+    <label><!-- Delegated Owner Lookup --></label>
+    <name>RDNACadence__Delegated_Owner_Lookup__c</name>
+</CustomFieldTranslation>

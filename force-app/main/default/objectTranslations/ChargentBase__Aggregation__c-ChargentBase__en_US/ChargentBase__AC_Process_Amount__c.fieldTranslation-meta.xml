@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The total amount of cash collected by this AC Process. --></help>
+    <label><!-- AC Process Collected Amount --></label>
+    <name>ChargentBase__AC_Process_Amount__c</name>
+</CustomFieldTranslation>

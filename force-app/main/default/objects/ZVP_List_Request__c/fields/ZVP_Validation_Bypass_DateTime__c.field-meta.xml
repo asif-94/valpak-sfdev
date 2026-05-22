@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Validation_Bypass_DateTime__c</fullName>
+    <defaultValue>NOW()</defaultValue>
+    <description>Used in flows to bypass bypass validation rules.</description>
+    <inlineHelpText>Used in flows to bypass bypass validation rules.</inlineHelpText>
+    <label>Validation Bypass DateTime</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sr VP assigned to one or more Owned markets. --></help>
+    <label><!-- Senior VP --></label>
+    <name>ZVP_Regional_Leader__c</name>
+    <relationshipLabel><!-- Accounts (Senior VP) --></relationshipLabel>
+</CustomFieldTranslation>

@@ -1,0 +1,9 @@
+<!--
+ - Created by austinturner on 3/23/18.
+ -->
+
+<aura:event type="APPLICATION" description="CPQ_EV_NTASelectionRemoved">
+
+    <aura:attribute name="marketId" type="object" />
+
+</aura:event>

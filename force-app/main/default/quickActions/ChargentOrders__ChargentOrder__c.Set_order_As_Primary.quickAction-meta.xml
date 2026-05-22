@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Sets order as primary and all other orders on account as non-primary.</description>
+    <height>200</height>
+    <label>Set order As Primary</label>
+    <lightningComponent>Chargent_SetOrderAsPrimary</lightningComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningComponent</type>
+    <width>-100</width>
+</QuickAction>

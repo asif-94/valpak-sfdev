@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Data Set</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Data Sets</value>
+    </caseValues>
+    <layouts>
+        <layout>Data Set Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- for test --></description>
+        <label><!-- DataSet --></label>
+        <name>Dataplier__DataSet</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Count_Records --></label>
+        <name>Dataplier__Count_Records</name>
+    </webLinks>
+</CustomObjectTranslation>

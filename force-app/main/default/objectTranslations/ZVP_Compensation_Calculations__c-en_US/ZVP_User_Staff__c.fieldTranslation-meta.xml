@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Staff Number for the Staff to which the compensation is to be paid. Search for 4 Digit Franchise Number to Find all Staff in that Franchise. --></help>
+    <label><!-- User Staff Number --></label>
+    <name>ZVP_User_Staff__c</name>
+    <relationshipLabel><!-- Compensation Calculations --></relationshipLabel>
+</CustomFieldTranslation>

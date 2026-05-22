@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Solo_ATF_Cancelation_Checks</fullName>
+    <active>true</active>
+    <description>Prevent changing ATF Status from Canceled if quantity</description>
+    <errorConditionFormula>AND(  $User.Profile_Name__c != &quot;0001a - Valpak System Administrator&quot;, $User.Profile_Name__c != &quot;0001a - Valpak Integration&quot; , 
+ZVP_Quantity__c != 0,
+ISPICKVAL( ZVP_ATF_Status__c , &quot;Canceled&quot; )
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_ATF_Status__c</errorDisplayField>
+    <errorMessage>Approved to Fulfill Status cannot be changed to Canceled if the Quantity is not 0. Please decommission the Contract first.</errorMessage>
+</ValidationRule>

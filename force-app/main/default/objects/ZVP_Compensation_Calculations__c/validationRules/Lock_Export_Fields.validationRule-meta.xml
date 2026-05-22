@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Export_Fields</fullName>
+    <active>true</active>
+    <description>Only users with Compensation Management Export perm set can initially set Payroll Export fields.  Once set, values are locked.</description>
+    <errorConditionFormula>AND(
+	OR( ISCHANGED( ZVP_Payroll_Exported_Date__c ),  ISCHANGED( ZVP_Payroll_Exported_By__c )  ),
+	$Profile.Name &lt;&gt; &apos;0001a - Valpak Administrator&apos;,
+	$Profile.Name &lt;&gt; &apos;0001a - Valpak System Administrator&apos;,
+	$Profile.Name &lt;&gt; &apos;0001a - Valpak Integration&apos;,
+	OR(PRIORVALUE(ZVP_Payroll_Exported_Date__c) &lt;&gt; NULL, !$Permission.Compensation_Management_Export )
+	)</errorConditionFormula>
+    <errorMessage>Export not allowed for running user.</errorMessage>
+</ValidationRule>

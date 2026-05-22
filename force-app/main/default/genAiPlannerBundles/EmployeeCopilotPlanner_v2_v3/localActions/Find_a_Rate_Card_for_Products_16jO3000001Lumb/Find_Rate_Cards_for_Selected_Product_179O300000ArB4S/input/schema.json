@@ -1,0 +1,38 @@
+{
+  "required" : [ "Input:Product", "Input:Discount_Promo", "Input:Quantity", "Input:Frequency" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:Product" : {
+      "title" : "Product",
+      "description" : "The Product selected by the user.",
+      "lightning:type" : "lightning__recordInfoType",
+      "lightning:sObjectInfo" : {
+        "apiName" : "Product2"
+      },
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "Input:Discount_Promo" : {
+      "title" : "Discount Promo",
+      "description" : "Discount Promo",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "Input:Quantity" : {
+      "title" : "Quantity",
+      "description" : "Quantity",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "Input:Frequency" : {
+      "title" : "Frequency",
+      "description" : "Frequency",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

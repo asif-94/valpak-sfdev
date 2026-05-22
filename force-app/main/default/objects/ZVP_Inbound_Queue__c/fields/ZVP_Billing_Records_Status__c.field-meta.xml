@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Billing_Records_Status__c</fullName>
+    <inlineHelpText>Payments, refunds, credits, and debits</inlineHelpText>
+    <label>Billing Records Status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>NEW</fullName>
+                <default>true</default>
+                <label>NEW</label>
+            </value>
+            <value>
+                <fullName>SUCCESS</fullName>
+                <default>false</default>
+                <label>SUCCESS</label>
+            </value>
+            <value>
+                <fullName>ERROR</fullName>
+                <default>false</default>
+                <label>ERROR</label>
+            </value>
+            <value>
+                <fullName>SUPPRESS</fullName>
+                <default>false</default>
+                <label>SUPPRESS</label>
+            </value>
+            <value>
+                <fullName>REPROCESS</fullName>
+                <default>false</default>
+                <label>REPROCESS</label>
+            </value>
+            <value>
+                <fullName>HOLD</fullName>
+                <default>false</default>
+                <label>HOLD</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

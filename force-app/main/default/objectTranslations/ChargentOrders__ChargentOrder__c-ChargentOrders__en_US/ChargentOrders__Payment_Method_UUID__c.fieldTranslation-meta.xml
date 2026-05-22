@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Default Payment Method UUID --></help>
+    <label><!-- Payment Method UUID --></label>
+    <name>ChargentOrders__Payment_Method_UUID__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,19 @@
+<!--
+ - Created by austinturner on 4/17/18.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_EV_ComboBox">
+
+    <!-- type: 'searchTermChanged' | 'searchTermClear' | 'selectedItemChanged' -->
+    <aura:attribute name="type" type="string" />
+
+    <!--Populated if type === 'searchTermChanged' || 'searchTermClear' -->
+    <aura:attribute name="searchTerm" type="string" />
+
+    <!--Populated if type === 'selectedItemChanged' -->
+    <aura:attribute name="selectedItem" type="Object" />
+
+    <!--Will be populated if attribute is passed in to component-->
+    <aura:attribute name="extraMeta" type="map" />
+
+</aura:event>

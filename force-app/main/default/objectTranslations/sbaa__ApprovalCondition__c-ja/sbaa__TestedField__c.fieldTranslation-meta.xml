@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>条件を評価するときにテストされる項目</help>
+    <label><!-- Tested Field --></label>
+    <name>sbaa__TestedField__c</name>
+    <picklistValues>
+        <masterLabel>Amount</masterLabel>
+        <translation>金額</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Name</masterLabel>
+        <translation>名前</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Probability</masterLabel>
+        <translation>確度</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Approval_Required__c</masterLabel>
+        <translation><!-- ZVP_Approval_Required__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Number_of_Solo_Bundles__c</masterLabel>
+        <translation><!-- ZVP_Number_of_Solo_Bundles__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Opt_in_Approval_Process__c</masterLabel>
+        <translation><!-- ZVP_Opt_in_Approval_Process__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Quote_Approver2__c</masterLabel>
+        <translation><!-- ZVP_Quote_Approver2__c --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZVP_Quote_Approver_as_Me__c</masterLabel>
+        <translation><!-- ZVP_Quote_Approver_as_Me__c --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

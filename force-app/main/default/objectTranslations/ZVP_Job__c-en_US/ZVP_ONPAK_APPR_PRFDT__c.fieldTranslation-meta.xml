@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- OnPak Appr Prf Date Time --></help>
+    <label><!-- On-Pak Appr Prf Date Time --></label>
+    <name>ZVP_ONPAK_APPR_PRFDT__c</name>
+</CustomFieldTranslation>

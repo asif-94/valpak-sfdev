@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Legacy Issue --></help>
+    <label><!-- Legacy Issue --></label>
+    <name>ZVP_Legacy_Issue__c</name>
+</CustomFieldTranslation>

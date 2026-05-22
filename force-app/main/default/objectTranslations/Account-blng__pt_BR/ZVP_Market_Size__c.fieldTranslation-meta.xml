@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Describe the size of the market. Data pushed from SAP. --></help>
+    <label><!-- Market Size --></label>
+    <name>ZVP_Market_Size__c</name>
+    <picklistValues>
+        <masterLabel>Not Applicable [99]</masterLabel>
+        <translation><!-- Not Applicable [99] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VP Large [VB]</masterLabel>
+        <translation><!-- VP Large [VB] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VP Lite [VF]</masterLabel>
+        <translation><!-- VP Lite [VF] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VP Macro [VA]</masterLabel>
+        <translation><!-- VP Macro [VA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VP Medium [VC]</masterLabel>
+        <translation><!-- VP Medium [VC] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VP Micro [VE]</masterLabel>
+        <translation><!-- VP Micro [VE] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VP Small [VD]</masterLabel>
+        <translation><!-- VP Small [VD] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

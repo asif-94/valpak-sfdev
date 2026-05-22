@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If there are no Billable Invoice Lines this Invoice will be considered Non-Billable and will not show on the Grid. --></help>
+    <label><!-- Non-Billable Invoice --></label>
+    <name>ZVP_Non_Billable_Invoice__c</name>
+</CustomFieldTranslation>

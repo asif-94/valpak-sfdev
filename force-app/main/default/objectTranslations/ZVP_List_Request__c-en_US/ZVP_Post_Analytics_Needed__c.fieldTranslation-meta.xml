@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Post Analytics Needed --></label>
+    <name>ZVP_Post_Analytics_Needed__c</name>
+    <picklistValues>
+        <masterLabel>No</masterLabel>
+        <translation><!-- No --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not sure</masterLabel>
+        <translation><!-- Not sure --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yes, NTA Matchback/Lift</masterLabel>
+        <translation><!-- Yes, NTA Matchback/Lift --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yes, Other</masterLabel>
+        <translation><!-- Yes, Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yes, Response/ROI Analysis</masterLabel>
+        <translation><!-- Yes, Response/ROI Analysis --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

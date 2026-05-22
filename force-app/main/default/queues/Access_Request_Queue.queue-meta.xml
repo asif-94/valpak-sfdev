@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <email>support_center@valpak.com.invalid</email>
+    <name>Access Request Queue</name>
+    <queueMembers>
+        <users>
+            <user>amel_hopovac@valpak.com</user>
+            <user>donna_smoak@valpak.com</user>
+            <user>johnnie_treadway@valpak.com</user>
+            <user>regina_gamble@valpak.com</user>
+            <user>ryan_clitty@valpak.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>ZVP_Access_Request__c</sobjectType>
+    </queueSobject>
+</Queue>

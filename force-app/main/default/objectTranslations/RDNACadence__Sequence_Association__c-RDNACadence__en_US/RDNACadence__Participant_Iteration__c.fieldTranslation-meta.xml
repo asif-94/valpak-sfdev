@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of times this participant has gone through this Sequence. --></help>
+    <label><!-- Participant Iteration --></label>
+    <name>RDNACadence__Participant_Iteration__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Angebotsbelegposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Angebotsbelegposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Angebotsbelegposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Angebotsbelegposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Angebotsbelegpostens</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Angebotsbelegposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Angebotsbelegposten</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Angebotsbelegposten</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Approval Request --></label>
+        <name>Approval_Request</name>
+    </fieldSets>
+    <fieldSets>
+        <label>ConsumptionSchedule</label>
+        <name>SBQQ__ConsumptionSchedule</name>
+    </fieldSets>
+    <fieldSets>
+        <label>Belegposten-Editor</label>
+        <name>SBQQ__LineEditor</name>
+    </fieldSets>
+    <fieldSets>
+        <label>Gesperrte Felder für Belegposten in veraltetem Angebot</label>
+        <name>SBQQ__NonCurrentQuoteLineLockedFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label>Editor für segmentierte Belegposten</label>
+        <name>SBQQ__SegmentedLineEditor</name>
+    </fieldSets>
+    <fieldSets>
+        <label>Übersicht des Editors für segmentierte Belegposten</label>
+        <name>SBQQ__SegmentedLineEditorSummary</name>
+    </fieldSets>
+    <fieldSets>
+        <label>Drawer für Standard-Belegposten</label>
+        <name>SBQQ__StandardLineItemDrawer</name>
+    </fieldSets>
+    <fieldSets>
+        <label>Zusammenfassungsfelder</label>
+        <name>SBQQ__SummaryFields</name>
+    </fieldSets>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c Franchise Quote Line Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description Information --></label>
+            <section>Description Information</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recalculating --></label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Tax and Other Charges --></label>
+            <section>Tax and Other Charges</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quote Line Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description Information --></label>
+            <section>Description Information</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Pricing Information --></label>
+            <section>Pricing Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recalculating --></label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Subscription Information --></label>
+            <section>Subscription Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Name des Belegpostens</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- List Price changes not allowed on existing lines. Decommission line if needed. --></errorMessage>
+        <name>Amendment_List_Price_Change_Not_Allow</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Ad Request selected in one of your Solo Postcards doesn&apos;t match this Quote&apos;s Account.  Click the Wrench icon to edit your Solo Postcard product and select a different Ad Request. --></errorMessage>
+        <name>Case_Account_Equal_QL_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The List Request selected in one of your Solo Postcards doesn&apos;t match this Quote&apos;s Account. Click the Wrench icon to edit your Solo Postcard product and select a different List Request. --></errorMessage>
+        <name>List_Account_Equal_QL_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Clipper CSI Products can only be Sold by Clipper of National Sales [3072] --></errorMessage>
+        <name>Prevent_Clipper_CSI_Sold_by_NonNational</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Sie können einen zusätzlichen Rabatt nicht sowohl als Prozentwert als auch als absoluten Betrag festlegen.</errorMessage>
+        <name>SBQQ__Additional_discount_percent_or_amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Als Abonnementlaufzeit muss eine positive Zahl angegeben werden.</errorMessage>
+        <name>SBQQ__Invalid_Subscription_Term</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Sie können einen Aufschlag nicht sowohl als Prozentwert als auch als absoluten Betrag festlegen.</errorMessage>
+        <name>SBQQ__Markup_percent_or_amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Wenn als Kostenart &quot;Wiederkehrend&quot; festgelegt ist, muss eine Abrechnungsart ausgewählt werden.</errorMessage>
+        <name>SBQQ__RecurringChargeTypeMustHaveBillingType</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Wenn als Kostenart &quot;Einmalig&quot; festgelegt ist, kann kein Abrechnungshäufigkeitswert ausgewählt werden.</errorMessage>
+        <name>SBQQ__Validate_billing_frequency</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Wenn als Kostenart &quot;Einmalig&quot; oder &quot;Nutzung&quot; festgelegt ist, kann kein Wert für die Abrechnungsart ausgewählt werden.</errorMessage>
+        <name>SBQQ__Validate_billing_type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Estimated tax rate needs to be blank or between 0-100.  Tax exempt products cannot have a tax rate. --></errorMessage>
+        <name>Tax_Rate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Can’t update the quantity. Dynamic Invoicing only supports cancellation amendments. --></errorMessage>
+        <name>blng__Dynamic_Invoicing_Amendment</name>
+    </validationRules>
+    <webLinks>
+        <label>Angebot berechnen</label>
+        <name>SBQQ__CalculateQuoteFromQuoteLine</name>
+    </webLinks>
+</CustomObjectTranslation>

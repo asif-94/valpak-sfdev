@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Envelope Count Oversize --></help>
+    <label><!-- Envelope Count Oversize --></label>
+    <name>ZVP_Envelope_Count_Oversize__c</name>
+</CustomFieldTranslation>

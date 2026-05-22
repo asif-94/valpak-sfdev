@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- On payment post, attempt to auto allocate to this invoice --></help>
+    <label><!-- Auto Allocate Invoice --></label>
+    <name>ZVP_Auto_Allocate_Invoice__c</name>
+    <relationshipLabel><!-- Payments (Auto Allocate Invoice) --></relationshipLabel>
+</CustomFieldTranslation>

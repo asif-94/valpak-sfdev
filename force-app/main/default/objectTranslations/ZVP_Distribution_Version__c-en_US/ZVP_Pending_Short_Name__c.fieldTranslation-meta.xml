@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field used to store changes to the version name prior to committing the change --></help>
+    <label><!-- Pending Short Name --></label>
+    <name>ZVP_Pending_Short_Name__c</name>
+</CustomFieldTranslation>

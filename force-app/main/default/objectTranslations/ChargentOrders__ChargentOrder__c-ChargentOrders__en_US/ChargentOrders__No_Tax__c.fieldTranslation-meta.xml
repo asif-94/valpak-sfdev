@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This may have been set by the Colgin Administrator on a Manual Order --></help>
+    <label><!-- No Tax --></label>
+    <name>ChargentOrders__No_Tax__c</name>
+</CustomFieldTranslation>

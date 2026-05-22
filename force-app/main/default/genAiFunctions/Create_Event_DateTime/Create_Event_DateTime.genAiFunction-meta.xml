@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used to take data from the user to create an event record.</description>
+    <developerName>Create_Event_DateTime</developerName>
+    <invocationTarget>Create_Event_DateTime</invocationTarget>
+    <invocationTargetType>generatePromptResponse</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Create_Event_DateTime</localDeveloperName>
+    <masterLabel>Create Event DateTime</masterLabel>
+    <progressIndicatorMessage>Attempting to create the Event...</progressIndicatorMessage>
+</GenAiFunction>

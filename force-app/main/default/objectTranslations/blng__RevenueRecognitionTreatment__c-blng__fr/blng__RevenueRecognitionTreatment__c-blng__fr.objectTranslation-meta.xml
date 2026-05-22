@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Traitement comptable de chiffre d&apos;affaires</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Traitements comptable de chiffre d&apos;affaires</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>0001c Revenue Recognition Treatment Layout - Admin</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Revenue Recognition Treatment Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Revenue Recognition Treatment Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom</nameFieldLabel>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage>Si la création d&apos;un calendrier de revenus n&apos;est pas une activation de produit de commande, l&apos;association d&apos;accords sur les revenus doit être « non applicable » ou « manuelle »</errorMessage>
+        <name>blng__AGREEMENT_ASSOC_VALIDONLYFOROPACTIVATION</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Pour définir le montant du calendrier de revenu sur Montant de réservation, définissez au préalable l&apos;action de création du calendrier de revenu sur Activation de produit de commande.</errorMessage>
+        <name>blng__Bookings_Amount_Only_If_Order_Activation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Si le type est « montant fixe », le montant fixe doit être rempli obligatoirement.</errorMessage>
+        <name>blng__Flat_Amount_Mandatory</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Le montant fixe ne peut pas être inférieur à zéro</errorMessage>
+        <name>blng__Flat_Amount_Value_more_than_zero</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Le pourcentage ne peut pas être supérieur à 100.</errorMessage>
+        <name>blng__PERCENTAGE_MUST_BE_LESS_THAN_HUNDRED</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Si le type est « pourcentage », le pourcentage doit être rempli obligatoirement.</errorMessage>
+        <name>blng__Percentage_Mandatory</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Le pourcentage doit être supérieur à zéro.</errorMessage>
+        <name>blng__Percentage_Value_more_than_zero</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>La commande de traitement ne peut pas être négative</errorMessage>
+        <name>blng__Processing_Order_Cannot_be_negative</name>
+    </validationRules>
+</CustomObjectTranslation>

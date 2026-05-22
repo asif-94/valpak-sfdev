@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Parent&apos;s Discount Promotion, so it can copy to Children. Redirect some Promo Values to Standard Rate Card, so QLE will show Standard Prices. --></help>
+    <label><!-- Parent Discount Promotion --></label>
+    <name>ZVP_Parent_Discount_Promotion__c</name>
+</CustomFieldTranslation>

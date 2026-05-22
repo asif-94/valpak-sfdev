@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Status --></label>
+    <name>ZVP_Status__c</name>
+    <picklistValues>
+        <masterLabel>Abandon [X]</masterLabel>
+        <translation><!-- Abandon [X] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Canceled [CAN]</masterLabel>
+        <translation><!-- Canceled [CAN] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Close [S]</masterLabel>
+        <translation><!-- Close [S] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Contract Pending [PEND]</masterLabel>
+        <translation><!-- Contract Pending [PEND] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Contracted [3CA]</masterLabel>
+        <translation><!-- Contracted [3CA] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Created [C]</masterLabel>
+        <translation><!-- Created [C] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Discover [B]</masterLabel>
+        <translation><!-- Discover [B] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>No Contract [NCON]</masterLabel>
+        <translation><!-- No Contract [NCON] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Present [A]</masterLabel>
+        <translation><!-- Present [A] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prospect [C]</masterLabel>
+        <translation><!-- Prospect [C] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Referenced [R]</masterLabel>
+        <translation><!-- Referenced [R] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Terminated [TERM]</masterLabel>
+        <translation><!-- Terminated [TERM] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

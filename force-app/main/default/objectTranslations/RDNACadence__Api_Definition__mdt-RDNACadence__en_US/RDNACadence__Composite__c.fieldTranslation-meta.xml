@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If checked the API call will be executed against the composite endpoint, typically used for platform event endpoints --></help>
+    <label><!-- Composite --></label>
+    <name>RDNACadence__Composite__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sub Component Data Style --></help>
+    <label><!-- SP11. Sub Comp Style --></label>
+    <name>SP11_Sub_Comp_Style__c</name>
+    <picklistValues>
+        <masterLabel>Accordion</masterLabel>
+        <translation><!-- Accordion --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Carousel</masterLabel>
+        <translation><!-- Carousel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Grid</masterLabel>
+        <translation><!-- Grid --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Map</masterLabel>
+        <translation><!-- Map --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pdf</masterLabel>
+        <translation><!-- Pdf --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stack</masterLabel>
+        <translation><!-- Stack --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tab</masterLabel>
+        <translation><!-- Tab --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

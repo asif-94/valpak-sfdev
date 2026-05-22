@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_to_Related_Lookups</name>
+        <label>Assign to Related Lookups</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fAccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Case__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fCaseId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Contract__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fContract</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fOrderId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Invoice__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fInvoice</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ZVP_Chargent_Order__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fChargentOrder</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>fAccountId</name>
+        <dataType>String</dataType>
+        <expression>IF( LEFT({!$Record.ZVP_Related_Record_Id__c}, 3)  = &apos;001&apos; ,{!$Record.ZVP_Related_Record_Id__c}  ,
+  IF( LEFT( {!$Record.ZVP_Data_Param_1__c}, 3)  = &apos;001&apos; , {!$Record.ZVP_Data_Param_1__c}  ,
+  null))</expression>
+    </formulas>
+    <formulas>
+        <name>fCaseId</name>
+        <dataType>String</dataType>
+        <expression>IF( LEFT({!$Record.ZVP_Related_Record_Id__c}, 3)  = &apos;500&apos; ,{!$Record.ZVP_Related_Record_Id__c}  ,
+  IF( LEFT( {!$Record.ZVP_Data_Param_1__c}, 3)  = &apos;500&apos; , {!$Record.ZVP_Data_Param_1__c}  ,
+  null))</expression>
+    </formulas>
+    <formulas>
+        <name>fChargentOrder</name>
+        <dataType>String</dataType>
+        <expression>IF( LEFT({!$Record.ZVP_Related_Record_Id__c}, 3)  = &apos;a5E&apos; ,{!$Record.ZVP_Related_Record_Id__c}  ,
+  IF( LEFT( {!$Record.ZVP_Data_Param_1__c}, 3)  = &apos;a5E&apos; , {!$Record.ZVP_Data_Param_1__c}  ,
+  null))</expression>
+    </formulas>
+    <formulas>
+        <name>fContract</name>
+        <dataType>String</dataType>
+        <expression>IF( LEFT({!$Record.ZVP_Related_Record_Id__c}, 3)  = &apos;800&apos; ,{!$Record.ZVP_Related_Record_Id__c}  ,
+  IF( LEFT( {!$Record.ZVP_Data_Param_1__c}, 3)  = &apos;800&apos; , {!$Record.ZVP_Data_Param_1__c}  ,
+  null))</expression>
+    </formulas>
+    <formulas>
+        <name>fInvoice</name>
+        <dataType>String</dataType>
+        <expression>IF( LEFT({!$Record.ZVP_Related_Record_Id__c}, 3)  = &apos;a3m&apos; ,{!$Record.ZVP_Related_Record_Id__c}  ,
+  IF( LEFT( {!$Record.ZVP_Data_Param_1__c}, 3)  = &apos;a3m&apos; , {!$Record.ZVP_Data_Param_1__c}  ,
+  null))</expression>
+    </formulas>
+    <formulas>
+        <name>fOrderId</name>
+        <dataType>String</dataType>
+        <expression>IF( LEFT({!$Record.ZVP_Related_Record_Id__c}, 3)  = &apos;801&apos; ,{!$Record.ZVP_Related_Record_Id__c}  ,
+  IF( LEFT( {!$Record.ZVP_Data_Param_1__c}, 3)  = &apos;801&apos; , {!$Record.ZVP_Data_Param_1__c}  ,
+  null))</expression>
+    </formulas>
+    <interviewLabel>RTBS: Out Queue Follow-Actions - Create {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTBS: Out Queue Follow-Actions - Create</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_to_Related_Lookups</targetReference>
+        </connector>
+        <object>ZVP_QO_INTERFACE__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type --></label>
+    <name>SDOC__Type__c</name>
+    <picklistValues>
+        <masterLabel>Audit</masterLabel>
+        <translation><!-- Audit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Email Sent</masterLabel>
+        <translation><!-- Email Sent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Envelope Creation</masterLabel>
+        <translation><!-- Envelope Creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Generation</masterLabel>
+        <translation><!-- Generation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Opened</masterLabel>
+        <translation><!-- Opened --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

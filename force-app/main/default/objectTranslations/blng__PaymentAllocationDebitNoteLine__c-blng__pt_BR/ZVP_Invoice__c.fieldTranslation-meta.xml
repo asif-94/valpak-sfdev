@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Returns the invoice this payment is allocated against --></help>
+    <label><!-- Invoice --></label>
+    <name>ZVP_Invoice__c</name>
+</CustomFieldTranslation>

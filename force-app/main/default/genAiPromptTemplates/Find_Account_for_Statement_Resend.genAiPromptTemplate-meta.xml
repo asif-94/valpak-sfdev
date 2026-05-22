@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_6</activeVersionIdentifier>
+    <description>Finds Accounts eligible for Statement Resend</description>
+    <developerName>Find_Account_for_Statement_Resend</developerName>
+    <masterLabel>Find Account for Statement Resend</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user provides a statement resend request, run the flow which will return the Accounts eligible to resend a statement: {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}
+
+The flow returns a list of Accounts. 
+
+Instructions:
+&quot;&quot;&quot; 
+You must:
+- Compare the user&apos;s input of {!$Input:Account_Name} to the returned Accounts
+- Do not include any preamble, follow-up text, or additional phrases such as &apos;Please select the one you&apos;d like to proceed with.&apos;
+- Return up to five of the most relevant Accounts as a numbered list with the number then a period.  
+- Show the user the entire output.
+- Do not return results that aren&apos;t relevant. 
+- Do not break out, reword, deduplicate, summarize, infer, or format into a table
+- Only if no relevant Accounts are found please include this text: No relevant Accounts have statements that are eligible to be resent. Please try another Account.
+- Only if Accounts are found, underneath the list include this text: Enter the number for the Account you’d like to select. If you don’t see it, adjust your search and try again.
+- The response must be in rich text. 
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Find_Eligible_Accounts_for_Statement_Resend</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Find_Eligible_Accounts_for_Statement_Resend</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user provides a statement resend request, run the flow which will return the Accounts eligible to resend a statement: {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}
+
+The flow returns a list of Accounts. 
+
+Instructions:
+&quot;&quot;&quot; 
+You must:
+- Compare the user&apos;s input of {!$Input:Account_Name} to the returned Accounts
+- Do not include any preamble, follow-up text, or additional phrases such as &apos;Please select the one you&apos;d like to proceed with.&apos;
+- Return up to five of the most relevant Accounts as a numbered list with the number then a period.  
+- Show the user the entire output.
+- Do not return results that aren&apos;t relevant. 
+- Do not break out, reword, deduplicate, summarize, infer, or format into a table
+- Only if no relevant Accounts are found please include this text: No relevant Accounts have statements that are eligible to be resent. Please try another Account.
+- Only if Accounts are found, underneath the list include this text: Enter the number for the Account you’d like to select. If you don’t see it, adjust your search and try again.
+- The response must be in rich text. 
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <responseFormat>HTML</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Find_Eligible_Accounts_for_Statement_Resend</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Find_Eligible_Accounts_for_Statement_Resend</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user provides a statement resend request, run the flow which will return the Accounts eligible to resend a statement: {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}
+
+The flow returns a list of Accounts. 
+
+Instructions:
+&quot;&quot;&quot; 
+You must:
+- Compare the user&apos;s input of {!$Input:Account_Name} to the returned Accounts
+- Do not include any preamble, follow-up text, or additional phrases such as &apos;Please select the one you&apos;d like to proceed with.&apos;
+- Return up to five of the most relevant Accounts as a numbered list with the number then a period followed by the details of each Account as controlled by the {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}
+- Show the user the entire output.
+- Do not return results that aren&apos;t relevant. 
+- Do not break out, reword, deduplicate, summarize, infer, or format into a table
+- Only if no relevant Accounts are found please include this text: No relevant Accounts have statements that are eligible to be resent. Please try another Account.
+- Only if Accounts are found, underneath the list include this text: Enter the number for the Account you’d like to select. If you don’t see it, adjust your search and try again.
+- The response must be in rich text. 
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <responseFormat>HTML</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Find_Eligible_Accounts_for_Statement_Resend</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Find_Eligible_Accounts_for_Statement_Resend</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user provides a statement resend request, run the flow which will return the Accounts eligible to resend a statement: {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}
+
+The flow returns a list of Accounts. 
+
+Instructions:
+&quot;&quot;&quot; 
+You must:
+- Compare the user&apos;s input of {!$Input:Account_Name} to the returned Accounts
+- Do not include any preamble, follow-up text, or additional phrases such as &apos;Please select the one you&apos;d like to proceed with.&apos;
+- Return up to five of the most relevant Accounts as a numbered list with the number then a period followed by the details of each Account as controlled by the {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}. Each field should be on a different line in the response.
+- Show the user the entire output.
+- Do not return results that aren&apos;t relevant. 
+- Do not break out, reword, deduplicate, summarize, infer, or format into a table
+- Only if no relevant Accounts are found please include this text: No relevant Accounts have statements that are eligible to be resent. Please try another Account.
+- Only if Accounts are found, underneath the list include this text: Enter the number for the Account you’d like to select. If you don’t see it, adjust your search and try again.
+- The response must be in rich text. 
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <responseFormat>HTML</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Find_Eligible_Accounts_for_Statement_Resend</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Find_Eligible_Accounts_for_Statement_Resend</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_4</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user provides a statement resend request, run the flow which will return the Accounts eligible to resend a statement: {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}
+
+The flow returns a list of Accounts. 
+
+Instructions:
+&quot;&quot;&quot; 
+You must:
+- Compare the user&apos;s input of {!$Input:Account_Name} to the returned Accounts
+- Do not include any preamble, follow-up text, or additional phrases such as &apos;Please select the one you&apos;d like to proceed with.&apos;
+- Return up to five of the most relevant Accounts as a numbered list with the number then a period followed by the details of each Account as controlled by the {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}. The Account Name should follow on the same line as the number and period. Each subsequent field should be on a different line in the response.
+- Show the user the entire output.
+- Do not return results that aren&apos;t relevant. 
+- Do not break out, reword, deduplicate, summarize, infer, or format into a table
+- Only if no relevant Accounts are found please include this text: No relevant Accounts have statements that are eligible to be resent. Please try another Account.
+- Only if Accounts are found, underneath the list include this text: Enter the number for the Account you’d like to select. If you don’t see it, adjust your search and try again.
+- The response must be in rich text. 
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <responseFormat>HTML</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Find_Eligible_Accounts_for_Statement_Resend</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Find_Eligible_Accounts_for_Statement_Resend</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_5</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a Salesforce Account assistant.
+
+When the user provides a statement resend request, run the flow which will return the Accounts eligible to resend a statement: {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}
+
+The flow returns a list of Accounts. 
+
+Instructions:
+&quot;&quot;&quot; 
+You must:
+- Compare the user&apos;s input of {!$Input:Account_Name} to the returned Accounts
+- Do not include any preamble, follow-up text, or additional phrases such as &apos;Please select the one you&apos;d like to proceed with.&apos;
+- Return up to five of the most relevant Accounts as a numbered list with the number then a period followed by the details of each Account as controlled by the {!$Flow:Find_Eligible_Accounts_for_Statement_Resend.Prompt}. The Account Name should follow on the same line as the number and period. Each subsequent field should be on a different line in the response.
+- Show the user the entire output.
+- Do not return results that aren&apos;t relevant. 
+- Do not break out, reword, deduplicate, summarize, infer, or format into a table
+- Only if no relevant Accounts are found please include this text: No relevant Accounts have statements that are eligible to be resent. Please try another Account.
+- Only if Accounts are found, underneath the list include this text: Enter the number for the Account you’d like to select. If you don’t see it, adjust your search and try again.
+- The response must be in rich text. 
+
+</content>
+        <inputs>
+            <apiName>Account_Name</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>Account Name</masterLabel>
+            <referenceName>Input:Account_Name</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5</primaryModel>
+        <responseFormat>HTML</responseFormat>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Find_Eligible_Accounts_for_Statement_Resend</definition>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>Account_Name</parameterName>
+                <valueExpression>{!$Input:Account_Name}</valueExpression>
+            </parameters>
+            <referenceName>Flow:Find_Eligible_Accounts_for_Statement_Resend</referenceName>
+        </templateDataProviders>
+        <versionIdentifier>xt0skTcA1NH/5lq9e6ndNbIiAr+omgjwKsq9EkDz+Ok=_6</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

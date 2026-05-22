@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Quote statuses listed here allow distribution changes that would change the quote lines start or end date. Values inputted need to be separated by a new line. --></help>
+    <label><!-- Quote Statuses Allow Date Change --></label>
+    <name>ZVP_Quote_Statuses_Allow_Date_Change__c</name>
+</CustomFieldTranslation>

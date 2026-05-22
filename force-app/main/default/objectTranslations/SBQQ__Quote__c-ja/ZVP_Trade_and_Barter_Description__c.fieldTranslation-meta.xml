@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Required when the Quote contains a Trade and Barter. --></help>
+    <label><!-- Trade and Barter Description --></label>
+    <name>ZVP_Trade_and_Barter_Description__c</name>
+</CustomFieldTranslation>

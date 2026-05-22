@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Sales_Production_Owner_Override__c</fullName>
+    <defaultValue>false</defaultValue>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>If user with Sales Production Support access creates case, set owner to Sales Production queue</inlineHelpText>
+    <label>Sales Production Owner Override</label>
+    <type>Checkbox</type>
+</CustomField>

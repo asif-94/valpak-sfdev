@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- A reference to the Sequence step that caused in the execution of a call, email, message, and task action as a part of a Guided Selling sequence. --></help>
+    <label><!-- Participant Action --></label>
+    <name>RDNACadence__Participant_Action__c</name>
+    <relationshipLabel><!-- Conversations --></relationshipLabel>
+</CustomFieldTranslation>

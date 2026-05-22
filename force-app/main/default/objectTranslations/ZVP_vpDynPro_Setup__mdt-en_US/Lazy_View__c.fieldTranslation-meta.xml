@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Don&apos;t Show Details, just Show Summary Line when Checked. This Will Improve Performance to Load Quickly. --></help>
+    <label><!-- S14:Lazy View --></label>
+    <name>Lazy_View__c</name>
+</CustomFieldTranslation>

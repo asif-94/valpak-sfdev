@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Dist_Delete__c</fullName>
+    <description>Delete Flat at Dist or Job/NTA or Job</description>
+    <formula>ZVP_Is_Deleted__c  ||  ZVP_JobNTA__r.ZVP_Delete_Flag__c  ||  ZVP_JobNTA__r.ZVP_Job__r.ZVP_Delete_Flag__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Delete</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

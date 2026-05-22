@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Latest_Rejected_Reason__c</fullName>
+    <description>If the Compensation Status is changed to &quot;Rejected&quot;, the Latest Rejected Reason is Required (See Validation Rule - Latest_Rejected_Reason_Required). The Flow (Compensation_Calculation_Before_Actions) will also clear the value if the Status is changed from &quot;Rejected&quot;.</description>
+    <inlineHelpText>Latest Reason the Commission record was rejected.  If Blank then the record is not in a &quot;Rejected&quot; status.</inlineHelpText>
+    <label>Latest Rejected Reason</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>At Management&apos;s Request</fullName>
+                <default>false</default>
+                <label>At Management&apos;s Request</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Sales Rep Terminated</fullName>
+                <default>false</default>
+                <label>Sales Rep Terminated</label>
+            </value>
+            <value>
+                <fullName>Paid in the Previous System</fullName>
+                <default>false</default>
+                <label>Paid in the Previous System</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

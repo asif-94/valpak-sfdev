@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>opens the lightning component Launch_ShowOptions.cmp</description>
+    <height>330</height>
+    <icon>Launch_Rocket</icon>
+    <label>Launch</label>
+    <lightningComponent>Launch_ShowOptions</lightningComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningComponent</type>
+    <width>-100</width>
+</QuickAction>

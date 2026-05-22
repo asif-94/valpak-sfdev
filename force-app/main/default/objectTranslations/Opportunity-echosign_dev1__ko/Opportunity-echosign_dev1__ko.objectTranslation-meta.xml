@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Guided Selling by Revenue.io Opportunity Field Set --></label>
+        <name>RDNACadence__ringDNA_Sequence_Opportunities</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Deal Desk --></label>
+        <name>sbaa__DealDesk</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001a National Sales Opportunity</layout>
+        <sections>
+            <label><!-- Contract Related --></label>
+            <section>Contract Related</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001a Selling Franchises Opportunity</layout>
+        <sections>
+            <label><!-- Selling Franchise Information --></label>
+            <section>Selling Franchise Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Opp Working CPQ</layout>
+        <sections>
+            <label><!-- CPQ Information --></label>
+            <section>CPQ Information</section>
+        </sections>
+        <sections>
+            <label><!-- Sales Actual Revenue --></label>
+            <section>Sales Actual Revenue</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>CPQ Opportunity Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Recalculating --></label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Salesforce CPQ Information --></label>
+            <section>Salesforce CPQ Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Opportunity - Key Details --></label>
+        <name>Opportunity_Key_Details</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Quick Quote --></label>
+        <name>Quick_Quote_2</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Order --></label>
+        <name>SBQQ__CreateOrderLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Sales Estimated Revenue --></label>
+        <name>Sales_Estimated_Revenue</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Show RingDNA Solution Pack --></label>
+        <name>Show_RingDNA_Solution_Pack</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- To Do Steps --></label>
+        <name>To_Do_Steps</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create New Quote --></label>
+        <name>ZVP_Create_New_Quote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Adobe Acrobat Sign --></label>
+        <name>echosign_dev1__EchoSign_Opportunity_Publisher_Action</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Recall Approvals --></label>
+        <name>sbaa__RecallMobile</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Submit for Approval --></label>
+        <name>sbaa__SubmitMobile</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Audience Solution Group --></description>
+        <label><!-- Audience Solution Group Opp --></label>
+        <name>ZVP_Audience_Solution_Group_Opp</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Franchise Opportunity --></description>
+        <label><!-- Franchise Opportunity --></label>
+        <name>ZVP_Franchise_Opportunity</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Innovation Opportunity --></description>
+        <label><!-- Innovation Opportunity --></label>
+        <name>ZVP_Innovation_Opportunity</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- National Sales Opportunity --></description>
+        <label><!-- National Sales Opportunity --></label>
+        <name>ZVP_National_Sales_Opportunity</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Selling Franchises - Opportunities --></description>
+        <label><!-- Selling Franchises Opportunity --></label>
+        <name>ZVP_Selling_Franchises_Opportunity</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- &quot;Closed Won&quot; cannot be chosen when Opportunity is linked to a Quote. Please follow the CPQ Quote &quot;Accepted&quot;  Process, which closes the Opportunity. --></errorMessage>
+        <name>CPQ_Oppt_Closed_Won_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_CompanyId_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_Company_Id_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- NS Opportunities are Not Allowed to be Created or Changed for Blocked Accounts for this stage. --></errorMessage>
+        <name>NS_Opp_Not_Allowed_for_Blocked_Acc</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invalid Sales Org selected (and / or) at least one Product is required upon 10% or greater probability --></errorMessage>
+        <name>NS_Opp_Required_Fields</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Sales Stage or Probability % is not possible here, but it is assigned by other process. --></errorMessage>
+        <name>NS_Opp_Stages_possible_for_AE</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- NS Opportunities are only allowed on a Sold To Party Account. Please Choose a Sold-to-Party  Account or Call NS Support. --></errorMessage>
+        <name>NS_Oppt_Not_Allowed_for_End_Advertiser</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Amount Required for Closed Won or Close Lost. Enter Zero(0) when there is no Revenue for this Opportunity. --></errorMessage>
+        <name>Opp_Amount_Requied_for_Closed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please specify reason why the Opportunity was lost --></errorMessage>
+        <name>Opportunity_Closed_Lost_Requires_Reason</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Opportunity Stage Can&apos;t be Changed because it is Linked to Quote. --></errorMessage>
+        <name>Opportunity_Stage_Change_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Updating to Closed Won without a Primary Quote is not allowed. Use Quick Quote from Opportunity to Link to a Quote or mark Closed Lost. --></errorMessage>
+        <name>OwnedMkt_RequirePrimaryQuoteforClosedWon</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Changes to Earliest Mail Date and Close Date not allowed once Opportunity is Ordered/Closed --></errorMessage>
+        <name>Prevent_Changes_After_Ordered</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- amount cannot be empty --></errorMessage>
+        <name>ringdna100__amount_check</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Quick_Products --></label>
+        <name>Quick_Products</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- DeliveryStatus --></label>
+        <name>RDNACadence__DeliveryStatus</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Amend_Assets --></label>
+        <name>SBQQ__Amend_Assets</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Amend_Contract --></label>
+        <name>SBQQ__Amend_Contract</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CreateOrder --></label>
+        <name>SBQQ__CreateOrder</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Include_Document --></label>
+        <name>SBQQ__Include_Document</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Docs --></label>
+        <name>SDOC__Email_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- S_Docs --></label>
+        <name>SDOC__S_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label>서명을 위해 전송 - Conga</label>
+        <name>echosign_dev1__Conga_Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label>서명을 위해 전송</label>
+        <name>echosign_dev1__Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Pardot_Emails --></label>
+        <name>pi__Send_Pardot_Emails</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Single_Pardot_Email --></label>
+        <name>pi__Send_Single_Pardot_Email</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- DeliveryStatus --></label>
+        <name>ringdna100__DeliveryStatus</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PreviewApprovals --></label>
+        <name>sbaa__PreviewApprovals</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RecallApprovals --></label>
+        <name>sbaa__RecallApprovals</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ResendRequestEmail --></label>
+        <name>sbaa__ResendRequestEmail</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SubmitForApproval --></label>
+        <name>sbaa__SubmitForApproval</name>
+    </webLinks>
+</CustomObjectTranslation>

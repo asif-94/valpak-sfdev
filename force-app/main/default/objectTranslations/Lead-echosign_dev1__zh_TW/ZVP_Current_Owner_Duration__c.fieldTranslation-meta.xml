@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field calculates the Ownership Duration field from Minutes into a user friendly format. --></help>
+    <label><!-- Current Owner Duration --></label>
+    <name>ZVP_Current_Owner_Duration__c</name>
+</CustomFieldTranslation>

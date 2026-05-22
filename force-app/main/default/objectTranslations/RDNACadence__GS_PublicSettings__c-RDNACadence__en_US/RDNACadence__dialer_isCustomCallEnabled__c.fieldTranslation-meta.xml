@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Guided Selling will use Custom Call package object instead of &quot;Task&quot; object when this setting is true. This is applicable for the Call and SMS actions. --></help>
+    <label><!-- &lt;Dialer&gt; Enable Custom Call Object --></label>
+    <name>RDNACadence__dialer_isCustomCallEnabled__c</name>
+</CustomFieldTranslation>

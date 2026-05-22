@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Allow Campaign Set Up Fee Change --></label>
+    <name>ZVP_Allow_Campaign_Set_Up_Fee_Change__c</name>
+</CustomFieldTranslation>

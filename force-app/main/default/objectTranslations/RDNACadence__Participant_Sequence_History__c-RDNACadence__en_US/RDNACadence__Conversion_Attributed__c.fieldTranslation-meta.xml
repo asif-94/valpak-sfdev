@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If Lead Conversion falls within configured # days from Sequence Exit Date, this field will be TRUE --></help>
+    <label><!-- Conversion Attributed --></label>
+    <name>RDNACadence__Conversion_Attributed__c</name>
+</CustomFieldTranslation>

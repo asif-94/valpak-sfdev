@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Maps the historical data from the List Data Services SmartSheet Job # field --></help>
+    <label><!-- Smartsheet Job Id --></label>
+    <name>ZVP_Smartsheet_Job_Id__c</name>
+</CustomFieldTranslation>

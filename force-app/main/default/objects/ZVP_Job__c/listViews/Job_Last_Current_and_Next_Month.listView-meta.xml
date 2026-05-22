@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Job_Last_Current_and_Next_Month</fullName>
+    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+    <columns>ZVP_Job_Franchise_Region_Desc__c</columns>
+    <columns>NAME</columns>
+    <columns>ZVP_NumberofNTAs__c</columns>
+    <columns>ZVP_Franchise__c</columns>
+    <columns>ZVP_MailDate__c</columns>
+    <columns>ZVP_InhomeDt1__c</columns>
+    <columns>ZVP_MP_CYCLE__c</columns>
+    <columns>ZVP_MP_MONTH__c</columns>
+    <columns>ZVP_MP_YEAR__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_MailDate__c</field>
+        <operation>equals</operation>
+        <value>LAST_MONTH</value>
+    </filters>
+    <filters>
+        <field>ZVP_MailDate__c</field>
+        <operation>equals</operation>
+        <value>THIS_MONTH</value>
+    </filters>
+    <filters>
+        <field>ZVP_MailDate__c</field>
+        <operation>equals</operation>
+        <value>NEXT_MONTH</value>
+    </filters>
+    <label>Job - Last, Current, and Next Month</label>
+    <sharedTo>
+        <group>Admin</group>
+        <group>Franchise_Support</group>
+    </sharedTo>
+</ListView>

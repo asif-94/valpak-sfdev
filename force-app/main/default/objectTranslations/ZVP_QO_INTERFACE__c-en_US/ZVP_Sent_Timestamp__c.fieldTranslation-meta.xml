@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Time when this record was sent to VP Office --></help>
+    <label><!-- Sent Timestamp --></label>
+    <name>ZVP_Sent_Timestamp__c</name>
+</CustomFieldTranslation>

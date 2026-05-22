@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sovos API URL --></help>
+    <label><!-- Sovos API URL --></label>
+    <name>Sovos_API_URL__c</name>
+</CustomFieldTranslation>

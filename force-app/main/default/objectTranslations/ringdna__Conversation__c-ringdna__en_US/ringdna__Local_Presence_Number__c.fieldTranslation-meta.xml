@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is the Local Presence number that was used to place the outbound call --></help>
+    <label><!-- Local Presence Number --></label>
+    <name>ringdna__Local_Presence_Number__c</name>
+</CustomFieldTranslation>

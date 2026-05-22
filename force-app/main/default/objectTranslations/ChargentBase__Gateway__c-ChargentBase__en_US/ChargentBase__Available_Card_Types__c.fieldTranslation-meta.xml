@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Select the values in this field that represent the card types you want to accept in the Payment Request and the Payment Console features. When a card type is not selected on this list, users will get an error when attempting to use it on PC or PR. --></help>
+    <label><!-- Available Card Types --></label>
+    <name>ChargentBase__Available_Card_Types__c</name>
+    <picklistValues>
+        <masterLabel>American Express</masterLabel>
+        <translation><!-- American Express --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Diners Club</masterLabel>
+        <translation><!-- Diners Club --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Discover</masterLabel>
+        <translation><!-- Discover --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>JCB Card</masterLabel>
+        <translation><!-- JCB Card --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MC Eurocard</masterLabel>
+        <translation><!-- MC Eurocard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mastercard</masterLabel>
+        <translation><!-- Mastercard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UK Maestro</masterLabel>
+        <translation><!-- UK Maestro --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Visa</masterLabel>
+        <translation><!-- Visa --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

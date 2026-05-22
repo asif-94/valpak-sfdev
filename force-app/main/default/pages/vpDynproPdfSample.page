@@ -1,0 +1,144 @@
+<!--
+ - Created by akantipu on 7/3/2020.
+ -->
+<apex:page id="vpDynproPdfSample" controller="vpdynprovfExtController"
+           title="{!title}"  sidebar="false"  showQuickActionVfHeader="false"
+           renderAs="pdf" applyBodyTag="false" applyHtmlTag="false" showHeader="false">
+<!--
+  compoent vpdynprodata display all the Data records with specified Columns
+  data have all the Sobject records retrived
+  cols have all the Columns setup in Display Columns . col.fieldName is Technical Name
+  current reocord data of all the felds of the Current Object where this Dynpro Setup
+    Ex: {!current['Id']} {!current['Name']}
+  lookup reocord data of all the felds of the Lookup object based on Param 5
+    Ex: {!lookup['Id']} {!lookup['Name']}
+-->
+
+    <head>
+        <style type="text/css" media="print">
+            @page {
+            @top-center {content: element(header);}
+            @bottom-left {content: element(footer);}
+            }
+            div.header {
+            padding: 10px;
+            position: running(header);
+            }
+            div.footer {
+            display: block;
+            padding: 5px;
+            position: running(footer);
+            }
+            .pagenumber:before {content: counter(page);}
+            .pagecount:before {content: counter(pages);}
+        </style>
+    </head>
+    <div class="header">
+        <table width="100%" >
+            <tr>
+                <th>
+                    <apex:image alt="Company Logo" url="{!companylogoURL}" width="30" height="30"/>
+                </th>
+
+                <th>
+                   <div style="text-align:center;font-size: 20px">
+                    {!title}
+        			</div>
+                </th>
+                <th>
+                    <div style="text-align:right;font-size: 10px">
+            			{!user.Name}, {!$Organization.Name}
+        			</div>
+                </th>
+            </tr>
+
+        </table>
+
+
+    </div>
+    <div class="footer">
+
+        <table width="100%">
+            <tr>
+                <th>
+                   <div style="text-align:left;">
+            		<apex:outputText > Page <span class="pagenumber"/> of <span class="pagecount"/> </apex:outputText>
+            		</div>
+                </th>
+                <th>
+                    <div style="text-align:center;">
+            			{!user.Name}
+        			</div>
+                </th>
+                <th>
+                    <div style="text-align:right;">
+						<apex:outputText value="{0,date,long}">
+                             <apex:param value="{!TODAY()}" />
+                         </apex:outputText>
+					</div>
+                </th>
+            </tr>
+        </table>
+      <div>
+
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Here you can Add your Content before Data -->
+        <table  width="100%">
+            <tr>
+            <th>
+               <p><b> Dear Customer : {!current['Name']}, </b> </p>
+               <p> On behalf of everyone at {!$Organization.Name}, we would like to thank you for being a customer. We value the trust you have put in our products and services and would like to thank you for that. It’s always a pleasure serving you and we certainly look forward to doing that in the future. Your feedback is very important as we are constantly looking for ways to improve our services or products.
+                </p>
+                <p> </p>
+               <p> The Following Contacts registered in our system. Please verify and let us Know if any corrections required.</p>
+            </th>
+            </tr>
+        </table>
+        <apex:pageBlock rendered="{!data.size > 0}">
+        <table width="100%" border="1" border-style="dashed"   border-width="1px" id="t01"  >
+        <thead>
+            <tr></tr>
+            <tr></tr>
+        <tr border="1" >
+        <apex:repeat var="c" value="{!cols}">
+            <th>  {!c.label}	</th>
+        </apex:repeat>
+        </tr>
+
+        </thead>
+
+        <apex:repeat var="d" value="{!data}">
+            <tr>
+                <apex:repeat var="c" value="{!cols}">
+                    <td>
+                        <apex:outputField value="{!d[c.fieldName]}"/>
+                     </td>
+                </apex:repeat>
+            </tr>
+        </apex:repeat>
+     </table>
+
+
+     </apex:pageBlock>    <!--  End of Data Block -->
+
+     <!-- Here you can Add your Content After Data -->
+     <table  width="100%">
+        <tr>
+        <th>
+            <p> </p>
+
+            <p>Thank you very much. </p>
+            <p>{!$Organization.Street}
+             {!$Organization.City}, {!$Organization.State}, {!$Organization.PostalCode} </p>
+            <p>{!$Organization.Phone} </p>
+        </th>
+        </tr>
+    </table>
+
+    </div>
+
+
+</apex:page>

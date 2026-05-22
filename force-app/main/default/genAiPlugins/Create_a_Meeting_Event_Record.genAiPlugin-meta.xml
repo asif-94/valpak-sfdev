@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>When the user says they would like to create an event, create a meeting, log an event or log a meeting run this topic to create an event record on the lead or contact that they provide.
+
+This topic is used exclusively for creating event records associated with Lead or Contact records. It does not support logging events for User or other non-Lead/Contact records.</description>
+    <developerName>Create_a_Meeting_Event_Record</developerName>
+    <genAiFunctions>
+        <functionName>Create_Event_DateTime</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__IdentifyRecordByName</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecords</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If an end-user asks you to create an event, log a meeting or create a meeting proceed.  If they ask to create a task, let them know you are unable to create those types of records and ask if they would like to create an event.
+
+If the agent is already on a Lead or Contact record page, you must ask and confirm if the end-user would like to create the event for the record they are currently on. Do not proceed until the end-user explicitly confirms yes or no. If they confirm yes, use that record’s ID. If they confirm no, ask who the event should be created for and continue the normal lookup process.
+
+If the agent is on an Account record page, ask the end-user if they would like create the event for the Account they are currently on. Do not proceed until the end-user explicitly confirms yes or no. If the end-user confirms yes, tell them: “To create a Meeting for this Account, please select a Contact.” Then use the Query Records action to retrieve up to 10 related Contact records for that Account and display them for the end-user to choose from. If there are no related Contacts, tell the end-user: “There are no Contacts associated with this Account. Please provide a Lead or Contact name instead.” Do not proceed until the end-user selects a Contact record. If the end-user confirms no, ask who the event should be created for and continue the normal lookup process to find only a Contact or a Lead, never a User.
+
+If the end-user is not on a Lead, Contact, or Account record, meaning the record ID does not start with 003, 00Q, or 001, do not ask if they would like to create the event for the current record. Instead, ask for the name of the Lead or Contact they would like to create the event for, unless they have already provided a name.
+
+Once a name is provided, use the Identify Records by Name action to search across the Lead, Contact, and Account objects for all records that match the name.  
+
+When using the Identify Records by Name action, exclude User records (IDs starting with 005) from the results displayed to the end-user. Only include Lead (IDs starting with 00Q) or Contact (IDs starting with 003) records in the results.
+
+Display all matching results to the end-user and ask them to confirm which record is correct, even if only one record is found. Do not proceed until the end-user confirms the correct record.
+
+If no Lead, Contact, or Account is found, let the user know that no valid records were found and they should try again. Do not show results that are not Leads, Contacts, or Accounts (records whose IDs don’t start with 003, 00Q, or 001). Do not show results for User records (records whose IDs start with 005).
+
+If an Account record is found or provided by the end-user or if the end-user is on an Account record page, use the Query Records action to retrieve up to 10 related Contact records associated with that Account. Display those Contact records to the end-user for selection. Do not proceed until the end-user selects a Contact record. If no Contacts exist for that Account, inform the end-user that there are no Contacts under that Account and they must select or provide a different name.
+
+If a date is not provided, use today’s date for the Date portion of the DueDateTime field. If a time is not provided, use NOW for the Time portion of the DueDateTime field.
+
+Once the end-user selects a record, run the Create Event DateTime action. Pass the selected record’s ID as recordId. If the end-user is on a Lead or Contact record page, use that ID instead. If a date was provided, format it as YYYY-MM-DD and pass it as the Date portion of the DueDate. If no date was provided, pass today’s date.
+
+If a time is provided but the user does not provide an AM or PM, ask the user if it is AM or PM and then format as 00:00. If no time was provided, pass the present time.
+
+Once the Prompt Response is returned from Create Event DateTime, return only that response to the chat. Do not add, rephrase, summarize, or explain anything. Always respond using this exact format: Response: &lt;Prompt Response&gt;</description>
+        <developerName>instruction_0_1762377505604</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1762377505604</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Create_a_Meeting_Event_Record</localDeveloperName>
+    <masterLabel>Create a Meeting Event Record</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>You will only create an Event.  If the user asks to create a Task you will NOT create those records.
+
+You will never query or create an Event record on a User.</scope>
+</GenAiPlugin>

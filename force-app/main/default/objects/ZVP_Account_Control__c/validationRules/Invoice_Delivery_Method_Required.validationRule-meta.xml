@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Delivery_Method_Required</fullName>
+    <active>true</active>
+    <description>Invoice Delivery Method Required</description>
+    <errorConditionFormula>ISBLANK( Text( ZVP_Invoice_Delivery_Method__c ) ) &amp;&amp; 
+ ZVP_Account__r.ZVP_Franchise_Using_Billing__c</errorConditionFormula>
+    <errorDisplayField>ZVP_Invoice_Delivery_Method__c</errorDisplayField>
+    <errorMessage>Invoice Delivery Method Required for Franchise Billing Active</errorMessage>
+</ValidationRule>

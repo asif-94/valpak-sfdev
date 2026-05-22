@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Data Parameter 1 --></help>
+    <label><!-- Data Param 1 --></label>
+    <name>ZVP_Data_Param_1__c</name>
+</CustomFieldTranslation>

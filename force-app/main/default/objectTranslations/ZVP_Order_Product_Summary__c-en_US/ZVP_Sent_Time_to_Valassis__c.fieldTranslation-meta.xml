@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Sent Time to Valassis --></help>
+    <label><!-- Sent Time to Valassis --></label>
+    <name>ZVP_Sent_Time_to_Valassis__c</name>
+</CustomFieldTranslation>

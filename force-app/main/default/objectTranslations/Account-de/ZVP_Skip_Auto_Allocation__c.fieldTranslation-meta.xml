@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- SF Billing do not auto allocate payments to invoices --></help>
+    <label><!-- Skip Auto Allocation --></label>
+    <name>ZVP_Skip_Auto_Allocation__c</name>
+</CustomFieldTranslation>

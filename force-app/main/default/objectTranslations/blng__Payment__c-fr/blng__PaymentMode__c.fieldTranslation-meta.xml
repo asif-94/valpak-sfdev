@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Mode de paiement.
+ 1. « électronique », lorsque les paiements/remboursements sont faits via une passerelle de paiement.
+ 2. « externe », lorsque les paiements/remboursements sont faits manuellement avec paiement comptant/chèque.</help>
+    <label><!-- Payment Mode --></label>
+    <name>blng__PaymentMode__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Formula checks if all 5 address fields are complete. If zero all fields are blank. --></help>
+    <label><!-- Other Address Completeness --></label>
+    <name>ZVP_OtherAddressCompleteness__c</name>
+</CustomFieldTranslation>

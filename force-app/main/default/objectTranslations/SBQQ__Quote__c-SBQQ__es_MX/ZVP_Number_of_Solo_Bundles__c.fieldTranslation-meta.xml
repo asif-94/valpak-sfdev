@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of Solo Bundles is Counted by Price Rules. This will be Used in Approval Process. --></help>
+    <label><!-- Number of Solo Bundles --></label>
+    <name>ZVP_Number_of_Solo_Bundles__c</name>
+</CustomFieldTranslation>

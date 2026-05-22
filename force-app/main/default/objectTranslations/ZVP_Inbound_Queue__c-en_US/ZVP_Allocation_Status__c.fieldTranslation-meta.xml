@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Allocation Status --></help>
+    <label><!-- Allocation Status --></label>
+    <name>ZVP_Allocation_Status__c</name>
+    <picklistValues>
+        <masterLabel>ERROR</masterLabel>
+        <translation><!-- ERROR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>HOLD</masterLabel>
+        <translation><!-- HOLD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NEW</masterLabel>
+        <translation><!-- NEW --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>REPROCESS</masterLabel>
+        <translation><!-- REPROCESS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SUCCESS</masterLabel>
+        <translation><!-- SUCCESS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SUPPRESS</masterLabel>
+        <translation><!-- SUPPRESS --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

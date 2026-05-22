@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sales District --></label>
+    <name>ZVP_Opp_Sales_District__c</name>
+    <picklistValues>
+        <masterLabel>Affiliate [AFFIL]</masterLabel>
+        <translation><!-- Affiliate [AFFIL] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Consumer Pkg Goods [CPG]</masterLabel>
+        <translation><!-- Consumer Pkg Goods [CPG] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Direct Response [DIRRES]</masterLabel>
+        <translation><!-- Direct Response [DIRRES] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Marketing Related [MKTREL]</masterLabel>
+        <translation><!-- Marketing Related [MKTREL] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne [PLUS1]</masterLabel>
+        <translation><!-- PlusOne [PLUS1] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Promotion [PROMO]</masterLabel>
+        <translation><!-- Promotion [PROMO] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Retail [RETAIL]</masterLabel>
+        <translation><!-- Retail [RETAIL] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Trade &amp; Barter [T &amp; B]</masterLabel>
+        <translation><!-- Trade &amp; Barter [T &amp; B] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Media Partner [VMP]</masterLabel>
+        <translation><!-- Valpak Media Partner [VMP] --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>eCommerce [ECOMM]</masterLabel>
+        <translation><!-- eCommerce [ECOMM] --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

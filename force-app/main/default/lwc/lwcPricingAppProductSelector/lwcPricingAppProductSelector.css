@@ -1,0 +1,188 @@
+.product-row:hover {
+    background-color: #f4f6f9; /* Light gray background on hover */
+    cursor: pointer;           /* Pointer cursor on hover */
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* full height for desktop */
+}
+
+/* Make product list scrollable */
+.product-list {
+  overflow-y: auto;
+  max-height: 400px; /* adjust as needed */
+}
+
+/* Sticky footer for desktop/tablet */
+.product-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: white; /* match card background */
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-top: 1px solid #d8dde6;
+  z-index: 1;
+}
+
+/* Desktop / larger screens */
+.category-container {
+    display: flex;
+    flex-wrap: wrap;      
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+}
+
+/* Mobile: single row scrollable with snapping */
+@media (max-width: 768px) {
+    .category-container {
+        flex-wrap: nowrap;                  
+        overflow-x: auto;                   
+        -webkit-overflow-scrolling: touch; 
+        scroll-snap-type: x mandatory;     
+    }
+
+    .category-btn {
+        flex: 0 0 auto;                  /* prevent shrinking */
+        scroll-snap-align: start;        /* snap to start of each button */
+        min-width: 80px;                 /* minimum button width */
+        max-width: 150px;                /* maximum button width */
+        white-space: nowrap;             /* prevent wrapping */
+        overflow: hidden;                /* hide overflowing text */
+        text-overflow: ellipsis;         /* truncate text with "..." */
+    }
+
+    /* Optional: hide horizontal scrollbar for WebKit browsers */
+    .category-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .product-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0.5rem 1rem;
+        border-top: 1px solid #d8dde6;
+        background-color: white;
+        z-index: 999;
+        box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.15); /* subtle shadow */
+    }
+
+    .product-list {
+        max-height: calc(100vh - 220px); /* leave space for footer + search + categories */
+        overflow-y: auto;
+    }
+
+.custom-plus-btn {
+    background-color: #0070d2;
+    color: #ffffff; /* plus sign color */
+    border: none;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+.custom-plus-btn:hover {
+    background-color: #005fb2;
+}
+}
+.card-body-no-top-padding {
+  padding-top: 0 !important;
+}
+
+.slds-m-top_none {
+  margin-top: 0;
+}
+
+/* CRITICAL: allow shrinking */
+.product-text {
+    min-width: 0;   /* THIS enables ellipsis in flex */
+    flex: 1 1 auto;
+}
+
+/* Product Name */
+.product-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1rem;
+    line-height: 1.25;
+    margin-bottom: 2px;
+}
+
+/* Product Code */
+.product-code {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Keep right side fixed */
+.product-row .slds-grid > .slds-col:last-child {
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .product-name {
+        font-size: 0.95rem;
+    }
+
+    .product-code {
+        font-size: 0.75rem;
+    }
+
+    /* Price smaller + tighter */
+    .product-price {
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    /* Unit smaller + subtle */
+    .product-unit {
+        font-size: 0.65rem;
+        color: #706e6b;
+        margin-top: 2px;
+    }
+}
+
+/* Price smaller + tighter */
+.product-price {
+    font-size: 1rem;
+
+    line-height: 1.1;
+}
+
+/* Unit smaller + subtle */
+.product-unit {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-top: 2px;
+}
+
+/* Reduce spacing between price and button */
+.product-row .slds-grid_align-end {
+    gap: 4px;
+}
+/* Reduce internal spacing */
+.product-actions .slds-grid_vertical {
+    margin-right: 4px;  /* instead of SLDS spacing */
+}
+
+/* Slightly shrink icon too */
+.product-row lightning-button-icon {
+    transform: scale(0.9);
+}
+
+.product-actions {
+    flex: 0 0 auto;        /* don't grow */
+    white-space: nowrap;   /* keep tight */
+}

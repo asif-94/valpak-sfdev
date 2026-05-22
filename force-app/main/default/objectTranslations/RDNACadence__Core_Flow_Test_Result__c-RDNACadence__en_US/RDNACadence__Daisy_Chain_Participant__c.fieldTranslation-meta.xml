@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Lead which was used in the daisy chain test. Will only be populated if the test failed. --></help>
+    <label><!-- Daisy Chain Participant --></label>
+    <name>RDNACadence__Daisy_Chain_Participant__c</name>
+    <relationshipLabel><!-- Core Flow Test Results (Daisy Chain Participant) --></relationshipLabel>
+</CustomFieldTranslation>

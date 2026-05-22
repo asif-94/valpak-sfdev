@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Show NTA Abbreviation</fullName>
+        <default>true</default>
+        <label>Show NTA Abbreviation</label>
+    </customValue>
+    <customValue>
+        <fullName>Show Full NTA Name</fullName>
+        <default>false</default>
+        <label>Show Full NTA Name</label>
+    </customValue>
+    <masterLabel>NTA Presentation Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

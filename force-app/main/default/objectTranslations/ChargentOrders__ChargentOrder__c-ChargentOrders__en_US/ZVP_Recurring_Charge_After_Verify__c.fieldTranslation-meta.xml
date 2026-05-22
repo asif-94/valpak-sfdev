@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Checks if there has been a recurring charge after the recurring verified date --></help>
+    <label><!-- Recurring Charge After Verify --></label>
+    <name>ZVP_Recurring_Charge_After_Verify__c</name>
+</CustomFieldTranslation>

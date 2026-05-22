@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Inside Sales Queue Entry Datetime --></label>
+    <name>ZVP_Inside_Sales_Queue_Entry_Datetime__c</name>
+</CustomFieldTranslation>

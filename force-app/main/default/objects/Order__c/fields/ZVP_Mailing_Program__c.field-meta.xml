@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Mailing_Program__c</fullName>
+    <inlineHelpText>Sometimes referred to as the Variant</inlineHelpText>
+    <label>Mailing Program</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Deals Ad No Cost [0]</fullName>
+                <default>false</default>
+                <label>Deals Ad No Cost [0]</label>
+            </value>
+            <value>
+                <fullName>Standard Printing Price [1]</fullName>
+                <default>false</default>
+                <label>Standard Printing Price [1]</label>
+            </value>
+            <value>
+                <fullName>Standard Non-Signature [2]</fullName>
+                <default>false</default>
+                <label>Standard Non-Signature [2]</label>
+            </value>
+            <value>
+                <fullName>On-Pak [3]</fullName>
+                <default>false</default>
+                <label>On-Pak [3]</label>
+            </value>
+            <value>
+                <fullName>Seasonal Category [4]</fullName>
+                <default>false</default>
+                <label>Seasonal Category [4]</label>
+            </value>
+            <value>
+                <fullName>Frequency Incentive [5]</fullName>
+                <default>false</default>
+                <label>New Frequency Incentive [5]</label>
+            </value>
+            <value>
+                <fullName>Business Builder [6]</fullName>
+                <default>false</default>
+                <label>Business Builder [6]</label>
+            </value>
+            <value>
+                <fullName>Non-Sig Reply Card [7]</fullName>
+                <default>false</default>
+                <label>Non-Sig Reply Card [7]</label>
+            </value>
+            <value>
+                <fullName>Client Reactivation [8]</fullName>
+                <default>false</default>
+                <label>Client Reactivation [8]</label>
+            </value>
+            <value>
+                <fullName>Neighborly Brands [9]</fullName>
+                <default>false</default>
+                <label>Neighborly Brands [9]</label>
+            </value>
+            <value>
+                <fullName>TMC Spill Over [A]</fullName>
+                <default>false</default>
+                <label>TMC Spill Over [A]</label>
+            </value>
+            <value>
+                <fullName>Biz Booster [B]</fullName>
+                <default>false</default>
+                <label>Biz Booster [B]</label>
+            </value>
+            <value>
+                <fullName>Prospective Clients [C]</fullName>
+                <default>false</default>
+                <label>Prospective Clients [C]</label>
+            </value>
+            <value>
+                <fullName>Extra NTAs [D]</fullName>
+                <default>false</default>
+                <label>Extra NTAs [D]</label>
+            </value>
+            <value>
+                <fullName>Entertainment &amp; Retail [E]</fullName>
+                <default>false</default>
+                <label>Entertainment &amp; Retail [E]</label>
+            </value>
+            <value>
+                <fullName>Dining 2 Panel [F]</fullName>
+                <default>false</default>
+                <label>Dining 2 Panel [F]</label>
+            </value>
+            <value>
+                <fullName>Dining Non-Signature [G]</fullName>
+                <default>false</default>
+                <label>Dining Non-Signature [G]</label>
+            </value>
+            <value>
+                <fullName>Valpak Most Wanted [H]</fullName>
+                <default>false</default>
+                <label>Valpak Most Wanted [H]</label>
+            </value>
+            <value>
+                <fullName>Unique Imprinting [I]</fullName>
+                <default>false</default>
+                <label>Unique Imprinting [I]</label>
+            </value>
+            <value>
+                <fullName>Valpak Media Partners [J]</fullName>
+                <default>false</default>
+                <label>Valpak Media Partners [J]</label>
+            </value>
+            <value>
+                <fullName>Dunkin Promo [K]</fullName>
+                <default>false</default>
+                <label>Dunkin Promo [K]</label>
+            </value>
+            <value>
+                <fullName>Non-Core Flyers/Card/Circ [L]</fullName>
+                <default>false</default>
+                <label>Non-Core Fly/Card/Circ/54LB [L]</label>
+            </value>
+            <value>
+                <fullName>2FP Upgrade [M]</fullName>
+                <default>false</default>
+                <label>2FP Upgrade [M]</label>
+            </value>
+            <value>
+                <fullName>Special Print Pricing [N]</fullName>
+                <default>false</default>
+                <label>Special Print Pricing [N]</label>
+            </value>
+            <value>
+                <fullName>Mid Volume [O]</fullName>
+                <default>false</default>
+                <label>Mid Volume [O]</label>
+            </value>
+            <value>
+                <fullName>Promo Piece [P]</fullName>
+                <default>false</default>
+                <label>Promo Piece [P]</label>
+            </value>
+            <value>
+                <fullName>1 Panel/2 Panel HV [Q]</fullName>
+                <default>false</default>
+                <label>1 Panel/2 Panel HV [Q]</label>
+            </value>
+            <value>
+                <fullName>Local Remnant Piece [R]</fullName>
+                <default>false</default>
+                <label>Local Remnant Piece [R]</label>
+            </value>
+            <value>
+                <fullName>Strategic Selling Opp [S]</fullName>
+                <default>false</default>
+                <label>Strategic Selling Opp [S]</label>
+            </value>
+            <value>
+                <fullName>SSO Non-Signature [T]</fullName>
+                <default>false</default>
+                <label>SSO Non-Signature [T]</label>
+            </value>
+            <value>
+                <fullName>Special Client Agreement [U]</fullName>
+                <default>false</default>
+                <label>Special Client Agreement [U]</label>
+            </value>
+            <value>
+                <fullName>VP Lead Generation Co-op Piece [V]</fullName>
+                <default>false</default>
+                <label>VP Lead Generation Co-op Piece [V]</label>
+            </value>
+            <value>
+                <fullName>Winter Nappers [W]</fullName>
+                <default>false</default>
+                <label>Winter Nappers [W]</label>
+            </value>
+            <value>
+                <fullName>Dining Opt-In [X]</fullName>
+                <default>false</default>
+                <label>Dining Opt-In [X]</label>
+            </value>
+            <value>
+                <fullName>TMC Ramp-Up [Y]</fullName>
+                <default>false</default>
+                <label>TMC Ramp-Up [Y]</label>
+            </value>
+            <value>
+                <fullName>TMC [Z]</fullName>
+                <default>false</default>
+                <label>TMC [Z]</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

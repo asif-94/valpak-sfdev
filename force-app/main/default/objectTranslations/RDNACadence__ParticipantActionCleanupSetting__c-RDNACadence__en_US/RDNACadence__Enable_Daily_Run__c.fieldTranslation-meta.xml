@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- ParticipantActionCleanupBatch and ParticipantActionCountCheckBatch run hourly by default. Enabling this setting will change runs to once a day. --></help>
+    <label><!-- Enable Daily Run --></label>
+    <name>RDNACadence__Enable_Daily_Run__c</name>
+</CustomFieldTranslation>

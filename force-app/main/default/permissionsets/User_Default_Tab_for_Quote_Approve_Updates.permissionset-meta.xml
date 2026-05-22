@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assign the Permission Set to Cami and Theresa Moser.  Other users require approval.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>User Default Tab for Quote Approve Updates</label>
+    <tabSettings>
+        <tab>ZVP_User_Defaults__c</tab>
+        <visibility>Available</visibility>
+    </tabSettings>
+</PermissionSet>

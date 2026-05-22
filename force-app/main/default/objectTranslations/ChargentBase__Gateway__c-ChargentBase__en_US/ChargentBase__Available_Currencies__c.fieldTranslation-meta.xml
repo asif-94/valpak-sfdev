@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Available Currencies --></label>
+    <name>ChargentBase__Available_Currencies__c</name>
+    <picklistValues>
+        <masterLabel>Afghan afghani</masterLabel>
+        <translation><!-- Afghan afghani --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Albanian lek</masterLabel>
+        <translation><!-- Albanian lek --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Algerian dinar</masterLabel>
+        <translation><!-- Algerian dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Angolan kwanza</masterLabel>
+        <translation><!-- Angolan kwanza --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Argentine peso</masterLabel>
+        <translation><!-- Argentine peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Armenian dram</masterLabel>
+        <translation><!-- Armenian dram --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Aruban florin</masterLabel>
+        <translation><!-- Aruban florin --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Australian dollar</masterLabel>
+        <translation><!-- Australian dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Azerbaijani manat</masterLabel>
+        <translation><!-- Azerbaijani manat --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bahamian dollar</masterLabel>
+        <translation><!-- Bahamian dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bahraini dinar</masterLabel>
+        <translation><!-- Bahraini dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bangladeshi taka</masterLabel>
+        <translation><!-- Bangladeshi taka --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Barbados dollar</masterLabel>
+        <translation><!-- Barbados dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Belarusian ruble</masterLabel>
+        <translation><!-- Belarusian ruble --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Belize dollar</masterLabel>
+        <translation><!-- Belize dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bermudian dollar</masterLabel>
+        <translation><!-- Bermudian dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bhutanese ngultrum</masterLabel>
+        <translation><!-- Bhutanese ngultrum --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Boliviano</masterLabel>
+        <translation><!-- Boliviano --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bosnia and Herzegovina convertible mark</masterLabel>
+        <translation><!-- Bosnia and Herzegovina convertible mark --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Botswana pula</masterLabel>
+        <translation><!-- Botswana pula --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Brazilian real</masterLabel>
+        <translation><!-- Brazilian real --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Brunei dollar</masterLabel>
+        <translation><!-- Brunei dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bulgarian lev</masterLabel>
+        <translation><!-- Bulgarian lev --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Burundian franc</masterLabel>
+        <translation><!-- Burundian franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CFA franc BCEAO</masterLabel>
+        <translation><!-- CFA franc BCEAO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CFA franc BEAC</masterLabel>
+        <translation><!-- CFA franc BEAC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CFP franc (franc Pacifique)</masterLabel>
+        <translation><!-- CFP franc (franc Pacifique) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cambodian riel</masterLabel>
+        <translation><!-- Cambodian riel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Canadian dollar</masterLabel>
+        <translation><!-- Canadian dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cape Verde escudo</masterLabel>
+        <translation><!-- Cape Verde escudo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cayman Islands dollar</masterLabel>
+        <translation><!-- Cayman Islands dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chilean peso</masterLabel>
+        <translation><!-- Chilean peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chinese yuan</masterLabel>
+        <translation><!-- Chinese yuan --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Colombian peso</masterLabel>
+        <translation><!-- Colombian peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Comoro franc</masterLabel>
+        <translation><!-- Comoro franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Congolese franc</masterLabel>
+        <translation><!-- Congolese franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Costa Rican colon</masterLabel>
+        <translation><!-- Costa Rican colon --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Croatian kuna</masterLabel>
+        <translation><!-- Croatian kuna --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cuban peso</masterLabel>
+        <translation><!-- Cuban peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Czech koruna</masterLabel>
+        <translation><!-- Czech koruna --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Danish krone</masterLabel>
+        <translation><!-- Danish krone --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Djiboutian franc</masterLabel>
+        <translation><!-- Djiboutian franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dominican peso</masterLabel>
+        <translation><!-- Dominican peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>East Caribbean dollar</masterLabel>
+        <translation><!-- East Caribbean dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Egyptian pound</masterLabel>
+        <translation><!-- Egyptian pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Eritrean nakfa</masterLabel>
+        <translation><!-- Eritrean nakfa --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ethiopian birr</masterLabel>
+        <translation><!-- Ethiopian birr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Euro</masterLabel>
+        <translation><!-- Euro --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Falkland Islands pound</masterLabel>
+        <translation><!-- Falkland Islands pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fiji dollar</masterLabel>
+        <translation><!-- Fiji dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gambian dalasi</masterLabel>
+        <translation><!-- Gambian dalasi --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Georgian lari</masterLabel>
+        <translation><!-- Georgian lari --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ghanaian cedi</masterLabel>
+        <translation><!-- Ghanaian cedi --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gibraltar pound</masterLabel>
+        <translation><!-- Gibraltar pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Guatemalan quetzal</masterLabel>
+        <translation><!-- Guatemalan quetzal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Guinean franc</masterLabel>
+        <translation><!-- Guinean franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Guyanese dollar</masterLabel>
+        <translation><!-- Guyanese dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Haitian gourde</masterLabel>
+        <translation><!-- Haitian gourde --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Honduran lempira</masterLabel>
+        <translation><!-- Honduran lempira --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hong Kong dollar</masterLabel>
+        <translation><!-- Hong Kong dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hungarian forint</masterLabel>
+        <translation><!-- Hungarian forint --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Icelandic króna</masterLabel>
+        <translation><!-- Icelandic króna --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Indian rupee</masterLabel>
+        <translation><!-- Indian rupee --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Indonesian rupiah</masterLabel>
+        <translation><!-- Indonesian rupiah --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Iranian rial</masterLabel>
+        <translation><!-- Iranian rial --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Iraqi dinar</masterLabel>
+        <translation><!-- Iraqi dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Israeli new shekel</masterLabel>
+        <translation><!-- Israeli new shekel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Jamaican dollar</masterLabel>
+        <translation><!-- Jamaican dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Japanese yen</masterLabel>
+        <translation><!-- Japanese yen --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Jordanian dinar</masterLabel>
+        <translation><!-- Jordanian dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Kazakhstani tenge</masterLabel>
+        <translation><!-- Kazakhstani tenge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Kenyan shilling</masterLabel>
+        <translation><!-- Kenyan shilling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Kuwaiti dinar</masterLabel>
+        <translation><!-- Kuwaiti dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Kyrgyzstani som</masterLabel>
+        <translation><!-- Kyrgyzstani som --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lao kip</masterLabel>
+        <translation><!-- Lao kip --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lebanese pound</masterLabel>
+        <translation><!-- Lebanese pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lesotho loti</masterLabel>
+        <translation><!-- Lesotho loti --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Liberian dollar</masterLabel>
+        <translation><!-- Liberian dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Libyan dinar</masterLabel>
+        <translation><!-- Libyan dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Macanese pataca</masterLabel>
+        <translation><!-- Macanese pataca --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Macedonian denar</masterLabel>
+        <translation><!-- Macedonian denar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Malagasy ariary</masterLabel>
+        <translation><!-- Malagasy ariary --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Malawian kwacha</masterLabel>
+        <translation><!-- Malawian kwacha --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Malaysian ringgit</masterLabel>
+        <translation><!-- Malaysian ringgit --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Maldivian rufiyaa</masterLabel>
+        <translation><!-- Maldivian rufiyaa --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mauritanian ouguiya</masterLabel>
+        <translation><!-- Mauritanian ouguiya --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mauritian rupee</masterLabel>
+        <translation><!-- Mauritian rupee --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mexican peso</masterLabel>
+        <translation><!-- Mexican peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Moldovan leu</masterLabel>
+        <translation><!-- Moldovan leu --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mongolian tögrög</masterLabel>
+        <translation><!-- Mongolian tögrög --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Moroccan dirham</masterLabel>
+        <translation><!-- Moroccan dirham --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mozambican metical</masterLabel>
+        <translation><!-- Mozambican metical --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Myanmar kyat</masterLabel>
+        <translation><!-- Myanmar kyat --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Namibian dollar</masterLabel>
+        <translation><!-- Namibian dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nepalese rupee</masterLabel>
+        <translation><!-- Nepalese rupee --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Netherlands Antillean guilder</masterLabel>
+        <translation><!-- Netherlands Antillean guilder --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Taiwan dollar</masterLabel>
+        <translation><!-- New Taiwan dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Zealand dollar</masterLabel>
+        <translation><!-- New Zealand dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nicaraguan córdoba</masterLabel>
+        <translation><!-- Nicaraguan córdoba --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nigerian naira</masterLabel>
+        <translation><!-- Nigerian naira --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>North Korean won</masterLabel>
+        <translation><!-- North Korean won --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Norwegian krone</masterLabel>
+        <translation><!-- Norwegian krone --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Omani rial</masterLabel>
+        <translation><!-- Omani rial --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pakistani rupee</masterLabel>
+        <translation><!-- Pakistani rupee --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Panamanian balboa</masterLabel>
+        <translation><!-- Panamanian balboa --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Papua New Guinean kina</masterLabel>
+        <translation><!-- Papua New Guinean kina --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Paraguayan guaraní</masterLabel>
+        <translation><!-- Paraguayan guaraní --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Peruvian nuevo sol</masterLabel>
+        <translation><!-- Peruvian nuevo sol --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Philippine peso</masterLabel>
+        <translation><!-- Philippine peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Polish złoty</masterLabel>
+        <translation><!-- Polish złoty --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pound sterling</masterLabel>
+        <translation><!-- Pound sterling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qatari riyal</masterLabel>
+        <translation><!-- Qatari riyal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Romanian leu</masterLabel>
+        <translation><!-- Romanian leu --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Russian ruble</masterLabel>
+        <translation><!-- Russian ruble --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rwandan franc</masterLabel>
+        <translation><!-- Rwandan franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saint Helena pound</masterLabel>
+        <translation><!-- Saint Helena pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Samoan tala</masterLabel>
+        <translation><!-- Samoan tala --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saudi riyal</masterLabel>
+        <translation><!-- Saudi riyal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Serbian dinar</masterLabel>
+        <translation><!-- Serbian dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seychelles rupee</masterLabel>
+        <translation><!-- Seychelles rupee --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sierra Leonean leone</masterLabel>
+        <translation><!-- Sierra Leonean leone --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Singapore dollar</masterLabel>
+        <translation><!-- Singapore dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solomon Islands dollar</masterLabel>
+        <translation><!-- Solomon Islands dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Somali shilling</masterLabel>
+        <translation><!-- Somali shilling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>South African rand</masterLabel>
+        <translation><!-- South African rand --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>South Korean won</masterLabel>
+        <translation><!-- South Korean won --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>South Sudanese pound</masterLabel>
+        <translation><!-- South Sudanese pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sri Lankan rupee</masterLabel>
+        <translation><!-- Sri Lankan rupee --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sudanese pound</masterLabel>
+        <translation><!-- Sudanese pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Surinamese dollar</masterLabel>
+        <translation><!-- Surinamese dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Swazi lilangeni</masterLabel>
+        <translation><!-- Swazi lilangeni --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Swedish krona/kronor</masterLabel>
+        <translation><!-- Swedish krona/kronor --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Swiss franc</masterLabel>
+        <translation><!-- Swiss franc --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Syrian pound</masterLabel>
+        <translation><!-- Syrian pound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>São Tomé and Príncipe dobra</masterLabel>
+        <translation><!-- São Tomé and Príncipe dobra --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tajikistani somoni</masterLabel>
+        <translation><!-- Tajikistani somoni --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tanzanian shilling</masterLabel>
+        <translation><!-- Tanzanian shilling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Thai baht</masterLabel>
+        <translation><!-- Thai baht --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tongan paʻanga</masterLabel>
+        <translation><!-- Tongan paʻanga --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Trinidad and Tobago dollar</masterLabel>
+        <translation><!-- Trinidad and Tobago dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tunisian dinar</masterLabel>
+        <translation><!-- Tunisian dinar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Turkish lira</masterLabel>
+        <translation><!-- Turkish lira --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Turkmenistani manat</masterLabel>
+        <translation><!-- Turkmenistani manat --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ugandan shilling</masterLabel>
+        <translation><!-- Ugandan shilling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ukrainian hryvnia</masterLabel>
+        <translation><!-- Ukrainian hryvnia --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>United Arab Emirates dirham</masterLabel>
+        <translation><!-- United Arab Emirates dirham --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>United States dollar</masterLabel>
+        <translation><!-- United States dollar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Uruguayan peso</masterLabel>
+        <translation><!-- Uruguayan peso --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Uzbekistan som</masterLabel>
+        <translation><!-- Uzbekistan som --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Vanuatu vatu</masterLabel>
+        <translation><!-- Vanuatu vatu --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Venezuelan bolívar</masterLabel>
+        <translation><!-- Venezuelan bolívar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Vietnamese dong</masterLabel>
+        <translation><!-- Vietnamese dong --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yemeni rial</masterLabel>
+        <translation><!-- Yemeni rial --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Zambian kwacha</masterLabel>
+        <translation><!-- Zambian kwacha --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

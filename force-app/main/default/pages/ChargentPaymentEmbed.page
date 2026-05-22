@@ -1,0 +1,65 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+    <apex:includeLightning />
+    <html>
+        <head>
+            <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <title>Enter Payment Method</title>
+            <style type="text/css">
+                html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+                #container { padding: 0; margin: 0; background: transparent; }
+                #container > *,
+                #container .slds-box,
+                #container .slds-theme_default,
+                #container .slds-theme_shade {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    background: transparent !important;
+                    border: 0 !important;
+                    box-shadow: none !important; 
+                }
+            </style>
+        </head>
+        <body>
+            <div id="container"></div>
+            <script type="text/javascript">
+                $Lightning.use("ChargentBase:ChargentTakePaymentApp", function () {
+                    $Lightning.createComponent(
+                        "ChargentBase:chargentPaymentRequest",
+                        {
+                            'req': '{!$CurrentPage.parameters.req}',
+                            'cancelPage': 'Cancel',
+                            'successPage': 'Success',
+                            'failPage': 'Fail'
+                        },
+                        "container",
+                        function (cmp) {} 
+                    ); 
+                });
+
+                (function () {
+                    var lastHeight = 0;
+                    function reportHeight() {
+                        var h = Math.max(
+                            document.documentElement.scrollHeight,
+                            document.body ? document.body.scrollHeight : 0,
+                            document.getElementById('container') ? document.getElementById('container').scrollHeight : 0
+                        );
+                        if (h && h !== lastHeight) {
+                            lastHeight = h;
+                            try { parent.postMessage({ type: 'chargent-embed-height', height: h }, '*'); } catch (e) {}
+                        }
+                    }
+                    window.addEventListener('load', reportHeight);
+                    setInterval(reportHeight, 500);
+                    if (typeof ResizeObserver !== 'undefined') {
+                        var ro = new ResizeObserver(reportHeight);
+                        var container = document.getElementById('container');
+                        if (container) ro.observe(container);
+                        if (document.body) ro.observe(document.body);
+                    }
+                })();
+            </script>
+        </body>
+    </html>
+</apex:page>

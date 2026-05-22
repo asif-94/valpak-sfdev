@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allowed editing List Unit Price and Addtional Discount on QLE</description>
+    <isLicensed>false</isLicensed>
+    <label>Allow Edit Price Fields</label>
+</CustomPermission>

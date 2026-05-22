@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If the daisy chain result is &quot;Pass&quot; this field will be blank. If it is &quot;Fail&quot;, this field will explain the failure. --></help>
+    <label><!-- Daisy Chain Test Result Reason --></label>
+    <name>RDNACadence__Daisy_Chain_Test_Result_Reason__c</name>
+</CustomFieldTranslation>

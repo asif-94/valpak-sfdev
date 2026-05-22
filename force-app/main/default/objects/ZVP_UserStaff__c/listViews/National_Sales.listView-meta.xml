@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>National_Sales</fullName>
+    <columns>ZVP_Active__c</columns>
+    <columns>NAME</columns>
+    <columns>ZVP_User__c</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Staff_Position__c</columns>
+    <columns>ZVP_Primary_ID__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Account__c</field>
+        <operation>equals</operation>
+        <value>Valpak of National Sales US</value>
+    </filters>
+    <filters>
+        <field>ZVP_User__c</field>
+        <operation>notContain</operation>
+        <value>inactive</value>
+    </filters>
+    <label>National Sales</label>
+</ListView>

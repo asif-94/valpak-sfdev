@@ -1,0 +1,628 @@
+<template>
+
+  <template if:true={showCart}>
+    <lightning-card> 
+      
+      <!-- Header -->
+      <div class="card-body-no-top-padding">  
+        <div class="slds-grid slds-wrap slds-align-center slds-p-horizontal_medium slds-p-bottom_small">
+          <div class="slds-col ">
+            <div class="slds-text-heading_medium">Estimate Items</div>
+          </div>
+          <div class="slds-col  slds-text-align_right">
+            <button
+              class="slds-button slds-button_neutral slds-text-color_error"
+              onclick={clearEstimate}>
+              Clear All
+            </button>
+          </div>
+        </div>
+      </div> 
+
+      <!-- ===== Cart Items ===== -->
+      <div class="slds-divide-top">
+
+        <!-- Estimate items -->
+        <template for:each={items} for:item="item" for:index="index">
+          <div key={item.product.key} class="slds-p-around_small slds-border_top">
+
+            <!-- Product name + Delete on same row -->
+            <div class="slds-grid slds-grid_align-spread slds-align-center">
+              <div class="product-name">
+                <span class="name">{item.product.productName}</span>
+                <span class="code">[{item.product.productCode}]</span>
+              </div>
+
+              <lightning-button-icon
+                icon-name="utility:delete"
+                alternative-text="Remove"
+                title="Remove"
+                size="small"
+                variant="bare"
+                icon-class="slds-text-color_error"
+                onclick={removeItem}
+                data-index={index}>
+              </lightning-button-icon>
+            </div>
+
+            <!-- Quantity, Mailings, Discount row -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-top_x-small">
+              
+              <!-- Quantity -->
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-form-element">
+                <label class="slds-form-element__label">Quantity</label>
+
+                <div class="slds-input-has-fixed-addon">
+                  <!-- − MOBILE ONLY -->
+                  <button
+                    class="slds-button slds-button_neutral 
+                          slds-show_inline-block 
+                          slds-hide_medium 
+                          slds-hide_large"
+                    data-index={index}
+                    data-field="quantity"
+                    onclick={handleDecrease}>
+                    −
+                  </button>
+
+                  <input
+                    type="number"
+                    class="slds-input"
+                    value={item.quantity}
+                    min={item.product.initialQty}
+                    step={item.product.qtyIncrements}
+                    data-index={index}
+                    data-field="quantity"
+                    onchange={handleInputChange}
+                  />
+
+                  <!-- + MOBILE ONLY -->
+                  <button
+                    class="slds-button slds-button_neutral 
+                          slds-show_inline-block 
+                          slds-hide_medium 
+                          slds-hide_large"
+                    data-index={index}
+                    data-field="quantity"
+                    onclick={handleIncrease}>
+                    +
+                  </button>
+                </div>
+              </div>
+
+
+              <!-- Mailings -->
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-form-element">
+                <label class="slds-form-element__label">Mailings</label>
+
+                <div class="slds-input-has-fixed-addon">
+                  <!-- − MOBILE ONLY -->
+                  <button
+                    class="slds-button slds-button_neutral 
+                          slds-show_inline-block 
+                          slds-hide_medium 
+                          slds-hide_large"
+                    data-index={index}
+                    data-field="mailings"
+                    onclick={handleDecrease}>
+                    −
+                  </button>
+
+                  <input
+                    type="number"
+                    class="slds-input"
+                    value={item.mailings}
+                    min="1"
+                    step="1"
+                    data-index={index}
+                    data-field="mailings"
+                    onchange={handleInputChange}
+                  />
+
+                  <!-- + MOBILE ONLY -->
+                  <button
+                    class="slds-button slds-button_neutral 
+                          slds-show_inline-block 
+                          slds-hide_medium 
+                          slds-hide_large"
+                    data-index={index}
+                    data-field="mailings"
+                    onclick={handleIncrease}>
+                    +
+                  </button>
+                </div>
+              </div>
+
+
+              <!-- Discount -->
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-form-element">
+                <label class="slds-form-element__label">Discount %</label>
+
+                <div class="slds-input-has-fixed-addon">
+                  <!-- − MOBILE ONLY -->
+                  <button
+                    class="slds-button slds-button_neutral 
+                          slds-show_inline-block 
+                          slds-hide_medium 
+                          slds-hide_large"
+                    data-index={index}
+                    data-field="discount"
+                    onclick={handleDecrease}>
+                    −
+                  </button>
+
+                  <input
+                    type="number"
+                    class="slds-input"
+                    value={item.discount}
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    data-index={index}
+                    data-field="discount"
+                    onchange={handleInputChange}
+                    oninput={handleDiscountInput} 
+                  />
+
+                  <!-- + MOBILE ONLY -->
+                  <button
+                    class="slds-button slds-button_neutral 
+                          slds-show_inline-block 
+                          slds-hide_medium 
+                          slds-hide_large"
+                    data-index={index}
+                    data-field="discount"
+                    onclick={handleIncrease}>
+                    +
+                  </button>
+                </div>
+              </div>
+
+              
+
+            </div>
+
+            <!-- Total price for this item -->
+              <div class="slds-grid slds-grid_align-spread slds-m-top_x-small">
+                <div>Total Price:</div>
+                <div>${item.netTotal}</div>
+              </div>
+
+          </div>
+        </template>
+
+        
+
+        
+      </div> <!-- end of divider / items -->
+
+      <!-- ===== Cost Breakdown / Subtotal / Total ===== -->
+      <div class="totals-column slds-p-horizontal_medium slds-p-vertical_small slds-border_top">
+
+        <!-- ====== Promotion & Campaign picklists (single row) ====== -->
+          <div class="slds-grid slds-wrap slds-gutters  slds-p-bottom_medium slds-p-top_small">
+
+            <!-- Promotion -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-form-element">
+                <label class="slds-form-element__label">Promotion</label>
+                <div class="slds-form-element__control">
+                    <lightning-combobox
+                        name="promotion"
+                        variant="label-hidden"
+                        value={selectedPromotion}
+                        placeholder="Select Promotion"
+                        options={promotionOptions}
+                        onchange={handlePromotionChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- Campaign -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-form-element">
+                <label class="slds-form-element__label">Campaign</label>
+                <div class="slds-form-element__control">
+                    <lightning-combobox
+                        name="campaign"
+                        variant="label-hidden"
+                        value={selectedCampaign}
+                        placeholder="Select Campaign"
+                        options={campaignOptions}
+                        onchange={handleCampaignChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- ESD -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-form-element">
+               
+                <div class="slds-form-element__control">
+                  <lightning-input type="date" name="quoteStartDate" label="Earliest Mail Date/ Quote Start Date" value={quoteStartDate} onchange={handleStartDateChange}></lightning-input>  
+                </div>
+            </div>
+
+          </div>
+
+
+        <!-- Cost breakdown header -->
+        <div class="slds-grid slds-align-top slds-m-bottom_x-small slds-grid_align-spread">
+          <div class="slds-grid slds-align-top">
+            <button
+              class="slds-button slds-button_icon slds-button_icon-border-filled"
+              title="Toggle Cost Breakdown"
+              onclick={toggleCostBreakdown}>
+              <lightning-icon
+                icon-name={costBreakdownIcon}
+                size="x-small">
+              </lightning-icon>
+            </button>
+            &nbsp;
+            <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+              Cost Breakdown
+            </div>
+          </div>
+
+          <div class="slds-text-body slds-text-align_right">
+              <lightning-formatted-number
+                      value={subtotal}
+                      format-style="currency"
+                      currency-code="USD"
+                      minimum-fraction-digits="2"
+                      maximum-fraction-digits="2">
+                  </lightning-formatted-number>
+          </div>
+        </div>
+
+        <!-- Expanded cost breakdown details -->
+        <template if:true={costBreakdownExpanded}>
+          <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+            <div>Subtotal</div>
+              <div>
+                  <lightning-formatted-number
+                      value={subtotal}
+                      format-style="currency"
+                      currency-code="USD"
+                      minimum-fraction-digits="2"
+                      maximum-fraction-digits="2">
+                  </lightning-formatted-number>
+              </div>
+          </div>
+          <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+            <div>Processing & Handling</div>
+              <div>
+                  <lightning-formatted-number
+                      value={totalProcessAndHandling}
+                      format-style="currency"
+                      currency-code="USD"
+                      minimum-fraction-digits="2"
+                      maximum-fraction-digits="2">
+                  </lightning-formatted-number>
+              </div>
+          </div>
+          <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+            <div>Surcharge</div>
+              <div>
+                  <lightning-formatted-number
+                      value={totalSurcharge}
+                      format-style="currency"
+                      currency-code="USD"
+                      minimum-fraction-digits="2"
+                      maximum-fraction-digits="2">
+                  </lightning-formatted-number>
+              </div>
+          </div>
+          <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+            <div>Tax/Fees</div>
+            <div>TBD</div>
+          </div>
+        </template>
+
+        <!-- Total always at bottom -->
+        <div class="slds-grid slds-grid_align-spread slds-text-heading_medium slds-m-top_small">
+          <div>Total</div>
+          <div>
+            <lightning-formatted-number
+                  value={total}
+                  format-style="currency"
+                  currency-code="USD"
+                  minimum-fraction-digits="2"
+                  maximum-fraction-digits="2">
+              </lightning-formatted-number>
+            </div>
+        </div>
+      </div>
+      
+      <!-- Action buttons --> 
+      <div class="slds-p-around_medium slds-border_top">
+        <div class="action-buttons">
+            <!-- desktop buttons -->
+            <template if:false={isSalesforceMobileApp}> 
+              <lightning-button 
+                label="Email Estimate"
+                icon-name="utility:email"
+                variant="brand"
+                disabled={isLoadingCart}
+                onclick={openFormForEmail}>
+              </lightning-button>
+              <lightning-button
+                  label="Download PDF"
+                  icon-name="utility:download" 
+                  variant="brand"
+                  disabled={isLoadingCart}
+                  onclick={openFormForDownload}>
+              </lightning-button>
+   
+              <lightning-button
+                  label="Create Quote"
+                  icon-name="utility:quote"
+                  variant="brand"
+                  disabled={isLoadingCart}
+                  onclick={handleCreateQuote}>
+              </lightning-button>
+                
+           
+            </template>
+
+            <!-- mobile button -->
+            <template if:true={isSalesforceMobileApp}>
+              <lightning-button
+                label="Email Estimate"
+                variant="brand"
+                disabled={isLoadingCart}
+                onclick={openFormForEmail}>
+              </lightning-button>
+      <!--
+              <lightning-button 
+                  label="Create Quote"
+                  variant="brand"
+                  disabled={isLoadingCart}
+                  onclick={handleCreateQuote}>
+              </lightning-button>
+            -->    
+            </template>
+            
+        </div>
+      </div>
+
+      <template if:true={showGeneratingCard}>
+  
+          <div class="slds-p-around_large slds-text-align_center">
+
+              <lightning-icon
+                  icon-name="utility:refresh"
+                  size="large"
+                  class="slds-m-bottom_medium">
+              </lightning-icon>
+
+              <div class="slds-text-heading_medium">
+                  Generating PDF...
+              </div>
+
+              <div class="slds-text-body_small slds-m-top_small slds-text-color_weak">
+                  {pdfProgressMessage}
+              </div>
+
+              <div class="slds-m-top_large">
+                  <lightning-button
+                      label="Continue Working"
+                      variant="neutral"
+                      onclick={hideGeneratingState}>
+                  </lightning-button>
+              </div>
+
+          </div>
+  
+      </template>
+
+    </lightning-card>
+  </template>
+
+  <!-- ===== Empty Cart ===== -->  
+  <template if:true={noItems}>
+    <lightning-card>
+      <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
+        <div>No items in estimate</div>
+        <div class="slds-m-top_x-small">Add products to create an estimate</div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <!-- ===== Client Form ===== -->
+  <template if:true={showClientForm}>
+    <lightning-card  >
+      
+      <!-- Header -->
+      <div class="card-body-no-top-padding">  
+        <div class="slds-grid slds-wrap slds-align-center slds-p-horizontal_medium slds-p-bottom_small">
+          <div class="slds-col">
+            <lightning-button-icon
+                icon-name="utility:back"
+                alternative-text="Back"
+                variant="bare"
+                class="slds-text-color_error"
+                onclick={closeForm}>
+            </lightning-button-icon>
+          </div>
+          <div class="slds-col ">
+            <div class="slds-text-heading_medium">Customer Info</div>
+          </div>
+          
+        </div>
+      </div>  
+
+      <!-- ====== Client info fields (single row) ====== -->
+      <div class="slds-border_top slds-p-horizontal_small slds-p-vertical_medium">
+        <lightning-input
+          label="Business Name"
+          value={businessName}
+          required
+          onchange={handleFieldChange}
+          data-field="businessName">
+        </lightning-input>
+
+        <lightning-input
+          label="Contact Name"
+          value={contactName}
+          onchange={handleFieldChange}
+          data-field="contactName"
+          class="slds-m-top_small">
+        </lightning-input>
+
+        <lightning-input
+          label="Contact Phone"
+          value={contactPhone}
+          onchange={handleFieldChange}
+          data-field="contactPhone"
+          type="tel"
+          class="slds-m-top_small">
+        </lightning-input>
+
+        <lightning-input
+          label="Contact Email"
+          value={contactEmail}
+          type="email"
+          required={isEmailRequired}
+          onchange={handleFieldChange}
+          data-field="contactEmail"
+          class="slds-m-top_small">
+        </lightning-input>
+
+        <lightning-input
+          type="checkbox"
+          label="Clipp Only Branding"
+          checked={clippOnlyBranding}
+          onchange={handleFieldChange}
+          data-field="clippOnlyBranding"
+          class="slds-m-top_small">
+        </lightning-input>
+      </div> 
+
+      <!-- Action buttons --> 
+
+        <div class="slds-border_top slds-p-around_medium">
+          <div>
+                <lightning-button class="slds-p-right_xx-small" variant="neutral" label="Cancel" onclick={closeForm}></lightning-button>
+                <lightning-button variant="brand" label="Submit" onclick={handleFormSubmit} disabled={isSubmitDisabled}></lightning-button>
+          </div>
+        </div>
+
+        
+    </lightning-card>
+    
+  </template>
+
+  
+  <!-- ===== Account selector ===== -->
+  <template if:true={showAccountSelector}>
+
+    <lightning-card>
+      
+      <!-- Header -->
+      <div class="card-body-no-top-padding">  
+        <div class="slds-grid slds-wrap slds-align-center slds-p-horizontal_medium slds-p-bottom_small">
+          <div class="slds-col">
+            <lightning-button-icon
+                icon-name="utility:back"
+                alternative-text="Back"
+                variant="bare"
+                class="slds-text-color_error"
+                onclick={handleQuoteCancel}>
+            </lightning-button-icon>
+          </div>
+          <div class="slds-col ">
+            <div class="slds-text-heading_medium">Select Account</div>
+          </div>
+          
+        </div>
+      </div>  
+
+      <!-- ACCOUNT LIST -->
+      <div class="slds-border_top slds-p-horizontal_small slds-p-vertical_medium">
+        <div class="custom-label">
+
+          <lightning-icon
+              icon-name="utility:info"
+              size="x-small"
+              class="info-icon"
+              alternative-text="Info">
+          </lightning-icon>
+
+          <span>
+              <strong>Default:</strong> Recently Viewed accounts.<strong> Search:</strong> All Salesforce accounts.
+          </span>
+
+      </div>
+
+        <!-- SEARCH -->
+        <lightning-input
+            type="search"
+            placeholder="Search Account Name and External Id..."
+            onchange={handleAccountSearchChange}>
+        </lightning-input>
+
+        <!-- VALIDATION MESSAGE -->
+        <template if:true={accountValidationMessage}>
+            <div class="slds-text-color_error slds-m-vertical_small">
+                {accountValidationMessage}
+            </div>
+        </template>
+
+        
+
+        <!-- HEADER -->
+        <template if:false={isSalesforceMobileApp}>
+          <div class="account-header">
+
+              <div class="acct-name">Name</div>
+              <div class="acct-id">External ID</div>
+              <div class="acct-franchise">Franchise</div>
+              <div class="acct-owner">Owner</div>
+
+          </div>
+        </template>
+
+        <div class="account-list-container"> 
+          <template for:each={computedAccounts} for:item="acct">
+
+            <div key={acct.Id}
+                data-id={acct.Id}
+                data-franchise={acct.ZVP_Franchise__c}
+                data-name={acct.Name}
+                onclick={handleAccountSelect}
+                class="account-row slds-p-around_small">
+
+                <div class="acct-name">{acct.Name}</div>
+
+                <div class="acct-id">
+                    {acct.ZVP_External_ID__c}
+                </div>
+
+                <div class="acct-franchise">
+                    {acct.franchiseDisplayName}
+                </div>
+
+                <div class="acct-owner">
+                    {acct.ownerName}
+                </div>
+
+            </div>
+
+          </template>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="slds-border_top slds-p-around_medium">
+          <div>
+                <lightning-button
+                    label="Cancel"
+                    class="slds-p-right_xx-small" 
+                    onclick={handleQuoteCancel}>
+                </lightning-button>
+          </div>
+        </div>
+
+    </lightning-card>
+    
+  </template>
+
+</template>

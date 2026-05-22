@@ -1,0 +1,52 @@
+<!-- contractTable.html -->
+<template>
+    <lightning-card title="Contracts with Payment Consents">
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+            <thead>
+                <tr>
+                    <th>Contract Name</th>
+                    <th>Account</th>
+                    <th>Start Date</th>
+                    <th>Payment Consents</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={contracts} for:item="contract">
+                    <tr key={contract.Id}>
+                        <td>{contract.Name}</td>
+                        <td>{contract.AccountName}</td>
+                        <td>{contract.StartDate}</td>
+                        <td>
+                            <template for:each={contract.paymentConsentGroups} for:item="group">
+                                <span key={group.type} class="consent-pill">
+                                    <lightning-badge 
+                                        label={group.type}
+                                        onclick={togglePopover}
+                                        data-contract={contract.Id}
+                                        data-type={group.type}
+                                        class={group.badgeClass}>
+                                    </lightning-badge>
+                                    <template if:true={group.show}>
+                                        <section class="slds-popover slds-nubbin_top-left" role="dialog">
+                                            <div class="slds-popover__body">
+                                                <template for:each={group.consents} for:item="c">
+                                                    <p key={c.Id}>
+                                                        <a href="javascript:void(0)" 
+                                                           data-id={c.Id} 
+                                                           onclick={navigateToRecord}>
+                                                           {c.Name}
+                                                        </a>
+                                                    </p>
+                                                </template>
+                                            </div>
+                                        </section>
+                                    </template>
+                                </span>
+                            </template>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </lightning-card>
+</template>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Quality Issue</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Quality Issues</value>
+    </caseValues>
+    <layouts>
+        <layout>Content &amp; Design Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Disposition Details - To Be Completed by Researcher --></label>
+            <section>Disposition Details - To Be Completed by Researcher</section>
+        </sections>
+        <sections>
+            <label><!-- Franchise / Order Info - Franchise Ops Use Only --></label>
+            <section>Franchise / Order Info - Franchise Ops Use Only</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Franchise Credits Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Disposition Details - To Be Completed by Researcher --></label>
+            <section>Disposition Details - To Be Completed by Researcher</section>
+        </sections>
+        <sections>
+            <label><!-- Franchise / Order Info - Franchise Ops Use Only --></label>
+            <section>Franchise / Order Info - Franchise Ops Use Only</section>
+        </sections>
+        <sections>
+            <label><!-- Who is Responsible for Quality Issue --></label>
+            <section>Who is Responsible for Quality Issue</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>VMC QA Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Disposition Details - To Be Completed by Researcher --></label>
+            <section>Disposition Details - To Be Completed by Researcher</section>
+        </sections>
+    </layouts>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Please update the request with your findings before updating the status to Completed. --></errorMessage>
+        <name>Findings_Required_To_Close</name>
+    </validationRules>
+</CustomObjectTranslation>

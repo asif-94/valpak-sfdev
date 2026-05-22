@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_Requests_Completed</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>NAME</columns>
+    <columns>ZVP_Franchise__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>ZVP_Action__c</columns>
+    <columns>ZVP_Role__c</columns>
+    <columns>ZVP_First_Name__c</columns>
+    <columns>ZVP_Last_Name__c</columns>
+    <columns>ZVP_Profile__c</columns>
+    <columns>ZVP_Managers_Name__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Status__c</field>
+        <operation>equals</operation>
+        <value>Rejected,Completed</value>
+    </filters>
+    <filters>
+        <field>ZVP_Action__c</field>
+        <operation>equals</operation>
+        <value>New,Change,Deactivate CRM User</value>
+    </filters>
+    <label>Access Requests Completed</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>ZVP_Allow_Edit_Staff_Assignments</name>
+    </customPermissions>
+    <description>Give Owners and Managers access to Edit Staff Assignments</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Edit Staff Assignments</label>
+</PermissionSet>

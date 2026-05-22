@@ -1,0 +1,2 @@
+<apex:page controller="zvp_PageRedirect" action="{!virtualEnv_urlRedirection}">
+</apex:page>

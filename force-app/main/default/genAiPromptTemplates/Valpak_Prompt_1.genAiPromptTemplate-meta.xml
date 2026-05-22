@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Test Prompt</description>
+    <developerName>Valpak_Prompt_1</developerName>
+    <masterLabel>Valpak Prompt 1</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>as a Accounting Team, Find the Acconts Primary Chartgent Order and allow to Create Chargent Transaction for Cash, Check, Credit Card Payment Methods{!$Input:Chargent_Transaction.ChargentOrders__Amount__c}.{!$Input:Chargent_Order.ChargentOrders__Account__r.Name} {!$Input:Chargent_Order.Name} {!$Input:Chargent_Transaction.ChargentOrders__Payment_Method__c}
+</content>
+        <inputs>
+            <apiName>Take_Payment</apiName>
+            <definition>SOBJECT://blng__Payment__c</definition>
+            <masterLabel>Take Payment</masterLabel>
+            <referenceName>Input:Take_Payment</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Chargent_Order</apiName>
+            <definition>SOBJECT://ChargentOrders__ChargentOrder__c</definition>
+            <masterLabel>Chargent Order</masterLabel>
+            <referenceName>Input:Chargent_Order</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>Chargent_Transaction</apiName>
+            <definition>SOBJECT://ChargentOrders__Transaction__c</definition>
+            <masterLabel>Chargent Transaction</masterLabel>
+            <referenceName>Input:Chargent_Transaction</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT35Turbo</primaryModel>
+        <status>Draft</status>
+        <versionIdentifier>qh4vQUQUvI2arABV2VIBe84vbmiCV+4sozdpzlMGdtg=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

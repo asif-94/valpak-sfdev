@@ -1,0 +1,12 @@
+/* contractTable.css */
+.consent-pill {
+    display: inline-block;
+    margin-right: 0.5rem;
+    position: relative;
+}
+.slds-popover {
+    position: absolute;
+    z-index: 10;
+    width: 200px;
+    top: 30px; /* below badge */
+}

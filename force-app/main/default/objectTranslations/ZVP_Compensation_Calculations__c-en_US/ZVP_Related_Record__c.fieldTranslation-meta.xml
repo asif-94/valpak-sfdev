@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Related Id for Delta Records --></help>
+    <label><!-- Related Record --></label>
+    <name>ZVP_Related_Record__c</name>
+    <relationshipLabel><!-- Compensation Calculations --></relationshipLabel>
+</CustomFieldTranslation>

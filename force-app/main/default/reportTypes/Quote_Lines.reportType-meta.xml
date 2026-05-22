@@ -1,0 +1,1604 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>SBQQ__QuoteLine__c</baseObject>
+    <category>quotes</category>
+    <deployed>true</deployed>
+    <description>QL</description>
+    <label>Quote Lines</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>% Change</displayNameOverride>
+            <field>ZVP_List_Price_Change_Per__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Name</displayNameOverride>
+            <field>ZVP_Account_Name__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Additional Disc.</displayNameOverride>
+            <field>SBQQ__AdditionalDiscount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Additional Disc. (%)</displayNameOverride>
+            <field>SBQQ__Discount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Additional Disc. (Amt)</displayNameOverride>
+            <field>SBQQ__AdditionalDiscountAmount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>AdditionalDiscountUnit</displayNameOverride>
+            <field>AdditionalDiscountUnit__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Additional Quantity</displayNameOverride>
+            <field>SBQQ__AdditionalQuantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Ad Request</displayNameOverride>
+            <field>ZVP_Ad_Request__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Aggregated Quantity</displayNameOverride>
+            <field>ZVP_Aggregated_Quantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Aggregate Quantity</displayNameOverride>
+            <field>ZVP_Aggregate_Quantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Allow Asset Refunds</displayNameOverride>
+            <field>SBQQ__AllowAssetRefund__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Approval</displayNameOverride>
+            <field>ZVP_Approval_Needed_Icon__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Approval Required</displayNameOverride>
+            <field>ZVP_Approval_Required__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Approval Threshold Exceeded</displayNameOverride>
+            <field>ZVP_Approval_Threshold_Exceeded__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Batch Quantity</displayNameOverride>
+            <field>SBQQ__BatchQuantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billable Unit Price</displayNameOverride>
+            <field>blng__BillableUnitPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Frequency</displayNameOverride>
+            <field>SBQQ__BillingFrequency__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Type</displayNameOverride>
+            <field>SBQQ__BillingType__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Block Price</displayNameOverride>
+            <field>SBQQ__BlockPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bundled</displayNameOverride>
+            <field>SBQQ__Bundled__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Call Tracking Type</displayNameOverride>
+            <field>ZVP_Call_Tracking_Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Campaign Type</displayNameOverride>
+            <field>ZVP_Campaign_Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Carry-Over Line</displayNameOverride>
+            <field>SBQQ__CarryoverLine__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Type</displayNameOverride>
+            <field>SBQQ__ChargeType__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commissionable</displayNameOverride>
+            <field>ZVP_Commissionable__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commission Group</displayNameOverride>
+            <field>ZVP_Commission_Group__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component Cost</displayNameOverride>
+            <field>SBQQ__ComponentCost__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component Discounted By Package</displayNameOverride>
+            <field>SBQQ__ComponentDiscountedByPackage__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component List Total</displayNameOverride>
+            <field>SBQQ__ComponentListTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component Net Total</displayNameOverride>
+            <field>SBQQ__ComponentTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component Percent of Total Scope</displayNameOverride>
+            <field>SBQQ__ComponentSubscriptionScope__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Diff Type</displayNameOverride>
+            <field>ZVP_Rate_Diff_Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Diff $</displayNameOverride>
+            <field>ZVP_Rate_Diff__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component Uplifted By Package</displayNameOverride>
+            <field>SBQQ__ComponentUpliftedByPackage__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component Visibility</displayNameOverride>
+            <field>SBQQ__ComponentVisibility__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Compound Discount (%)</displayNameOverride>
+            <field>SBQQ__CompoundDiscountRate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Configuration Required</displayNameOverride>
+            <field>SBQQ__ConfigurationRequired__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Contracted Price</displayNameOverride>
+            <field>SBQQ__ContractedPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Cost</displayNameOverride>
+            <field>SBQQ__Cost__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Cost Editable</displayNameOverride>
+            <field>SBQQ__CostEditable__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Curr User Profile</displayNameOverride>
+            <field>ZVP_Curr_User_Profile__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Customer Total</displayNameOverride>
+            <field>SBQQ__CustomerTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Customer Unit Price</displayNameOverride>
+            <field>SBQQ__CustomerPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Decommission Button Used</displayNameOverride>
+            <field>ZVP_Decommission_Button_Used__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Default Subscription Months</displayNameOverride>
+            <field>ZVP_Default_Subscription_Months__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Default Subscription Term</displayNameOverride>
+            <field>SBQQ__DefaultSubscriptionTerm__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Description</displayNameOverride>
+            <field>SBQQ__Description__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Discount Schedule</displayNameOverride>
+            <field>SBQQ__DiscountSchedule__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Discount Schedule Type</displayNameOverride>
+            <field>SBQQ__DiscountScheduleType__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Discount Tier</displayNameOverride>
+            <field>SBQQ__DiscountTier__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Dist</displayNameOverride>
+            <field>ZVP_Dist__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Dist Review Required</displayNameOverride>
+            <field>ZVP_Dist_Review_Required__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Distribution_Selection</displayNameOverride>
+            <field>ZVP_Distribution_Selection__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Distribution Type</displayNameOverride>
+            <field>ZVP_Distribution_Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Distributor Discount</displayNameOverride>
+            <field>SBQQ__DistributorDiscount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>DocumentCurrencySymbol</displayNameOverride>
+            <field>DocumentCurrencySymbol__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Do Not Fire</displayNameOverride>
+            <field>ZVP_Do_Not_Fire__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Dynamic Option ID</displayNameOverride>
+            <field>SBQQ__DynamicOptionId__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Earliest Valid Amendment Start Date</displayNameOverride>
+            <field>SBQQ__EarliestValidAmendmentStartDate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Effective End Date</displayNameOverride>
+            <field>SBQQ__EffectiveEndDate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Effective Quantity</displayNameOverride>
+            <field>SBQQ__EffectiveQuantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Effective Start Date</displayNameOverride>
+            <field>SBQQ__EffectiveStartDate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Effective Subscription Term</displayNameOverride>
+            <field>SBQQ__EffectiveSubscriptionTerm__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>End Date</displayNameOverride>
+            <field>SBQQ__EndDate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>End Date before Start Date</displayNameOverride>
+            <field>ZVP_End_Date_before_Start_Date__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>End Date From Distribution</displayNameOverride>
+            <field>ZVP_EndDateFromDistribution__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Estimated Tax</displayNameOverride>
+            <field>ZVP_Estimated_Tax__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Estimated Tax Rate</displayNameOverride>
+            <field>ZVP_Estimated_Tax_Rate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Existing</displayNameOverride>
+            <field>SBQQ__Existing__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Favorite</displayNameOverride>
+            <field>SBQQ__Favorite__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise Id</displayNameOverride>
+            <field>ZVP_Franchise_Id__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise Name</displayNameOverride>
+            <field>ZVP_Franchise_Name__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Franchise Using Billing</displayNameOverride>
+            <field>ZVP_Franchise_Using_Billing__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Generate Contracted Price</displayNameOverride>
+            <field>SBQQ__GenerateContractedPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Gross Profit</displayNameOverride>
+            <field>SBQQ__GrossProfit__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Group</displayNameOverride>
+            <field>SBQQ__Group__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Guidance</displayNameOverride>
+            <field>SBQQ__Guidance__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Has Consumption Schedules</displayNameOverride>
+            <field>SBQQ__HasConsumptionSchedule__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Has NTA Update</displayNameOverride>
+            <field>ZVP_Has_NTA_Update__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Hidden</displayNameOverride>
+            <field>SBQQ__Hidden__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Imprinting</displayNameOverride>
+            <field>ZVP_Imprinting__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>In Blue Envelope</displayNameOverride>
+            <field>ZVP_In_Blue_Envelope__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Incomplete</displayNameOverride>
+            <field>SBQQ__Incomplete__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Investment</displayNameOverride>
+            <field>ZVP_Investment__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Description</displayNameOverride>
+            <field>ZVP_Invoice_Description__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>is Minimum Rate met</displayNameOverride>
+            <field>ZVP_is_Minimum_Rate_met__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Is Qty greater than Options max Qty</displayNameOverride>
+            <field>ZVP_Is_Qty_greater_than_Options_max_Qty__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Is Qty less than Options min Qty</displayNameOverride>
+            <field>ZVP_Is_Qty_less_than_Options_min_Qty__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Is Qty less than Product min Qty</displayNameOverride>
+            <field>ZVP_Is_Qty_less_than_Product_min_Qty__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Is Start Date less Prod Min Start</displayNameOverride>
+            <field>ZVP_Is_Start_Date_less_Prod_Min_Start__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Late Request</displayNameOverride>
+            <field>ZVP_Late_Request_Text__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Line Name</displayNameOverride>
+            <field>Name</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Line Needs Sales Line Header</displayNameOverride>
+            <field>ZVP_Line_Needs_Sales_Line_Header__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>List ID</displayNameOverride>
+            <field>ZVP_List_ID__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>List Price Different</displayNameOverride>
+            <field>ZVP_List_Price_Different__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>List Request</displayNameOverride>
+            <field>ZVP_List_Request__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>List Total</displayNameOverride>
+            <field>SBQQ__ListTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>List Unit Price</displayNameOverride>
+            <field>SBQQ__ListPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Lock Amendment Record</displayNameOverride>
+            <field>ZVP_Lock_Amendment_Record__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Markup</displayNameOverride>
+            <field>SBQQ__Markup__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Markup (%)</displayNameOverride>
+            <field>SBQQ__MarkupRate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Markup (Amt)</displayNameOverride>
+            <field>SBQQ__MarkupAmount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Maximum List Unit Price</displayNameOverride>
+            <field>SBQQ__MaximumPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Minimum List Unit Price</displayNameOverride>
+            <field>SBQQ__MinimumPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Minimum Rate</displayNameOverride>
+            <field>ZVP_Minimum_Rate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Misc Charge Other Type</displayNameOverride>
+            <field>ZVP_Misc_Charge_Other_Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Misc Charge Type</displayNameOverride>
+            <field>ZVP_Misc_Charge_Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Multi</displayNameOverride>
+            <field>ZVP_Multclient__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Net Total</displayNameOverride>
+            <field>SBQQ__NetTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Net Total</displayNameOverride>
+            <field>ZVP_Monthly_Investment_Output__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Net Unit Price</displayNameOverride>
+            <field>SBQQ__NetPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Non Discountable</displayNameOverride>
+            <field>SBQQ__NonDiscountable__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Non Partner Discountable</displayNameOverride>
+            <field>SBQQ__NonPartnerDiscountable__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Non Promotional Price</displayNameOverride>
+            <field>ZVP_Non_Promotional_Price__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>NTA and Distribution Difference</displayNameOverride>
+            <field>ZVP_NTA_and_Distribution_Difference__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Null Rate Card</displayNameOverride>
+            <field>ZVP_Null_Rate_Card__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Number</displayNameOverride>
+            <field>SBQQ__Number__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Number of Terms</displayNameOverride>
+            <field>ZVP_Number_Terms__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Optimization Service</displayNameOverride>
+            <field>ZVP_Optimization_Service__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Optional</displayNameOverride>
+            <field>SBQQ__Optional__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Discount (%)</displayNameOverride>
+            <field>SBQQ__OptionDiscount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Discount (Amt)</displayNameOverride>
+            <field>SBQQ__OptionDiscountAmount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Level</displayNameOverride>
+            <field>SBQQ__OptionLevel__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Type</displayNameOverride>
+            <field>SBQQ__OptionType__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original Price</displayNameOverride>
+            <field>SBQQ__OriginalPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original Quantity</displayNameOverride>
+            <field>SBQQ__BundledQuantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original Quote Line Id</displayNameOverride>
+            <field>SBQQ__OriginalQuoteLineId__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original Quote Line Start Date</displayNameOverride>
+            <field>ZVP_Original_Quote_Line_Start_Date__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original Unit Cost</displayNameOverride>
+            <field>SBQQ__OriginalUnitCost__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package</displayNameOverride>
+            <field>SBQQ__Bundle__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package Cost</displayNameOverride>
+            <field>SBQQ__PackageCost__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package List Total</displayNameOverride>
+            <field>SBQQ__PackageListTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package Product Code</displayNameOverride>
+            <field>SBQQ__PackageProductCode__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package Product Description</displayNameOverride>
+            <field>SBQQ__PackageProductDescription__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package Total</displayNameOverride>
+            <field>SBQQ__PackageTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Clone Id</displayNameOverride>
+            <field>ZVP_ParentCloneId__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Discount Promotion</displayNameOverride>
+            <field>ZVP_Parent_Discount_Promotion__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Family</displayNameOverride>
+            <field>ZVP_Parent_Family__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Line Qty</displayNameOverride>
+            <field>ZVP_Parent_Line_Qty__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Sales Line Header</displayNameOverride>
+            <field>ZVP_Parent_Sales_Line_Header__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Discount</displayNameOverride>
+            <field>SBQQ__PartnerDiscount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Total</displayNameOverride>
+            <field>SBQQ__PartnerTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Unit Price</displayNameOverride>
+            <field>SBQQ__PartnerPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Part of Amendment</displayNameOverride>
+            <field>ZVP_Part_of_Amendment__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Percent of Total (%)</displayNameOverride>
+            <field>SBQQ__SubscriptionPercent__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Percent of Total Base</displayNameOverride>
+            <field>SBQQ__SubscriptionBase__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Percent of Total Category</displayNameOverride>
+            <field>SBQQ__SubscriptionCategory__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Percent of Total Scope</displayNameOverride>
+            <field>SBQQ__SubscriptionScope__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Percent of Total Target Price</displayNameOverride>
+            <field>SBQQ__SubscriptionTargetPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Previous Segment Regular Price</displayNameOverride>
+            <field>SBQQ__PreviousSegmentPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Previous Segment Uplift</displayNameOverride>
+            <field>SBQQ__PreviousSegmentUplift__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Prev Price</displayNameOverride>
+            <field>ZVP_Previous_Sale_List_Price__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pricebook Entry Id</displayNameOverride>
+            <field>SBQQ__PricebookEntryId__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Price Dimension</displayNameOverride>
+            <field>SBQQ__Dimension__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Price Editable</displayNameOverride>
+            <field>SBQQ__PriceEditable__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pricing Method</displayNameOverride>
+            <field>SBQQ__PricingMethod__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pricing Method Editable</displayNameOverride>
+            <field>SBQQ__PricingMethodEditable__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Print and Hold</displayNameOverride>
+            <field>ZVP_Print_and_Hold__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Print Dist Qty</displayNameOverride>
+            <field>ZVP_Print_Dist_Qty__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Print Minimum</displayNameOverride>
+            <field>ZVP_Print_Minimum__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Volume</displayNameOverride>
+            <field>ZVP_Print_Quantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Prior Quantity</displayNameOverride>
+            <field>SBQQ__PriorQuantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product</displayNameOverride>
+            <field>SBQQ__Product__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Code</displayNameOverride>
+            <field>SBQQ__ProductCode__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Display</displayNameOverride>
+            <field>ZVP_Product_Display__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Family</displayNameOverride>
+            <field>SBQQ__ProductFamily__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Name</displayNameOverride>
+            <field>SBQQ__ProductName__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Option</displayNameOverride>
+            <field>SBQQ__ProductOption__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Output</displayNameOverride>
+            <field>ZVP_Product_Output__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Subscription Type</displayNameOverride>
+            <field>SBQQ__ProductSubscriptionType__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Promo Applied</displayNameOverride>
+            <field>ZVP_Promo_Applied__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Promotion</displayNameOverride>
+            <field>ZVP_Discount_Promotion__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Prorated List Price</displayNameOverride>
+            <field>SBQQ__ProratedListPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Prorated Unit Price</displayNameOverride>
+            <field>SBQQ__ProratedPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Prorate Multiplier</displayNameOverride>
+            <field>SBQQ__ProrateMultiplier__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quantity</displayNameOverride>
+            <field>SBQQ__Quantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quantity  Increments</displayNameOverride>
+            <field>ZVP_Quantity_Increments__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quantity Output</displayNameOverride>
+            <field>ZVP_Quantity_Output__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote</displayNameOverride>
+            <field>SBQQ__Quote__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line Discount Threshold</displayNameOverride>
+            <field>ZVP_Quote_Line_Discount_Threshold__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line ID</displayNameOverride>
+            <field>Id</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line Type</displayNameOverride>
+            <field>ZVP_Quote_Line_Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Start Date</displayNameOverride>
+            <field>ZVP_Quote_Start_Date__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Card</displayNameOverride>
+            <field>ZVP_Rate_Card_Price__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Card</displayNameOverride>
+            <field>ZVP_Rate_Card_Price_Output__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Card Approval Required</displayNameOverride>
+            <field>ZVP_Rate_Card_Approval_Required__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Card Percentage</displayNameOverride>
+            <field>ZVP_Rate_Card_Percentage__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Card Price Comparison</displayNameOverride>
+            <field>ZVP_Rate_Card_Price_Comparison__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Card Product Code</displayNameOverride>
+            <field>ZVP_Rate_Card_Product_Code__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rate Increase</displayNameOverride>
+            <field>ZVP_Rate_Increase__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Regular Total</displayNameOverride>
+            <field>SBQQ__RegularTotal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Regular Unit Price</displayNameOverride>
+            <field>SBQQ__RegularPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Renewal</displayNameOverride>
+            <field>SBQQ__Renewal__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Renewed Asset</displayNameOverride>
+            <field>SBQQ__RenewedAsset__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Renewed Subscription</displayNameOverride>
+            <field>SBQQ__RenewedSubscription__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Required By</displayNameOverride>
+            <field>SBQQ__RequiredBy__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Requires Digital Product</displayNameOverride>
+            <field>ZVP_Requires_Digital_Product__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Sales Campaign Name</displayNameOverride>
+            <field>ZVP_Sales_Campaign_Name__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Sales Line Header</displayNameOverride>
+            <field>ZVP_Sales_Line_Header__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Sales Promo</displayNameOverride>
+            <field>ZVP_Sales_Promo__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Schedule Allowed</displayNameOverride>
+            <field>ZVP_Schedule_Allowed__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Segment Index</displayNameOverride>
+            <field>SBQQ__SegmentIndex__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Segment Key</displayNameOverride>
+            <field>SBQQ__SegmentKey__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Segment Label</displayNameOverride>
+            <field>SBQQ__SegmentLabel__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Selective Targeting</displayNameOverride>
+            <field>ZVP_Selective_Targeting__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Source</displayNameOverride>
+            <field>SBQQ__Source__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Special Price</displayNameOverride>
+            <field>SBQQ__SpecialPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Special Price Description</displayNameOverride>
+            <field>SBQQ__SpecialPriceDescription__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Special Price Type</displayNameOverride>
+            <field>SBQQ__SpecialPriceType__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Staff Sales Header</displayNameOverride>
+            <field>ZVP_Staff_Sales_Header__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Start Date</displayNameOverride>
+            <field>SBQQ__StartDate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Start Date From Distribution</displayNameOverride>
+            <field>ZVP_StartDateFromDistribution__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Start Days</displayNameOverride>
+            <field>ZVP_Start_Days__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscribed Asset IDs</displayNameOverride>
+            <field>SBQQ__SubscribedAssetIds__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscription Pricing</displayNameOverride>
+            <field>SBQQ__SubscriptionPricing__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscription Term</displayNameOverride>
+            <field>SBQQ__SubscriptionTerm__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscription Type</displayNameOverride>
+            <field>SBQQ__SubscriptionType__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Supplement and Bulk Price</displayNameOverride>
+            <field>ZVP_Supplement_and_Bulk_Price__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Taxable</displayNameOverride>
+            <field>SBQQ__Taxable__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Tax code</displayNameOverride>
+            <field>SBQQ__TaxCode__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Term Discount</displayNameOverride>
+            <field>SBQQ__TermDiscount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Term Discount Schedule</displayNameOverride>
+            <field>SBQQ__TermDiscountSchedule__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Term Discount Tier</displayNameOverride>
+            <field>SBQQ__TermDiscountTier__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Today</displayNameOverride>
+            <field>ZVP_Today__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Discount (%)</displayNameOverride>
+            <field>SBQQ__TotalDiscountRate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Discount (Amt)</displayNameOverride>
+            <field>SBQQ__TotalDiscountAmount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unit Cost</displayNameOverride>
+            <field>SBQQ__UnitCost__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unprorated Net Price</displayNameOverride>
+            <field>SBQQ__UnproratedNetPrice__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Upgraded Asset</displayNameOverride>
+            <field>SBQQ__UpgradedAsset__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Upgraded Quantity</displayNameOverride>
+            <field>SBQQ__UpgradedQuantity__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Upgraded Subscription</displayNameOverride>
+            <field>SBQQ__UpgradedSubscription__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Uplift</displayNameOverride>
+            <field>SBQQ__Uplift__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Uplift (Amt)</displayNameOverride>
+            <field>SBQQ__UpliftAmount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Versioning</displayNameOverride>
+            <field>ZVP_Versioning__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Volume Discount</displayNameOverride>
+            <field>SBQQ__VolumeDiscount__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Account Ext ID</displayNameOverride>
+            <field>SBQQ__Quote__c.ZVP_Account_Ext_ID__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Start Date</displayNameOverride>
+            <field>SBQQ__Quote__c.SBQQ__StartDate__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Status</displayNameOverride>
+            <field>SBQQ__Quote__c.SBQQ__Status__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Type</displayNameOverride>
+            <field>SBQQ__Quote__c.SBQQ__Type__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Quote Number</displayNameOverride>
+            <field>SBQQ__Quote__c.Name</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Franchise Status</displayNameOverride>
+            <field>SBQQ__Quote__c.ZVP_Franchise_Status__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Owner</displayNameOverride>
+            <field>SBQQ__Quote__c.Owner</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Sales Rep</displayNameOverride>
+            <field>SBQQ__Quote__c.SBQQ__SalesRep__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Contracted Price : Contract</displayNameOverride>
+            <field>SBQQ__ContractedPrice__c.SBQQ__Contract__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Contracted Price : Contract : Contract Term (months)</displayNameOverride>
+            <field>SBQQ__ContractedPrice__c.SBQQ__Contract__c.ContractTerm</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Account : Account Ext ID</displayNameOverride>
+            <field>SBQQ__Quote__c.SBQQ__Account__c.ZVP_External_ID__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Account : Billing Address</displayNameOverride>
+            <field>SBQQ__Quote__c.SBQQ__Account__c.BillingAddress</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Quote : Account : Shipping Address</displayNameOverride>
+            <field>SBQQ__Quote__c.SBQQ__Account__c.ShippingAddress</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Sales Line Header : Name</displayNameOverride>
+            <field>ZVP_Sales_Line_Header__c.Name</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Sales Line Header : Sales Line Header ID</displayNameOverride>
+            <field>ZVP_Sales_Line_Header__c.Id</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Required By : Sales Line Header</displayNameOverride>
+            <field>SBQQ__RequiredBy__c.ZVP_Sales_Line_Header__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Required By : Sales Line Header : Sales Line Header ID</displayNameOverride>
+            <field>SBQQ__RequiredBy__c.ZVP_Sales_Line_Header__c.Id</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line : Required By : Sales Line Header : Name</displayNameOverride>
+            <field>SBQQ__RequiredBy__c.ZVP_Sales_Line_Header__c.Name</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__Quote__c.ZVP_Internal_Notes__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Ad_Req_Material_Code__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Pagination_Notes__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Artwork_Initiation_Fee_Positive_Qty__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Earliest_Order_Deadline__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Product_Auto_Renew__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Customer_Order_Number__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Sales_Campaign_Lookup_Formula__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ZVP_Allow_Campaign_Set_Up_Fee_Change__c</field>
+            <table>SBQQ__QuoteLine__c</table>
+        </columns>
+        <masterLabel>Quote Lines</masterLabel>
+    </sections>
+</ReportType>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- What products/services are to be featured on creative? --></help>
+    <label><!-- Products/services will be featured? --></label>
+    <name>ZVP_Products_services_will_be_featured__c</name>
+    <picklistValues>
+        <masterLabel>Clipp</masterLabel>
+        <translation><!-- Clipp --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PlusOne+</masterLabel>
+        <translation><!-- PlusOne+ --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solo</masterLabel>
+        <translation><!-- Solo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak</masterLabel>
+        <translation><!-- Valpak --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

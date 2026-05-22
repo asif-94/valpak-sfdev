@@ -1,0 +1,7 @@
+<!--
+ - Created by aturner on 2019-03-12.
+ - Used to notify parent that some data was modified to invoke a dirty check
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_CommissionManagementChanged_EV">
+</aura:event>

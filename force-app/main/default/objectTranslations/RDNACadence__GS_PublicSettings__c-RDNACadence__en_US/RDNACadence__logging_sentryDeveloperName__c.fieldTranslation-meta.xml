@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The DeveloperName of the Sentry_Config__mdt entry to use for configuration. --></help>
+    <label><!-- &lt;Logging&gt; Sentry developer name --></label>
+    <name>RDNACadence__logging_sentryDeveloperName__c</name>
+</CustomFieldTranslation>

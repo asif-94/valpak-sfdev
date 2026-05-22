@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Salesforce Billing payment record associated to this payment transaction --></help>
+    <label><!-- Salesforce Billing Payment --></label>
+    <name>ZVP_Salesforce_Billing_Payment__c</name>
+    <relationshipLabel><!-- Chargent Transactions --></relationshipLabel>
+</CustomFieldTranslation>

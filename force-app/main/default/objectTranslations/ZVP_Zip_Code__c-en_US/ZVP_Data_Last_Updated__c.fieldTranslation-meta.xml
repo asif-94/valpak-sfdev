@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Most recent date counts changed --></help>
+    <label><!-- Data Last Updated --></label>
+    <name>ZVP_Data_Last_Updated__c</name>
+</CustomFieldTranslation>

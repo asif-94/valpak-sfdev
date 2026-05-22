@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Error</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>Error:  The event was not created.  See below for details.
+{!$Flow.FaultMessage}
+</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Success_Response</name>
+        <elementSubtype>AddPromptInstructions</elementSubtype>
+        <label>Success Response</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Output.Prompt</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>The event was successfully created.  &lt;a href=&quot;{!fxNewEventURL}&quot; target=&quot;_blank&quot;&gt;Click here&lt;/a&gt; to view the created Event.
+</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AI_Subflow_Create_Agentforce_Log_Record_Flow_1</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Lead_or_Contact</name>
+        <label>Lead or Contact?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Lead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Input.RecordId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00Q</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Lead_Record_Info</targetReference>
+            </connector>
+            <label>Lead</label>
+        </rules>
+        <rules>
+            <name>Contact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Input.RecordId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>003</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Contact_Record_Info</targetReference>
+            </connector>
+            <label>Contact</label>
+        </rules>
+    </decisions>
+    <description>Creates a Meeting Event using a Prompt Template and Agentforce Action</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxCombinedDateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE(
+  TEXT(YEAR({!fxConvertDate})) &amp; &quot;-&quot; &amp;
+  TEXT(MONTH({!fxConvertDate})) &amp; &quot;-&quot; &amp;
+  TEXT(DAY({!fxConvertDate})) &amp; &quot; &quot; &amp;
+  TEXT(HOUR({!fxConvertTime})) &amp; &quot;:&quot; &amp;
+  TEXT(MINUTE({!fxConvertTime})) &amp; &quot;:&quot; &amp;
+  TEXT(SECOND({!fxConvertTime}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>fxConvertDate</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!$Input.Date})</expression>
+    </formulas>
+    <formulas>
+        <name>fxConvertTime</name>
+        <dataType>Time</dataType>
+        <expression>TIMEVALUE({!$Input.Time})</expression>
+    </formulas>
+    <formulas>
+        <name>fxNewEventURL</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_260})) &amp; {!Create_Event.Id}</expression>
+    </formulas>
+    <formulas>
+        <name>fxSubjectwName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  BEGINS($Input.RecordId, &quot;003&quot;),
+  &quot;Meeting - &quot; &amp; {!Get_Contact_Record_Info.FirstName} &amp; &quot; &quot; &amp; {!Get_Contact_Record_Info.LastName} &amp; &quot; - &quot; &amp; {!Get_Contact_Record_Info.Account.Name} ,
+  IF(
+    BEGINS($Input.RecordId, &quot;00Q&quot;),
+    &quot;Meeting - &quot; &amp; {!Get_Lead_Record_Info.FirstName} &amp; &quot; &quot; &amp; {!Get_Lead_Record_Info.LastName} &amp; &quot; - &quot; &amp; {!Get_Lead_Record_Info.Company} ,
+    &quot;&quot;
+  )
+)</expression>
+    </formulas>
+    <interviewLabel>AI: Create Meeting Event {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>AI: Create Meeting Event</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>PromptFlow</processType>
+    <recordCreates>
+        <name>Create_Event</name>
+        <label>Create Event</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Success_Response</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>*Event created by AI Agent*</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DurationInMinutes</field>
+            <value>
+                <numberValue>60.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StartDateTime</field>
+            <value>
+                <elementReference>fxCombinedDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>fxSubjectwName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Appt</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>Get_Contact_Record_Info.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Event</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Contact_Record_Info</name>
+        <label>Get Contact Record Info</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Event</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Lead_Record_Info</name>
+        <label>Get Lead Record Info</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Event</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_User_Record</name>
+        <label>Get User Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Lead_or_Contact</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <capabilityTypes>
+            <name>FlexTemplate://Create_Event_Activity</name>
+            <capabilityName>FlexTemplate://Create_Event_Activity</capabilityName>
+            <inputs>
+                <name>Time_Zone</name>
+                <capabilityInputName>Time_Zone</capabilityInputName>
+                <dataType>String</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+            <inputs>
+                <name>Time</name>
+                <capabilityInputName>Time</capabilityInputName>
+                <dataType>String</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+            <inputs>
+                <name>Date</name>
+                <capabilityInputName>Date</capabilityInputName>
+                <dataType>String</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+            <inputs>
+                <name>RecordId</name>
+                <capabilityInputName>RecordId</capabilityInputName>
+                <dataType>String</dataType>
+                <isCollection>false</isCollection>
+            </inputs>
+        </capabilityTypes>
+        <connector>
+            <targetReference>Get_User_Record</targetReference>
+        </connector>
+        <triggerType>Capability</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>AI_Subflow_Create_Agentforce_Log_Record_Flow_1</name>
+        <label>AI: Subflow - Create Agentforce Log Record Flow 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>AI_Subflow_Create_Agentforce_Log_Record</flowName>
+        <inputAssignments>
+            <name>varActionType</name>
+            <value>
+                <stringValue>Log an Event</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varNotes</name>
+            <value>
+                <elementReference>ttLogNotes</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varRelatedRecordId</name>
+            <value>
+                <elementReference>$Input.RecordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <textTemplates>
+        <name>ttLogNotes</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>Created Event ID: {!Create_Event.Id}</text>
+    </textTemplates>
+</Flow>

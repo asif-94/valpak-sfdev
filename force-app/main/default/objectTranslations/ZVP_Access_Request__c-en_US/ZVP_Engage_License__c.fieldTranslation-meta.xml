@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Ability for Sales rep to receive real-time prospect engagement notifications in the Salesforce1 mobile app, giving them instant visibility into how prospects are engaging with product and marketing materials and grow their Pipeline. $25.00 Monthly Fee. --></help>
+    <label><!-- Engage License - $25.00 Extra --></label>
+    <name>ZVP_Engage_License__c</name>
+    <picklistValues>
+        <masterLabel>No</masterLabel>
+        <translation><!-- No --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yes</masterLabel>
+        <translation><!-- Yes --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

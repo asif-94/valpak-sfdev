@@ -1,0 +1,16 @@
+:host {
+    display: table-row;
+}
+.sticky-column {
+    position: sticky;
+    left: 0;
+    background-color: #f3f3f3; /* Optional: Matches SLDS gray bg */
+    z-index: 2; /* Make sure it's above other columns */
+    border-right: 1px solid #d8dde6; /* Optional: visual separation */
+}
+
+
+.deadline-today {
+    color: red !important;
+    font-weight: 700;
+}

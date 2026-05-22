@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- &quot;The current recognition status of this transaction. Can be:
+Deferred
+Recognized&quot; -->
+    </help>
+    <label>Statut</label>
+    <name>blng__Status__c</name>
+</CustomFieldTranslation>

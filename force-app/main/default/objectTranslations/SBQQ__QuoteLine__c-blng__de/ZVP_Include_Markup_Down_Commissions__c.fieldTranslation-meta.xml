@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Include Markup/Down Commissions will Calc Markup/Down for Estimate, Actual Commissions --></help>
+    <label><!-- Include Markup/Down Commissions --></label>
+    <name>ZVP_Include_Markup_Down_Commissions__c</name>
+</CustomFieldTranslation>

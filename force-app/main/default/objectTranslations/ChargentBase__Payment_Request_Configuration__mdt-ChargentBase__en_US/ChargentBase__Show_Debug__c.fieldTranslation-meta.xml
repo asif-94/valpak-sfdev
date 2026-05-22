@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Wen set to true an email notification record with the request / response for the Gateway is created for each attempted payment via payment request --></help>
+    <label><!-- Show Debug --></label>
+    <name>ChargentBase__Show_Debug__c</name>
+</CustomFieldTranslation>

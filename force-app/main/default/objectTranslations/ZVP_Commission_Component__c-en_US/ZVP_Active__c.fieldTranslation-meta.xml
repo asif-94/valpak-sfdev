@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This indicates that this Commission Component record is active. This Active Flag will be used to Copy Template from Account -&gt;Staff Level. This Flag will not be considered in Commission Calc Logic. --></help>
+    <label><!-- Active --></label>
+    <name>ZVP_Active__c</name>
+</CustomFieldTranslation>

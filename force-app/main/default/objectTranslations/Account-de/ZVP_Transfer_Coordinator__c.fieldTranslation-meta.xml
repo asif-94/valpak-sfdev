@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Lead or Account Transfer Coordinator --></help>
+    <label><!-- Transfer Coordinator --></label>
+    <name>ZVP_Transfer_Coordinator__c</name>
+    <relationshipLabel><!-- Accounts (Transfer Coordinator) --></relationshipLabel>
+</CustomFieldTranslation>

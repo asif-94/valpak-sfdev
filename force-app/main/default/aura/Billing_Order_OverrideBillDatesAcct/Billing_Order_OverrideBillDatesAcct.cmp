@@ -1,0 +1,56 @@
+<!--
+ - Created by aturner on 10/25/18.
+ -->
+
+<aura:component
+    description="Billing_Order_OverrideBillDatesAcct"
+    implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,flexipage:availableForAllPageTypes"
+    extends="c:DataService"
+>
+
+    <ltng:require scripts="{!join(',', $Resource.CPQ_Utils, $Resource.lodash, $Resource.momentjs)}" afterScriptsLoaded="{!c.doInit}" />
+
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="contracts" type="List" default="[]"/>
+    <aura:attribute name="activeContract" type="string" />
+    <aura:attribute name="loading" type="boolean" default="true" />
+    <aura:attribute name="errorMessage" type="string" />
+   <!-- <aura:attribute name="excludeCompleted" type="Boolean" default="true"/>-->
+
+    <aura:if isTrue="{! v.loading }">
+        <lightning:spinner variant="brand" size="large" alternativeText="loading" />
+    </aura:if>
+
+    <div> 
+
+        <aura:if isTrue="{!v.errorMessage}">
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_error" role="status">
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small">{!v.errorMessage}</h2>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+
+        <!--
+        <span class="slds-align_absolute-center">
+            
+            <lightning:select aura:id="select" name="select" label="Select a Contract" value="{!v.activeContract}" onchange="{!c.onChange}">
+                <aura:iteration items="{!v.contracts}" var="contract">
+                    <option text="{!contract.label}" value="{!contract.Id}" selected="{!contract.Id == activeContract}"></option>
+                </aura:iteration>
+            </lightning:select>
+        
+            <ui:inputCheckbox aura:id="checkbox" label="Exclude Completed Bundles" change="{!c.onCheck}" value="{!v.excludeCompleted}"/>
+        </span>
+        -->
+
+    </div>
+
+    <aura:if isTrue="{!v.activeContract}">
+        <c:Billing_Order_OverrideBillDates recordId="{!v.recordId}" sObjectName="Account" />
+    </aura:if>
+
+</aura:component>

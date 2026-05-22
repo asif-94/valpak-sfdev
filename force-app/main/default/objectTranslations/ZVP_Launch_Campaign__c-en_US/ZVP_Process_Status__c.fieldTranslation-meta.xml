@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Launch Order Process Steps --></help>
+    <label><!-- Process Status --></label>
+    <name>ZVP_Process_Status__c</name>
+    <picklistValues>
+        <masterLabel>Business Error</masterLabel>
+        <translation><!-- Business Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Completed</masterLabel>
+        <translation><!-- Completed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Distribution</masterLabel>
+        <translation><!-- Distribution --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Error</masterLabel>
+        <translation><!-- Error --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finalized</masterLabel>
+        <translation><!-- Finalized --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Initialized</masterLabel>
+        <translation><!-- Initialized --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation><!-- Pending --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote Header</masterLabel>
+        <translation><!-- Quote Header --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quote Lines</masterLabel>
+        <translation><!-- Quote Lines --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Validated</masterLabel>
+        <translation><!-- Validated --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

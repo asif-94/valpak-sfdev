@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SOLO_Cancelled_Status_Bundles</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Contract__c</columns>
+    <columns>ZVP_Franchise_Name__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_Quantity__c</columns>
+    <columns>ZVP_Ad_Request__c</columns>
+    <columns>ZVP_Graphic_Order_Status__c</columns>
+    <columns>ZVP_List_Request__c</columns>
+    <columns>ZVP_List_Order_Status__c</columns>
+    <columns>ZVP_Pre_Payment_Completed__c</columns>
+    <columns>ZVP_ATF_Status__c</columns>
+    <columns>ZVP_Internal_Notes__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>equals</operation>
+        <value>Wrapper_SOLO</value>
+    </filters>
+    <filters>
+        <field>ZVP_ATF_Status__c</field>
+        <operation>equals</operation>
+        <value>Canceled</value>
+    </filters>
+    <label>SOLO Cancelled Status Bundles</label>
+    <sharedTo>
+        <group>Admin</group>
+        <group>Franchise_AR_Rep</group>
+        <group>Solo_Coordinator</group>
+    </sharedTo>
+</ListView>

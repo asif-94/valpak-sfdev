@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Lead&apos;s Franchise Description --></label>
+    <name>ZVP_Leads_Franchise_Description__c</name>
+</CustomFieldTranslation>

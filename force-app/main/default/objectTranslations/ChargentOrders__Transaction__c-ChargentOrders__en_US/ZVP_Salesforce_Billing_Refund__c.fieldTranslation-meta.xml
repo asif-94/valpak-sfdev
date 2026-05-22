@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This is the Salesforce Refund record that associates to the refund transaction. Only populated for Refund Transactions for Franchises on Salesforce Billing. --></help>
+    <label><!-- Salesforce Billing Refund --></label>
+    <name>ZVP_Salesforce_Billing_Refund__c</name>
+    <relationshipLabel><!-- Refund Transactions --></relationshipLabel>
+</CustomFieldTranslation>

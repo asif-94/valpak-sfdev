@@ -1,0 +1,20 @@
+<apex:page showHeader="false" sidebar="false">
+    <apex:includeLightning />
+
+    <div id="lwcContainer"></div>
+
+    <script>
+        var requestId = new URLSearchParams(window.location.search).get('req') || '';
+
+        $Lightning.use("c:paymentConsentApp", function() {
+            $Lightning.createComponent(
+                "c:paymentConsentWrapper",
+                { requestId: requestId },
+                "lwcContainer",
+                function(cmp) {
+                    console.log('LWC loaded');
+                }
+            );
+        });
+    </script>
+</apex:page>

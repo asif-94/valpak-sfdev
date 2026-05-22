@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Promotion__c</fullName>
+    <label>Promotion</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Business Booster</fullName>
+                <default>false</default>
+                <label>Business Booster</label>
+            </value>
+            <value>
+                <fullName>Business Builder</fullName>
+                <default>false</default>
+                <label>Business Builder</label>
+            </value>
+            <value>
+                <fullName>Charity</fullName>
+                <default>false</default>
+                <label>Charity</label>
+            </value>
+            <value>
+                <fullName>Dining</fullName>
+                <default>false</default>
+                <label>Dining</label>
+            </value>
+            <value>
+                <fullName>Entertainment/Retail</fullName>
+                <default>false</default>
+                <label>Entertainment/Retail</label>
+            </value>
+            <value>
+                <fullName>Neighborly Preferred Vendor Program</fullName>
+                <default>false</default>
+                <label>Neighborly Preferred Vendor Program</label>
+            </value>
+            <value>
+                <fullName>Reactivation</fullName>
+                <default>false</default>
+                <label>Reactivation</label>
+            </value>
+            <value>
+                <fullName>Seasonal</fullName>
+                <default>false</default>
+                <label>Seasonal</label>
+            </value>
+            <value>
+                <fullName>Standard</fullName>
+                <default>false</default>
+                <label>Standard</label>
+            </value>
+            <value>
+                <fullName>Special Client Agreement</fullName>
+                <default>false</default>
+                <label>Special Client Agreement</label>
+            </value>
+            <value>
+                <fullName>Valpak Piece</fullName>
+                <default>false</default>
+                <label>Valpak Piece</label>
+            </value>
+            <value>
+                <fullName>Frequency Incentive</fullName>
+                <default>false</default>
+                <label>Frequency Incentive</label>
+            </value>
+            <value>
+                <fullName>Promotion</fullName>
+                <default>false</default>
+                <label>Promotion</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

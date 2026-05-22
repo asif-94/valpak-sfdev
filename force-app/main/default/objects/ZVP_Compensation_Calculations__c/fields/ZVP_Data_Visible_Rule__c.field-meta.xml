@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Data_Visible_Rule__c</fullName>
+    <description>Validate SDR Then Shows Only Staff As Me Records, Else Follow Role Hirarchy</description>
+    <formula>IF(  $User.Profile_Name__c == &apos;0001c - SDR and ISR with CPQ Pardot and Engage&apos; , ZVP_Staff_as_Me__c ,   TRUE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Validate SDR Then Shows Only Staff As Me Records, Else Follow Role Hirarchy</inlineHelpText>
+    <label>Data Visible Rule</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

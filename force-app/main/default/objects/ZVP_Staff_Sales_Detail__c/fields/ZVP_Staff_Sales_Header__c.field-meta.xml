@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Staff_Sales_Header__c</fullName>
+    <label>Staff Sales Header</label>
+    <referenceTo>ZVP_Staff_Sales_Header__c</referenceTo>
+    <relationshipLabel>Staff Sales Details</relationshipLabel>
+    <relationshipName>Staff_Sales_Details</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

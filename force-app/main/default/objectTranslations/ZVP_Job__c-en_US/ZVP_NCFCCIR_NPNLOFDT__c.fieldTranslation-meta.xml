@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- 6-panel flyer, cardstock, and circulars --></help>
+    <label><!-- NonCore Fly/Card/Circ  NPN Lof Deadline --></label>
+    <name>ZVP_NCFCCIR_NPNLOFDT__c</name>
+</CustomFieldTranslation>

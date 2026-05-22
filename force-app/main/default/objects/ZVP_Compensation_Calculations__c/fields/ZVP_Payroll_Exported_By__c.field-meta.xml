@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Payroll_Exported_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Payroll Exported By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Compensation_Calculations1</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

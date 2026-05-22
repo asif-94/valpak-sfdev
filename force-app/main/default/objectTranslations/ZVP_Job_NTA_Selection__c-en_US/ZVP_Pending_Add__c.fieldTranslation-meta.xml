@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates if this record will be kept once the quote is committed. --></help>
+    <label><!-- Pending Add --></label>
+    <name>ZVP_Pending_Add__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- SLH Type: Blank for Distribution type, Desoto - For all Desoto Products to Hold Order Location for CL-CCODEAL/CL-CC --></help>
+    <label><!-- Type --></label>
+    <name>ZVP_Type__c</name>
+    <picklistValues>
+        <masterLabel>Desoto</masterLabel>
+        <translation><!-- Desoto --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

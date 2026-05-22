@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_ZIP_Code__c</fullName>
+    <description>ZIP Code</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Zip Code</inlineHelpText>
+    <label>ZIP Code</label>
+    <length>12</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

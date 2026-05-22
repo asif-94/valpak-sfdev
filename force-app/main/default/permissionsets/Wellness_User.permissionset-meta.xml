@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Users with this permission set are able to see the wellness flag on Accounts, Contacts, Leads, Opportunities, and Orders</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Wellness User</label>
+    <license>Salesforce</license>
+</PermissionSet>

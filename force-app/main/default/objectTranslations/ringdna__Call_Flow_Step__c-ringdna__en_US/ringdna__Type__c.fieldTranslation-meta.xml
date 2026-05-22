@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type --></label>
+    <name>ringdna__Type__c</name>
+    <picklistValues>
+        <masterLabel>Branch</masterLabel>
+        <translation><!-- Branch --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Callout</masterLabel>
+        <translation><!-- Callout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Conference</masterLabel>
+        <translation><!-- Conference --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dial</masterLabel>
+        <translation><!-- Dial --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Entered Queue</masterLabel>
+        <translation><!-- Entered Queue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Greeting</masterLabel>
+        <translation><!-- Greeting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hangup</masterLabel>
+        <translation><!-- Hangup --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Loop</masterLabel>
+        <translation><!-- Loop --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Menu</masterLabel>
+        <translation><!-- Menu --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prompt</masterLabel>
+        <translation><!-- Prompt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Queue Call Connected</masterLabel>
+        <translation><!-- Queue Call Connected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Queue Call Ended</masterLabel>
+        <translation><!-- Queue Call Ended --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SMS</masterLabel>
+        <translation><!-- SMS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Time</masterLabel>
+        <translation><!-- Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Voicemail</masterLabel>
+        <translation><!-- Voicemail --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

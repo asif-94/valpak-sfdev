@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Sales_Campaign_Formula__c</fullName>
+    <description>Return &apos;Neighborly&apos; for Neighborly Campaign Rate Cards, &apos;Cross-Sell&apos; for Blue Envelope &amp; Magazine Cross-Sell Campaign Rate Cards, all others &apos;NONE&apos;.</description>
+    <externalId>false</externalId>
+    <formula>CASE(
+    UPPER(ZVP_Sales_Campaign__r.Name),
+    &apos;NEIGHBORLY PREFERRED VENDOR PROGRAM&apos;, &apos;Neighborly&apos;,
+    &apos;BLUE ENVELOPE &amp; MAGAZINE CROSS-SELL&apos;, &apos;Cross-Sell&apos;,
+    &apos;NONE&apos;
+)</formula>
+    <inlineHelpText>Return &apos;Neighborly&apos; for Neighborly Campaign Rate Cards, &apos;Cross-Sell&apos; for Blue Envelope &amp; Magazine Cross-Sell Campaign Rate Cards, all others &apos;NONE&apos;.</inlineHelpText>
+    <label>Sales Campaign Formula</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

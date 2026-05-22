@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Work support cases</description>
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Deal Issues Team</name>
+    <queueMembers>
+        <users>
+            <user>apreston@clippermagazine.com</user>
+            <user>cheryl.rose@clippermagazine.com</user>
+            <user>chiru_pabbu@valpak.com</user>
+            <user>ernest.nunal@clippermagazine.com</user>
+            <user>jessica.boyer@clippermagazine.com</user>
+            <user>stephanie.reddinger@clippermagazine.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

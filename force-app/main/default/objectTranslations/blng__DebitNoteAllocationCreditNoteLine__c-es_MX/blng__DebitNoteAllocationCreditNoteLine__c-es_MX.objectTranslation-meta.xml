@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Asignación de nota de débito (Partida de factura)</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Asignaciones de nota de débito (Partida de nota de crédito)</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>0001c Debit Note Allocation (Credit Note Line) Layout - Admin</layout>
+        <sections>
+            <label><!-- Billing Rules and Treatments --></label>
+            <section>Billing Rules and Treatments</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Debit Note Allocation (Credit Note Line) Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Debit Note Allocation (Credit Note Line) Layout - Read Only</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Debit Note Allocation (Credit Note Line) Layout</layout>
+        <sections>
+            <label>Reglas y Tratamientos de facturación</label>
+            <section>Billing Rules and Treatments</section>
+        </sections>
+        <sections>
+            <label>Vínculos personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Reglas y Tratamientos de impuestos</label>
+            <section>Tax Rules and Treatments</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Asignación de nota de débito (Partida de</nameFieldLabel>
+</CustomObjectTranslation>

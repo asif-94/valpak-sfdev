@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Access Request</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Access Request</value>
+    </caseValues>
+    <layouts>
+        <layout>Change User Access Request Layout</layout>
+        <sections>
+            <label><!-- * Requester is notified by email for questions or when request is complete * --></label>
+            <section>* Requester is notified by email for questions or when request is complete *</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Enter details about the person being added, changed, deactivated or reactivated. --></label>
+            <section>Enter details about the person being added, changed, deactivated or reactivated.</section>
+        </sections>
+        <sections>
+            <label><!-- What is changing? --></label>
+            <section>What is changing?</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Franchise Access Request</layout>
+        <sections>
+            <label><!-- Access Information --></label>
+            <section>Access Information</section>
+        </sections>
+        <sections>
+            <label><!-- Approver Settings --></label>
+            <section>Approver Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Licenses --></label>
+            <section>Licenses</section>
+        </sections>
+        <sections>
+            <label><!-- New Employee Information --></label>
+            <section>New Employee Information</section>
+        </sections>
+        <sections>
+            <label><!-- Notes --></label>
+            <section>Notes</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>New User Access Request Layout</layout>
+        <sections>
+            <label><!-- Approver Settings --></label>
+            <section>Approver Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Enter details about the person being added, changed, deactivated or reactivated. --></label>
+            <section>Enter details about the person being added, changed, deactivated or reactivated.</section>
+        </sections>
+        <sections>
+            <label><!-- Notes --></label>
+            <section>Notes</section>
+        </sections>
+        <sections>
+            <label><!-- Requester is notified by Email for Questions or when Request is Completed. --></label>
+            <section>Requester is notified by Email for Questions or when Request is Completed.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>User Access - SF Admin Layout 2</layout>
+        <sections>
+            <label><!-- * Requester is notified by email for questions or when request is completed. * --></label>
+            <section>* Requester is notified by email for questions or when request is completed. *</section>
+        </sections>
+        <sections>
+            <label><!-- Access Information --></label>
+            <section>Access Information</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Approver Settings --></label>
+            <section>Approver Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- General Information --></label>
+            <section>General Information</section>
+        </sections>
+        <sections>
+            <label><!-- Local Settings --></label>
+            <section>Local Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Notes --></label>
+            <section>Notes</section>
+        </sections>
+        <sections>
+            <label><!-- Single Sign On Information --></label>
+            <section>Single Sign On Information</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Change the Franchise User Access in SalesForce --></description>
+        <label><!-- Change Franchise User Access --></label>
+        <name>Change_Franchise_User_Access</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Responsible for assisting Reps with Digital Products, BPP Content Optimization, and Digital Order Tracking. --></description>
+        <label><!-- New Franchise Digital Specialist --></label>
+        <name>New_Franchise_Digital_Specialist</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Responsible for managing Office Operations. --></description>
+        <label><!-- New Franchise Office Manager --></label>
+        <name>New_Franchise_Office_Manager</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Add a New Franchise Owner to SalesForce --></description>
+        <label><!-- New Franchise Owner --></label>
+        <name>New_Franchise_Owner</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Responsible for analyzing data, routing leads, and training Sales Reps. --></description>
+        <label><!-- New Franchise Sales Manager --></label>
+        <name>New_Franchise_Sales_Manager</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Responsible for selling Retail &amp; Digital Products to customers. --></description>
+        <label><!-- New Franchise Sales Rep --></label>
+        <name>New_Franchise_Sales_Rep</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Responsible for assisting with lead qualification and appointment setting. --></description>
+        <label><!-- New Franchise Telemarketer --></label>
+        <name>New_Franchise_Telemarketer</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Add a New Franchise User to SalesForce --></description>
+        <label><!-- New Franchise User Access --></label>
+        <name>New_Franchise_User_Access</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- The Access Request Save Not Allowed. Check with System Admin. --></errorMessage>
+        <name>FAST_Team_Save_Not_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Access Request is unable to be changed at the current Status. --></errorMessage>
+        <name>Limit_When_Change_Is_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please add details as to who the user will be sharing the Leads, Accounts, Opportunities, etc with.  Hover your curser over the &quot;?&quot; to the left for additional information. --></errorMessage>
+        <name>Making_Share_Options_field_required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please specify if you submitted the Termination Form --></errorMessage>
+        <name>Termination_Form_Submitted</name>
+    </validationRules>
+</CustomObjectTranslation>

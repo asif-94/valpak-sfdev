@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Also know as:
+&quot;API Login&quot; on Authorize.net
+&quot;Merchant Login&quot; on Payflow Pro
+&quot;API Key&quot; on Moneris
+&quot;Username&quot; on Litle
+&quot;Name&quot; (Username) on ePDQ MDE
+&quot;API User&quot; on ePDQ Extra
+&quot;Connection Username&quot; on Orbital
+&quot;Secret Key&quot; on Stripe (Live or Test) -->
+    </help>
+    <label><!-- Merchant ID --></label>
+    <name>ChargentBase__Merchant_ID__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Quality_Issues_Share_From_C_D_Group_to_C_D_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Quality Issues owned by any users in Public Group Content &amp; Design are editable by all users in public group Content &amp; Design.</description>
+        <label>Quality Issues Share From C&amp;D Group to C&amp;D Group</label>
+        <sharedTo>
+            <group>Content_Design</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Content_Design</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Quality_Issues_Share_From_VMC_Group_to_VMC_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Quality Issues owned by any user in Public Group VMC are editable by Public Group VMC Users.</description>
+        <label>Quality Issues Share From VMC Group to VMC Group</label>
+        <sharedTo>
+            <group>VMC_QA</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>VMC_QA</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Quality_Issues_Share_from_Franchise_Ops_Group_to_Franchise_Ops_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Quality Issues Share from Franchise Ops Group to Franchise Ops Group</label>
+        <sharedTo>
+            <group>Franchise_Credits</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Franchise_Credits</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Quality_Issues_Share_from_Role_All_Franchise_Support_to_Franchise_Ops_Group</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>All Quality Issues Owned by users in Role &quot;All Franchise Support&quot; Shared with Franchise Ops Public Group</description>
+        <label>Quality Issues Share from Role All Franchise Support to Franchise Ops Group</label>
+        <sharedTo>
+            <group>Franchise_Credits</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>Franchise_Markets</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

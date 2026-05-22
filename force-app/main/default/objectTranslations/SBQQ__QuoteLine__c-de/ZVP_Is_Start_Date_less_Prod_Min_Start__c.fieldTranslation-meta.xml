@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Evaluate QL Start Date against Product Min Start Date --></help>
+    <label><!-- Is Start Date less Prod Min Start --></label>
+    <name>ZVP_Is_Start_Date_less_Prod_Min_Start__c</name>
+</CustomFieldTranslation>

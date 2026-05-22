@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field indicates the automatic retry status of this stage. This will display whether the charge is scheduled or not, and whether that retry resulted in a successful payment collection. --></help>
+    <label><!-- Payment Retry --></label>
+    <name>ChargentOrders__Payment_Retry__c</name>
+    <picklistValues>
+        <masterLabel>No retry scheduled for this stage</masterLabel>
+        <translation><!-- No retry scheduled for this stage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Scheduled</masterLabel>
+        <translation><!-- Scheduled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yes - Payment Collected</masterLabel>
+        <translation><!-- Yes - Payment Collected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Yes - Payment Failed</masterLabel>
+        <translation><!-- Yes - Payment Failed --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

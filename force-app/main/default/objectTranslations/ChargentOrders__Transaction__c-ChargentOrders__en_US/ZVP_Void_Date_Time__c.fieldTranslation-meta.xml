@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Date &amp; Time the payment was voided. --></help>
+    <label><!-- Void Date/Time --></label>
+    <name>ZVP_Void_Date_Time__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Insert Facility --></help>
+    <label><!-- Insert Facility --></label>
+    <name>ZVP_Insert_Facility__c</name>
+</CustomFieldTranslation>

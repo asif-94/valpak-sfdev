@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Partner Standard Populations --></label>
+    <name>xbeamprod__Partner_Standard_Populations__c</name>
+    <picklistValues>
+        <masterLabel>Customers</masterLabel>
+        <translation><!-- Customers --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Open Opportunities</masterLabel>
+        <translation><!-- Open Opportunities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prospects</masterLabel>
+        <translation><!-- Prospects --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

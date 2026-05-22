@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Fixed Recurring Weekly Dynamic Terms --></label>
+    <name>ZVP_Fixed_Recurring_Weekly_Dynamic_Terms__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MidWest_Region</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_NumberofNTAs__c</columns>
+    <columns>ZVP_Franchise__c</columns>
+    <columns>ZVP_MailDate__c</columns>
+    <columns>ZVP_InhomeDt1__c</columns>
+    <columns>ZVP_MP_CYCLE__c</columns>
+    <columns>ZVP_MP_MONTH__c</columns>
+    <columns>ZVP_MP_YEAR__c</columns>
+    <columns>ZVP_Sig_ATPDT__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Job_Franchise_Region_Desc__c</field>
+        <operation>equals</operation>
+        <value>MidWest</value>
+    </filters>
+    <label>MidWest Region</label>
+</ListView>

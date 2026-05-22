@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>AR team access to Perm Sets related to Chargent, Invoice Mgmt, and Finance Logging. Also, includes Allow Edit Tax on Order Product.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>AR Management</label>
+    <permissionSets>Account_Special_Billing</permissionSets>
+    <permissionSets>Allow_Edit_Tax</permissionSets>
+    <permissionSets>Allow_Payment_Consent_Edit</permissionSets>
+    <permissionSets>Chargent_Elevated_Access_to_Manage_Money</permissionSets>
+    <permissionSets>Chargent_Recurring_Transactions_User</permissionSets>
+    <permissionSets>Consent_Management</permissionSets>
+    <permissionSets>Finance_Logging_Extended</permissionSets>
+    <permissionSets>Invoice_Management</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

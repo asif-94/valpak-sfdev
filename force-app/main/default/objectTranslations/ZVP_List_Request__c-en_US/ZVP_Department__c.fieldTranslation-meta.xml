@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Department --></label>
+    <name>ZVP_Department__c</name>
+    <picklistValues>
+        <masterLabel>Executive Team</masterLabel>
+        <translation><!-- Executive Team --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>External Client</masterLabel>
+        <translation><!-- External Client --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Franchise</masterLabel>
+        <translation><!-- Franchise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inside Sales Team</masterLabel>
+        <translation><!-- Inside Sales Team --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead Generation</masterLabel>
+        <translation><!-- Lead Generation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Marketing</masterLabel>
+        <translation><!-- Marketing --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>National Sales</masterLabel>
+        <translation><!-- National Sales --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>O&amp;O</masterLabel>
+        <translation><!-- O&amp;O --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Promotions</masterLabel>
+        <translation><!-- Promotions --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Research Services</masterLabel>
+        <translation><!-- Research Services --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Valpak Solutions</masterLabel>
+        <translation><!-- Valpak Solutions --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

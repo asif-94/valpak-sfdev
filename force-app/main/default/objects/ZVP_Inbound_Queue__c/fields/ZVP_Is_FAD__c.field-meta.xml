@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Is_FAD__c</fullName>
+    <formula>OR( 
+ ZVP_Revenue_Model__c = &apos;FAD&apos;,
+ CONTAINS(ZVP_Payment_Method_Type__c , &apos;FAD&apos;)
+)</formula>
+    <label>Is FAD</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

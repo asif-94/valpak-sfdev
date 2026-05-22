@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- For Immediate, Queueable  Call - RollUp Key.
+Back Ground Owner Transfer - Object API Name -->
+    </help>
+    <label><!-- Str Param 1 --></label>
+    <name>ZVP_Str_Param_1__c</name>
+</CustomFieldTranslation>

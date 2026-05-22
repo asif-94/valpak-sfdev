@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Allow_Processing_and_Handling_Fee_Change</name>
+    </customPermissions>
+    <description>Contains Custom Permission Allow Processing and Handling Fee Change which allows change in QCP via QL-Formula</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Allow Processing and Handling Fee Change</label>
+    <license>Salesforce</license>
+</PermissionSet>

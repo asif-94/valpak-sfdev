@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Used in Process Builder to default product on Debit &amp; Credit Note Lines. --></help>
+    <label><!-- Billing Trade &amp; Barter Expense --></label>
+    <name>ZVP_Trade_Barter_Expense__c</name>
+</CustomFieldTranslation>

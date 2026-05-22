@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Franchise Using Billing, This is to Activate Billing Functionality by Franchise. This Can&apos;t be Turn off once activated. --></help>
+    <label><!-- Franchise Using Billing --></label>
+    <name>ZVP_Franchise_Using_Billing__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_Magazine_Local_Sold_Pages__c</fullName>
+    <description>Magazine Local (Non-NS) Sold Pages</description>
+    <externalId>false</externalId>
+    <formula>ZVP_Magazine_Sold_Pages__c -  ZVP_Magazine_NS_Sold_Pages__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Magazine Local (Non-NS) Sold Pages</inlineHelpText>
+    <label>Magazine Local Sold Pages</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

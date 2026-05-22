@@ -1,0 +1,11 @@
+<!--
+ - Created by austin.turner on 2019-03-08.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_CommissionManagementDetailAction_EV">
+
+    <aura:attribute name="action" type="string" default="add" description="add | remove | clone | change" required="true" />
+    <aura:attribute name="parentKey" type="string" description="commissionsLineRow key" required="true" />
+    <aura:attribute name="detailKey" type="string" description="Optional based on action" />
+
+</aura:event>

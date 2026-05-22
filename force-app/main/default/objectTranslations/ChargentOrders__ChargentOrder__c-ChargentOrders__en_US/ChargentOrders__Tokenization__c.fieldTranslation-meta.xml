@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- A unique token provided by the Gateway which replaces the payment account information on a transaction. --></help>
+    <label><!-- Token --></label>
+    <name>ChargentOrders__Tokenization__c</name>
+</CustomFieldTranslation>

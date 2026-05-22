@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Operation for which this diagnostic was generated --></help>
+    <label><!-- Operation --></label>
+    <name>RDNACadence__Operation__c</name>
+    <picklistValues>
+        <masterLabel>Participant Action Creation</masterLabel>
+        <translation><!-- Participant Action Creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Participant Action Execution</masterLabel>
+        <translation><!-- Participant Action Execution --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Participant Association</masterLabel>
+        <translation><!-- Participant Association --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Status_Edit_Not_Allowed</fullName>
+    <active>true</active>
+    <description>Block owner, manager, &amp; rep from editing invoice status if owned market and do not have solo perm
+Block if try to clear invoice status.</description>
+    <errorConditionFormula>AND(
+	NOT($Profile.Name = &apos;0001a - Valpak System Administrator&apos;),
+	NOT($Profile.Name = &apos;0001a - Valpak Integration&apos;),
+	ISCHANGED(ZVP_Invoice_Status__c ),
+	OR(
+		ISPICKVAL(ZVP_Invoice_Status__c, &apos;&apos;) ,
+		AND (
+			ZVP_Franchise_Status__c = &quot;Owned &amp; Operated&quot;,
+			NOT($Permission.Valpak_Order_Product_Summary_Maintenance ),
+			OR(
+				$User.Profile_Name__c = &quot;0001c - Franchise CPQ Rep wPardot and Engage&quot;,
+				$User.Profile_Name__c = &quot;0001c - Franchise CPQ Owner wPardot and Engage&quot;,
+				$User.Profile_Name__c = &quot;0001c - Franchise CPQ Manager wPardot and Engage&quot;
+			)
+		),
+		AND(
+			ISPICKVAL(ZVP_Invoice_Status__c, &apos;Completed Invoice&apos;) ,
+			ZVP_Franchise_Status__c = &quot;Owned &amp; Operated&quot;,
+			NOT($Permission.Invoice_Management )
+		)
+	)
+)</errorConditionFormula>
+    <errorDisplayField>ZVP_Invoice_Status__c</errorDisplayField>
+    <errorMessage>Invoice Status Edit Not Allowed</errorMessage>
+</ValidationRule>

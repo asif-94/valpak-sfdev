@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to All Comp Mgmt - including plan mgmt, reject negative, export, create manual records. Only assign with Carly&apos;s approval.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Compensation Export</label>
+    <permissionSets>Allow_Edit_Staff_Assignments</permissionSets>
+    <permissionSets>Compensation_Management</permissionSets>
+    <permissionSets>Compensation_Management_Approve</permissionSets>
+    <permissionSets>Compensation_Management_Create_Manual</permissionSets>
+    <permissionSets>Compensation_Management_Export</permissionSets>
+    <permissionSets>Compensation_Management_Reject_Negative</permissionSets>
+    <permissionSets>Compensation_Management_Submit</permissionSets>
+    <permissionSets>Compensation_Plan_Management</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Commission Template Details</label>
+    <protected>false</protected>
+    <values>
+        <field>Alert_Toast_Mode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Alert_Toast_Type__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Auto_Refresh__c</field>
+        <value xsi:type="xsd:double">0.0</value>
+    </values>
+    <values>
+        <field>Custom_Apex_Data_Class__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Custom_PDF_VF_Page__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Deactivate__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Grid_All_or_Nothing__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Grid_Columns_Wrap_Text_Control__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Grid_Fields_Editable_Control__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Grid_Fields_Widths__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Grid_Height__c</field>
+        <value xsi:type="xsd:double">300.0</value>
+    </values>
+    <values>
+        <field>Hide_Component_View__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Hide_Copy_to_Clipboard__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Hide_View_Button__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Lazy_View__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>MapZoomLevel__c</field>
+        <value xsi:type="xsd:double">2.0</value>
+    </values>
+    <values>
+        <field>Map_List_View__c</field>
+        <value xsi:type="xsd:string">auto</value>
+    </values>
+    <values>
+        <field>MaxRows__c</field>
+        <value xsi:type="xsd:double">0.0</value>
+    </values>
+    <values>
+        <field>New_Button_Object__c</field>
+        <value xsi:type="xsd:string">ZVP_Commission_Component_Details__c</value>
+    </values>
+    <values>
+        <field>No_Records_Message__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ObjectName__c</field>
+        <value xsi:type="xsd:string">ZVP_Account_Control__c</value>
+    </values>
+    <values>
+        <field>Popup_Message_Text__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Records_Per_Page__c</field>
+        <value xsi:type="xsd:double">10.0</value>
+    </values>
+    <values>
+        <field>SP00_Parent_Setup_Name__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP02_SubComp_IconName__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP03_SubComp_Columns__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP04_SubComp_Mode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP05_SubComp_Lookup_Field_Name__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP06_SubComp_Child_Relationship_Names__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP07_SubComp_Field_Names__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP08_Sub_Comp_Child_Record_field_Name__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP09_SubComp_Filter_criteria__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP10_SubComp_Sort_Order__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SP11_Sub_Comp_Style__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Show_Pdf_Button__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Show_Popup_Message__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Show_Search_Option__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Title_Text_Color__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>URL_to_Child_Relation__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Wrap_Text_Max_Lines__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

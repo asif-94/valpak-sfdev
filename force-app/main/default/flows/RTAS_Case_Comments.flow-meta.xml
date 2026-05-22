@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Copy_1_of_Email_Graphic_Link</name>
+        <label>e-Repeat Email Graphic Link</label>
+        <locationX>908</locationX>
+        <locationY>863</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Case_Status</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Parent.Owner:User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <formulaDataType>String</formulaDataType>
+                <formulaExpression>{!$Record.Parent.Account.Name} &amp; 
+&quot; [&quot; &amp; {!$Record.Parent.CaseNumber} &amp; &quot;] &quot; &amp;
+IF(
+    {!$Record.Parent.ZVP_Proof_Outs__c} &gt; 1,
+    &quot;Auto Proof &quot;,
+    &quot;Proof &quot;
+) &amp;
+TEXT(MONTH(TODAY())) &amp; &quot;/&quot; &amp;
+TEXT(DAY(TODAY())) &amp; &quot;/&quot; &amp;
+RIGHT(TEXT(YEAR(TODAY())),2)</formulaExpression>
+                <inputConfiguratorMode>Formula</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>tteRepeatEmailBody</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Parent.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Email_Case_Owner</name>
+        <label>Email Case Owner</label>
+        <locationX>1612</locationX>
+        <locationY>647</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Case_Status</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Parent.Owner:User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>{!$Record.Parent.Account.Name} Ad Request Comment [{!$Record.Parent.CaseNumber}]</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>EmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Email_Graphic_Link</name>
+        <label>Email Graphic Link</label>
+        <locationX>1172</locationX>
+        <locationY>863</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Case_Status</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Parent.Owner:User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <formulaDataType>String</formulaDataType>
+                <formulaExpression>{!$Record.Parent.Account.Name} &amp; 
+&quot; [&quot; &amp; {!$Record.Parent.CaseNumber} &amp; &quot;] &quot; &amp;
+IF(
+    {!$Record.Parent.ZVP_Proof_Outs__c} &gt; 1,
+    &quot;Auto Proof &quot;,
+    &quot;Proof &quot;
+) &amp;
+TEXT(MONTH(TODAY())) &amp; &quot;/&quot; &amp;
+TEXT(DAY(TODAY())) &amp; &quot;/&quot; &amp;
+RIGHT(TEXT(YEAR(TODAY())),2)</formulaExpression>
+                <inputConfiguratorMode>Formula</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ttEmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Parent.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_to_Comment_Collection</name>
+        <label>Add to Comment Collection</label>
+        <locationX>2338</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>vCaseCommentCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>vTempCaseComment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Child_Cases</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Build_New_Case_Comment</name>
+        <label>Build New Case Comment</label>
+        <locationX>2338</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>vTempCaseComment.ParentId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Child_Cases.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vTempCaseComment.CommentBody</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CommentBody</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Add_to_Comment_Collection</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Ad_Req_Type</name>
+        <label>Ad Req Type</label>
+        <locationX>1595</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Others</defaultConnectorLabel>
+        <rules>
+            <name>Ad_Req_Type2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_Ad_Request_Record_Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Commented_by_Owner</targetReference>
+            </connector>
+            <label>Ad Req Type</label>
+        </rules>
+        <rules>
+            <name>Ad_Req_Parent</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ZVP_AD_Request_Parent</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Open_Child_Cases</targetReference>
+            </connector>
+            <label>Ad Req Parent</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Skip email for proof links as handled on case update with actual link. Skip email if owned by queue</description>
+        <name>Body</name>
+        <label>Body</label>
+        <locationX>1172</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Email_Case_Owner</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Owned_by_Queue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.OwnerId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00G</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Case_Status</targetReference>
+            </connector>
+            <label>Owned by Queue</label>
+        </rules>
+        <rules>
+            <name>Proof_Link</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CommentBody</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Please review ad here</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Graphic_Link</targetReference>
+            </connector>
+            <label>Proof Link</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Case_Status</name>
+        <label>Case Status</label>
+        <locationX>1172</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Comment_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.IsClosed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Completed</label>
+        </rules>
+        <rules>
+            <name>Already_Pending</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Rep Action</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Already Pending</label>
+        </rules>
+        <rules>
+            <name>Hold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hold</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Hold</label>
+        </rules>
+        <rules>
+            <name>Proof_Out</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Proof Out</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Proof Out</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Case_Status_Was_working</name>
+        <label>Case Was Already Working</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Not Yet Working</defaultConnectorLabel>
+        <rules>
+            <name>Already_Working</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.ZVP_Date_Time_Working__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Case_to_Working_0</targetReference>
+            </connector>
+            <label>Already Working</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Comment_Type</name>
+        <label>Comment Type</label>
+        <locationX>1766</locationX>
+        <locationY>1331</locationY>
+        <defaultConnector>
+            <targetReference>Set_Case_to_Pending_Rep_Action_0</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Proof</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CommentBody</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Please review ad here</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Proof</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Commented_by_Owner</name>
+        <label>Commented by</label>
+        <locationX>677</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Body</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>SFINT</defaultConnectorLabel>
+        <rules>
+            <name>NotSFINT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$User.LastName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>SFINT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Case_Status_Was_working</targetReference>
+            </connector>
+            <label>Not SFINT</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>e_repeat_check</name>
+        <label>e-repeat check</label>
+        <locationX>1040</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Email_Graphic_Link</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>e_RepeatCase</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.ZVP_Proof_Outs__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Email_Graphic_Link</targetReference>
+            </connector>
+            <label>e-RepeatCase</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Graphic_Link</name>
+        <label>Graphic Link</label>
+        <locationX>1238</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Case_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.ZVP_Graphic_Links__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>e_repeat_check</targetReference>
+            </connector>
+            <label>Exists</label>
+        </rules>
+    </decisions>
+    <description>Case Comments Record After Trigger
+03.23.2026 contains
+01.28.2026 Hyperlink fix
+12.11.2025 proof comment status
+2025.06.23 queue owner
+2025.01.07 Send proof emails if link
+2024.11.26 Skip proof emails
+306EC05 SFINT comments only
+2024.06.18 Rich text flag
+2024.05.28 Change email type
+11.28.2022 Don&apos;t change status if closed
+08.18.2022 Remove VPO Order lock
+06.22.2022 Update status
+04.25.2022 Copy parent comments down
+03.23.2022 Block locked comments, rename label
+11.15.2021 Added hyperlinks</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CaseUrl</name>
+        <dataType>String</dataType>
+        <expression>LEFT($Api.Partner_Server_URL_260, FIND( &apos;/services&apos;, $Api.Partner_Server_URL_260))&amp;{!$Record.ParentId}</expression>
+    </formulas>
+    <formulas>
+        <name>fErrorMessage</name>
+        <dataType>String</dataType>
+        <expression>&quot;Ad Request Case is Completed. No case comments allowed.&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>fGraphicLinkDisplay</name>
+        <dataType>String</dataType>
+        <expression>IF( {!$Record.Parent.ZVP_Graphic_Links__c}&lt;&gt;&apos;&apos;, &apos;Graphic Link&apos; , &apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>fGraphicMessage</name>
+        <dataType>String</dataType>
+        <expression>IF( {!$Record.Parent.ZVP_Graphic_Links__c}&lt;&gt;&apos;&apos;,  &apos;Click on the link to access the associated graphic: &apos;, &apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>fIsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>fUserId</name>
+        <dataType>String</dataType>
+        <expression>{!$User.Id}</expression>
+    </formulas>
+    <interviewLabel>RTAS {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RTAS Case Comments Follow-Up Actions</label>
+    <loops>
+        <name>Loop_Child_Cases</name>
+        <label>Loop Child Cases</label>
+        <locationX>2250</locationX>
+        <locationY>539</locationY>
+        <collectionReference>Get_Open_Child_Cases</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Build_New_Case_Comment</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Insert_Case_Comments</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Insert_Case_Comments</name>
+        <label>Insert Case Comments</label>
+        <locationX>2250</locationX>
+        <locationY>947</locationY>
+        <inputReference>vCaseCommentCollection</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Open_Child_Cases</name>
+        <label>Get Open Child Cases</label>
+        <locationX>2250</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Child_Cases</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ParentId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Set_Case_to_Pending_Rep_Action_0</name>
+        <label>Set Case to Pending Rep Action</label>
+        <locationX>1898</locationX>
+        <locationY>1439</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Pending Rep Action</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Set to Working Status on a Case when User make Comments when that case is already Working. This is to handle When User Add Comments From Pending Rep Action After Send Case to Nuxeo/DPS.</description>
+        <name>Set_Case_to_Working_0</name>
+        <label>Set Case to Working</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Working</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <start>
+        <locationX>1469</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Ad_Req_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>CaseComment</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>EmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;A new Comment has been added to your Ad Request Case #:&amp;nbsp;{!$Record.Parent.CaseNumber} for Company: {!$Record.Parent.Account.Name}&lt;/p&gt;&lt;p&gt;DO NOT reply to this email - comments must be added in Salesforce to reach the Graphics Team.&lt;/p&gt;&lt;p&gt;Click on the link to access the case (if you have system access):&amp;nbsp;&lt;a href=&quot;{!CaseUrl}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;{!CaseUrl}&lt;/a&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>ttEmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Hello,&lt;/p&gt;&lt;p&gt;A new proof has been generated and is ready for your review. You can access the proof via the link below. Please take the time to carefully review the PDF in its entirety.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Account: {!$Record.Parent.Account.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Proof Link:&lt;/span&gt;&lt;a href=&quot; {!$Record.Parent.ZVP_Graphic_Links__c}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255);&quot;&gt; {!$Record.Parent.ZVP_Graphic_Links__c}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(24, 24, 24);&quot;&gt;Additional Notes or Action Required: &lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!$Record.CommentBody}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;For Clients: Please return any feedback, including approvals or requested changes, to your sales representative or sales support specialist.&lt;/p&gt;&lt;p&gt;For Internal Users: Submit any changes through the case comments in the Ad Request Case #{!$Record.Parent.CaseNumber} &lt;a href=&quot;{!CaseUrl}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;{!CaseUrl}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Quote: {!$Record.Parent.ZVP_Quote__r.Name}&lt;/p&gt;&lt;p&gt;Product: {!$Record.Parent.ZVP_Material_Codes__c}&lt;/p&gt;&lt;p&gt;Earliest Service Date: {!$Record.Parent.ZVP_Earliest_Service_Date__c}&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>tteRepeatEmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Hello,&lt;/p&gt;&lt;p&gt;A new proof has been generated and is ready for your review. You can access the proof via the link below. Please take the time to carefully review the PDF in its entirety.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Account: {!$Record.Parent.Account.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;This is an Auto e-Repeat Ad for Earliest Service Date: {!$Record.Parent.ZVP_Earliest_Service_Date__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Proof Link:&lt;/span&gt;&lt;a href=&quot;https://valpak--sfdev.sandbox.lightning.force.com/builder_platform_interaction/%7B!$Record.Parent.ZVP_Graphic_Links__c%7D&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(1, 118, 211); background-color: rgb(255, 255, 255);&quot;&gt; {!$Record.Parent.ZVP_Graphic_Links__c}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Additional Notes or Action Required: &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!$Record.CommentBody}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;For Clients: Please return any feedback, including approvals or requested changes, to your sales representative or sales support specialist.&lt;/p&gt;&lt;p&gt;For Internal Users: Submit any changes through the case comments in the Ad Request Case #{!$Record.Parent.CaseNumber} &lt;a href=&quot;https://valpak--sfdev.sandbox.lightning.force.com/builder_platform_interaction/%7B!CaseUrl%7D&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(1, 118, 211);&quot;&gt;{!CaseUrl}&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Quote: {!$Record.Parent.ZVP_Quote__r.Name}&lt;/p&gt;&lt;p&gt;Product: {!$Record.Parent.ZVP_Material_Codes__c}&lt;/p&gt;&lt;p&gt;Earliest Service Date: {!$Record.Parent.ZVP_Earliest_Service_Date__c}&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>vCaseCommentCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>CaseComment</objectType>
+    </variables>
+    <variables>
+        <name>vTempCaseComment</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>CaseComment</objectType>
+    </variables>
+</Flow>

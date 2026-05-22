@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Indicates if this product is eligible to trigger an approval process. --></help>
+    <label><!-- Approval Eligible --></label>
+    <name>ZVP_Approval_Eligible__c</name>
+</CustomFieldTranslation>

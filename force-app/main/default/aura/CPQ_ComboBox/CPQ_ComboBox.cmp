@@ -1,0 +1,149 @@
+<!--
+ - Created by austinturner on 3/13/18.
+ -->
+
+ <aura:component description="CPQ_ComboBox">
+
+ <aura:attribute name="items" type="List" default="[]" />
+ <aura:attribute name="visibleItems" type="List" default="[]" />
+ <aura:attribute name="selectedItem" type="Object" />
+ <aura:attribute name="activeItemName" type="string" />
+ <aura:attribute name="extraMeta" type="Map" />
+ <aura:attribute name="label" type="string" default="Search" />
+ <aura:attribute name="showLabel" type="boolean" default="true" />
+ <aura:attribute name="placeholder" type="string" default="Enter search term" />
+ <aura:attribute name="loading" type="boolean" default="false" />
+ <aura:attribute name="focusedItemIndex" type="Integer" default="0" />
+ <aura:attribute name="showIcons" type="boolean" default="false" />
+ <aura:attribute name="disabled" type="boolean" default="false" />
+ <aura:attribute name="showClear" type="boolean" default="true" />
+
+ <!--Can be set initially, but component will also set-->
+ <aura:attribute name="searchText" type="string" />
+ <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+ <aura:handler name="change" value="{!v.items}" action="{!c.onItemsChanged}" />
+ <!--<aura:handler name="change" value="{!v.selectedItem}" action="{!c.onExternalChange}"/>-->
+ <aura:handler event="c:CPQ_EV_NTA_ClearSearchTerm" action="{!c.onClearSearchTerm}" />
+
+ <aura:registerEvent name="CPQ_EV_ComboBox" type="c:CPQ_EV_ComboBox" />
+ <aura:registerEvent name="CPQ_EV_NTASelectionRemoved" type="c:CPQ_EV_NTASelectionRemoved" />
+
+ <form autocomplete="off" aura:id="combo-box-form" id="combo-box-form" onsubmit="return false;">
+     <div class="slds-form-element">
+         <aura:if isTrue="{!v.showLabel}">
+             <label class="slds-form-element__label" for="combo-box">{!v.label}</label>
+         </aura:if>
+         <div class="slds-form-element__control" tabindex="0" onblur="{!c.onSearchClose}">
+             <div class="slds-combobox_container slds-has-inline-listbox">
+                 <div aura:id="combo-box"
+                      class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                      aria-expanded="false"
+                      aria-haspopup="listbox"
+                      role="combobox"
+                 >
+                     <div
+                         class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                         <aura:if isTrue="{!v.selectedItem}">
+                             <span class="slds-icon_container slds-combobox__input-entity-icon" title="item">
+                               <span class="slds-assistive-text">input</span>
+                             </span>
+                         </aura:if>
+                         <input
+                             type="text"
+                             class="{! (and(v.selectedItem, v.selectedItem.class) ? v.selectedItem.class : '') + ' slds-input slds-combobox__input slds-p-right--x-large combo-input'}"
+                             aura:id="combo-box-input"
+                             id="combo-box"
+                             aria-controls="combo-box-items"
+                             autocomplete="off"
+                             role="textbox"
+                             placeholder="{!v.placeholder}"
+                             value="{!v.searchText}"
+                             onkeyup="{!c.onSearchChange}"
+                             onkeydown="{!c.onKeydown}"
+                             onfocus="{!c.onSearchFocus}"
+                             onsubmit="{!c.onSearchChangeImmediate}"
+                             disabled="{!v.disabled}"
+                         />
+                         <aura:if isTrue="{!v.showIcons}">
+                             <aura:if isTrue="{!v.selectedItem}">
+                                 <span>
+                                     <aura:if isTrue="{!v.showClear}">
+                                         <lightning:buttonIcon
+                                             iconName="utility:clear"
+                                             size="small"
+                                             class="clear-button slds-input__icon slds-input__icon_right"
+                                             onclick="{!c.onClear}"
+                                             alternativeText="clear"
+                                             disabled="{!v.disabled}"
+                                         />
+                                         <aura:set attribute="else">
+                                             <lightning:icon
+                                                 iconName="utility:down" size="x-small"
+                                                 class="slds-input__icon slds-input__icon_right" />
+                                         </aura:set>
+                                     </aura:if>
+                                 </span>
+                                 <aura:set attribute="else">
+                                     <lightning:icon
+                                         iconName="utility:down" size="x-small"
+                                         class="slds-input__icon slds-input__icon_right" />
+                                 </aura:set>
+                             </aura:if>
+                         </aura:if>
+                         <!--adding hidden input to ensure the for will not submit with enter keypress (happens if only one input in a form)-->
+                         <input name="placeholder" style="display: none;" />
+                         <aura:if isTrue="{!v.loading}">
+                             <span class="slds-is-relative">
+                                 <lightning:spinner
+                                     class="loading" variant="brand" size="small" alternativeText="loading" />
+                             </span>
+                         </aura:if>
+                     </div>
+                     <div aura:id="combo-box-input-items" id="combo-box-items" role="listbox" class="slds-tree">
+                         <ul
+                             class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid combo-container"
+                             role="presentation">
+                             <aura:if isTrue="{! or(!v.items, v.items.length == 0) }">
+                                 <li role="presentation" class="slds-listbox__item" onclick="{!c.onSearchClose}">
+                                     <div
+                                         class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                         role="option">
+                                         <span class="slds-media__body">
+                                             <span
+                                                 class="slds-listbox__option-text slds-listbox__option-text_entity">No Results</span>
+                                         </span>
+                                     </div>
+                                 </li>
+                             </aura:if>
+                             <aura:if isTrue="{! and(v.items, v.items.length > 0) }">
+                                 <aura:iteration items="{!v.visibleItems}" var="item" indexVar="i">
+                                     <li
+                                         id="{!item.name}" role="presentation" class="slds-listbox__item"
+                                         onclick="{!c.onSelection}">
+                                         <div
+                                             class="{! (v.selectedItem == item ? ' slds-is-selected ' : '') + (v.focusedItemIndex == i ? ' slds-has-focus ' : '') + 'slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta'}"
+                                             role="option"
+                                         >
+                                             <span class="slds-media__figure slds-listbox__option-icon" style="width: .5rem;">
+                                                 <aura:if isTrue="{!v.selectedItem == item}">
+                                                     <lightning:icon alternativeText="selected" variant="primary" iconName="utility:check" class="slds-current-color" size="x-small"/>
+                                                 </aura:if>
+                                             </span>
+                                             <span class="slds-media__body">
+                                                 <span
+                                                     class="{!or(item.class, '') + ' slds-listbox__option-text slds-listbox__option-text_entity'}">
+                                                     {!item.label}
+                                                 </span>
+                                             </span>
+                                         </div>
+                                     </li>
+                                 </aura:iteration>
+                             </aura:if>
+                         </ul>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </div>
+ </form>
+</aura:component>

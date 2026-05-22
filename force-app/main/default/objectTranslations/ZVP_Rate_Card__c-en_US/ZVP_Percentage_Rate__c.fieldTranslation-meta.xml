@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number field with two decimal places --></help>
+    <label><!-- Percentage Rate --></label>
+    <name>ZVP_Percentage_Rate__c</name>
+</CustomFieldTranslation>

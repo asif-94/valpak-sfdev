@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_ACH_Validation</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_CompanyName__c</columns>
+    <columns>ZVP_SAP_Vendor_ID__c</columns>
+    <columns>ZVP_RequestType__c</columns>
+    <columns>ZVP_Status__c</columns>
+    <columns>ZVP_AuthorizedDateTime__c</columns>
+    <columns>ZVP_ACHValidated__c</columns>
+    <columns>ZVP_Vendor_Validated__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_ACHValidated__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>Pending ACH Validation</label>
+</ListView>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Total Address Count --></help>
+    <label><!-- Total Address Count --></label>
+    <name>ZVP_Total_Address_Count__c</name>
+</CustomFieldTranslation>

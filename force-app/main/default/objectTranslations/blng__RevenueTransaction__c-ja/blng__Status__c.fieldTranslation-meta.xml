@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>&quot;このトランザクションの現在の認識状況。次のうちいずれかになります。
+延期
+認識済み&quot;</help>
+    <label><!-- Status --></label>
+    <name>blng__Status__c</name>
+</CustomFieldTranslation>

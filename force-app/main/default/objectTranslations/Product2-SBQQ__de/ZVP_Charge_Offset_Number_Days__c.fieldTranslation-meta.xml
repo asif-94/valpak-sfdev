@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Number of days before start date to run auto charge --></help>
+    <label><!-- Charge Offset Number Days --></label>
+    <name>ZVP_Charge_Offset_Number_Days__c</name>
+</CustomFieldTranslation>

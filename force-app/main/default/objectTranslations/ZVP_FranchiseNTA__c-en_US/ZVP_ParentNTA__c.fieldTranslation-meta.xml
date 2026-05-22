@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- ParentNTA for Sub NTAs, if any --></help>
+    <label><!-- ParentNTA --></label>
+    <name>ZVP_ParentNTA__c</name>
+    <relationshipLabel><!-- FranchiseNTAs --></relationshipLabel>
+</CustomFieldTranslation>

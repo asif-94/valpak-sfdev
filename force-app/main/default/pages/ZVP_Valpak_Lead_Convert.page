@@ -1,0 +1,20 @@
+<apex:page standardController="Lead" tabStyle="Lead" Extensions="Valpak_Lead_Convert"   >
+<flow:interview name="Valpak_Lead_Convert_Process" interview="{!vpLeadConvert}" >
+<apex:param name="varLeadId" value="{!Lead.Id}"/> 
+</flow:interview>
+
+<apex:form rendered="{!vpLeadConvert.varNewAccountId <> null}">
+<b>Lead {{!Lead.Company}} successfully converted. Click any link below to access your new records.</b>
+<p>
+<a href="javascript: var myUrl1 = '/{!vpLeadConvert.varNewAccountId}'; sforce.one.navigateToURL(myUrl1);"  > Account: {!Lead.Company} </a>
+</p>
+
+<p>
+<a href="javascript: var myUrl2 = '/{!vpLeadConvert.varNewConactId}'; sforce.one.navigateToURL(myUrl2);"  > Contact: {!Lead.LastName} </a>
+</p>
+
+</apex:form>
+
+
+
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Salesforce Id of the record being attributed to the Sequence (Task, Event or Opportunity) --></help>
+    <label><!-- Related Record Id --></label>
+    <name>RDNACadence__Record_Id__c</name>
+</CustomFieldTranslation>

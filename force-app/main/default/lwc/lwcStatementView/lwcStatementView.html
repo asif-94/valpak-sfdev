@@ -1,0 +1,73 @@
+<template>
+    <lightning-card >
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+
+             <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-5">
+                    <lightning-combobox
+                        name="statementType"
+                        label="Statement Type"
+                        value={selectedType}
+                        options={typeOptions}
+                        required="true"
+                        onchange={handleTypeChange}>
+                    </lightning-combobox>
+                </div>
+
+                <template if:true={showDateInputs}>
+                    <div class="slds-col slds-size_1-of-5">
+                        <lightning-input
+                            type="date"
+                            label="From Date"
+                            value={fromDate}
+                            required="true"
+                            onchange={handleFromDateChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-5">
+                        <lightning-input
+                            type="date"
+                            label="To Date"
+                            value={toDate}
+                            required="true"
+                            onchange={handleToDateChange}>
+                        </lightning-input>
+                    </div>
+                </template>
+                
+                <template if:true={showDateSourceInput}>
+                    <div class="slds-col slds-size_1-of-5">
+                        <lightning-combobox
+                            name="dateSource"
+                            label="Date Source"
+                            value={dateSource}
+                            options={dateOptions}
+                            required="true"
+                            onchange={handleDateSourceChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <div class="slds-col slds-size_1-of-5">
+                    <div class="slds-grid slds-grid_align-end slds-align-bottom slds-h-full">
+                        <lightning-button
+                            label="View Statement"
+                            variant="brand"
+                            class="slds-m-top_medium"
+                            onclick={handleViewStatement}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+            </div>
+
+            <template if:true={pdfUrl}>
+                <div class="slds-m-top_large">
+                    <iframe src={pdfUrl} width="100%" height="800px"></iframe> 
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

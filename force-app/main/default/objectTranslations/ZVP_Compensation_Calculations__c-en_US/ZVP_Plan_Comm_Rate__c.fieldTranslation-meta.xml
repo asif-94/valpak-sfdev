@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Plan Commission Rate --></help>
+    <label><!-- Plan Comm Rate --></label>
+    <name>ZVP_Plan_Comm_Rate__c</name>
+</CustomFieldTranslation>

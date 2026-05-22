@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_From_Valid_Email</fullName>
+    <active>true</active>
+    <description>This is to validate an accurate Email Address on the Invoice From contact only when field is populated.</description>
+    <errorConditionFormula>AND(
+NOT(ISBLANK(ZVP_Invoice_From_Contact__c)),
+NOT(REGEX(  ZVP_Invoice_From_Contact__r.Email  ,&apos;([a-zA-Z0-9_\\-\\.]+)@((\\[a-z]{1,3}\\.[a-z]{1,3}\\.[a-z]{1,3}\\.)|(([a-zA-Z0-9\\-]+\\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})&apos;)))</errorConditionFormula>
+    <errorDisplayField>ZVP_Invoice_From_Contact__c</errorDisplayField>
+    <errorMessage>Invoice From Contact Must have a Valid Email.</errorMessage>
+</ValidationRule>

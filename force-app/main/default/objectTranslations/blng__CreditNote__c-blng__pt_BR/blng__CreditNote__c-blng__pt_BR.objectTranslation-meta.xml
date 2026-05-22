@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Nota de crédito</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Notas de crédito</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>0001c Credit Note Layout - Owner/Manager</layout>
+        <sections>
+            <label><!-- Balance Details --></label>
+            <section>Balance Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Notes --></label>
+            <section>Notes</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001c Credit Note Layout - Read Only</layout>
+        <sections>
+            <label><!-- Balance Details --></label>
+            <section>Balance Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Notes --></label>
+            <section>Notes</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Credit Note Layout</layout>
+        <sections>
+            <label><!-- Balance Details --></label>
+            <section>Balance Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Address --></label>
+            <section>Tax Address</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Número da nota de crédito</nameFieldLabel>
+    <quickActions>
+        <aspect>Master</aspect>
+        <label>Aplicar imposto</label>
+        <name>blng__ApplyTax</name>
+    </quickActions>
+    <quickActions>
+        <aspect>Master</aspect>
+        <label>Cancelar imposto</label>
+        <name>blng__CancelTax</name>
+    </quickActions>
+    <quickActions>
+        <aspect>Master</aspect>
+        <label>Imposto estimado</label>
+        <name>blng__EstimateTax</name>
+    </quickActions>
+    <validationRules>
+        <errorMessage><!-- The Credit Note Amount can not be a negative amount. --></errorMessage>
+        <name>Credit_Note_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Credit Note Date must be equal to today&apos;s date. --></errorMessage>
+        <name>Credit_Note_Date_Must_Be_Todays_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The current Status only allows changes to the &quot;Notes field.&quot; --></errorMessage>
+        <name>Limit_Changes_if_not_in_draft</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Not Allow Credit Note w/o Billing Functionality Activated --></errorMessage>
+        <name>NotAllow_CredNote_wo_Billing_Usage_Flag</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Allocate --></label>
+        <name>Allocate</name>
+    </webLinks>
+    <webLinks>
+        <label>Alocar</label>
+        <name>blng__Allocations</name>
+    </webLinks>
+    <webLinks>
+        <label>Aplicar imposto</label>
+        <name>blng__ApplyTax</name>
+    </webLinks>
+    <webLinks>
+        <label>Cancelar imposto</label>
+        <name>blng__CancelTax</name>
+    </webLinks>
+    <webLinks>
+        <label>Imposto estimado</label>
+        <name>blng__EstimateTax</name>
+    </webLinks>
+</CustomObjectTranslation>

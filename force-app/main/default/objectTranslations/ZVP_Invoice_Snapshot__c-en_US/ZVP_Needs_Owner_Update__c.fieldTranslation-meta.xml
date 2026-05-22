@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Snapshot owner needs to be updated to account owner --></help>
+    <label><!-- Needs Owner Update --></label>
+    <name>ZVP_Needs_Owner_Update__c</name>
+</CustomFieldTranslation>

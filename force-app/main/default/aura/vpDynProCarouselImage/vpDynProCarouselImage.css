@@ -1,0 +1,13 @@
+/**
+ * Created by adira on 9/14/2019.
+ */
+
+.THIS img {
+    max-height: 400px;
+    height:400px;
+    max-width: 400px;
+    width: 400px;
+    horiz-align: center;
+    vertical-align: center;
+    object-fit:contain;
+}

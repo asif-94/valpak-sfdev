@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The last Friday in the mail program given the Program Start Date and the Contract Length --></help>
+    <label><!-- Program End Date --></label>
+    <name>ZVP_Program_End_Date__c</name>
+</CustomFieldTranslation>

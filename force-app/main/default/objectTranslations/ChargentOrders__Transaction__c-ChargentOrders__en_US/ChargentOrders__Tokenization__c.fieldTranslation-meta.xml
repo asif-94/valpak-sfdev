@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The token that was used for this transaction. --></help>
+    <label><!-- Tokenization --></label>
+    <name>ChargentOrders__Tokenization__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Guided Selling by Revenue.io Contact Field Set --></label>
+        <name>RDNACadence__ringDNA_Sequence_Contacts</name>
+    </fieldSets>
+    <layouts>
+        <layout>0001b National Sales Contact wPardot and Engage Simple</layout>
+        <sections>
+            <label><!-- Marketing Survey Response --></label>
+            <section>Marketing Survey Response</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001b Valpak Contact wPardot Button and Engage Simple</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001b Valpak Contact wPardot Simplified</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001b Valpak Contact wPardot and Engage Outside SDR</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>0001b Valpak Contact wPardot and Engage Simple</layout>
+        <sections>
+            <label><!-- Guided Selling Information --></label>
+            <section>Guided Selling Information</section>
+        </sections>
+        <sections>
+            <label><!-- Guided Selling Overview --></label>
+            <section>Guided Selling Overview</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- LinkedIn InMail --></label>
+        <name>LID__LinkedIn_Message</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- View Profile --></label>
+        <name>LID__View_Profile</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Show RingDNA Solution Pack --></label>
+        <name>Show_RingDNA_Solution_Pack</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Adobe Acrobat Sign --></label>
+        <name>echosign_dev1__EchoSign_Contact_Publisher_Action</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Add to Nurture List --></label>
+        <name>pi__Add_to_Nurture_List</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Call with RingCentral --></label>
+        <name>rcsfl__Call_with_RingCentral</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- SMS with RingCentral --></label>
+        <name>rcsfl__SMS_with_RingCentral</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Valpak Contact --></description>
+        <label><!-- Valpak Contact --></label>
+        <name>ZVP_Valpak_Contact</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_CompanyId_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_Company_Id_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Changing the Account is not allowed. Please create a new contact on the correct Account. --></errorMessage>
+        <name>Prevent_Account_Reparenting</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Contact is the Account&apos;s Bill to Contact. Reassign the Account&apos;s Bill to Contact before unchecking. --></errorMessage>
+        <name>Prevent_Edit_if_Bill_to_Contact</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Lead Source cannot be changed on External Loaded Contacts. --></errorMessage>
+        <name>Prevent_External_loaded_source_updates</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Lead Source selected is Not Allowed for this Lead --></errorMessage>
+        <name>Prevent_Lead_Source_Changes</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Email must not contain @valpak.com, @clippermagazine.com, @clipp.com, @cmag.com, @skulocal.com, @coxtarget.com or @valpakclipp.com --></errorMessage>
+        <name>Valid_Email_Address</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Add_to_Sequence --></label>
+        <name>RDNACadence__Add_to_Sequence</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Add_to_Sequence_list_page --></label>
+        <name>RDNACadence__Add_to_Sequence_list_page</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Remove_From_Sequence --></label>
+        <name>RDNACadence__Remove_From_Sequence</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Test --></label>
+        <name>RDNACadence__Test</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Add_to_Mass_Merge_List --></label>
+        <name>SDOC__Add_to_Mass_Merge_List</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Email_Docs --></label>
+        <name>SDOC__Email_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- S_Docs --></label>
+        <name>SDOC__S_Docs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- View_Mass_Merge_List --></label>
+        <name>SDOC__View_Mass_Merge_List</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SendGmail --></label>
+        <name>SendGmail</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooMaps --></label>
+        <name>YahooMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooWeather --></label>
+        <name>YahooWeather</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Facebook --></label>
+        <name>ZVP_Facebook</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ZVP_Linked_In --></label>
+        <name>ZVP_Linked_In</name>
+    </webLinks>
+    <webLinks>
+        <label>署名用に送信</label>
+        <name>echosign_dev1__Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Pardot_Email --></label>
+        <name>pi__Send_Pardot_Email</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Pardot_Emails --></label>
+        <name>pi__Send_Pardot_Emails</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Single_Pardot_Email --></label>
+        <name>pi__Send_Single_Pardot_Email</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_to_Prospect_Insight --></label>
+        <name>pi__Send_to_Prospect_Insight</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_SMS --></label>
+        <name>rcsfl__Send_SMS</name>
+    </webLinks>
+</CustomObjectTranslation>

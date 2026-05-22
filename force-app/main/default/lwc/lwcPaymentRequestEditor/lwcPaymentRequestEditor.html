@@ -1,0 +1,371 @@
+<template>
+    <lightning-card icon-name="standard:payment">
+        <div class="container">
+            <!-- Loading Spinner -->
+            <lightning-spinner 
+                if:true={isLoading} 
+                alternative-text="Loading...">
+            </lightning-spinner>
+
+            <template if:true={isPendingRepAction}>
+            <!-- Step: Contract & Account Info -->
+            <div if:false={isLoading} class="step-section">
+                <h2 class="step-title">Step {stepNumberContractInfo}: Contract Information</h2>
+                <template if:true={showContractSelection}>
+                    <div class="form-section">
+                        <lightning-combobox
+                            label="Select Contract (Optional)"
+                            value={selectedContractId}
+                            options={availableContracts}
+                            onchange={handleContractSelect}
+                            disabled="{!isContractEditable}"
+                            placeholder="Choose a contract...">
+                        </lightning-combobox>
+                    </div>
+                </template>
+                <div class="info-grid">
+                    <div class="info-field">
+                        <label>Contract Number</label>
+                        <p>{contractNumber}</p>
+                    </div>
+                    <div class="info-field">
+                        <label>Contract Amount</label>   
+                        <p>{contractAmount}</p>
+                    </div>
+                    <div class="info-field">
+                        <label>Start Date</label>
+                        <p>{contractStartDate}</p>
+                    </div>
+                    <div class="info-field">
+                        <label>End Date</label>
+                        <p>{contractEndDate}</p>
+                    </div>
+                </div>
+
+                <template if:true={hasOrderProductBundles}> 
+                    <div class="contract-details">
+                        <button type="button" class="collapse-toggle" onclick={toggleContractDetails}>
+                            <lightning-icon icon-name={chevronIcon} size="x-small" class="chevron"></lightning-icon>
+                            <span class="collapse-label">Contract Details</span>
+                            <span class="collapse-summary">{contractDetailsSummary}</span>
+                        </button>
+                        <template if:true={contractDetailsExpanded}>
+                            <div class="bundle-list">
+                                <template for:each={orderProductBundles} for:item="bundle">
+                                    <div key={bundle.id} class="bundle-group">
+                                        <div class="bundle-header">
+                                            <span class="bundle-label">{bundle.label}</span>
+                                            <span class="bundle-total">
+                                                <lightning-formatted-number
+                                                    value={bundle.totalPrice}
+                                                    format-style="currency"
+                                                    currency-code="USD">
+                                                </lightning-formatted-number>
+                                            </span>
+                                        </div>
+                                        <ul class="bundle-lines">
+                                            <template for:each={bundle.lines} for:item="line">
+                                                <li key={line.id}>
+                                                    <span class="line-code">{line.productCode}</span>
+                                                    <span class="line-date">
+                                                        <lightning-formatted-date-time
+                                                            value={line.startDate}
+                                                            year="numeric" month="2-digit" day="2-digit"
+                                                            time-zone="UTC">
+                                                        </lightning-formatted-date-time>
+                                                    </span>
+                                                    <span class="line-price">
+                                                        <lightning-formatted-number
+                                                            value={line.totalPrice}
+                                                            format-style="currency"
+                                                            currency-code="USD">
+                                                        </lightning-formatted-number>
+                                                    </span>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Step: Charge Type Selection (Cards) -->
+            <div if:false={isLoading} class="step-section">
+                <h2 class="step-title">Step {stepNumberChargeType}: Select Charge Schedule Type</h2>
+                <div class="card-grid">
+                    <template for:each={chargeTypeOptions} for:item="option">
+                        <div 
+                            key={option.value}
+                            class="{getChargeTypeCardClass(option.value)}"
+                            onclick={handleChargeTypeSelect}
+                            data-value={option.value}
+                            role="button"
+                            tabindex="0">
+                            <div class="card-icon">
+                                <template if:true="{isOneTimePlusRecurring(option.value)}">
+                                    <lightning-icon 
+                                        icon-name="utility:currency"
+                                        size="large">
+                                    </lightning-icon>
+                                    <span class="plus-sign">+</span>
+                                    <lightning-icon 
+                                        icon-name="utility:sync"
+                                        size="large">
+                                    </lightning-icon>
+                                </template>
+                                <template if:false="{isOneTimePlusRecurring(option.value)}">
+                                    <lightning-icon 
+                                        icon-name={option.icon}
+                                        size="large">
+                                    </lightning-icon>
+                                </template>
+                            </div>
+                            <div class="card-content">
+                                <h3>{option.label}</h3>
+                                <p>{option.description}</p>
+                            </div>
+                            <div if:true="{isChargeTypeSelected(option.value)}" class="checkmark">
+                                <lightning-icon 
+                                    icon-name="utility:check"
+                                    size="small">
+                                </lightning-icon>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Step: One Time Charge Details -->
+            <div if:true={showOneTimeChargeDetails} class="step-section">
+                <h2 class="step-title">Step {stepNumberOneTimeDetails}: One Time Charge Details</h2>
+                <div class="form-row">
+                    <div class="form-section">
+                        <lightning-input 
+                            type="number"
+                            label="Amount"
+                            value={oneTimeAmount}
+                            onchange={handleOneTimeAmountChange}
+                            step="0.01"
+                            required
+                            min="0">
+                        </lightning-input>
+                    </div>
+                    <div class="form-section">
+                        <lightning-input 
+                            type="date"
+                            label="Payment Date (Optional)"
+                            value={oneTimePaymentDate}
+                            onchange={handleOneTimePaymentDateChange}>
+                        </lightning-input>
+                    </div>
+                </div>
+                <p class="note-text">If payment date left blank, payment method will be charged upon consent submission.</p>
+            </div>
+
+            <!-- Step: Recurring Type Selection (Cards) -->
+            <div if:true={showRecurringType} class="step-section">
+                <h2 class="step-title">Step {stepNumberRecurringType}: Select Recurring Type</h2>
+                <div class="card-grid">
+                    <template for:each={availableRecurringTypeOptions} for:item="option">
+                        <div 
+                            key={option.value}
+                            class="{getRecurringTypeCardClass(option.value)}"
+                            onclick={handleRecurringTypeSelect}
+                            data-value={option.value}
+                            role="button"
+                            tabindex="0">
+                            <div class="card-icon">
+                                <lightning-icon 
+                                    icon-name={option.icon}
+                                    size="large">
+                                </lightning-icon>
+                            </div>
+                            <div class="card-content">
+                                <h3>{option.label}</h3>
+                                <p>{option.description}</p>
+                            </div>
+                            <div if:true="{isRecurringTypeSelected(option.value)}" class="checkmark">
+                                <lightning-icon 
+                                    icon-name="utility:check"
+                                    size="small">
+                                </lightning-icon>
+                            </div>
+                        </div> 
+                    </template>
+                </div> 
+
+                <template if:true={showMonthlyDaySelection}>
+                    <div class="form-section" style="margin-top: 12px;">
+                        <lightning-combobox
+                            label="Preferred Day of the Month"
+                            value={preferredBillingDayOfMonth}
+                            options={monthlyDayOptions}
+                            onchange={handleMonthlyDayChange}
+                            required>
+                        </lightning-combobox>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Step: Flat Recurring Details -->
+            <div if:true={showFlatAmountRecurringDetails} class="step-section">
+                <h2 class="step-title">Step {stepNumberFlatRecurringDetails}: Flat Recurring Details</h2>
+                <div class="form-row">
+                    <div class="form-section">
+                        <lightning-input 
+                            type="number"
+                            label="Amount per Charge"
+                            value={flatAmount}
+                            onchange={handleFlatAmountChange}
+                            step="0.01"
+                            min="0"
+                            required>
+                        </lightning-input>
+                    </div>
+                    <div class="form-section">
+                        <lightning-input 
+                            type="number"
+                            label="Number of Charges"
+                            value={flatNumberOfCharges}
+                            onchange={handleFlatNumberOfChargesChange}
+                            min="1"
+                            required>
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <template if:true={showFlatBillingDaySelection}>
+                    <div class="form-section" style="margin-top: 12px;">
+                        <lightning-combobox
+                            label="Preferred Billing Day of Week"
+                            value={preferredBillingDayOfWeek}
+                            options={billingDayOptions}
+                            onchange={handleFlatBillingDayChange}
+                            required>
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <template if:true={showFlatMonthlyDaySelection}>
+                    <div class="form-section" style="margin-top: 12px;">
+                        <lightning-combobox
+                            label="Preferred Day of the Month"
+                            value={preferredBillingDayOfMonth}
+                            options={monthlyDayOptions}
+                            onchange={handleFlatMonthlyDayChange}
+                            required>
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <div class="total-amount-display">
+                    <p>{flatTotalAmountText}</p>
+                </div>
+            </div>
+
+            <!-- Step: Charge Schedule Preview -->
+            <div if:true={showSchedulePreview} class="step-section">
+                <h2 class="step-title">Step {stepNumberSchedulePreview}: Charge Schedule Preview</h2>
+                
+                <lightning-datatable
+                    key-field="id"
+                    data={chargeSchedule}
+                    columns={scheduleColumns} 
+                    hide-checkbox-column
+                    class="schedule-table">
+                </lightning-datatable>
+ 
+                <div class="schedule-note">
+                    <p><strong>Note:</strong> The above charge schedule is based on today's date. The actual schedule may shift based on the consent submission date.</p>
+                </div>
+            </div>
+
+            <!-- Step: Email & Notes -->
+            <div if:false={isLoading} class="step-section">
+                <h2 class="step-title">Step {stepNumberEmailNotes}: Email & Notes</h2>
+                
+                <template if:true={franchisePaymentRequestNotes}>
+                    <div class="franchise-notes-section">
+                        <h3>Franchise Payment Request Notes - Automatically included in email:</h3>
+                        <p>{franchisePaymentRequestNotes}</p>
+                    </div>
+                </template>
+                
+                <div class="form-section">
+                    <lightning-combobox
+                        label="Send Email To Contact (Optional)"
+                        value={selectedContactId}
+                        options={contactsWithCustomOption}
+                        onchange={handleContactSelect}
+                        placeholder="Select a contact...">
+                    </lightning-combobox>
+                </div>
+                <div if:true={showCustomEmail} class="form-section">
+                    <lightning-input
+                        type="email"
+                        label="Custom Email Address"
+                        value={overrideEmailAddress}
+                        onchange={handleOverrideEmailChange}
+                        placeholder="Enter email address..."
+                        required>
+                    </lightning-input>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-section">
+                        <lightning-textarea
+                            label="Client Additional Notes"
+                            value={externalNotes}
+                            onchange={handleExternalNotesChange}
+                            placeholder="Included in email to client if email sent and consent site....">
+                        </lightning-textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <lightning-textarea
+                            label="Internal Notes"
+                            value={internalNotes}
+                            onchange={handleInternalNotesChange}
+                            placeholder="Notes to person doing actual charges. Not visible to client....">
+                        </lightning-textarea>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <!-- Error Message -->
+            <div if:true={error} class="error-section">
+                <lightning-alert variant="error" title="Error">
+                    {error}
+                </lightning-alert>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-section">
+                <lightning-button
+                    variant="neutral"
+                    label="Cancel"
+                    onclick={handleCancel}>
+                </lightning-button>
+                <lightning-button
+                    variant="brand"
+                    label="Submit"
+                    onclick={handleSubmit}
+                    disabled={isSubmitting}>
+                </lightning-button>
+            </div>
+            </template>
+
+            <template if:false={isPendingRepAction}>
+                <div class="no-action-message">
+                    <h2>Status: {requestStatus}</h2>
+                    <p>No Action Needed</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

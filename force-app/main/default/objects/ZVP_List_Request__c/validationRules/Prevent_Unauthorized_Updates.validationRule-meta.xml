@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Unauthorized_Updates</fullName>
+    <active>true</active>
+    <description>Disallow changes to unprivileged users based on Status and Type.</description>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName = &apos;ZVP_List_Request&apos;,
+NOT($Profile.Name = &apos;0001a - Valpak System Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Administrator&apos;),
+NOT($Profile.Name = &apos;0001a - Valpak Integration&apos;),
+NOT($Permission.List_Requests_Extended_Access),
+OR(
+AND(
+NOT(ISPICKVAL(ZVP_List_Type__c, &apos;Life Event&apos;)),
+NOT(ISPICKVAL(ZVP_List_Request_Status__c, &apos;New&apos;)),
+NOT(ISBLANK(ZVP_LDS_Contact_Assigned_to_List_Request__c))
+),
+AND(
+ISPICKVAL(ZVP_List_Type__c, &apos;Life Event&apos;),
+ZVP_Is_VR_Bypassed__c = False)
+)
+)</errorConditionFormula>
+    <errorMessage>Changes are not allowed in this Status. Please get in touch with a Solo Coordinator.</errorMessage>
+</ValidationRule>

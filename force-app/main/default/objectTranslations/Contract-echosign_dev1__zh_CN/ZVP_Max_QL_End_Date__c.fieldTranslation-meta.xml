@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Field that captures the latest end date of quote lines. To be used for calculating renewal triggers --></help>
+    <label><!-- Max QL End Date --></label>
+    <name>ZVP_Max_QL_End_Date__c</name>
+</CustomFieldTranslation>

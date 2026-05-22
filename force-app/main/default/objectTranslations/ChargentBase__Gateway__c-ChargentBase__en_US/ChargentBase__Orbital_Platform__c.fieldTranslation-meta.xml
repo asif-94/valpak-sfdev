@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- On the Chase Paymentech (Orbital) gateway, this field allows you to set which of their systems you connect to.  The Tampa Platform is sometimes called the PNS Platform. --></help>
+    <label><!-- Orbital Platform --></label>
+    <name>ChargentBase__Orbital_Platform__c</name>
+    <picklistValues>
+        <masterLabel>Salem Platform (BIN 000001)</masterLabel>
+        <translation><!-- Salem Platform (BIN 000001) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tampa Platform (BIN 000002)</masterLabel>
+        <translation><!-- Tampa Platform (BIN 000002) --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

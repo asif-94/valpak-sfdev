@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Override Commission. Enter 0 if you like to assign Zero commission. Leave Blank for No Override. --></help>
+    <label><!-- Override Commission % --></label>
+    <name>ZVP_Override_Commission__c</name>
+</CustomFieldTranslation>

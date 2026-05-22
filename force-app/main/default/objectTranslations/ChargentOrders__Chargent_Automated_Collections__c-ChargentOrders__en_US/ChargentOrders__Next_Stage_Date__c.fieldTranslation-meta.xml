@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- This field displays the date that the next stage in this AC Process is scheduled to execute. --></help>
+    <label><!-- Next Stage Date --></label>
+    <name>ChargentOrders__Next_Stage_Date__c</name>
+</CustomFieldTranslation>

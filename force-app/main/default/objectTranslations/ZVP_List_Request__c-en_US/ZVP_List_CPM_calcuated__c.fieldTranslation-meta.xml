@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Cost per 1000 pieces based on List Type Ordered --></help>
+    <label><!-- List CPM --></label>
+    <name>ZVP_List_CPM_calcuated__c</name>
+</CustomFieldTranslation>

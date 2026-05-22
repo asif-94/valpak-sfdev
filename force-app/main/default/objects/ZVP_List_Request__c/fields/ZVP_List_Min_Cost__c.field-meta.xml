@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZVP_List_Min_Cost__c</fullName>
+    <description>Minimum List Cost based on List Type Ordered</description>
+    <formula>CASE( TEXT (ZVP_List_Type_Ordered__c) ,
+&apos;Automotive Targeted&apos;, 100,
+
+&apos;Business Targeted&apos;, 50,
+
+&apos;Business Targeted (Multi Use)&apos;, 50,
+
+&apos;Consumer Targeted&apos;, 50,
+
+&apos;Consumer Targeted (Multi Use)&apos;, 50,
+
+&apos;New Construction&apos;, 100,
+
+&apos;New Homeowner Targeted&apos;, 50,
+
+&apos;New Mover Targeted&apos;, 50,
+
+&apos;Pre Mover Targeted&apos;, 250,
+
+&apos;Reverse Appends of Consumer Data&apos;, 150,
+
+&apos;Saturated&apos;, 50,
+
+&apos;Saturated with Names&apos;, 50,
+&apos;New Sales Listings&apos;, 100,
+&apos;New Business Listings&apos;, 100,
+
+0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Minimum List Cost based on List Type Ordered</inlineHelpText>
+    <label>List Min Cost</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

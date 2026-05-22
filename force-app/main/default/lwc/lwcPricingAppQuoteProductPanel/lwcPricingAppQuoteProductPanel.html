@@ -1,0 +1,43 @@
+<template>
+    <div class="slds-card slds-m-bottom_small">
+
+        <!-- LOADING -->
+        <template if:true={loadingMarkets}>
+            <lightning-spinner alternative-text="Loading markets" size="small"></lightning-spinner> 
+        </template>
+
+        <!-- MAILING PANEL -->
+        <template if:true={product}> 
+       
+            <!-- PRODUCT HEADER  -->
+            <div class="slds-p-around_medium slds-m-bottom_small header-brand">
+
+                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+
+                    <!-- LEFT -->
+                    <div>
+                        <h2 class="slds-text-heading_small slds-text-color_inverse"> 
+                            {product.productName} [{product.productCode}]
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+
+            <c-lwc-pricing-app-quote-mailing-panel 
+                engine={engine}
+                market-jobs={marketJobs}
+                onmailingchange={handleMailingUpdate}>
+            </c-lwc-pricing-app-quote-mailing-panel>
+           
+        </template> 
+
+        <!-- NO MARKETS RETURNED -->
+        <template  if:false={hasMarkets}>
+            <div class="slds-text-color_weak">
+                No eligible markets found
+            </div>
+        </template>
+
+    </div>
+</template>

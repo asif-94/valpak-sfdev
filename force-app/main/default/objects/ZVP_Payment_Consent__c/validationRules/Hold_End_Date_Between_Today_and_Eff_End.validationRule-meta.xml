@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hold_End_Date_Between_Today_and_Eff_End</fullName>
+    <active>true</active>
+    <description>If status is Hold, Hold end date is required and Hold end date must be between today and consent effective end date</description>
+    <errorConditionFormula>OR(
+AND( ISPICKVAL(ZVP_Consent_Status__c , &quot;Hold&quot;),  ISBLANK(ZVP_Hold_End_Date__c )),
+AND( ISCHANGED(ZVP_Hold_End_Date__c ),
+OR( ZVP_Hold_End_Date__c &lt;= TODAY() ,
+ ZVP_Effective_End_Date__c &lt;= ZVP_Hold_End_Date__c 
+)))</errorConditionFormula>
+    <errorMessage>Hold End Date is required and must be between today and consent effective end date.  Use Put on Hold button to set missing date.</errorMessage>
+</ValidationRule>

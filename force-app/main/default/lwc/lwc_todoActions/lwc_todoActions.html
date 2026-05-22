@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="To Do Actions">
+        <div class="slds-p-horizontal_small slds-m-bottom_small">
+            <lightning-combobox
+                name="typeFilter"
+                label="Filter by Type"
+                value={filterType}
+                options={typeOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+        </div>
+
+        <template if:true={filteredTodos}>
+            <lightning-datatable
+                key-field="key"
+                data={filteredTodos}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+    </lightning-card>
+</template>

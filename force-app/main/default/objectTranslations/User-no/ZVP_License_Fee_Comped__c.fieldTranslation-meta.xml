@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- If field is checked the franchise user is not to be charged at this time --></help>
+    <label><!-- License Fee Comped --></label>
+    <name>ZVP_License_Fee_Comped__c</name>
+</CustomFieldTranslation>

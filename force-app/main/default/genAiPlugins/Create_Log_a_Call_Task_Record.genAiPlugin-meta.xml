@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>When the user says they would like to create a call, log a call, create call task or something similar, run this topic to create a call task record on the lead or contact that they provide.</description>
+    <developerName>Create_Log_a_Call_Task_Record</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecords</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Find the correct lead or contact record based on the user input using Query Records.</description>
+        <developerName>instruction_0_1761225679809</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1761225679809</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Create_Log_a_Call_Task_Record</localDeveloperName>
+    <masterLabel>Create Log a Call Task Record</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to create a task record related to either a lead or a contact with the information provided by the user.  Do not create a task record unless a lead or contact is given.</scope>
+</GenAiPlugin>

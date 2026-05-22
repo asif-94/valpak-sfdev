@@ -1,0 +1,6 @@
+<!--
+ - Created by austin.turner on 2019-03-28.
+ -->
+
+<aura:event type="COMPONENT" description="CPQ_CommissionManagementExpand_EV">
+</aura:event>

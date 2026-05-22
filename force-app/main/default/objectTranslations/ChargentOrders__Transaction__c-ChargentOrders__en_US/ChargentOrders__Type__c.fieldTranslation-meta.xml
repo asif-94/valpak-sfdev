@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type --></label>
+    <name>ChargentOrders__Type__c</name>
+    <picklistValues>
+        <masterLabel>Authorization</masterLabel>
+        <translation><!-- Authorization --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Charge</masterLabel>
+        <translation><!-- Charge --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Refund</masterLabel>
+        <translation><!-- Refund --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Void</masterLabel>
+        <translation><!-- Void --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

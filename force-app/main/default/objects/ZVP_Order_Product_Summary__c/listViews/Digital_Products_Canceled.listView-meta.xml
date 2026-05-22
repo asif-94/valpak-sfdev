@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Digital_Products_Canceled</fullName>
+    <columns>NAME</columns>
+    <columns>ZVP_Account__c</columns>
+    <columns>ZVP_Contract__c</columns>
+    <columns>ZVP_Franchise_Name__c</columns>
+    <columns>ZVP_Product_Code__c</columns>
+    <columns>ZVP_Quantity__c</columns>
+    <columns>ZVP_Start_Date__c</columns>
+    <columns>ZVP_End_Date__c</columns>
+    <columns>ZVP_ATF_Status__c</columns>
+    <columns>ZVP_Internal_Notes__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ZVP_Product_Code__c</field>
+        <operation>equals</operation>
+        <value>Facebook_Leads,Facebook_Traffic,Mobile_Display,Mobile_Residential_Targeting,Overlay_Display,SEM_Google_Ads_and_Bing,Website_5_Page,Website_10_Page</value>
+    </filters>
+    <filters>
+        <field>ZVP_ATF_Status__c</field>
+        <operation>equals</operation>
+        <value>Canceled</value>
+    </filters>
+    <label>Digital Products - Canceled</label>
+    <sharedTo>
+        <group>Admin</group>
+        <role>Digital_Marketing_Analyst_Groups</role>
+    </sharedTo>
+</ListView>
